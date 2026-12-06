@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "article": "wiki:fpp-absolutely-continuous-strict-convexity",
-  "article_revision": 8210,
+  "article_revision": 8778,
   "proof": "theory:382eafd08b630939ea401d8f3f4b1430d3ebc27ca641dd31f358a042345d86e0",
   "proof_status": "complete written proof; formalization pending",
-  "preprint_review": 43,
+  "preprint_review": 48,
   "headline_score": 65,
   "pages": 8,
   "clean_build": {
@@ -16,15 +16,16 @@
     "all_pages_visually_inspected": true
   },
   "artifacts": {
-    "strict-convexity.tex": "f86de0aada4649e5e7c0da3815d559e10e10322074f8e51af8f9dbf7144f6006",
-    "strict-convexity.md": "2accab6e2c16ec7a2ff1b16b7e81784104d93ad01852a819a35c1df0f5f47802",
-    "strict-convexity.pdf": "d87ddcafa08587ccf47b538461f32f2c4e3f910f43a5f31737e5ef3ad842b743",
-    "strict-convexity-arxiv.tar.gz": "f9d98e79db705996fdc49bc769c6cce80fb39394deac0e1020f17866f9d79a02"
+    "strict-convexity.tex": "784ac060b8aaa7f566e8334bace3f213ed59499d516ab204eafcc4317e789f70",
+    "strict-convexity.md": "269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320",
+    "strict-convexity.pdf": "b1ca42825be8f7742b548b004f8029120a1ad66392a5511705037cf9f04366e0",
+    "strict-convexity-arxiv.tar.gz": "13caeb1cd0794a75ecab01ed22633d86a5617570efba23a31edc733f15562475",
+    "headline.md": "d6e34c525b6c6908c5cee7ce4e629c045d107c50fe6a6a962be9000a058dcfc9"
   },
   "graph_manuscript": {
-    "edition": 2,
-    "sha": "2accab6e2c16ec7a2ff1b16b7e81784104d93ad01852a819a35c1df0f5f47802",
-    "reader_url": "http://127.0.0.1:18741/preprints/2accab6e2c16ec7a2ff1b16b7e81784104d93ad01852a819a35c1df0f5f47802",
+    "edition": 3,
+    "sha": "269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320",
+    "reader_url": "http://127.0.0.1:18741/preprints/269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320",
     "reader_http_status": 200,
     "katex_errors": 0
   },
@@ -35,9 +36,22 @@
     "board_state": "proved from a preprint"
   },
   "archived_artifacts": {
-    "strict-convexity.tex": "artifacts/f8/f86de0aada4649e5e7c0da3815d559e10e10322074f8e51af8f9dbf7144f6006.tex",
-    "strict-convexity.pdf": "artifacts/d8/d87ddcafa08587ccf47b538461f32f2c4e3f910f43a5f31737e5ef3ad842b743.pdf",
-    "strict-convexity-arxiv.tar.gz": "artifacts/f9/f9d98e79db705996fdc49bc769c6cce80fb39394deac0e1020f17866f9d79a02.tar.gz",
-    "strict-convexity.md": "artifacts/2a/2accab6e2c16ec7a2ff1b16b7e81784104d93ad01852a819a35c1df0f5f47802.md"
-  }
+    "strict-convexity.tex": "artifacts/78/784ac060b8aaa7f566e8334bace3f213ed59499d516ab204eafcc4317e789f70.tex",
+    "strict-convexity.md": "artifacts/26/269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320.md",
+    "strict-convexity.pdf": "artifacts/b1/b1ca42825be8f7742b548b004f8029120a1ad66392a5511705037cf9f04366e0.pdf",
+    "strict-convexity-arxiv.tar.gz": "artifacts/13/13caeb1cd0794a75ecab01ed22633d86a5617570efba23a31edc733f15562475.tar.gz",
+    "headline.md": "artifacts/d6/d6e34c525b6c6908c5cee7ce4e629c045d107c50fe6a6a962be9000a058dcfc9.md"
+  },
+  "proofatlas": {
+    "problem_id": "problem.strict-convexity-planar-fpp-limit-shape",
+    "title": "Strict Convexity of the Planar First-Passage Percolation Limit Shape",
+    "edition_date": "2026-12-05",
+    "publication_id": "proofatlas.open-problem-ranking.top500.v36.status-4",
+    "importance_rank": 439,
+    "ranked_problems": 500,
+    "original_rank": 485,
+    "entry_url": "https://www.proofatlas.ai/open-problems/#problem-strict-convexity-planar-fpp-limit-shape",
+    "edition_url": "https://www.proofatlas.ai/data/open-problems/top500-v36-status-4.json"
+  },
+  "previous_manifest": "artifacts/71/71987572068bd0892db19131e11c93bf598174ab0f2c1b9c0301be76773d006e.json"
 }

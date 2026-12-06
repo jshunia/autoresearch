@@ -2,7 +2,7 @@
 
 Joseph M. Shunia[^author]
 
-December 4, 2026
+December 6, 2026
 
 [^author]: Independent researcher, Ann Arbor, Michigan, United States. Email: [jshunia@gmail.com](mailto:jshunia@gmail.com).
 
@@ -24,11 +24,15 @@ OpenAI's September 2026 manuscript proves strict convexity for exponential weigh
 
 Let $\nu$ be a probability measure on $[0,\infty)$, absolutely continuous with respect to Lebesgue measure, such that $\int e^{at}\nu(dt)<\infty$ for some $a>0$. Give the undirected nearest-neighbor edges of $\mathbb Z^2$ independent weights with law $\nu$. If $\mu_\nu$ is the time-constant norm, then $\mathcal B_\nu=\{x:\mu_\nu(x)\le1\}$ is strictly convex: its boundary contains no nontrivial line segment.
 
+Theorem 1.1 answers the question in the ProofAtlas entry on strict convexity. In its December 5, 2026 edition, ProofAtlas ranks the problem 439th of 500 by LLM-assessed mathematical importance. Its original rank was 485 [2].
+
+Armstrong and Bou-Rabee state the same conclusion for a broader class of edge laws in their preprint [3, Theorem D]. They require a finite moment of some order greater than one and probability less than one half at the essential infimum. Absolute continuity gives zero mass there, and a finite exponential moment gives all positive moments.
+
 All constants below may depend on the fixed law $\nu$. We do not assert uniformity over distributions, differentiability of $\mu_\nu$, or a quantitative curvature bound.
 
 The proof transfers Part II of [1], rather than deducing the conclusion from its exponential theorem as stated. The road geometry, local gauges, tunnel estimates, and contraction are due to that source. The distribution-specific step is its Proposition 9.5: scaling the weights in a region of area $O(n^2)$ saves a fixed amount along a path of length proportional to $n$, with a controlled change in probability law. We replace that step and check the remaining distribution-dependent inputs.
 
-The underlying general perturbation principle is already available in Dembin, Elboim, and Peled [2, Lemma 2.12 and Claim 2.14]. Their quantile conjugation of Gaussian shifts gives linear displacement on sets of arbitrarily high probability for every absolutely continuous law. We give a bounded density tilt as an alternative implementation, and explain how either version supplies the required positive-defect bound. The contribution here is the distribution transfer of the strict-convexity argument, not the general quantile perturbation principle.
+The underlying general perturbation principle is already available in Dembin, Elboim, and Peled [4, Lemma 2.12 and Claim 2.14]. Their quantile conjugation of Gaussian shifts gives linear displacement on sets of arbitrarily high probability for every absolutely continuous law. We give a bounded density tilt as an alternative implementation, and explain how either version supplies the required positive-defect bound. The contribution here is the distribution transfer of the strict-convexity argument, not the general quantile perturbation principle.
 
 ## 2. A monotone perturbation of an arbitrary density
 
@@ -108,7 +112,7 @@ $$
 
 The saving is $(\sqrt{101}-10)/2\simeq0.02493781$. For a general law the uniform lower bound is on $G$, not on its entire support.
 
-There is also a direct check using [2]. Write $X=h(Z)$ for the increasing quantile map from a standard Gaussian $Z$ to $\nu$. Their Claim 2.14 gives, on a set of arbitrarily high probability, a uniform bound $h(Z)-h(Z-\delta)\ge c\delta$ for $0\le\delta\le1$. The Gaussian shift has relative entropy $\delta^2/2$ per coordinate; measurable pushforward cannot increase it. This gives the same properties needed below with different constants.
+There is also a direct check using [4]. Write $X=h(Z)$ for the increasing quantile map from a standard Gaussian $Z$ to $\nu$. Their Claim 2.14 gives, on a set of arbitrarily high probability, a uniform bound $h(Z)-h(Z-\delta)\ge c\delta$ for $0\le\delta\le1$. The Gaussian shift has relative entropy $\delta^2/2$ per coordinate; measurable pushforward cannot increase it. This gives the same properties needed below with different constants.
 
 **Lemma 2.2.**
 
@@ -129,7 +133,7 @@ The event in this lemma is uniform over paths chosen after the whole environment
 
 ## 3. A positive lower bound for road defects
 
-Assume that $\mathcal B_\nu$ has a nontrivial maximal face, with extreme endpoints $a,b$ and supporting functional $\ell$ equal to one there. Damron and Hanson [3, Section 3, Propositions 3.2, 3.4 and Theorem 3.5] construct a stationary additive cocycle $\mathcal C$ with 
+Assume that $\mathcal B_\nu$ has a nontrivial maximal face, with extreme endpoints $a,b$ and supporting functional $\ell$ equal to one there. Damron and Hanson [5, Section 3, Propositions 3.2, 3.4 and Theorem 3.5] construct a stationary additive cocycle $\mathcal C$ with
 
 $$
 |\mathcal C(x,y)|\le T(x,y),\qquad \mathbb E\mathcal C(0,x)=\ell(x).
@@ -210,14 +214,14 @@ We verify the remaining distribution-dependent inputs of Part II of [1]. The la
 
 ### 4.1. Passage-time and path-length estimates
 
-Damron and Kubota [4, Proposition 1.1] give 
+Damron and Kubota [6, Proposition 1.1] give
 
 $$
 0\le \mathbb ET(0,x)-\mu_\nu(x)
  \le C\sqrt{|x|_1\log(2+|x|_1)}.
 $$
 
-Damron, Hanson, and Sosoe [5, Theorem 1.1] give two-sided exponential concentration at the stronger scale $\sqrt{|x|_1/\log|x|_1}$ for $|x|_1>1$. Their assumptions are a positive exponential moment and $\nu(\{0\})<p_c$, both satisfied here. Bounded lattice distances are handled by a fixed coordinate path. Union bounds give the estimates for polynomially many pairs used in [1, Lemma 8.1]. Exponential moments also bound the expected maximum of polynomially many edge weights by $O(\log n)$. Attaching at most two partial edges therefore supplies the same metric-graph endpoint estimates.
+Damron, Hanson, and Sosoe [7, Theorem 1.1] give two-sided exponential concentration at the stronger scale $\sqrt{|x|_1/\log|x|_1}$ for $|x|_1>1$. Their assumptions are a positive exponential moment and $\nu(\{0\})<p_c$, both satisfied here. Bounded lattice distances are handled by a fixed coordinate path. Union bounds give the estimates for polynomially many pairs used in [1, Lemma 8.1]. Exponential moments also bound the expected maximum of polynomially many edge weights by $O(\log n)$. Attaching at most two partial edges therefore supplies the same metric-graph endpoint estimates.
 
 Since $\tau>0$ almost surely, choose $\lambda_0$ with $3\mathbb Ee^{-\lambda_0\tau}\le1/2$. The simple-path count gives 
 
@@ -330,10 +334,14 @@ OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discov
 
 [1] OpenAI, *Strict convexity and differentiability of the planar exponential first-passage limit shape*, preprint, September 24, 2026, 95-page edition, pinned to the version linked below. [Versioned source PDF](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Strict-convexity-and-differentiability-of-the-planar-exponential-first-passage-limit-shape-September-24-2026/main.pdf).
 
-[2] B. Dembin, D. Elboim, and R. Peled, *Coalescence of geodesics and the BKS midpoint problem in planar first-passage percolation*, Geometric and Functional Analysis **34** (2024), 733--797. [arXiv:2204.02332v5](https://arxiv.org/abs/2204.02332v5).
+[2] ProofAtlas, *Strict Convexity of the Planar First-Passage Percolation Limit Shape*, Official Top 500, v36, status correction 4, December 5, 2026. [Problem entry](https://www.proofatlas.ai/open-problems/#problem-strict-convexity-planar-fpp-limit-shape) · [Versioned ranking data](https://www.proofatlas.ai/data/open-problems/top500-v36-status-4.json).
 
-[3] M. Damron and J. Hanson, *Busemann functions and infinite geodesics in two-dimensional first-passage percolation*, Communications in Mathematical Physics **325** (2014), 917--963. [arXiv:1209.3036v1](https://arxiv.org/abs/1209.3036v1).
+[3] S. Armstrong and A. Bou-Rabee, *Geodesics and the limit shape in planar first-passage percolation*, preprint, December 3, 2026 version, Theorem D, p. 5. [Versioned manuscript](https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf).
 
-[4] M. Damron and N. Kubota, *Rate of convergence in first-passage percolation under low moments*, Stochastic Processes and their Applications **126** (2016), 3065--3076. [arXiv:1406.3105v3](https://arxiv.org/abs/1406.3105v3).
+[4] B. Dembin, D. Elboim, and R. Peled, *Coalescence of geodesics and the BKS midpoint problem in planar first-passage percolation*, Geometric and Functional Analysis **34** (2024), 733--797. [arXiv:2204.02332v5](https://arxiv.org/abs/2204.02332v5).
 
-[5] M. Damron, J. Hanson, and P. Sosoe, *Subdiffusive concentration in first-passage percolation*, Electronic Journal of Probability **19** (2014), no. 109, 1--27. [arXiv:1401.0917v2](https://arxiv.org/abs/1401.0917v2).
+[5] M. Damron and J. Hanson, *Busemann functions and infinite geodesics in two-dimensional first-passage percolation*, Communications in Mathematical Physics **325** (2014), 917--963. [arXiv:1209.3036v1](https://arxiv.org/abs/1209.3036v1).
+
+[6] M. Damron and N. Kubota, *Rate of convergence in first-passage percolation under low moments*, Stochastic Processes and their Applications **126** (2016), 3065--3076. [arXiv:1406.3105v3](https://arxiv.org/abs/1406.3105v3).
+
+[7] M. Damron, J. Hanson, and P. Sosoe, *Subdiffusive concentration in first-passage percolation*, Electronic Journal of Probability **19** (2014), no. 109, 1--27. [arXiv:1401.0917v2](https://arxiv.org/abs/1401.0917v2).
