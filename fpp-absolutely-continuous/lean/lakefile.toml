@@ -1,0 +1,14 @@
+name = "PlanarFPPStrictConvexity"
+version = "1.0.0"
+defaultTargets = ["PlanarFPP"]
+
+[[require]]
+name = "AhlbergHoffman"
+git = "https://github.com/nitromannitol/FPP-Geodesics.git"
+rev = "9e730be7ed4d18f8fbc5b5d78447c65f77e258cd"
+
+[[lean_lib]]
+name = "OAI"
+
+[[lean_lib]]
+name = "PlanarFPP"

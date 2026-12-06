@@ -6,7 +6,7 @@ Assign iid nonnegative travel times to the square lattice and minimize their sum
 
 ProofAtlas ranks this question 439th among 500 open problems by LLM-assessed mathematical importance in its December 5, 2026 edition. Its original rank was 485. [Strict Convexity of the Planar First-Passage Percolation Limit Shape](https://www.proofatlas.ai/open-problems/#problem-strict-convexity-planar-fpp-limit-shape) · [December 5 ranking data](https://www.proofatlas.ai/data/open-problems/top500-v36-status-4.json).
 
-The proof extends the September 2026 OpenAI exponential-law argument. Its geometric road construction is retained; a general monotone perturbation replaces its exponential scaling. Dembin, Elboim, and Peled already supplied a general quantile perturbation principle in 2024. The contribution here is the checked distribution transfer through the entire strict-convexity argument. This is a written proof, with formalization pending. It does not assert differentiability or a curvature bound.
+The proof extends the September 2026 OpenAI exponential-law argument. Its geometric road construction is retained; a general monotone perturbation replaces its exponential scaling. Dembin, Elboim, and Peled already supplied a general quantile perturbation principle in 2024. The contribution here is the checked distribution transfer through the entire strict-convexity argument. Lean verifies that the limit norm exists and that its unit ball has no nontrivial boundary segment. It also verifies the bounded density tilt used in the manuscript.
 
 **Evidence:** [Complete written proof](strict-convexity.pdf); [catalogued problem statement](https://www.proofatlas.ai/open-problems/#problem-strict-convexity-planar-fpp-limit-shape).
 
@@ -410,9 +410,7 @@ support and irregular densities as well as smooth positive densities.
    [Pinned source PDF](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Strict-convexity-and-differentiability-of-the-planar-exponential-first-passage-limit-shape-September-24-2026/main.pdf).
    Local PDF SHA-256:
    `7cc30ddbfd4419f1a70086572910499befee5076ba85776b70edc45020dccb1c`.
-   Part II, pp. 28–88, supplies the road method. The local imported Lean
-   declarations cover differentiability statements; no strict-convexity
-   formalization is inferred from them.
+   Part II, pp. 28–88, supplies the road method. ProofGraph replayed OpenAI’s original differentiability theorems for exponential and Gamma weights on the publisher’s Lean version. [OpenAI’s formalization notes](https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/docs/212.md).
 2. Barbara Dembin, Dor Elboim and Ron Peled, *Coalescence of geodesics and the
    BKS midpoint problem in planar first-passage percolation*, GAFA 34 (2024),
    733–797. [Version 5](https://arxiv.org/html/2204.02332v5).
@@ -438,8 +436,7 @@ assumptions are not established here. [1] states strict convexity only for
 exponential laws. This search is evidence about priority, not a proof of it.
 
 Armstrong and Bou-Rabee state the same conclusion for a broader class of edge laws in Theorem D of their preprint. They require a finite moment of some order greater than one and probability less than one half at the essential infimum. Absolute continuity gives zero mass there, and a finite exponential moment gives all positive moments. [Armstrong and Bou-Rabee, Theorem D, p. 5](https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf).
-The proof status is written mathematics, with no kernel verification of the
-strict-convexity conclusion.
+Lean proves the strict-convexity theorem under the stated law assumptions by identifying the passage times in OpenAI’s model with those in Armstrong and Bou-Rabee’s atomless theorem. A separate Lean proof checks the manuscript’s density tilt, its exact distribution function, the one-edge relative entropy bound δ²/3, and a uniform linear decrease on a closed set of arbitrarily high probability. The manuscript gives the finite-product estimates, path counting and road contraction for its alternative proof. [Strict-convexity theorem](lean/PlanarFPP.lean) · [Tilt and entropy](lean/PlanarFPP/Tilt.lean) · [Uniform displacement](lean/PlanarFPP/Displacement.lean) · [Build and audit](lean/README.md).
 
 
 ## The tail assumption in this proof

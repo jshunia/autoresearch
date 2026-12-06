@@ -64,7 +64,16 @@ For the paper’s focusing packets, any proposed classical evolution through tim
 
 [Paper (PDF)](rvm-focusing-tails/focusing-tails.pdf) · [LaTeX source](rvm-focusing-tails/focusing-tails.tex) · [Lean proofs and build instructions](rvm-focusing-tails/lean/README.md)
 
+### Strict convexity of planar first-passage shapes
+
+Assign independent nonnegative travel times to the edges of the square lattice. For every absolutely continuous edge law with a finite positive exponential moment, the limiting shape has no straight boundary segment. Lean proves the theorem in OpenAI’s lattice model using Armstrong and Bou-Rabee’s strict-convexity theorem. It also verifies the manuscript’s bounded density tilt and its uniform downward displacement.
+
+[ProofAtlas problem, ranked 439th on December 5, 2026](https://www.proofatlas.ai/open-problems/#problem-strict-convexity-planar-fpp-limit-shape) · [Paper (PDF)](fpp-absolutely-continuous/strict-convexity.pdf) · [LaTeX source](fpp-absolutely-continuous/strict-convexity.tex) · [Lean proofs and build instructions](fpp-absolutely-continuous/lean/README.md)
+
 ## Lean versions
+
+The planar first-passage project uses Lean 4.35.0-rc2 and mathlib revision
+`065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 
 The ProofAtlas 418 and Vlasov–Maxwell proofs use Lean 4.34.1 and mathlib revision
 `d13f23b723b8a846827a245b89c10fc7d3f11612`.

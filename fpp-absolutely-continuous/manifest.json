@@ -1,10 +1,10 @@
 {
   "date": "2026-12-06",
   "article": "wiki:fpp-absolutely-continuous-strict-convexity",
-  "article_revision": 8778,
+  "article_revision": 8794,
   "proof": "theory:382eafd08b630939ea401d8f3f4b1430d3ebc27ca641dd31f358a042345d86e0",
-  "proof_status": "complete written proof; formalization pending",
-  "preprint_review": 48,
+  "proof_status": "Theorem 1.1 kernel-checked via the atomless theorem of Armstrong and Bou-Rabee. The manuscript’s CDF, quantile coupling, one-edge entropy bound and uniform displacement are kernel-checked directly. The finite-product comparisons, path estimates and road contraction are written proofs.",
+  "preprint_review": 50,
   "headline_score": 65,
   "pages": 8,
   "clean_build": {
@@ -20,10 +20,10 @@
     "strict-convexity.md": "269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320",
     "strict-convexity.pdf": "b1ca42825be8f7742b548b004f8029120a1ad66392a5511705037cf9f04366e0",
     "strict-convexity-arxiv.tar.gz": "13caeb1cd0794a75ecab01ed22633d86a5617570efba23a31edc733f15562475",
-    "headline.md": "d6e34c525b6c6908c5cee7ce4e629c045d107c50fe6a6a962be9000a058dcfc9"
+    "headline.md": "d991c3d070ab5f19b57513069630eb98adf322c2a67a1fd172665aeab5f4b8ec"
   },
   "graph_manuscript": {
-    "edition": 3,
+    "edition": 2,
     "sha": "269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320",
     "reader_url": "http://127.0.0.1:18741/preprints/269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320",
     "reader_http_status": 200,
@@ -40,7 +40,7 @@
     "strict-convexity.md": "artifacts/26/269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320.md",
     "strict-convexity.pdf": "artifacts/b1/b1ca42825be8f7742b548b004f8029120a1ad66392a5511705037cf9f04366e0.pdf",
     "strict-convexity-arxiv.tar.gz": "artifacts/13/13caeb1cd0794a75ecab01ed22633d86a5617570efba23a31edc733f15562475.tar.gz",
-    "headline.md": "artifacts/d6/d6e34c525b6c6908c5cee7ce4e629c045d107c50fe6a6a962be9000a058dcfc9.md"
+    "headline.md": "artifacts/d9/d991c3d070ab5f19b57513069630eb98adf322c2a67a1fd172665aeab5f4b8ec.md"
   },
   "proofatlas": {
     "problem_id": "problem.strict-convexity-planar-fpp-limit-shape",
@@ -53,5 +53,40 @@
     "entry_url": "https://www.proofatlas.ai/open-problems/#problem-strict-convexity-planar-fpp-limit-shape",
     "edition_url": "https://www.proofatlas.ai/data/open-problems/top500-v36-status-4.json"
   },
-  "previous_manifest": "artifacts/71/71987572068bd0892db19131e11c93bf598174ab0f2c1b9c0301be76773d006e.json"
+  "previous_manifest": "artifacts/2a/2add4b41e0d06c40647c8f6ca5cebd176384151af3946f05603f6bc7fbb34c25.json",
+  "lean_formalization": {
+    "directory": "lean/",
+    "guide": "lean/README.md",
+    "axiom_audit": "lean/Audit.lean",
+    "primary_theorem": "PlanarFPP.strictConvex_limitShape",
+    "boundary_corollary": "PlanarFPP.no_flat_boundary_segment",
+    "toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "mathlib_commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+    "openai_math_commit": "4eaee87548250b2682affda7d05d947c05554bae",
+    "fpp_geodesics_commit": "9e730be7ed4d18f8fbc5b5d78447c65f77e258cd",
+    "fpp_variance_commit": "cfe58d1d241d86bd831c2e1b3c61273200fb780b",
+    "package_lock_sha256": "e161167e3be94f3fbe109d2d8db12041d2d1cb32c42facfa12bc3c288213f5d8",
+    "proofgraph_replay": "artifacts/80/8084e97478e1418380c90fe41f39cc7ef54561a695ff2d2ccd1740ad4d807258.json",
+    "source_and_environment_manifest": "artifacts/00/003e9388f5752e7b895cc3d34627ddda435241acafb6563e901bd414e837c614.json",
+    "checked_modules": 8,
+    "checked_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_witnesses": {
+      "PlanarFPP.strictConvex_limitShape": "proof:7cdd7ccd49b8740b919b28e5a6a3c66bac3db7117e0fb5457a996119d1acdbb8",
+      "PlanarFPP.no_flat_boundary_segment": "proof:885ac39706d106dc09390349a86143bc116fd65464a62d133086139fd57293e3",
+      "PlanarFPP.klDiv_tiltedLaw_le": "proof:75f0c5b74abdbbefdb05f5d08d9962a4653b2cb44937dfe71159fdcc4ca8c5f1",
+      "PlanarFPP.uniform_tilt_displacement": "proof:f5cec8be92886c94cf4d869a8d3954589fd89b23d68e6ad6c91c9c4adfed79de",
+      "PlanarFPP.tiltedLaw_Iic": "proof:7f8cb65e778980a4db4fb50705623379e7ee2a201640ce99baf3aa53b317b071",
+      "PlanarFPP.map_tiltTransport": "proof:237aa9ef408096d73f189649f17ae81667b7aac4de4577e58f135211a01e7cba"
+    },
+    "native_openai_replays": {
+      "exponential": "artifacts/d4/d4f5a16c1fb47827ca813cba53adc9bc8d7e8057d662f6131d622aa47838354d.json",
+      "real-scale": "artifacts/d1/d146a350134cb93b1866a9ff9d40f79fa71f38fdbcf2199ead2b3a8a8f4054b5.json",
+      "gamma": "artifacts/79/79fc5b2fb798efc7c0329049b5014ac16f07f40c97c5d7ff87272a68bef03203.json"
+    },
+    "proofgraph_commit": "4e36db9cefc3375981bcf4bc25c22e17a99170f3"
+  }
 }
