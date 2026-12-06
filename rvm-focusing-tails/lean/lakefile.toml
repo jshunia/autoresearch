@@ -1,0 +1,22 @@
+name = "rvm_focusing_tails"
+defaultTargets = ["RVMTails"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "OAI"
+srcDir = ".lake/openai-math/lean"
+globs = ["OAI.Analysis.VlasovMaxwell.+"]
+
+[[lean_lib]]
+name = "RVMTails"
+roots = [
+  "RVMTailEnvelope", "RVMElectricImpulse", "RVMConeDensity", "RVMFocusing",
+  "RVMShellMass", "RVMFocusingObstruction", "RVMCompactApproximations"
+]

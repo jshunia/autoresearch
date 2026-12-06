@@ -3,7 +3,7 @@
   "article": "wiki:rvm-focusing-tails",
   "article_revision": 8771,
   "proof": "theory:1abff286c7e8dcf1306bec10e7c5d963168763a82c1b696a09dfe57b781dcda5",
-  "proof_status": "complete written proof; formalization pending",
+  "proof_status": "complete written proof; partial Lean formalization",
   "preprint_review": 47,
   "headline_score": 68,
   "pages": 11,
@@ -46,5 +46,18 @@
     "theory:92cf05ec115b270397fb0de6198e36ae47c0b6d2c977ad521bf062a5a0d5d737",
     "theory:3b4758f43dba79fac65de1de2746d4fd72d3754c0c10c2f1d0f995911e638d86"
   ],
-  "previous_manuscript": "11238d52f75ec266e64869e6ed228b93984dffa7923f9721960c77efefa88c0a"
+  "previous_manuscript": "11238d52f75ec266e64869e6ed228b93984dffa7923f9721960c77efefa88c0a",
+  "lean_formalization": {
+    "directory": "lean/",
+    "guide": "lean/README.md",
+    "toolchain": "leanprover/lean4:v4.34.1",
+    "openai_math_commit": "4eaee87548250b2682affda7d05d947c05554bae",
+    "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "proofgraph_replay_sha256": "8297a9be0f72cc83a0ad7e9815b25046195b386d04989227b38b468c71c9ff74",
+    "entry_points": [
+      "ProofGraph.RVMTails.manuscript_plateaus_force_nonintegrable",
+      "ProofGraph.RVMTails.cone_charge_bound",
+      "ProofGraph.RVMTails.compact_approximations_cone_bound"
+    ]
+  }
 }

@@ -58,9 +58,15 @@ answers is corrupted.
 
 [Paper (PDF)](Signed-Power-Measurements/signed-power-measurements.pdf) · [LaTeX source](Signed-Power-Measurements/signed-power-measurements.tex) · [Noiseless wiring reconstruction, Proposition 7.1 (Lean)](Signed-Power-Measurements/lean/Wiring.lean) · [Integer-base lemmas (Lean)](Signed-Power-Measurements/lean/SignedPowerMeasurements.lean) · [Field lemmas (Lean)](Signed-Power-Measurements/lean/RadixMeasurements.lean)
 
+### Finite-energy momentum tails obstructing classical Vlasov–Maxwell continuation
+
+For the paper’s focusing packets, any proposed classical evolution through time one would give a nonintegrable momentum slice at the origin. Lean verifies this implication from the initial packet bounds and the complementary charge estimate for integrable momentum envelopes. The construction of smooth compatible finite-energy data and short-time existence remain written proofs.
+
+[Paper (PDF)](rvm-focusing-tails/focusing-tails.pdf) · [LaTeX source](rvm-focusing-tails/focusing-tails.tex) · [Lean proofs and build instructions](rvm-focusing-tails/lean/README.md)
+
 ## Lean versions
 
-The proof of Theorem 1.1 for ProofAtlas 418 uses Lean 4.34.1 and mathlib revision
+The ProofAtlas 418 and Vlasov–Maxwell proofs use Lean 4.34.1 and mathlib revision
 `d13f23b723b8a846827a245b89c10fc7d3f11612`.
 
 The Boolean-slice, carry-free, and signed-power projects use Lean 4.32.2 and mathlib revision
