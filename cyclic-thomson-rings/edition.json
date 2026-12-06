@@ -1,0 +1,81 @@
+{
+  "title": "Coulomb minimizers with two cyclic orbits on the sphere",
+  "problem": "problem.thomson-problem",
+  "rank": 340,
+  "scope": "Every (2m+2)-point subset of the unit sphere invariant under a rotation of order m, for every integer m ≥ 3. Unrestricted N=10 and the ranked all-N classification remain open.",
+  "proof_basis": "Complete written argument",
+  "task": "task:6d49a8a611cb4f3fa531613b2adf023a",
+  "parent_task": "task:81412a72e597400997fd3c971076cc78",
+  "target": "conjecture:proofatlas:problem.thomson-problem:8349ee6f5ece23d5",
+  "theoretical_proof": "theory:33dafad72b7f7b0fff629b3795c8b8dd083af5fb155081cd15175b2745c0e8f4",
+  "article": "wiki:cyclic-thomson-rings",
+  "article_revision": 3966,
+  "editorial_assessment": {
+    "entity": "wiki:cyclic-thomson-rings",
+    "status": "unconfirmed",
+    "revision": 3967
+  },
+  "headline": {
+    "category": "proof",
+    "title": "Two polar charges and two staggered rings minimize energy under cyclic symmetry",
+    "significance_score": 40
+  },
+  "preprint_selection": 29,
+  "reader_edition": {
+    "ordinal": 2,
+    "sha256": "41a6a94ae75071e5c6df3081ef6e27e22ccfd023e9f9b2034afbcd9a67da3036"
+  },
+  "tracked_inputs": {
+    "research/proofatlas/cyclic-thomson-rings.md": "b83cf9450fb268b36f16553a8250b81c8e503c2f0cae0297187afd6733183582",
+    "research/proofatlas/cyclic-thomson-rings.tex": "ba55d2690e3b9d356f3c002c1f2dbda0eacfa62a231fe2def816acf2c91f58ff",
+    "research/proofatlas/cyclic-thomson-height.py": "43eb573070c3316827ef603a18b15a64365dc7e3150320895ff6188a2aca395d"
+  },
+  "artifact_directory": ".proofgraph/preprints/cyclic-thomson-rings",
+  "artifacts": {
+    "cyclic-thomson-rings-arxiv.tar.gz": "929370aea3cbfb821ab0136f638ced7ca5c97fb89b81143b85d9e8a0d260f549",
+    "cyclic-thomson-rings.md": "41a6a94ae75071e5c6df3081ef6e27e22ccfd023e9f9b2034afbcd9a67da3036",
+    "cyclic-thomson-rings.pdf": "f7b7f2607aa1d849daa32b437f0174c59ef467508d226d98d223c96ab5b65594",
+    "cyclic-thomson-rings.tex": "ba55d2690e3b9d356f3c002c1f2dbda0eacfa62a231fe2def816acf2c91f58ff"
+  },
+  "verification": {
+    "math": "An independent Codex research thread checked orbit counts, the centering and twist equality cases, the height derivative at zero, the midpoint error and the constant in the logarithmic limit.",
+    "finite_example": "python research/proofatlas/cyclic-thomson-height.py",
+    "paper": "The source archive contains main.tex alone. It was extracted into an empty directory and built twice with pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex. The final log had no undefined references or overfull boxes. All five US-letter pages were rendered and inspected.",
+    "graph": "Reopened manuscript edition 2 and rendered its HTML. The source digest matched the retained Markdown and all 182 math spans rendered without a KaTeX error."
+  },
+  "priority_check": {
+    "as_of": "2026-11-22",
+    "judgment": "Unconfirmed historical priority for the uniform cyclic minimization proof and limiting height. The ten-charge configuration, fixed-polygon twist theorem and suggestion to vary ring size are credited prior work.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1515/crll.1912.141.251",
+        "finding": "Föppl studied atomic equilibrium configurations. Cohn and Goldberg identify Föppl’s ten-charge case."
+      },
+      {
+        "url": "https://doi.org/10.2307/2002481",
+        "finding": "Cohn summarized stability configurations."
+      },
+      {
+        "url": "https://doi.org/10.2307/2004964",
+        "finding": "The opening paragraph credits Föppl with the ten-charge case and describes the stability calculations."
+      },
+      {
+        "url": "https://doi.org/10.2140/pjm.2011.253.157",
+        "finding": "Nikolov and Rafailov, Theorem 1.2(1), compares negative powers of distances to a regular polygon on a fixed concentric test circle."
+      },
+      {
+        "url": "https://doi.org/10.1103/PhysRevB.56.3640",
+        "finding": "Section II uses two fixed poles and imposed fivefold and transverse twofold symmetries in numerical energy searches."
+      },
+      {
+        "url": "https://arxiv.org/abs/2609.22077v1",
+        "finding": "The unrestricted eight-point Coulomb theorem identifies a square antiprism without caps."
+      },
+      {
+        "url": "https://www.vals.ai/blogs/thomson-exposition",
+        "finding": "Sections 6 and 6.1 propose a ring-size parameter for 10, 12 and 14 and identify the unrestricted ten-charge case as a future target."
+      }
+    ],
+    "forward_check": "Inspected the titles returned by OpenAlex citing-work searches for Nikolov–Rafailov, Goldberg and Pérez-Garrido–Dodgson–Moore (26, 14 and 77 records returned). Relevant primary follow-ups included arXiv:2506.08398 (numerical critical-point searches), arXiv:1208.5261 (polarization on the circle), and Berman–Hanes, doi:10.1090/S0025-5718-1977-0478006-1 (maximum sum of distances). A separate search for a complete ten-point or cyclic-family proposal found no full proof of the target considered here."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04",
+  "article": "wiki:fpp-absolutely-continuous-strict-convexity",
+  "article_revision": 8210,
+  "proof": "theory:382eafd08b630939ea401d8f3f4b1430d3ebc27ca641dd31f358a042345d86e0",
+  "proof_status": "complete written proof; formalization pending",
+  "preprint_review": 43,
+  "headline_score": 65,
+  "pages": 8,
+  "clean_build": {
+    "shell_escape": false,
+    "passes": 3,
+    "warnings": [],
+    "text_identical": true,
+    "all_rendered_pages_identical": true,
+    "all_pages_visually_inspected": true
+  },
+  "artifacts": {
+    "strict-convexity.tex": "f86de0aada4649e5e7c0da3815d559e10e10322074f8e51af8f9dbf7144f6006",
+    "strict-convexity.md": "2accab6e2c16ec7a2ff1b16b7e81784104d93ad01852a819a35c1df0f5f47802",
+    "strict-convexity.pdf": "d87ddcafa08587ccf47b538461f32f2c4e3f910f43a5f31737e5ef3ad842b743",
+    "strict-convexity-arxiv.tar.gz": "f9d98e79db705996fdc49bc769c6cce80fb39394deac0e1020f17866f9d79a02"
+  },
+  "graph_manuscript": {
+    "edition": 2,
+    "sha": "2accab6e2c16ec7a2ff1b16b7e81784104d93ad01852a819a35c1df0f5f47802",
+    "reader_url": "http://127.0.0.1:18741/preprints/2accab6e2c16ec7a2ff1b16b7e81784104d93ad01852a819a35c1df0f5f47802",
+    "reader_http_status": 200,
+    "katex_errors": 0
+  },
+  "written_resolution_review": {
+    "revision": 1,
+    "verdict": "proved",
+    "project_result": "closure",
+    "board_state": "proved from a preprint"
+  },
+  "archived_artifacts": {
+    "strict-convexity.tex": "artifacts/f8/f86de0aada4649e5e7c0da3815d559e10e10322074f8e51af8f9dbf7144f6006.tex",
+    "strict-convexity.pdf": "artifacts/d8/d87ddcafa08587ccf47b538461f32f2c4e3f910f43a5f31737e5ef3ad842b743.pdf",
+    "strict-convexity-arxiv.tar.gz": "artifacts/f9/f9d98e79db705996fdc49bc769c6cce80fb39394deac0e1020f17866f9d79a02.tar.gz",
+    "strict-convexity.md": "artifacts/2a/2accab6e2c16ec7a2ff1b16b7e81784104d93ad01852a819a35c1df0f5f47802.md"
+  }
+}

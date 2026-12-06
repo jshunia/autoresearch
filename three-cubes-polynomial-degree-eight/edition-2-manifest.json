@@ -1,0 +1,45 @@
+{
+  "title": "Three polynomial cubes of degree at most eight",
+  "author": "Joseph M. Shunia",
+  "date": "2026-11-22",
+  "article": "wiki:three-cubes-polynomial-degree-eight",
+  "article_revision": 4180,
+  "reader_edition": 2,
+  "reader_sha256": "9af1c63fb4b233d2a7d1c653c2e6db4d1860928197d1568230d697716ee73605",
+  "witness": "theory:02277ba190d2b668dc86496c3ec0e483d8daa978a5b6a7a52d88b4974fbd30e8",
+  "task": "task:610b33188299443bb9448f36332270ab",
+  "source_commit": "1520233f4869a0d93ed5de39765bca4449950895",
+  "novelty": "unconfirmed",
+  "headline_score": 62,
+  "selection": 36,
+  "archive_members": [
+    "main.tex",
+    "anc/verify.py"
+  ],
+  "coefficient_verifier_sha256": "1481ac41922383c85a59574fa19a86406cbbe2e569b8b45cf2ca04e4e719e4f3",
+  "checks": [
+    "Unpacked the archive into an empty directory.",
+    "Ran pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex three times. The final log has no overfull or underfull boxes, citation warnings, or unresolved reruns.",
+    "Inspected all four rendered US-letter pages, including the footnote, long integer list, proof endings, disclosure and five references.",
+    "Ran python -B anc/verify.py from the unpacked archive. Verified both branches by direct rational arithmetic and expanded a three-multiplier certificate in the nonzero branch.",
+    "Reopened the headline reader attachment and matched the stored Markdown digest to the local reader file."
+  ],
+  "files": {
+    "three-cubes-polynomial-degree-eight-arxiv.tar.gz": {
+      "sha256": "43c6a7c7d91a9907c7f09847372a28450a41c82e0529b515d2c93895d977e650",
+      "bytes": 7308
+    },
+    "three-cubes-polynomial-degree-eight.md": {
+      "sha256": "9af1c63fb4b233d2a7d1c653c2e6db4d1860928197d1568230d697716ee73605",
+      "bytes": 11064
+    },
+    "three-cubes-polynomial-degree-eight.pdf": {
+      "sha256": "fccc3f6c1abe9ba14eb83fe44058be79f9c608b9fc91d6e265fffdd35d220523",
+      "bytes": 330534
+    },
+    "three-cubes-polynomial-degree-eight.tex": {
+      "sha256": "114676383102142fb23ddc2b7e36de4c8f4f6b878b7a181b1bd205748846c7b6",
+      "bytes": 12789
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "title": "Deterministic integer factorization from abundance decisions",
+  "author": "Joseph M. Shunia",
+  "date": "2026-11-22",
+  "local_directory": ".proofgraph/preprints/abundance-factorization",
+  "headline": {
+    "title": "Deciding whether an integer is abundant suffices for deterministic factoring",
+    "article": "wiki:abundance-factorization-comparison",
+    "revision": 4598,
+    "article_revision": 2,
+    "significance_score": 66,
+    "preprint_review": 41,
+    "edition": 2,
+    "reader_digest": "e7c1876d2a40538abd77af5e0ca438f592bc112bef63995a5ca4b172d61e6951",
+    "reader": "/preprints/e7c1876d2a40538abd77af5e0ca438f592bc112bef63995a5ca4b172d61e6951",
+    "pdf": "/preprints/e7c1876d2a40538abd77af5e0ca438f592bc112bef63995a5ca4b172d61e6951.pdf",
+    "previous_edition": 1,
+    "previous_digest": "120897fdf7da105a6de85b40fdb983425a893a9779f3c79fdd0f4a9bd55bed7c"
+  },
+  "research_task": "task:b011e50d584c4db8a261057b147534d1",
+  "proof_basis": "theoretical",
+  "novelty_status": "unconfirmed",
+  "attribution": "Bach, Miller and Shallit give randomized factoring from the single exact divisor sum. Morain, Renault and Smith give deterministic same-input results under factor-size hypotheses. The companion manuscript recovers arbitrary factorizations deterministically from divisor sums at powers. Iannucci and Zelinsky study the extremal prime-product range. The reviewed contribution encodes a prescribed divisor-sum comparison with a quadratic-length strict abundance query and two fixed exponent options per adjustment prime. Historical priority for the reduction is unconfirmed.",
+  "witnesses": {
+    "reviewed_fixed_prime_exponents": "theory:c5281d65220096d765f1593f9e838eafe1188dc5558364c6f38096e2a09df7e5",
+    "quadratic_comparison": "theory:5fb3af930a7ac3c0fa4bd0ddc1a7c1cb754d06b9b9ef5152f5aeb4b80e6d20ae",
+    "quadratic_length_and_least_prime": "theory:4b08393bbfa3cd53f73bc9fdfb5c53f79c28c64e19da1b31f5fe1cf2f6741ae9",
+    "extremal_argument": "theory:70c31aca2db507ee9a1a3cf75c6c8b7d63ec34a6e76fe26458f6469562d1f2b5",
+    "factor_recovery_from_powers": "theory:a736ef1d66832c287c9d13319f88f13c4f950a1ee1c85c48957341784ef3805a",
+    "rounding_bound": "theory:abbbdc8fd84e87fc222d903e5551a0e8e7614f6a2fab9f15385768586c409fbf",
+    "checked_relative_excess_inequality": "decl:41a8d3c65ef19b8f98b0c794e98fb8f0ba7b3bf17d55478ae359544c5b9d9785"
+  },
+  "artifacts": {
+    "abundance-factorization.md": {
+      "sha256": "e7c1876d2a40538abd77af5e0ca438f592bc112bef63995a5ca4b172d61e6951",
+      "bytes": 23020,
+      "artifact": "artifacts/e7/e7c1876d2a40538abd77af5e0ca438f592bc112bef63995a5ca4b172d61e6951.md"
+    },
+    "abundance-factorization.tex": {
+      "sha256": "282fbb3ceed91066368430bd627f012091c335464b18923a5ca8e5a0fae0e7e2",
+      "bytes": 25982,
+      "artifact": "artifacts/28/282fbb3ceed91066368430bd627f012091c335464b18923a5ca8e5a0fae0e7e2.tex"
+    },
+    "abundance-factorization.pdf": {
+      "sha256": "e25885bf647af00de1f4a535cb6c33e6e820c79a4437f8853a4721a365b91c9a",
+      "bytes": 371561,
+      "artifact": "artifacts/e2/e25885bf647af00de1f4a535cb6c33e6e820c79a4437f8853a4721a365b91c9a.pdf"
+    },
+    "abundance-factorization-arxiv.tar.gz": {
+      "sha256": "e4da361a8a297d373133c7076cb0d9a559b96354efa5ac75a67ba029c158d1e6",
+      "bytes": 10243,
+      "artifact": "artifacts/e4/e4da361a8a297d373133c7076cb0d9a559b96354efa5ac75a67ba029c158d1e6.tar.gz"
+    }
+  },
+  "verification": {
+    "build": "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex",
+    "engine": "pdfTeX 1.40.29 (TeX Live 2026)",
+    "source_date_epoch": 1795348800,
+    "tz": "UTC",
+    "force_source_date": true,
+    "archive_members": [
+      "main.tex"
+    ],
+    "clean_builds": 2,
+    "passes_per_build": 3,
+    "separate_build_pdfs_identical": true,
+    "last_pass_warnings": 0,
+    "pages": 7,
+    "page_size": "US letter",
+    "pages_visually_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reader_math_expressions": 385,
+    "numbered_displays": 20,
+    "bibliography_entries": 8,
+    "headline_download_matches_typeset_pdf": true,
+    "example": {
+      "factorization": "2763165957031271647 * 4717019342791870349",
+      "input_bits": 124,
+      "adjustable_prime_exponents": 125,
+      "differing_exponents": 9,
+      "adjacent_query_bits": [
+        14890,
+        14874
+      ],
+      "answers": [
+        "abundant",
+        "deficient"
+      ],
+      "construction": "research/prime-programs/abundance_threshold.py"
+    }
+  }
+}

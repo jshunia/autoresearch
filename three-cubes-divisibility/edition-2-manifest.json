@@ -1,0 +1,14 @@
+{
+  "article": "wiki:three-cubes-divisibility",
+  "article_revision": 4184,
+  "reader_edition": 2,
+  "reader_sha256": "36e36e27fb549c7fff8730db0fa9f8e3428d5644fb33b763ef4754f3d08166bc",
+  "witness": "theory:a9adb3e1cb5cbabba0c331add19d275ac9d5671e0d3eb01d9ce11f0c058ee3e4",
+  "source_commit": "9ab866c2a503cfb21f23d934b0c38554506bdc7a",
+  "checks": "Clean bundle extracted into an empty directory, pdflatex -no-shell-escape run three times, all four rendered pages inspected, stdlib-only verifier rerun from unpacked bundle. A higher-precision independent pass over 13,066,475 convergents also gave no exceptions.",
+  "files": {
+    "three-cubes-divisibility-arxiv.tar.gz": "529aaf646df402c12e60ed78479d1116aafe3fb532a5f39e06aba133ae0332b8",
+    "three-cubes-divisibility.pdf": "af4e6800449dd2267acd0324b9acd30f1b7bdaa03ccd9fe98b010dcec8640a33",
+    "three-cubes-divisibility.tex": "e1c218f844a85056925f1f81e722dce5fd894414290cd40ec2dfdcb7f1e107a8"
+  }
+}

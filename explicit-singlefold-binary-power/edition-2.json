@@ -1,0 +1,16 @@
+{
+  "article": "wiki:explicit-singlefold-binary-power",
+  "edition": 2,
+  "edition_sha256": "4f89aa4307d09ab06bc2013634d4a1907d0c2cc87cbd5c836d0db87069f880c1",
+  "written_proof": "theory:13d5a0bbb7d53d6bd86207832aa2494f7d06947eac1d1640e18afbca1be6380d",
+  "formal_checks": [
+    "decl:95bf08d29dcfe67f4f3e8d0084fb2b1eedb8069b815fd333c1597bfbacf76931",
+    "decl:bf66c9ebcd90533e1104ea85e1b1b4234992bb0e3dbcfcc1f3f32842c2f57839"
+  ],
+  "sha256": {
+    "explicit-singlefold-binary-power.tex": "6c48fa740b193cf5f52ece1559f6a94b70152b45df89c990d6b9dc3565a02884",
+    "explicit-singlefold-binary-power.pdf": "74a9e50eff7bfd6dea99660d6181f4bd36190e987e568614a173bfb494438318",
+    "explicit-singlefold-binary-power-arxiv.tar.gz": "6557cec5d46421c0dbc2a0edae670204281bf363fb47ef5a15808ff253b5c243"
+  },
+  "contents": "The source archive contains main.tex and anc/singlefold_binary.py. Its clean build used pdflatex with shell escape disabled, three runs, five visually inspected pages and the archived evaluator on exponents 0 through 3."
+}

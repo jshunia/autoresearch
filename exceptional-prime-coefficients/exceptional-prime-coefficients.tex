@@ -1,0 +1,184 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{2.2ex plus .4ex minus .2ex}{1.1ex plus .2ex}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,
+            urlcolor=blue!40!black]{hyperref}
+
+\newcommand{\manuscripttitle}{A sharp denominator in the local divisibility bound of Alpöge and Claude}
+\newcommand{\manuscriptkeywords}{p-adic valuation, formal group, elliptic curve, theorem of the cube, Weierstrass sigma function}
+\hypersetup{
+  pdftitle={\manuscripttitle},
+  pdfauthor={Joseph M. Shunia},
+  pdfsubject={Exceptional p-adic denominators in the local divisibility estimate for elliptic formal groups},
+  pdfkeywords={\manuscriptkeywords}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\addtolength{\skip\footins}{6pt}
+
+\title{\vspace{-1.5\baselineskip}%
+  A sharp denominator in the local\\divisibility bound of Alpöge and Claude}
+\author{Joseph M. Shunia\thanks{Independent researcher, Ann Arbor, Michigan, United States.
+  Email: \href{mailto:jshunia@gmail.com}{\texttt{jshunia@gmail.com}}.}}
+\date{November 22, 2026}
+
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}
+\maketitle
+\vspace{-\baselineskip}
+
+\begin{abstract}
+\hspace*{\parindent}Alpöge and Claude's local divisibility estimate permits a loss of one unit of valuation on certain monomials supported at two sites. For every odd prime \(p\) and every even orbit length \(d\ge 2\), we construct a series satisfying all four local hypotheses whose coefficient of \(X_0^pX_1\) has valuation \(-1\). The example at \(p=3\), \(d=2\) proves the all-degree integrality required by a previously tested sigma-function construction. The theorem of the cube supplies the integral third difference, and a cyclic projection carries it to every even orbit. A coefficient of the defining cubic detects the denominator in odd characteristic. A separate example realizes the same loss at \(p=2\).
+\\[2mm]
+{\bf 2020 Mathematics Subject Classification:} 11S31 (primary), 14L05, 11G07 (secondary).
+\\[2mm]
+{\bf Keywords:} \(p\)-adic valuation, formal group, elliptic curve, theorem of the cube, Weierstrass sigma function.
+\end{abstract}
+
+\section{The coefficient in question}\label{sec:the-coefficient-in-question}
+
+Take \(i^2=-1\) in the unramified quadratic extension of \(\mathbb Q_3\). On the elliptic curve \(y^2=x^3+ix\), the series constructed below has
+\begin{equation}
+[X_0^3X_1]\beta=\frac{5i}{3}.
+\end{equation}
+
+The factor \(3\) in the denominator survives even though two exponential differences of \(\beta\) have integral coefficients in all degrees. These are the integrality conditions used in a local step of Alpöge and Claude's proof \cite{r1}. The zeta exposition commissioned by Rubinstein \cite[\S{}III.5]{r2} proposed this two-variable sigma-function example, tested it through finite degree, and asked for an all-degree proof and an exceptional monomial for a longer orbit. We answer both questions.
+
+Let \(p\) be prime, let \(d\ge2\) be even, and index the variables by \(s\in\mathbb Z/d\mathbb Z\). Use the representatives \(0,\ldots,d-1\) to write \(w_s=(-1)^sp^s\). Take \(K_0\) and \(K\) to be the unramified extensions of \(\mathbb Q_p\) of degrees \(2\) and \(d\), with \(K_0\subseteq K\) and \(v(p)=1\). The group \(\mu_N\subset K\) of \(N=p^d-1\) roots of unity acts by \(X_s\mapsto \zeta^{w_s}X_s\). The logarithms used at the sites are
+\begin{equation}
+L_s(T)=\sum_{j\ge0}p^{-j}T_{s-2j}^{p^{2j}}.
+\end{equation}
+
+Write \(X=(U,V)\) for the even and odd variables. Define \(\Delta_1\beta=\beta(U+U',V)-\beta(U,V)-\beta(U',V)\) and \(\Delta_2\beta=\beta(U,V+V')-\beta(U,V)-\beta(U,V')\). Condition (B) means that the coefficients of \(\beta\) belong to \(K_0\), the series is invariant under \(\mu_N\), each of its monomials uses both parities and has total degree at least three, and both \(\exp(\Delta_i\beta)\circ L\) are integral series with constant term one. The logarithms are applied to each copy in a doubled block.
+
+\begin{theorem}\label{thm:1.1}
+For every prime \(p\) and every even \(d\ge2\) there is a series satisfying (B) for which \(v([X_0^p X_1]\beta)=-1\).
+\end{theorem}
+
+For odd \(p\), the coefficient estimate of \cite[LemmaS]{r1} gives \(v([X^\nu]\beta)\ge 1/(p-1)-|\nu|/(p^2-1)\) away from its exceptional monomials, and allows one less at an exceptional monomial. Here \(|\nu|=p+1\), so the two thresholds are \(0\) and \(-1\). The exponents at sites \(0\) and \(1\) are \(p^1\) and \(p^0\), and \(0+1=1+0\) in the orbit. Thus the exceptional bound is attained. At \(p=2\) the theorem concerns (B) itself. The formal statement of the source estimate assumes an odd prime.
+
+\section{Integral elliptic coordinates}\label{sec:integral-elliptic-coordinates}
+
+Put \(q=p^2\) and let \(R\) be the ring of integers of \(K_0\), with residue field \(\mathbb F_q\). Choose a smooth elliptic curve \(E/R\) whose special fiber has \(q\)-power Frobenius equal to multiplication by \(p\). For \(p\ge5\), Waterhouse's classification \cite[Theorem~4.1(2)]{r3} supplies an elliptic curve over \(\mathbb F_q\) of trace \(2p\). Its Frobenius satisfies \((\pi-[p])^2=0\) and therefore \(\pi=[p]\), since the endomorphism algebra of an elliptic curve is a division algebra after tensoring with \(\mathbb Q\). Lift a short Weierstrass equation coefficientwise, for example by Teichmüller representatives. The discriminant stays a unit. We give explicit models at \(2\) and \(3\) in Section~\ref{sec:a-nonzero-residue}.
+
+Use the integral parameter \(t=-x/y\) at the identity. Let \(f(t)=t+\cdots\) be the formal logarithm for the normalized invariant differential, so that \(f'(t)\in R[[t]]\). Define
+\begin{equation}
+H(T)=\sum_{j\ge0}p^{-j}T^{q^j},\qquad h(T)=f^{-1}(H(T)).
+\end{equation}
+
+\begin{lemma}\label{thm:2.1}
+The strict change of variable \(h\) and its compositional inverse belong to \(R[[T]]\).
+\end{lemma}
+
+\begin{proof}
+If two series \(A,B\) with zero constant term over \(R\) differ by a multiple of \(p\), then \(f(A)-f(B)\in pR[[T]]\). In the expansion in powers of \(A-B\), the coefficient at order \(j\ge1\) belongs to \(j^{-1}R[[T]]\), by expanding \(f'\) at \(B\) and integrating. Also \(p^j/j\in pR\). Apply this to \([p]_E(T)\) and \(T^q\), which agree modulo \(p\) by the choice of special fiber. Since \(f([p]_E(T))=p f(T)\), we obtain
+\begin{equation}
+f(T)-p^{-1}f(T^q)\in R[[T]].
+\end{equation}
+
+Suppose a truncation \(b\) of \(h\) has integral coefficients and \(F(T)=f(b(T))-H(T)\) vanishes in degrees below \(k\). We have \(b(T)^q\equiv b(T^q)\pmod p\) because the residue field is \(\mathbb F_q\). Substituting \(b\) into the preceding inclusion, applying the difference observation once more, and using \(H(T)-p^{-1}H(T^q)=T\) gives \(F(T)-p^{-1}F(T^q)\in R[[T]]\). The coefficient of \(T^k\) in \(F(T^q)\) vanishes. Thus \([T^k]F\) belongs to \(R\), and adding its negative times \(T^k\) to \(b\) gives the next truncation. Start with \(b=T\) at \(k=2\). The resulting series has linear coefficient one, which also proves the assertion on its inverse.
+\end{proof}
+
+\section{The cube and the cyclic action}\label{sec:the-cube-and-the-cyclic-action}
+
+Write \(z=f(t)\), let \(t(z)=f^{-1}(z)\), and let \(\sigma_E(z)\) be the Weierstrass sigma function with linear term \(z\), for the same invariant differential. Its formal coefficients lie in the field of the Weierstrass equation. Put
+\begin{equation}
+\begin{aligned}
+ m(z)&=\log\frac{\sigma_E(z)}{t(z)},\\[2pt]
+ D^3m(a,b,c)&=m(a+b+c)-m(a+b)-m(a+c)-m(b+c)\\
+             &\qquad{}+m(a)+m(b)+m(c).
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{thm:3.1}
+In the three integral parameters of \(E\), the series \(\exp D^3m\) is a unit over \(R\) with constant term one.
+\end{lemma}
+
+\begin{proof}
+By the theorem of the cube, the ideal line bundle of the origin of \(E/R\) has a canonical rigidified cubical structure, compatible with base change \cite[Theorem~2.55]{r4}. Trivialize this line bundle near the origin by \(t\), and its fiber at the origin by the cotangent generator \(dt\). The structure and its inverse then have unit coordinates in \(R[[t_1,t_2,t_3]]\). In complex uniformization the structure is the alternating product of the sigma sections at all subset sums \cite[formula~(1.1)]{r4}. Dividing by the same product for \(t\) gives \(\exp(-D^3m)\) with this convention. At the empty subset the ratio is one since \(\sigma'_E(0)=t'(0)=1\). The inverse gives the asserted sign. The chosen curves lift over number fields, so equality of the formal expansions over a complex embedding gives equality after the chosen \(p\)-adic embedding.
+\end{proof}
+
+Let \(U_0=\sum_{s\ \mathrm{even}}X_s\) and \(V_0=\sum_{s\ \mathrm{odd}}X_s\). First form
+\begin{equation}
+b(X)=m(U_0+V_0)-m(U_0)-m(V_0).
+\end{equation}
+
+The even difference of \(b\) is \(D^3m(U_0,U'_0,V_0)\), and the odd difference is the same expression with the other block doubled. Summing the site logarithms over one parity gives exactly \(\sum_{s\ \mathrm{of\ that\ parity}}H(T_s)\), since \(s\mapsto s-2j\) permutes that block. In elliptic parameters each such sum is the formal group sum of the integral points \(h(T_s)\). Lemmas~\ref{thm:2.1} and~\ref{thm:3.1} now give both integral units for \(b\).
+
+The group average is the required projection.
+\begin{equation}
+\beta(X)=\frac1N\sum_{\zeta\in\mu_N}b((\zeta^{w_s}X_s)_s).
+\end{equation}
+
+Indeed \(p^{2j}w_{s-2j}\equiv w_s\pmod N\), so the action commutes with the site logarithms. Both differences of every summand still exponentiate to integral units in the logarithmic substitution. For the average, multiply those units and take their \(1/N\) power. Every \(\binom{1/N}{k}\) belongs to \(\mathbb Z_p\) by continuity from nonnegative integers, since \(p\nmid N\). This proves integrality in every degree. On monomials the projection has multiplier zero or one, which gives descent to \(K_0\) and invariance. The differences defining \(b\) remove the pure terms. For the short equations below \(m(z)=O(z^4)\), and for the model at \(2\) it is \(O(z^3)\). This proves all of (B). The weight of \(X_0^pX_1\) is \(p\,w_0+w_1=0\). Its coefficient is
+\begin{equation}
+c_p=(p+1)[z^{p+1}]m(z).
+\end{equation}
+
+\section{A nonzero residue}\label{sec:a-nonzero-residue}
+
+For odd \(p\) take a short equation \(y^2=g(x)=x^3+Ax+B\) as above. At \(p=3\) take \(A=i\), \(B=0\) in \(R=\mathbb Z_3[i]\). Its reduction has four points over \(\mathbb F_9\). Indeed \(x\mapsto x^3+ix\) is \(\mathbb F_3\)-linear, with image \(\{0,\pm(1+i)\}\), and both nonzero values are nonsquares. There are three points above zero and the point at infinity. Its trace is \(6\), as required.
+
+\begin{lemma}\label{thm:4.1}
+Let \(n=(p-1)/2\) and write \(\bar g\) for the reduced cubic. Then \(p c_p\in R\) and
+\begin{equation}
+p c_p\equiv -[x^{p-2}]\bar g(x)^n\ne0\pmod p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \(u=x^{-1/2}\) with sign chosen so \(u=z+\cdots\). Then \(t=u(1+Au^4+Bu^6)^{-1/2}\) and \(z'(u)=(1+Au^4+Bu^6)^{-1/2}\). Lemma~\ref{thm:2.1} gives \(f(t)=H(h^{-1}(t))\), integral in every degree less than \(q\). Thus \(z(u)\) and its inverse are integral through degree \(p+2<q\). In particular \(t(z)/z=1+O(z^4)\) is integral through degree \(p+1\). Taking its logarithm in that range uses divisors at most \(\lfloor(p+1)/4\rfloor<p\). For a short equation \((\log\sigma_E)''=-\wp=-x\), where the derivative is interpreted as a Laurent series. It follows that \(p c_p\equiv-[z^{p-1}]x(z)\pmod p\) as soon as the coefficient on the right is integral.
+
+Formal change of residue gives
+\begin{equation}
+[z^{p-1}]x(z)=[u^{p+1}]\,z'(u)\bigl(z(u)/u\bigr)^{-p}.
+\end{equation}
+
+The right side is integral. Modulo \(p\), the second factor is \(1\) through this degree, since \(z(u)/u=1+O(u^4)\) and \(4p>p+1\). In the same degrees \(z'(u)\) agrees modulo \(p\) with \((1+Au^4+Bu^6)^n\). The quotient of the two is the \(p\)th power of \((1+Au^4+Bu^6)^{-1/2}\), whose nonconstant terms modulo \(p\) start in degree at least \(4p\). Since \((1+Au^4+Bu^6)^n=u^{6n}g(u^{-2})^n\), the resulting coefficient is \([x^{p-2}]\bar g^n\). The coefficient of \(u^{p-1}\) in \(z'(u)\) is \(p[u^p]z(u)\), hence zero modulo \(p\). This also gives \([x^{p-1}]\bar g^n=0\).
+
+To see why the neighboring coefficient survives, suppose these two coefficients vanished together. Common vanishing is preserved by any translation of \(x\). Indeed \(\deg g^n=3n<2p-2\), and for \(p\le j\le3n\) both \(\binom j{p-1}\) and \(\binom j{p-2}\) vanish modulo \(p\). The coefficient at degree \(p-1\) itself can contribute to the translated coefficient at \(p-2\) only through its value, already zero. Translate a root over an algebraic closure. The cubic now has the form \(x(x^2+bx+c)\) with \(c\ne0\) by smoothness. Write \(Q=(x^2+bx+c)^n=\sum_j a_jx^j\). The alleged vanishing is \(a_n=a_{n-1}=0\). The identity \((x^2+bx+c)Q'=n(2x+b)Q\) gives
+\begin{equation}
+c(k+1)a_{k+1}+b(k-n)a_k+k a_{k-1}=0 \quad\text{in characteristic }p,
+\end{equation}
+
+since \(2n=p-1\). For \(k=n-1,\ldots,1\) it forces \(a_{k-1}=0\). For \(n=1\) the assumption already includes \(a_0=0\). In both cases this contradicts \(a_0=c^n\).
+\end{proof}
+
+For the curve at \(3\), \(x(z)=z^{-2}-iz^2/5+O(z^6)\), \(t(z)/z=1-2iz^4/5+O(z^8)\), and \(\log(\sigma_E(z)/z)=iz^4/60+O(z^8)\). These give \(4[z^4]m=5i/3\). More generally, the two-variable twists of \cite{r2} have \(y^2=x^3-cx\) at \(p\equiv3\bmod4\) and \(\bar c^{(p^2-1)/4}=-1\). For \(c=1\) the trace over \(\mathbb F_p\) is zero by pairing \(x\) with \(-x\), so the \(p^2\)-power Frobenius is \([-p]\). Conjugation by the twist \((x,y)\mapsto(a^2x,a^3y)\) with \(a^4=\bar c\) introduces the automorphism for \(a^{p^2-1}=-1\), namely \([-1]\). Frobenius on the twist is \([p]\). The preceding proof therefore gives all-degree integrality for those examples.
+
+At \(p=2\), take \(y^2+y=x^3+a\) over \(W(\mathbb F_4)\), where \(a\) lifts an element of absolute trace one. The reduction is smooth. For every \(x\in\mathbb F_4\), \(x^3\) has trace zero, while \(y^2+y\) has trace zero for every \(y\). Thus there are no affine points and the trace of Frobenius is \(4\), giving \(\pi=[2]\). In characteristic zero, completing the square gives \(x=\wp(z)=z^{-2}+O(z^4)\) and \(y=(\wp'(z)-1)/2\). Consequently \(t(z)/z=1-z^3/2+O(z^6)\) and \(\sigma_E(z)/z=1+O(z^6)\). Hence \(c_2=3/2\). Together with Lemma~\ref{thm:4.1} this proves Theorem~\ref{thm:1.1}.
+
+The example shows precisely where a general simplification of the local estimate must use more arithmetic. The four conditions (B) admit the exceptional denominator for every even orbit. An improved bound for the specific theta kernels used globally would have to exploit an additional property of those kernels.
+
+\section*{AI Assistance Disclosure}
+
+OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discovery to the author.
+
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt plus .2pt}
+\bibitem{r1}
+L. Alpöge with Claude, \emph{Remark on a proof of the Riemann hypothesis} and accompanying Lean archive, 20 November 2026. \href{https://alpo.ge/remark.pdf}{Announcement}. \href{https://github.com/leanprover-community/riemann-hypothesis/blob/9266b88245feaf2906ebba592613dd8098b0e8f6/src/Formalism/GaussJetBounds/Statement.lean\#L85}{Local hypotheses and coefficient bound}. \href{https://github.com/leanprover-community/riemann-hypothesis/blob/9266b88245feaf2906ebba592613dd8098b0e8f6/src/Formalism/GaussJetBounds/OneLetterRadius.lean\#L17}{Proof of the bound}.
+\bibitem{r2}
+Claude Fable 5.2, Codex Astra 6.2 and Gemini Carbon, at the behest of M. O. Rubinstein, \emph{The Alpöge--Claude proof of the Riemann hypothesis explained for the Riemann zeta function}, working draft of 21 November 2026, §III.5, especially pp.~88--91. \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf}{Zeta exposition}.
+\bibitem{r3}
+W. C. Waterhouse, \emph{Abelian varieties over finite fields}, Ann. Sci. École Norm. Sup. (4) \textbf{2} (1969), 521--560, Theorem 4.1. \href{https://www.numdam.org/item/ASENS_1969_4_2_4_521_0/}{doi:10.24033/asens.1183}.
+\bibitem{r4}
+M. Ando, M. J. Hopkins and N. P. Strickland, \emph{Elliptic spectra, the Witten genus and the theorem of the cube}, Invent. Math. \textbf{146} (2001), 595--687, formula (1.1) and Theorem 2.55. \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/musix2.pdf}{Article}.
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,28 @@
+{
+  "article": "wiki:polygonal-planar-first-passage-shapes",
+  "article_revision": 8627,
+  "proof": "theory:3f7c2b9fec854d24031e365a02358e0f79b7e20b4faac26be32bfea8bf76163b",
+  "novelty_revision": 8628,
+  "selection": 46,
+  "score": 81,
+  "manuscript": {
+    "article": "wiki:polygonal-planar-first-passage-shapes",
+    "revision": 8627,
+    "edition": 2,
+    "sha": "209c972c6b4c444a40148ad05a971acc25492f5fe6f4257fe1a2dfcd5e4a5fd4",
+    "created": 1796457361.6923802,
+    "author": "task:aef429922dc64496993adde0fe09dd71",
+    "category": "proof",
+    "href": "/preprints/209c972c6b4c444a40148ad05a971acc25492f5fe6f4257fe1a2dfcd5e4a5fd4",
+    "pdf": "/preprints/209c972c6b4c444a40148ad05a971acc25492f5fe6f4257fe1a2dfcd5e4a5fd4.pdf",
+    "source": "/preprints/209c972c6b4c444a40148ad05a971acc25492f5fe6f4257fe1a2dfcd5e4a5fd4.md",
+    "article_revision": 1
+  },
+  "files": {
+    "polygonal-first-passage-shapes-arxiv.tar.gz": "96160ce5062b7a1abce3c36c07fe7cec9502f3e1b7761ad25d8812defe519fa2",
+    "polygonal-first-passage-shapes.tex": "ba55e007eb0ce96bb1882fd8fb0ec4d4ecd92c1bed18c5bddf6accfd5f97411c",
+    "manuscript.md": "209c972c6b4c444a40148ad05a971acc25492f5fe6f4257fe1a2dfcd5e4a5fd4",
+    "polygonal-first-passage-shapes.pdf": "8acab0217e3d154769fb609ae01f433f33555ba23a7ef46d86ceec4540e7b6a0"
+  },
+  "verification": "Nine pages visually checked. Root main.tex archive extracted into an empty directory. Three pdflatex runs with shell escape disabled, no warnings or overfull boxes, identical page text to draft. Graph reader source matches retained manuscript."
+}

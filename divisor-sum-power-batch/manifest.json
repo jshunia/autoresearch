@@ -1,0 +1,47 @@
+{
+  "title": "Deterministic integer factorization from divisor sums of powers",
+  "edition": "2026-11-22",
+  "graph_edition": 2,
+  "reader_digest": "a513fa4a0017aa1c5ed8cb020a180e0b9bdddf961b2e1112767821d378eea8c4",
+  "article": "wiki:divisor-sum-batch-factorization",
+  "article_revision": 4314,
+  "preprint_review": 40,
+  "research_task": "task:f6695463c60449978c640b8c68276392",
+  "theoretical_proof": "theory:a736ef1d66832c287c9d13319f88f13c4f950a1ee1c85c48957341784ef3805a",
+  "independent_bound": "theory:abbbdc8fd84e87fc222d903e5551a0e8e7614f6a2fab9f15385768586c409fbf",
+  "artifacts": {
+    "divisor-sum-power-batch.md": {
+      "bytes": 13755,
+      "sha256": "a513fa4a0017aa1c5ed8cb020a180e0b9bdddf961b2e1112767821d378eea8c4"
+    },
+    "divisor-sum-power-batch.tex": {
+      "bytes": 15542,
+      "sha256": "75ae5ee676d8d7e07a5e318cce01e4743938e4597f1e6fc7f68d380d43f4a9f6"
+    },
+    "divisor-sum-power-batch.pdf": {
+      "bytes": 337364,
+      "sha256": "db643d93de9a50c94e71e4fa5e7370ff03db36931b24893bb3fc46109d044600"
+    },
+    "divisor-sum-power-batch-arxiv.tar.gz": {
+      "bytes": 6531,
+      "sha256": "5561f50c39e8df1787615f61d3e24129d0377850004236a8ee1367d751458ab7"
+    }
+  },
+  "typeset": {
+    "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux)",
+    "archive_members": [
+      "main.tex"
+    ],
+    "passes_from_clean_archive": 3,
+    "command": "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex",
+    "reproducible_environment": {
+      "TZ": "UTC",
+      "SOURCE_DATE_EPOCH": "1795348800",
+      "FORCE_SOURCE_DATE": "1"
+    },
+    "pages": 5,
+    "page_size": "US letter",
+    "warnings_final_pass": 0,
+    "visual_review": "All five pages of the clean build inspected for equations, proof endings, byline, starred affiliation, disclosure and bibliography."
+  }
+}

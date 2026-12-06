@@ -1,0 +1,43 @@
+{
+  "title": "Critical-line zeros and zero density in ring class fields",
+  "edition": "2026-11-22",
+  "predecessor": "ring-class-critical-line-zeros (preserved as a distinct local edition)",
+  "research_task": "task:c8ca474d8ca24c6b97d9ea5a00e96e71",
+  "theoretical_proof": "theory:973be5c288180569364f2e0bcf33c4ec858b88e1bef53f30f1982efda168877b",
+  "earlier_mixed_moment_proof": "theory:950486cf4bf5005a884522869c8617a8f5c0b5860bde385a72e5778c004755c4",
+  "artifacts": {
+    "ring-class-zeros-and-zero-density.tex": {
+      "bytes": 39199,
+      "sha256": "cddf391e9f73dbe5ef32e365987a4f94704c4af086bc4e2633095086b7679be0"
+    },
+    "ring-class-zeros-and-zero-density.pdf": {
+      "bytes": 456728,
+      "sha256": "629f3b82ea2ab406ffbe343bc678ed5411b28c94e27d6b52ccc79dff21153a21"
+    },
+    "ring-class-zeros-and-zero-density-arxiv.tar.gz": {
+      "bytes": 14515,
+      "sha256": "60481122d54a426e5797581b2f57c1a82933cf27258d7935247337edef1712b2"
+    },
+    "ring-class-zeros-and-zero-density.md": {
+      "bytes": 35536,
+      "sha256": "93bbb57d18e8502c33b92548a377533076d71347929e0d1cf47ee8ee884bd791"
+    }
+  },
+  "typeset": {
+    "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux)",
+    "archive_members": [
+      "main.tex"
+    ],
+    "command": "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex",
+    "passes_from_clean_archive": 3,
+    "reproducible_environment": {
+      "SOURCE_DATE_EPOCH": "1795348800",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC"
+    },
+    "pages": 11,
+    "page_size": "US letter",
+    "box_or_latex_warnings_final_pass": 0,
+    "visual_review": "All eleven Poppler-rendered pages checked, including the starred footnote, displays and theorem breaks, proof ends, the limiting measure, AI disclosure and bibliography."
+  }
+}

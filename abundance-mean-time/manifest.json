@@ -1,0 +1,122 @@
+{
+  "title": "Deterministic abundance testing in polynomial average time",
+  "author": "Joseph M. Shunia",
+  "date": "2026-11-27",
+  "local_directory": ".proofgraph/preprints/abundance-mean-time",
+  "research_task": "task:5e42ec022e9f4680bfc7c9956e1b0074",
+  "headline": {
+    "article": "wiki:abundance-deterministic-mean-time",
+    "revision": 6651,
+    "article_revision": 5,
+    "significance_score": 58,
+    "preprint_review": 42,
+    "user_requested": true,
+    "edition": 2,
+    "reader_digest": "a737957acbde8d23320dd00b6601f1d30bf972bbeac487b578bdf757fea50433",
+    "reader": "/preprints/a737957acbde8d23320dd00b6601f1d30bf972bbeac487b578bdf757fea50433",
+    "pdf": "/preprints/a737957acbde8d23320dd00b6601f1d30bf972bbeac487b578bdf757fea50433.pdf",
+    "previous_edition": 1,
+    "previous_digest": "b55037f3173e6169fa356dbf0999829cd144ee7a98b35bfc6918053244e58e89"
+  },
+  "template": {
+    "path": "/home/jshunia/git/papers/AbundanceFactorization/abundant-numbers-factorization.tex",
+    "sha256": "706cbdc9c03b1c4aa92228100dcf564f50a89f6ecb72843ebde64f511ffe9e6b",
+    "related_preprint": "https://arxiv.org/abs/2611.34242",
+    "public_title": "Deterministic integer factorization from abundance decisions"
+  },
+  "proof_basis": "theoretical",
+  "formalization": "pending",
+  "novelty_status": "unconfirmed",
+  "statement": "For each fixed rational c>1, an always-correct deterministic test of sigma(n)>c*n has mean bit cost O_c((log(2X))^(11/2)*log log(3X)) on uniform integers 1<=n<=X and on X<n<=2X. The algorithm is independent of X.",
+  "scope": "This uniform-input mean does not give a running-time bound for the calibrated queries in the deterministic factoring reduction. No worst-case or average-time factoring algorithm is claimed.",
+  "attribution": "Earlier squarefree-divisor removal and first-crossing arguments were supplied by Joseph M. Shunia. Erdős and Kobayashi–Pollack give earlier single-prime removal arguments. Squarefree-index injectivity is attributed by Erdős to Kanold and himself. Harvey Proposition 2.5 gives the deterministic bounded-factor search. The local contribution balances removable divisor sizes and multiplicities, and amortizes successful certified searches.",
+  "witnesses": {
+    "divisor_spacing": "theory:deef9addaae250f6057b580ed8ae63abf41bf8f275aa8709ef32c6a5f0d701b2",
+    "exact_decision": "theory:9c7e8d6a98bf1b4db55ab598ab4e0fe2b6408b3b43afdbcf3828e037ce1777a6",
+    "prior_independent_audit": "theory:ae856e7951b0df885bb60f90c8e655ec974ca0da52cfc8a8708f6e803d6de1e6",
+    "explicit_mean": "theory:8c7fc0c076af2d657f2e93b39a8b78082dbb290aaa45d0bbef2c048ae7631263"
+  },
+  "artifacts": {
+    "abundance-mean-time.tex": {
+      "sha256": "4168b5f45305efef8af0a22e935a97342da2878182833640ae65c3e7c4e80a51",
+      "bytes": 31723,
+      "artifact": "artifacts/41/4168b5f45305efef8af0a22e935a97342da2878182833640ae65c3e7c4e80a51.tex"
+    },
+    "abundance-mean-time.pdf": {
+      "sha256": "79aee76308f0cf3febebde12bd952e293c52c431be93b7d78c2b43813f6f2bfa",
+      "bytes": 366380,
+      "artifact": "artifacts/79/79aee76308f0cf3febebde12bd952e293c52c431be93b7d78c2b43813f6f2bfa.pdf"
+    },
+    "abundance-mean-time.md": {
+      "sha256": "a737957acbde8d23320dd00b6601f1d30bf972bbeac487b578bdf757fea50433",
+      "bytes": 26618,
+      "artifact": "artifacts/a7/a737957acbde8d23320dd00b6601f1d30bf972bbeac487b578bdf757fea50433.md"
+    },
+    "abundance-mean-time-arxiv.tar.gz": {
+      "sha256": "bb6e761e4b23f4ed55cdaa74b3dded962c4db75f819c18870eb3b49b7cc4c38a",
+      "bytes": 11907,
+      "artifact": "artifacts/bb/bb6e761e4b23f4ed55cdaa74b3dded962c4db75f819c18870eb3b49b7cc4c38a.tar.gz"
+    }
+  },
+  "verification": {
+    "build": "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex",
+    "engine": "pdfTeX 1.40.29 (TeX Live 2026)",
+    "archive_members": [
+      "main.tex"
+    ],
+    "clean_builds": 1,
+    "passes_per_build": 3,
+    "last_pass_warnings": 0,
+    "pages": 10,
+    "page_size": "US letter",
+    "pages_visually_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "clean_build_pixels_match_reviewed_build": true,
+    "reader_resolved_labels": 42,
+    "numbered_displays": 24,
+    "bibliography_entries": 5,
+    "reader_math_errors": 0,
+    "headline_download_matches_typeset_pdf": true,
+    "finite_decision_check": {
+      "comparisons": 120000,
+      "range": "1<=n<=20000",
+      "cutoffs": [
+        "2",
+        "3/2",
+        "4/3",
+        "7/4",
+        "101/100",
+        "5/2"
+      ],
+      "comparison": "independent divisor-sum sieve",
+      "perfect_equality_inputs": [
+        6,
+        28,
+        496,
+        8128
+      ],
+      "scope": "Checks manuscript branch logic using trial division as the bounded-search surrogate. Does not establish the complexity theorem."
+    },
+    "publication_tests": "PROOFGRAPH_TEST_INTEGRATION=1 PYTHONPATH=tests .venv/bin/python -m unittest test_publication test_theoretical_proofs; 11 passed",
+    "qa_artifacts": {
+      "clean-build.json": "artifacts/61/61ea08e1325ba558df51c958566a6991af751bb1b672fbc8d0fb7b818b721c35.json",
+      "verify_decisions.json": "artifacts/3e/3e889b095fb2f88b8ca3fd23fb022712e609bb851f33f877c05e50806ca8ee15.json",
+      "reader-labels.json": "artifacts/0d/0db79052e56c9c8a03f36975621c025ae848c0891cd2c3ee5766ec144d5089d6.json",
+      "reader_edition.py": "artifacts/26/264f36484f68d186ea907c7a37a4b4836274fef8f70a9f342d9729aa5ff92d72.py",
+      "verify_decisions.py": "artifacts/a1/a191a71b053037bc06cdbd4bea1a0eb920fa0ae447aca93d954a1a8911b19c98.py",
+      "http-verification.json": "artifacts/8c/8c380d6e8953f6b72e759814614c2cdd1e45507f36d80116792ad3d1b4e2148a.json"
+    },
+    "http_pdf_and_markdown_verified": true
+  },
+  "publication": "Local manuscript only; no external repository, arXiv submission, or draft sharing."
+}

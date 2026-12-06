@@ -1,0 +1,27 @@
+{
+  "article": "wiki:geometric-quotient-spectra",
+  "article_revision": 8610,
+  "theoretical_proof": "theory:800242f19469c62329b83cc3eeba1d9ea8745254b569b1c42f8ee1f25682194c",
+  "significance": 68,
+  "selection": 45,
+  "graph_manuscript": {
+    "article": "wiki:geometric-quotient-spectra",
+    "revision": 8610,
+    "edition": 2,
+    "sha": "aed12778566a644115fb3ca8fd863ef31f5057de8cd02caaa8e0282661422ff7",
+    "created": 1796455417.3924084,
+    "author": "task:90a13259ff934c36b75d82cd8ba3d1cf",
+    "category": "proof",
+    "href": "/preprints/aed12778566a644115fb3ca8fd863ef31f5057de8cd02caaa8e0282661422ff7",
+    "pdf": "/preprints/aed12778566a644115fb3ca8fd863ef31f5057de8cd02caaa8e0282661422ff7.pdf",
+    "source": "/preprints/aed12778566a644115fb3ca8fd863ef31f5057de8cd02caaa8e0282661422ff7.md",
+    "article_revision": 1
+  },
+  "files": {
+    "geometric-quotient-spectra-arxiv.tar.gz": "4d3d78e364a73c742f4271148a9aead3aabc31a72a5eb853ad09ba10f55253f4",
+    "geometric-quotient-spectra.pdf": "cd39c79d12e76de5cb6899ac6a996226524463aee512e9b47a2b36aee9df0875",
+    "geometric-quotient-spectra.tex": "d24b9a689e4907983c837bab8cb6254d0e7e9edee149243698736b8586f12a7e",
+    "manuscript.md": "aed12778566a644115fb3ca8fd863ef31f5057de8cd02caaa8e0282661422ff7"
+  },
+  "verification": "Unpacked the single-file arXiv bundle into an empty directory, built three times with shell escape disabled, checked for warnings, compared page text to the draft and visually inspected all four rendered pages."
+}

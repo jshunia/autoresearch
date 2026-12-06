@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,
+            urlcolor=blue!40!black]{hyperref}
+
+\newcommand{\manuscripttitle}{An explicit singlefold polynomial for binary powers}
+\newcommand{\manuscriptkeywords}{singlefold Diophantine representations, exponentiation, elliptic heights, Pell equations}
+\hypersetup{
+  pdftitle={\manuscripttitle},
+  pdfauthor={Joseph M. Shunia},
+  pdfsubject={An explicit singlefold Diophantine representation of binary powers},
+  pdfkeywords={\manuscriptkeywords}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\addtolength{\skip\footins}{6pt}
+
+\title{\vspace{-1.5\baselineskip}%
+  \manuscripttitle}
+\author{Joseph M. Shunia\thanks{Independent researcher, Ann Arbor, Michigan, United States.
+  Email: \href{mailto:jshunia@gmail.com}{\texttt{jshunia@gmail.com}}.}}
+\date{November 22, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-\baselineskip}
+
+\begin{abstract}
+We give a fixed integer polynomial in two input variables and 38 natural witnesses for the graph of binary exponentiation. It is a sum of 28 squares with total degree at most 2050, and all its constants are specified. Consecutive height ratios on the elliptic curve \(y^2+y=x^3-x\) select a unique bound for one Pell ordinate. Reducing the corresponding quadratic unit modulo \(4a-5\) then reads its exact binary power. The largest witness coordinate has quadratic bit length in the exponent. Applying the polynomial to two consecutive hypercube counts gives an ordinary singlefold representation of general Diophantine solvability.
+\\[2mm]
+{\bf 2020 Mathematics Subject Classification:} 11D99 (primary), 03D35, 11G50 (secondary).
+\\[2mm]
+{\bf Keywords:} singlefold Diophantine representations, exponentiation, elliptic heights, Pell equations.
+\end{abstract}
+
+\section{Introduction}
+On the Pell conic \(X^2-24Y^2=1\), the third power of \(5+\sqrt{24}\) gives \((X,Y)=(485,99)\). The residue of \(485-3\cdot99=188\) modulo \(15\) is \(8=2^3\). The seventh power gives the same two residues for the output modulo \(15\) and the index modulo \(4\). Recovering an exact power requires a bound that selects one point on the conic. Consecutive heights on one explicit elliptic curve provide such a bound with a unique arithmetic certificate.
+
+\begin{theorem}\label{thm:binary}
+There is an explicitly specified \(F\in\mathbb Z[n,m,z_1,\ldots,z_{38}]\) of total degree at most \(2050\) such that, for all nonnegative \(n,m\), the number of nonnegative tuples \(z\) with \(F(n,m,z)=0\) equals one for \(m=2^n\) and zero otherwise. It is the sum of the squares of the 28 residuals specified below. On a true input each witness coordinate has \(O((n+1)^2)\) bits. Substitution into two consecutive Mazzanti hypercube counts yields an ordinary singlefold polynomial for every Diophantine solvability predicate and hence for every computably enumerable predicate.
+\end{theorem}
+
+OpenAI's September 2026 paper proved the general singlefold theorem. Its use of rank-one elliptic heights to control Pell indices is the starting point here. Its construction selects an elliptic index and then its square, uses two Pell solutions to obtain a power by division, and leaves several numerical constants unspecified. Here adjacent \emph{ratios} of heights select a single elliptic point. A single Pell residue gives the binary power. The curve, point, scale, polynomials and thresholds below are fixed numerically. Classical Pell constructions and the hypercube counting formula have their respective earlier attributions. \cite{oai,cco,ps}
+
+\section{Reading a power from one Pell point}
+
+For \(a\ge2\), put \(\Delta=a^2-1\) and define \(X_i+Y_i\sqrt\Delta=(a+\sqrt\Delta)^i\). These give all nonnegative solutions of \(X^2-\Delta Y^2=1\), once each. Indeed, given a solution, divide its positive real unit by the unique power that puts it in \([1,a+\sqrt\Delta)\). The inverse \(a-\sqrt\Delta\) has integer coefficients. A norm-one unit strictly between these endpoints would have positive integer coefficients and therefore \(Y\ge1,\ X\ge a\), a contradiction. The unit \(1\) corresponds to \(i=0\).
+
+For any integer \(b\), substitution of \(\sqrt\Delta=b-a\) is valid modulo \(2ab-b^2-1\), since \((b-a)^2-\Delta=-(2ab-b^2-1)\). Consequently
+
+\begin{equation}
+X_i+(b-a)Y_i\equiv b^i\pmod{2ab-b^2-1}.
+\end{equation}
+
+We use \(b=2\) and \(M=4a-5\). The recurrence \(Y_0=0,\ Y_1=1,\ Y_{i+2}=2aY_{i+1}-Y_i\) gives \(Y_i\equiv i\bmod (a-1)\). The sequence increases, and each ratio \(Y_{i+1}/Y_i\) for \(i\ge1\) belongs to \([2a-1,2a]\), by induction from the recurrence. Thus \(Y_i\ge i\) and
+
+\begin{equation}
+a^{i-1}\le Y_i\le (2a)^{i-1}\qquad(i\ge1).
+\end{equation}
+
+Also \(X_i=aY_i-Y_{i-1}\) for \(i\ge1\), by the multiplication rule. Hence the integer \(X_i+(2-a)Y_i\) is nonnegative, including at \(i=0\).
+
+\section{An elliptic height with numerical error bounds}
+
+Use \(E:y^2+y=x^3-x\) and \(P=(0,0)\). The arithmetic input from the conductor-37 calculation is \(E(\mathbb Q)=\mathbb ZP\), with trivial torsion. For a reduced fraction \(A/B\), \(B>0\), put \(H(A/B)=\max(|A|,B)\). For a point use the height of its \(x\)-coordinate, and put \(H(O)=1\). All logarithms in the estimates below are to base two. \cite{cremona,lmfdb}
+
+The homogeneous duplication pair for the \(x\)-coordinate is
+
+\begin{equation}
+D_1(A,B)=A^4+2A^2B^2-2AB^3+B^4,\qquad
+D_2(A,B)=4A^3B-4AB^3+B^4 .
+\end{equation}
+
+It comes directly from the tangent formula. Each absolute value is at most \(9H^4\); also \(D_1=A^4+2B^2(A-B/2)^2+B^4/2\ge H^4/2\). For primitive \(A,B\) their common divisor divides \(1369\). Indeed it is coprime to \(B\), since \(D_1\equiv A^4\bmod B\). Writing \(f(t)=D_1(t,1)\) and \(g(t)=D_2(t,1)\), the identity
+
+\begin{equation}
+(2368-1776t^2)f(t)+(444t^3+740t-999)g(t)=1369
+\end{equation}
+
+applies modulo the common divisor at \(t=A/B\). Thus, for \(h=\log H\),
+
+\begin{equation}
+|h(2Q)-4h(Q)|\le\log 2738<12 .
+\end{equation}
+
+The same bound holds at infinity. Telescoping gives \(h_\infty(Q)=\lim_{j\to\infty}4^{-j}h(2^jQ)\) and \(|h(Q)-h_\infty(Q)|\le(\log2738)/3<4\).
+
+We use the classical quadraticity \(h_\infty(kQ)=k^2h_\infty(Q)\). One way to see the normalization is that the rational map \(x(Q)\mapsto x(kQ)\) has degree \(k^2\) for fixed \(k\ge1\). Its logarithmic height is \(k^2 h(Q)+O_k(1)\) by the height estimate for coprime homogeneous forms. Apply this to \(2^jQ\) and divide by \(4^j\). The error for this fixed map then tends to zero. \cite{silverman}
+
+Four doublings from \(x(P)=0\) give \(1,2,21/25,480106/4225\). In particular \(H(16P)=480106\). Put \(\alpha=h_\infty(16P)\), \(H_j=H([16j]P)\), and \(h_j=\log H_j\). Since \(2^{18}<480106<2^{19}\),
+
+\begin{equation}
+14<\alpha<23,\qquad h_j=\alpha j^2+e_j,\quad |e_j|<4,\qquad H_0=1 .
+\end{equation}
+
+Both \(H_j\) and the ratios \(H_j/H_{j-1}\) for \(j\ge1\) increase strictly. Indeed the first differences of \(h_j\) are at least \(\alpha(2j-1)-8>0\), and its second differences exceed \(2\alpha-16>0\).
+
+\section{The unique height window}
+
+For \(U\ge2^{128}\), exactly one \(k\ge1\) satisfies
+
+\begin{equation}
+H_k\le U H_{k-1},\qquad U H_k<H_{k+1}.
+\end{equation}
+
+The increasing ratios tend to infinity and the first is \(480106\). In fact \(k\ge2\), since \(h_2-h_1<3\alpha+8<77\). Put \(L=\log U\). The window gives \(|L-2\alpha k|\le\alpha+8<31\), hence \(3L/4<2\alpha k<5L/4\). Squaring, dividing by \(4\alpha\) and using \(|e_k|<4\) yields
+
+\begin{equation}
+\frac{L^2}{256}< h_k <\frac{L^2}{16}.
+\end{equation}
+
+For the constants, the lower intermediate bound is \(9L^2/1472-4\) and the upper one is \(25L^2/896+4\). Both suffice at every \(L\ge128\).
+
+An ordinary polynomial can select this window without an index variable. Choose an affine \(Q=(x,y)\) with \(x\ne0\) and \(2y+1>0\). Each pair \(\{jP,-jP\}\), \(j\ge2\), has exactly one such member, since negation sends \(y\) to \(-1-y\), and the group has no nontrivial torsion. The points with \(x=0\) are precisely \(P,-P\). For \(|j|=k\), the heights of \([16](Q+P)\) and \([16](Q-P)\) have minimum \(H_{k-1}\) and maximum \(H_{k+1}\). Thus two comparisons on the three heights select exactly one \(Q\) and the value \(H=H_k\).
+
+\section{The power equations}
+
+On displayed inputs \(n,m\in\mathbb N=\{0,1,\ldots\}\), set \(v=m+2,\ a=v^{128},\ U=a^2,\ M=4a-5\). Select \(H\) by the preceding window. With fresh natural \(X,Y,t,q\) impose
+
+\begin{equation}
+\begin{aligned}
+X^2-(a^2-1)Y^2&=1, &Y&<H,\\
+Y&=n+(a-1)t, &n&<a-1,\\
+X+(2-a)Y&=m+Mq.&&
+\end{aligned}
+\end{equation}
+
+\textbf{Soundness.} Take the index \(i\) of the Pell point. For \(i\ge1\), \((i-1)\log a\le\log Y<\log H<(\log a)^2/4\). Hence \(2^i<2a^{1/4}<a\). For \(i=0\), \(2^i=1<a\) as well. Since \(i+1\le2^i\), we have \(0\le i<a-1\). The congruence for \(Y\) now pins \(i=n\). The Pell evaluation gives \(m\equiv2^n\bmod M\), with \(0\le m<a<M\) and \(2^n<a\), so \(m=2^n\).
+
+\textbf{Existence and uniqueness.} For \(m=2^n\), put \(s=\log(m+2)>1\), so \(n\le s\). If \(n\ge1\), then \(\log Y_n\le n(1+128s)\le129s^2<256s^2<\log H\). At \(n=0\), \(Y_0=0<H\). Also \(n<a-1\). The index congruence gives the natural quotient \(t\), since \(Y_n\ge n\). The power congruence gives \(q\ge0\), since its left side is nonnegative and \(0\le m<M\). Both are unique. The height window fixes \(Q\), the index fixes \(X,Y\), and each strict inequality has one slack. This proves the claimed multiplicity subject to the explicit coordinate implementation below.
+
+\section{The polynomial and its 38 coordinates}
+
+A rational code uses five naturals \((p,r,i,j,\ell)\). Set \(A=p-r,\ B=1+i+j,\ N=p+r\), and impose \(pr=0,\ Ni+B=1+\ell B\). Then \(A/B\) is reduced and \(N=|A|\). Conversely a reduced fraction determines \(p,r,B\), its unique inverse \(i\) of \(N\) in \([0,B-1]\) modulo \(B\), then \(j,\ell\). For \(B=1\) all three of these last variables are zero. To force the code to equal a given \(S/T\), \(T\ne0\), add \(BS=AT\). To compute \(\max(f,g)\) use two fresh naturals \(s,t\), impose \(f+s=g+t,\ st=0\), and take \(f+s\) as the value.
+
+Use one rational code for \(x=A/B\), a slack with \(N=1+\text{slack}\), and one variable \(w\), writing \(W=1+w\). Impose
+
+\begin{equation}
+W^2=B(4A^3-4AB^2+B^3).
+\end{equation}
+
+It gives \(2y+1=W/B^2>0\). Conversely at an eligible rational point \((2y+1)B^2\) is a positive rational with integer square and therefore a positive integer. The two neighbor \(x\)-coordinates, by the lines from \(Q\) to \((0,0)\) and \((0,-1)\), have pairs
+
+\begin{equation}
+\left((W-B^2)^2-4BA^3,\;4B^2A^2\right),\qquad
+\left((W+B^2)^2-4BA^3,\;4B^2A^2\right).
+\end{equation}
+
+For each neighbor pair and the original \((A,B)\), iterate the \emph{polynomial} pair \((D_1,D_2)\) four times. At the eligible points all denominators remain nonzero, since no point involved is torsion. Reduce each resulting fraction with its own rational code and take the maximum of numerator magnitude and denominator. This costs seven variables per height. Compute the larger neighbor height with two more variables and subtract it from the sum to obtain the smaller. Introduce the two window slacks. The six final variables are \(X,Y,t\), the slacks for \(n<a-1\) and \(Y<H\), and \(q\).
+
+The variable count is \(5+1+1+3\cdot7+2+2+6=38\). In order, there are four input-point residuals, five per height, two for the larger neighbor, two for the window, and five for the Pell test, giving \(28\). Squaring and summing gives the polynomial \(F\). The starting neighbor pairs have degree at most four. Four homogeneous quartic iterations followed by a rational-code equality give degree at most \(4\cdot4^4+1=1025\) before squaring. All other equations have smaller degree. This proves the stated bound and accounts for every hidden coordinate. The accompanying file \texttt{singlefold\_binary.py} evaluates these residuals and constructs the witness on true inputs.
+
+On \(m=2^n\), the height window gives \(k=O(n+1)\). The heights of \(Q,[16]Q,[16](Q\pm P)\) have \(O((n+1)^2)\) bits by quadraticity and the uniform height bound. The displayed curve equation gives the same order for \(W\). Inverses, quotients and slacks in every rational or maximum code have that bit bound, as do products with \(U\). Finally \(\log(1+Y_n)=O((n+1)^2)\) by the Pell estimate; the norm equation bounds \(X_n\) at the same order. This accounts for all 38 coordinates. For \(n\ge2\) the lower Pell bound gives \(\log Y_n\ge128(n-1)\log(2^n+2)\ge128n(n-1)\). The largest coordinate therefore has quadratic bit length in this construction.
+
+\section{From binary powers to one witness for an arbitrary polynomial}
+
+The binary polynomial suffices for a variable-base power as well. Given \(b,j\ge0\), set \(e=(b+1)(j+1)+2,\ Q=2^e,\ S=2^{ej}\). The least residue of \(S\) modulo \(Q-b\) is \(b^j\), since \(Q\equiv b\) and \(b^j\le2^{bj}<Q-b\). This includes \(0^0=1\). Binary powers and ordinary Euclidean division by a positive modulus have unique complete witnesses. This implements every power occurring in the following count.
+
+Let \(P(\mathbf a,\mathbf x)\) be a fixed integer polynomial. In the cube \(\{0,\ldots,h\}^{d+1}\), let \(C(\mathbf a,h)\) count the zeros of \(E=P(\mathbf a,\mathbf x)^2+(s-1)^2\). We spell out how the count gets a unique polynomial trace. Choose \(w\ge1\) equal to one plus the sum of the absolute monomial bounds of \(E\) on this cube, using the nonnegative parameters and \(h+1\) for the counted variables. Let \(B=2^w\) and \(V=(h+1)^{d+1}\). Index the cells in radix \(h+1\) from \(0\) to \(V-1\) and form
+
+\begin{equation}
+T=\sum_{i<V}(B-1)(B+1-E_i)B^{2i}.
+\end{equation}
+
+A zero contributes \(2w\) set bits to its disjoint block. For a positive value the two base-\(B\) halves are \(B-E_i\) and \(E_i-1\), with \(w\) set bits together. Thus \(\operatorname{HW}(T)=w(V+C)\). This is the Mazzanti hypercube calculation. Every monomial sum in \(T\) factors into fixed-degree moments \(\sum_{j< h+1} j^r q^j\) with \(q>1\). Applying \((q\,d/dq)^r\) formally to \((q^{h+1}-1)/(q-1)\) produces, for fixed \(r\), a rational expression in \(q,h+1,q^{h+1}\) with positive denominator. Its integer value is fixed by one cleared equation. Signed intermediate integers have unique codes as differences of nonnegative integers with product zero. \cite{ps,psa}
+
+For an explicit Hamming-weight trace, take \(D=2^{2T+1}\). The digit at position \(T\) in \((D+1)^{2T}\) equals \(\binom{2T}{T}\); the binomial coefficients are all less than \(D\). Two Euclidean divisions recover this positive integer. Write it as \(2^\nu(2j+1)\). The pair \((\nu,j)\) is unique and \(\nu=\operatorname{HW}(T)\), by the factorial identity \(v_2(t!)=t-\operatorname{HW}(t)\). Thus every evaluation has an ordinary singlefold trace, including at \(T=0\).
+
+Finally impose \(C(\mathbf a,h)=0,\ C(\mathbf a,h+1)=1+r\). At \(h=0\) the coordinate \(s=1\) is unavailable. The cubes are nested and exhaustive, so whenever \(P=0\) has a natural solution there is exactly one \(h\) immediately before its first nonempty cube. Its successor count forces \(r\), even when many zeros enter at once. Both counts have unique complete tuples, so their conjunction, written as a sum of squares, is ordinary singlefold. The Davis--Putnam--Robinson--Matiyasevich theorem supplies an ordinary starting polynomial for every computably enumerable predicate. In particular our construction applies to \(\tau(m)\), the count of \((i+1)(j+1)=m\) on a square of side \(m\). The binary power gate above is obtained directly from the elliptic and Pell equations, before any divisor count is used. \cite{mrdp}
+
+\section*{AI Assistance Disclosure}
+OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discovery to the author.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/Single-fold-Diophantine-representations-September-24-2026/paper.pdf}{\emph{Single-fold Diophantine representations}}, September 24, 2026, \S\S{}3--5.
+
+\bibitem{cco} D. Cantone, L. Cuzziol and E. G. Omodeo, \href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/2703}{\emph{On Diophantine singlefold specifications}}, Le Matematiche 79 (2024), \S{}6.
+
+\bibitem{ps} M. Prunescu and J. M. Shunia, \href{https://arxiv.org/html/2412.14594v2#S2.SS2}{\emph{On arithmetic terms expressing the prime-counting function and the n-th prime}}, arXiv:2412.14594, \S{}2.2.
+
+\bibitem{cremona} J. E. Cremona, \href{https://raw.githubusercontent.com/JohnCremona/ecdata/25cec5ecfec8b9f016eb1631ac633194c2bed39f/allgens/allgens.00000-09999}{\emph{Elliptic curve data: generators and torsion}}, allgens, conductor 37, row a 1.
+
+\bibitem{lmfdb} The LMFDB Collaboration, \href{https://www.lmfdb.org/EllipticCurve/Q/37/a/1}{\emph{Elliptic curve 37.a1}}, Mordell--Weil group and generators.
+
+\bibitem{silverman} J. H. Silverman, \href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The Arithmetic of Elliptic Curves}}, 2nd ed., Springer, 2009, Chapters III and VIII.
+
+\bibitem{psa} M. Prunescu and L. Sauras-Altuzarra, \href{https://arxiv.org/html/2407.12928v1#S3}{\emph{On the representation of number-theoretic functions by arithmetic terms}}, arXiv:2407.12928, \S{}3.
+
+\bibitem{mrdp} Yu. V. Matiyasevich, \href{https://www.mathnet.ru/eng/dan35274}{\emph{The Diophantineness of enumerable sets}}, Doklady Akademii Nauk SSSR 191 (1970), 279--282.
+
+\end{thebibliography}
+\endgroup
+\end{document}

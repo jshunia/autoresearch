@@ -1,0 +1,41 @@
+{
+  "title": "Critical-line zeros in prime-power ring class families",
+  "edition": "2026-11-22",
+  "research_task": "task:d3aa936861334f2e8d081f5ce30c3106",
+  "theoretical_proof": "theory:950486cf4bf5005a884522869c8617a8f5c0b5860bde385a72e5778c004755c4",
+  "artifacts": {
+    "ring-class-critical-line-zeros.tex": {
+      "bytes": 20292,
+      "sha256": "244165baab8a03c53aa954ddde267945ad4de0c04c9764128762d249205f258b"
+    },
+    "ring-class-critical-line-zeros.pdf": {
+      "bytes": 383832,
+      "sha256": "4e258bc830907094bcd52a0ec6552a3714ad0111b6574b53776fcdb41e6bda14"
+    },
+    "ring-class-critical-line-zeros-arxiv.tar.gz": {
+      "bytes": 8336,
+      "sha256": "b05aa354f091c94b6a5deae1c59f462a4a73e99885ef479e4a8f52bd17d1a7ed"
+    },
+    "ring-class-critical-line-zeros.md": {
+      "bytes": 17838,
+      "sha256": "fce6f2482b7f6ef497968ebca1f2492e4a019e68f062712269de1e2b50a28fa4"
+    }
+  },
+  "typeset": {
+    "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux)",
+    "archive_members": [
+      "main.tex"
+    ],
+    "command": "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex",
+    "passes_from_clean_archive": 3,
+    "reproducible_environment": {
+      "SOURCE_DATE_EPOCH": "1795348800",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC"
+    },
+    "pages": 6,
+    "page_size": "US letter",
+    "box_or_latex_warnings_final_pass": 0,
+    "visual_review": "All six Poppler-rendered pages checked, including title, starred footnote, displays, proof endings, disclosure, and references."
+  }
+}

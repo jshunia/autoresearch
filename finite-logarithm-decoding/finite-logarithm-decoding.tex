@@ -1,0 +1,194 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\newcommand{\manuscripttitle}{The straight-line complexity of finite logarithm decoding}
+\newcommand{\manuscriptkeywords}{arithmetic terms, straight-line programs, integer division, geometric sparsity, finite logarithms}
+\hypersetup{pdftitle={\manuscripttitle},pdfauthor={Joseph M. Shunia},pdfsubject={Sharp gate bounds for inverting a fixed-base exponential on a finite interval},pdfkeywords={\manuscriptkeywords}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Div}{\operatorname{Div}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\addtolength{\skip\footins}{6pt}
+\title{\vspace{-1.5\baselineskip}\manuscripttitle}
+\author{Joseph M. Shunia\thanks{Independent researcher, Ann Arbor, Michigan, United States.
+Email: \href{mailto:jshunia@gmail.com}{\texttt{jshunia@gmail.com}}.}}
+\date{November 22, 2026}
+\begin{document}
+\maketitle
+\vspace{-\baselineskip}
+\begin{abstract}
+\indent Fix an integer $b\ge2$. The minimum size of a straight-line program taking $b^n$ to $n$ for $0\le n\le N$ is $\Theta(\log N)$ over addition, multiplication and totalized integer division. Adjoining the unary gate $u\mapsto b^u$ changes the sharp order to $\Theta_b(\log N/\log\log N)$. Constants may depend on $N$ and have unrestricted size. For the lower bounds we show that any $s$-gate quotient program on powers with $k$ independent exponents has at most $4^s(6s+\lceil\log_2(M+1)\rceil+5)^k$ distinct bounded output tuples. The proof records exponent differences only when two scales interact. The upper bound uses fixed-base exponential lookup and groups equal radix digits to recover arbitrary finite tables within the same gate budget.
+\\[2mm]
+{\bf 2020 Mathematics Subject Classification:} 68Q17 (primary), 03D20, 68Q25 (secondary).
+\\[2mm]
+{\bf Keywords:} \manuscriptkeywords.
+\end{abstract}
+
+\section{Recovering an exponent}
+
+From the promise $x=2^n$ with $0\le n\le 255$, eight successive threshold tests can determine $n$. An arithmetic program must implement both the tests and their consequences with a fixed sequence of gates. If the program can also form $2^u$ in one gate, enormous constants allow a table to return a power encoding any function of $x$. The output still has to be the integer $n$. We determine the asymptotic cost of that last requirement.
+
+Write $\N=\{0,1,\ldots\}$. The operation $\Div(u,v)$ is $\lfloor u/v\rfloor$ for $v>0$ and zero for $v=0$. A straight-line program over $\N$ may reuse any register. Its size is its number of gates. Each natural number is available as a constant at zero cost, including constants chosen separately for every $N$. Inputs and designated output wires are free. All intermediate integers have unrestricted size. Thus the cost studied here is an operation count.
+
+Shunia proved that every fixed term using $+,\times,\Div$ has a polylogarithmically sparse bounded image on powers of one base. He used this to rule out a single term computing $n$ from $b^n$ for every $n$, even after adjoining $b^u$ \cite[Theorem~14 and Corollary~15]{shunia}. A research memorandum subsequently bounded the logarithmic exponent by the number of variable occurrences in an expression tree and asked whether distinct inputs suffice \cite[final section]{memo}. Its finite lower bound for shared programs was $\Omega(\log\log N)$. Sharing matters here because unfolding an $s$-gate program can produce a tree of exponential size. We work directly on its registers.
+
+\begin{theorem}\label{thm:dec}
+For fixed integer $b\ge2$, let $D_b(N)$ be the least size of a program over $+,\times,\Div$ with $T(b^n)=n$ for $0\le n\le N$. Let $E_b(N)$ denote the corresponding minimum after adjoining the unary gate $u\mapsto b^u$. As $N\to\infty$,
+\[
+ D_b(N)=\Theta(\log N),\qquad E_b(N)=\Theta_b\!\left(\frac{\log N}{\log\log N}\right).
+\]
+\end{theorem}
+
+Both bounds concern ordinary integer logarithms on promised powers. The program uses the same base in every exponential gate. The upper bound with these gates will hold for \emph{any} function from a finite set of natural-number inputs to $\{0,\ldots,N\}$.
+
+\section{How many bounded tuples can a program produce?}
+
+For an exponent tuple $e=(e_1,\ldots,e_k)\in\N^k$ write $b^e=(b^{e_1},\ldots,b^{e_k})$. Let $P$ be a straight-line program with any fixed list of designated outputs and write $P(b^e)$ for that tuple. A tuple is $M$-bounded if every entry lies in $[0,M]$.
+
+\begin{theorem}\label{thm:count}
+Suppose $P$ has $s$ binary gates over $+,\times,\Div$. For every real affine subspace $U\subset\mathbb R^k$ of dimension $d$, integer $b\ge2$ and integer $M\ge1$, the number of distinct $M$-bounded tuples $P(b^e)$ with $e\in U\cap\N^k$ is at most
+\begin{equation}\label{eq:count}
+ 4^s L^d,\qquad L=6s+\lceil\log_2(M+1)\rceil+5 .
+\end{equation}
+The estimate is uniform in the number of output wires and in all constant values.
+\end{theorem}
+
+The exponent $k$ for $U=\mathbb R^k$ is sharp even for a scalar output. The sums of $k$ distinct powers with exponents between $0$ and $\lfloor\log_b(M/k)\rfloor$ lie in $[0,M]$ and have distinct base-$b$ digits. For fixed $k\ge1$ this gives $\Omega_{b,k}((\log M)^k)$ outputs. The same example uses only $d$ coordinates on a coordinate $d$-plane.
+
+\subsection{Recording a bounded ratio}
+
+We partition the exponent tuples while processing the gates in their evaluation order. Each current set is supported on an affine subspace $V\subset U$. On that set, each positive register will have an approximation of the form
+\begin{equation}\label{eq:mono}
+ A(e)=c\,b^{a\cdot e},\qquad c>0,\quad a\in\mathbb Z^k .
+\end{equation}
+The coefficient and vector are fixed on the set. Zero registers are marked exactly.
+
+If $A(e)$ is restricted to an interval $[\alpha,\beta]$ with $0<\alpha\le\beta$, then $a\cdot e$ is an integer in an interval of length $\log_b(\beta/\alpha)$. Record that integer. If $a\cdot e$ is already constant on $V$, the range restriction costs no choices. Otherwise, every nonempty resulting set is supported on $V\cap\{a\cdot e=j\}$ of dimension $\dim V-1$. In particular, an interval with at most $L$ integers requires at most $L$ choices and spends one dimension. Quotients of positive expressions of the form \eqref{eq:mono} have the same form.
+
+\subsection{Processing the gates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+For $1\le i\le s$, set $H_i=64^{s+1-i}(M+1)$ and set $H_0=64^{s+1}(M+1)$. Process binary gates in topological order. After gate $i$, the absolute logarithmic error $|\ln(A/z)|$ of every positive register of value $z$ will be at most $2/H_i$. Inputs have exact approximants $b^{e_j}$ and positive constants have exact constant approximants. Since $H_{i-1}=64H_i$, old registers keep their required accuracy.
+
+\emph{Multiplication.} A zero operand gives an exact zero. Otherwise multiply the two approximants. Their logarithmic errors add to at most $4/H_{i-1}<2/H_i$.
+
+\emph{Addition.} If an operand is zero, copy the other register. For two positive operands let $A,B$ be their approximants ordered so that $A\ge B$, resolving ties by wire order. The logarithmic error of $A+B$ against the true sum is at most $2/H_{i-1}$, since both operands satisfy the same two-sided multiplicative bound. If $B/A\le1/H_i$, use $A$ alone. This adds at most $\ln(1+1/H_i)\le1/H_i$ to the error. Otherwise record the bounded ratio $B/A\in[1/H_i,1]$ by fixing its integer exponent on the current affine subspace. The ratio then has a known value $r$, so $(1+r)A$ represents $A+B$ exactly at the level of the approximants. The two choices of dominant operand and two choices of size account for at most four labels.
+
+\emph{Integer division.} If the true quotient $q$ is zero, mark the register zero. This includes every zero denominator. For $q>0$, both operands are positive. Put $x=u/v$ for their real ratio and let $R$ be the ratio of their approximants. Then $|\ln(R/x)|\le4/H_{i-1}$. If $q>H_i$, use $R$ to approximate $q$. Since $q\le x<q+1$, the additional log error is at most $1/q<1/H_i$.
+
+For $1\le q\le H_i$, we have $1\le x<H_i+1$ and $1/2\le R\le2(H_i+1)$. Using $e^t-1\le2t$ for $0\le t\le1$ gives
+\[
+ |R-x|\le (H_i+1)\frac{8}{H_{i-1}}\le\frac14 .
+\]
+Record the integer exponent of $R$ on the current subspace. Its value now determines $R$ exactly. The interval $[R-1/4,R+1/4]$ permits at most two consecutive values for $\lfloor x\rfloor$. Mark the chosen $q$ as an exact constant. The gate has at most four labels altogether, one each for zero and large and two for small positive quotients. Their choice is used in the counting proof and requires no gate in $P$.
+
+All bounded exponent intervals above have at most $L$ integers. Indeed $H_i\le64^s(M+1)$, and the longest ratio of interval endpoints used for a division is $4(H_i+1)\le8H_i$. The same bound covers the addition intervals. The argument proves the induction on the errors.
+
+Consider now an $M$-bounded output tuple inside a final set. Its zero coordinates are known. For a positive coordinate $z\le M$, its approximant $A$ is in $[1/2,2(M+1)]$ and
+\[
+ |A-z|\le M(e^{2/H_s}-1)\le4M/H_s<1/4
+\]
+if $s\ge1$. For $s=0$ the approximants are exact. Record the bounded exponent of $A$ and take its unique nearest integer. Process all output wires in order, retaining every affine constraint recorded so far. These readings require no extra labels.
+
+To count the final sets, give a set supported on $V$ weight $L^{\dim V}$. For each structural label, recording a new exponent produces at most $L$ children of dimension one less. Their total weight is at most the parent's weight. A record already fixed on $V$ also preserves that bound. Each gate can increase total weight by at most four and output readings cannot increase it. Starting from weight $L^d$ proves \eqref{eq:count}, because each nonempty final set fixes the output tuple and has weight at least one.
+\end{proof}
+
+\section{Lower bounds and a decoder using thresholds}
+
+Consider a decoder of size $t$ using $h$ exponential gates and $s=t-h$ binary gates. Replace every exponential output by a new independent power input, retaining the original power input as well. An actual execution is obtained by taking each new exponent to equal the input of its original exponential gate. Thus the range of the arithmetic program on $h+1$ independent exponents contains $0,\ldots,N$. Theorem~\ref{thm:count} yields the tradeoff
+\begin{equation}\label{eq:trade}
+ N+1\le 4^s\bigl(6s+\lceil\log_2(N+1)\rceil+5\bigr)^{h+1}.
+\end{equation}
+Put $Y=\log_2(N+1)$. If $t\le Y$, taking logarithms in \eqref{eq:trade} gives
+\[
+ Y\le 2t+(h+1)\log_2(7Y+6).
+\]
+For fixed $h$ this implies $t=\Omega(Y)$, and for arbitrary $h\le t$ it gives $t=\Omega(Y/\log Y)$. If $t>Y$, both conclusions hold directly.
+
+For the upper bound without exponentiation let $z=b^n$ and $a=0$. In descending order over $p=2^{\lfloor\log_2N\rfloor},\ldots,2,1$, use the gates
+\[
+ r=\Div(z,b^p),\qquad \epsilon=\Div(2r,r+1),\qquad
+ z\longleftarrow\Div\bigl(z,1+(b^p-1)\epsilon\bigr),\qquad
+ a\longleftarrow a+p\epsilon .
+\]
+Here $p,b^p,b^p-1$ are supplied constants. The bit $\epsilon$ is one exactly when $r\ge1$. If $z=b^u$, the update removes $p$ from $u$ precisely when $u\ge p$ and adds it to $a$. Descending through the binary places leaves $z=1$ and $a=n$. Each place costs a bounded number of binary gates. The case $N=0$ uses a constant. This proves the first assertion of Theorem~\ref{thm:dec}.
+
+\section{A finite table returning a power}
+
+\begin{lemma}\label{lem:lookup}
+Fix $b\ge2$, a finite set $X\subset\N$ and a function $g:X\to\N$. A program of at most eight gates over $+,\times,\Div,b^u$ returns $b^{g(x)}$ for every $x\in X$ with suitable nonnegative constants.
+\end{lemma}
+\begin{proof}
+Choose $v\ge1$ so that $B_0=b^v>\max g(X)$, taking any $v\ge1$ for empty $X$. Supply the constants $v,B_0$ and $K=\sum_{y\in X}g(y)B_0^y$. Compute
+\begin{equation}\label{eq:lookup}
+ Q=\Div(K,b^{vx}),\qquad
+ \Div\bigl(b^Q, b^{B_0\Div(Q,B_0)}\bigr).
+\end{equation}
+Base-$B_0$ digit $x$ of $K$ is $g(x)$, so the exponent difference in the last quotient is exactly $g(x)$. The circuit uses two multiplications, three divisions and three unary exponentials. The second part of \eqref{eq:lookup} is the fixed-base instance of Shunia's power encoding of remainder \cite[Section~7]{shunia}. All table construction takes place when the constants are chosen.
+\end{proof}
+
+A further division by $b$ converts $b^{g(x)}$ into a numeric bit if $g\in\{0,1\}$. For a padded radix position, the exponents $0$ and $1+wj$ give, after division by $b$, the values $0$ and $(b^w)^j$, respectively.
+
+\begin{theorem}\label{thm:table}
+For fixed integer $b\ge2$, every map $f:X\to\{0,\ldots,N\}$ on a finite subset $X\subset\N$ is realized with $O_b(\log N/\log\log N)$ gates over $+,\times,\Div,b^u$ as $N\to\infty$. The bound is uniform in $X$ and $f$ under the free-constant convention.
+\end{theorem}
+
+\begin{proof}
+Let $m=\lfloor\log_b N\rfloor+1$ and set
+\[
+ w=\max\{1,\lfloor\tfrac12\log_b m\rfloor\},\qquad
+ B=b^w,\qquad \ell=\lceil m/w\rceil,\qquad D=\lceil\log_2 B\rceil .
+\]
+Each output has $\ell$ radix-$B$ places, including leading zeros. For each input $x$, collect the positions with each equal nonzero digit and split each collection into consecutive groups of at most $D$ positions in increasing order. At most
+\[
+ C=\lceil\ell/D\rceil+B
+\]
+groups suffice. A collection of size $f_d>0$ uses at most $f_d/D+1$ groups and $\sum_d f_d\le\ell$. Pad every group to $D$ slots and add unused groups up to $C$. These choices describe finite functions of $x$, so use increasing digit and position order to fix all associated tables.
+
+For each group, use $D$ Boolean lookups from Lemma~\ref{lem:lookup} to recover its digit in binary, multiplying by constant place values and adding. Unused groups receive digit zero. In each position slot apply one power lookup with exponent $1+wj$ for an occupied place $j$ or exponent zero for padding. Divide by $b$, sum the $D$ recovered place values, and multiply by the group's numeric digit. The sum over all groups is $f(x)$ by its radix expansion. All evaluation loops above have fixed bounds determined by $N$ and are unrolled in the program.
+
+The gate count is $O(CD)$. For sufficiently large $m$, we have $B\le\sqrt m$, $w=\Theta_b(\log m)$ and $D=O_b(\log m)$. Hence
+\[
+ CD\le \ell+(B+1)D=O_b(m/\log m).
+\]
+This is the claimed order. On $X=\{b^n:0\le n\le N\}$ take $f(b^n)=n$. Together with \eqref{eq:trade} this proves the second assertion of Theorem~\ref{thm:dec}.
+\end{proof}
+
+Shunia also represents multiplication by a fixed term in $+,\Div,b^u$ for each fixed $b\ge2$ \cite[Corollary~15]{shunia}. Replacing every multiplication gate by a copy of that term costs a constant factor for fixed $b$. Consequently the sharp order for $E_b(N)$ holds over this smaller basis as well.
+
+For example, $187$ has base-four digits $3,2,3,2$ in increasing position order. Two groups of two slots reconstruct it as $3(1+16)+2(4+64)=187$. Each group needs its digit only once. This reuse is what allows the cost of numeric digit recovery to be spread over several powers. The constants in the tables can be much larger than the input values, and computing the two powers in \eqref{eq:lookup} can require still larger registers. Bounds on bit complexity or on the description length of constants would define different quantitative problems.
+
+The constants for inputs $b^n$ can be packed especially tightly. Here the address of an advice digit is the exponent $n$.
+
+\begin{corollary}\label{cor:advice}
+Fix $b\ge2$. Given $T\ge0$ and $N\ge2$, there is a common program schedule that realizes every table $f:\{b^n:0\le n\le T\}\to\{0,\ldots,N\}$ by changing only its advice words. It uses $O_b(\log N/\log\log N)$ gates as $N\to\infty$. Its input-independent advice has total padded bit length $O_b((T+1)\log(N+1))$, which is optimal in order for a common schedule with fixed advice widths.
+\end{corollary}
+\begin{proof}
+Every occupied slot exponent is $1+wj\le1+w(\ell-1)\le m$. Binary digit codes also lie in $[0,m]$. Use one width $v=\max\{1,\lceil\log_b(m+1)\rceil\}$ for every lookup and put $B_0=b^v$. For input $x=b^n$, form $x^v$ once by repeated squaring and multiplication in $O(1+\log v)$ gates. For a table of exponents $g$, supply
+\[
+ K_g=\sum_{a=0}^T g(b^a) B_0^a.
+\]
+The first quotient in \eqref{eq:lookup} is now $\Div(K_g,x^v)$. Its low base-$B_0$ digit is $g(b^n)$ because $x^v=B_0^n$. The rest of the lookup is unchanged. There are $O_b(m/\log m)$ varying words, each less than $B_0^{T+1}$ and requiring at most $\lceil (T+1)v\log_2 b\rceil$ bits. Since $v=O_b(\log m)$ the total is $O_b((T+1)m)$. All remaining literals and gates are fixed by $b,T,N$ independently of the chosen table. Finally the $(N+1)^{T+1}$ possible tables require at least $(T+1)\log_2(N+1)$ bits to distinguish when the schedule and word widths are fixed.
+\end{proof}
+
+\section*{AI Assistance Disclosure}
+
+OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discovery to the author.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{shunia}
+J.~M. Shunia, \emph{On integer-division bases for the Kalm\'ar elementary functions}, 2026.
+\href{https://arxiv.org/abs/2610.09975v1}{arXiv:2610.09975v1}.
+\bibitem{memo}
+\emph{Geometric sparsity, multiplicative rank, and Diophantine solvability spectra}, unpublished research memorandum prepared for Joseph M. Shunia, October 7, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

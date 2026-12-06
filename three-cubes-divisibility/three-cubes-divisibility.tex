@@ -1,0 +1,289 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,
+            urlcolor=blue!40!black]{hyperref}
+\newcommand{\manuscripttitle}{The first value off the diagonal for two families of cubic Thue forms}
+\newcommand{\manuscriptkeywords}{binomial Thue inequality, cubic irrationality, Pad\'e approximation, sums of three cubes}
+\hypersetup{pdftitle={\manuscripttitle},pdfauthor={Joseph M. Shunia},
+  pdfsubject={Sharp minima of binary cubic forms adjacent to a cube},
+  pdfkeywords={\manuscriptkeywords}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\addtolength{\skip\footins}{6pt}
+\title{\vspace{-1.5\baselineskip}\manuscripttitle}
+\author{Joseph M. Shunia\thanks{Independent researcher, Ann Arbor, Michigan, United States.
+  Email: \href{mailto:jshunia@gmail.com}{\texttt{jshunia@gmail.com}}.}}
+\date{November 22, 2026}
+\begin{document}
+\maketitle
+\vspace{-\baselineskip}
+\begin{abstract}
+\indent For every integer $m\ge2$ and sign $t=\pm1$, the least value of
+$|C^3-(m^3+t)B^3|$ with $B\ge1$ and $C\ne mB$ is
+$3m(m-1)+1+t$. The unique minimizing pair is $(C,B)=(m-1,1)$.
+Two explicit rational approximations force any competing denominator above
+$m^8$ when $m\ge10^4$. Bennett's effective irrationality measure gives the
+opposite bound. Exact continued fractions certify the remaining parameters.
+Consequently, in any representation of $114$ as a sum of three integer cubes,
+no coordinate divides another.
+\\[2mm]
+{\bf 2020 Mathematics Subject Classification:} 11D25 (primary), 11J68, 11Y50 (secondary).
+\\[2mm]
+{\bf Keywords:} \manuscriptkeywords.
+\end{abstract}
+
+\section{The least value away from a line}
+
+Consider $C^3-344B^3$. Along $C=7B$ its absolute value is $B^3$.
+Stepping from $(7,1)$ to $(6,1)$ gives $344-216=128$.
+Could a good rational approximation $C/B$ to $\sqrt[3]{344}$ produce a
+smaller value elsewhere? The following theorem answers this question on either
+side of every cube $m^3$, down to $m=2$.
+
+\begin{theorem}\label{thm:min}
+For every integer $m\ge2$ and $t\in\{-1,1\}$,
+\[
+ \min_{\substack{B\in\mathbb Z_{\ge1},\ C\in\mathbb Z\\ C\ne mB}}
+       |C^3-(m^3+t)B^3|=3m(m-1)+1+t .
+\]
+Equality holds precisely at $(C,B)=(m-1,1)$.
+\end{theorem}
+
+Bennett's irrationality measure for $\sqrt[3]{1+1/N}$ applies to both
+cube roots adjacent to $m$, as he observes in Section~5 of
+\cite{bennett}. It gives an effective upper bound on the denominator.
+The main calculation here forces a candidate away from the diagonal past
+two successive rational approximations, until its denominator exceeds that
+upper bound. Bennett, Pink and R\'abai classify the possible multiplicity of
+solutions to $|aX^n-bY^n|\le3$ for general coefficients \cite{bpr}.
+Wakabayashi compares early rational approximations with an irrationality bound
+for the distinct family $X^3+aXY^2-bY^3$, with $a,b>0$
+\cite[Theorems~3--4]{waka}.
+The cutoff in Theorem~\ref{thm:min} grows quadratically with the parameter
+and comes with its exact equality pair.
+
+\section{An upper bound on a competing denominator}
+
+Write $s=m^3$, $D=s+t$, $\alpha=\sqrt[3]{D}$, and
+$E=|C^3-D B^3|$. We can restrict attention to $E\le3m^2$, since the
+claimed minimum is smaller. For $B\ge20$ and $m\ge2$, or for
+$B\ge2$ and $m\ge10^4$, comparison of cubes gives
+$mB/2<C<2mB$. Indeed,
+\[
+ 1-\frac1{m^3}-\frac3{mB^3}\ \le\
+ \left(\frac{C}{mB}\right)^3\ \le\
+ 1+\frac1{m^3}+\frac3{mB^3}.
+\]
+In the second range this also gives $C>0.9mB$.
+
+\begin{lemma}\label{lem:upper}
+Under these conditions, if $m\ge10^4$ then $B\le m^8$.
+For $2\le m<10^4$ and $B\ge20$, one has $B<10^{400}$, and
+$B<10^{50}$ when $m\ge10$.
+\end{lemma}
+\begin{proof}
+Let $\kappa=3\sqrt3$ and $A=(\sqrt N+\sqrt{N+1})^2$.
+Bennett's Theorem~1.1 \cite{bennett} states, for $8A>\kappa^3$ and
+positive integers $p,q$, that
+\begin{equation}\label{eq:bennett}
+ \left|\sqrt[3]{1+1/N}-\frac pq\right|
+   >\frac{(10^4q)^{-\lambda}}{4\kappa N},
+ \qquad \lambda=2+\frac{\log(27/4)}{\log(2A/\kappa)} .
+\end{equation}
+For $t=1$ use $(N,p,q)=(s,C,mB)$. The absolute difference of the
+cubes of the two quantities on the left is $E/(sB^3)$.
+For $t=-1$ use $(N,p,q)=(s-1,mB,C)$.
+The difference of cubes now has absolute value $sE/((s-1)C^3)$.
+The sum of the three quadratic factors in the difference-of-cubes
+identity is at least one, since $\sqrt[3]{1+1/N}>1$ and $p/q>0$.
+In both cases the left side of \eqref{eq:bennett} is at most
+$16E/(sB^3)$, and $q\le2mB$ and $N\le s$. Thus
+\begin{equation}\label{eq:upper}
+ B^{3-\lambda}<64\kappa E(2\cdot10^4m)^\lambda .
+\end{equation}
+Here $N\ge7$, so $8A\ge32N>\kappa^3$ and $2A/\kappa>10$.
+Because $27/4<10^{0.9}$, we have $\lambda<2.9$.
+For $m\ge10$ the denominator inside the logarithm satisfies $2A/\kappa>10^3$,
+giving $\lambda<2.3$. For $m\ge10^4$ we have $2A/\kappa>10^9$ and
+$\lambda<2.1$. In the last range, \eqref{eq:upper} gives
+\[
+ B^{3-\lambda}< 2\cdot10^{12}m^{4.1},
+\]
+since $192\kappa<1000$ and $(2\cdot10^4)^{2.1}<2\cdot10^9$.
+If $B>m^8$, its left side exceeds $m^{7.2}$, whereas
+$m^{3.1}\ge10^{12.4}>2\cdot10^{12}$.
+
+For $m<10^4$ we have $64\kappa E<10^{12}$ and
+$2\cdot10^4m<10^9$. Equation~\eqref{eq:upper} gives
+$B^{0.1}<10^{12+9(2.9)}$ and, for $m\ge10$,
+$B^{0.7}<10^{12+9(2.3)}$. These imply the stated decimal bounds.
+\end{proof}
+
+\section{Two integer determinants}
+
+\begin{lemma}\label{lem:lower}
+If $m\ge10^4$, $B\ge2$, $C\ne mB$ and $E\le3m^2$, then $B>m^8$.
+\end{lemma}
+\begin{proof}
+Both $\alpha$ and $C/B$ exceed $0.9m$. Factoring differences of cubes yields
+\begin{equation}\label{eq:rough}
+ |C-\alpha B|\le\frac{3}{2B^2},
+ \qquad |\alpha-m|\le\frac1{2m^2}.
+\end{equation}
+If $B\le m^2$ then $|C-mB|\le3/8+1/2<1$. Integrality forces
+$C=mB$. Hence $B>m^2$.
+
+The first approximation uses
+\[
+ P_1=m(3s+2t),\qquad Q_1=3s+t,\qquad
+ F_1=P_1^3-DQ_1^3=-t(2s+t).
+\]
+Here $2s<Q_1\le4s$ and $P_1/Q_1>0.9m$. Factoring $F_1$ gives
+\[
+ |P_1-\alpha Q_1|
+ \le\frac{3s}{2m^2(2s)^2}=\frac{3}{8m^5}.
+\]
+If $B\le m^5$, the integer $CQ_1-BP_1$ has magnitude at most
+$6m^3/B^2+3B/(8m^5)<1$, by \eqref{eq:rough} and $B>m^2$.
+Then $C/B=P_1/Q_1$. This fraction is reduced because
+$P_1/m-Q_1=t$ and $\gcd(m,Q_1)=1$. Thus $E$ is a positive
+cube multiple of $|F_1|>3m^2$, a contradiction. Hence $B>m^5$.
+
+For the second approximation take
+\begin{align*}
+ P_2&=m(54s^2+63ts+14), &Q_2&=54s^2+45ts+5,\\
+ F_2&=P_2^3-DQ_2^3=-t(756s^2+756ts+125).
+\end{align*}
+Now $50s^2\le Q_2\le104s^2$ and $P_2/Q_2>0.9m$.
+Consequently
+\[
+ |P_2-\alpha Q_2|\le \frac{1637s^2}{2m^2(50s^2)^2}
+ <\frac1{3m^8}.
+\]
+If $B\le m^8$, the integer $CQ_2-BP_2$ has magnitude at most
+$156m^6/B^2+B/(3m^8)<1$. It remains to account for reduction of
+$P_2/Q_2$. Put $w=2ts+1$. We have
+\[
+ P_2/m-Q_2=9w,\qquad Q_2\equiv2\pmod3,\qquad
+ 4Q_2=54w^2-18w-16 .
+\]
+A common divisor of $P_2/m$ and $Q_2$ divides both the odd integer $w$
+and $16$, so it is one. Since $Q_2\equiv5\pmod m$, the greatest common
+divisor of $P_2,Q_2$ is at most $5$.
+Any integer pair with this ratio has $E\ge |F_2|/125>3m^2$.
+This excludes $B\le m^8$.
+\end{proof}
+
+\section{The finite calculation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+At $B=1$, the nearest available cube on each side of $D$ comes
+from $m-1$ or $m+1$. Their respective distances are
+$3m(m-1)+1+t$ and $3m(m+1)+1-t$. The first is strictly smaller.
+For $B\ge2$ and $m\ge10^4$, Lemmas~\ref{lem:upper} and
+\ref{lem:lower} exclude every competitor.
+
+For $2\le m<10^4$ it suffices to search reduced pairs, since dividing the
+coordinates by their greatest common divisor divides $E$ by its cube and
+preserves $C\ne mB$. Also $D$ lies strictly between adjacent cubes, so
+$E\ne0$. For each $1\le B<20$, set $j=\lfloor\sqrt[3]{DB^3}\rfloor$.
+Monotonicity of the cube shows that some minimizing $C$ outside $C=mB$
+belongs to $\{j-1,j,j+1,j+2\}$.
+
+For $B\ge20$, write $h=400$ if $m<10$ and $h=50$ otherwise.
+By Lemma~\ref{lem:upper}, $B<10^h$. Use the exact rational
+\[
+ M=10^{2h+20},\qquad L=\frac{\lfloor\sqrt[3]{DM^3}\rfloor}{M}.
+\]
+Since $\alpha^2>m^2/2$ and $C>0$, any candidate satisfies
+\[
+ |C/B-L|\le\frac{2E}{m^2B^3}+\frac1M
+ \le\left(\frac6{20}+10^{-20}\right)B^{-2}<\frac1{2B^2}.
+\]
+Legendre's criterion implies that $C/B$ is a convergent of $L$
+\cite[Theorem~184]{hw}. Taking Euclidean quotients of its displayed
+numerator and denominator enumerates all of them through $B\le10^h$.
+
+For each of the $19{,}996$ pairs $(m,t)$, evaluate the residual for the
+four indicated integers at each small denominator and for every convergent
+at denominator at least $20$.
+After omitting $C=mB$ and $(C,B)=(m-1,1)$, there are no residuals at most
+$3m(m-1)+1+t$. The accompanying integer-arithmetic verifier
+\texttt{verify.py} checks $1{,}519{,}696$ nearby integers and enumerates
+$581{,}438$ convergents, including those of denominator below $20$.
+This gives the claimed minimum and its equality case.
+\end{proof}
+
+\section{A restriction on sums of three cubes}
+
+Suppose $u^3+v^3+w^3=k$ and $v=\varepsilon m u$, with
+$u\ne0$, $m\ge2$ and $\varepsilon=\pm1$. Write $\sigma=\operatorname{sgn}u$.
+Taking $B=|u|$, $t=\varepsilon$ and $C=-\varepsilon\sigma w$ gives
+\[
+ C^3-(m^3+t)B^3=-\varepsilon\sigma k.
+\]
+If $C=mB$, then $w=-v$ and $k=u^3$. For every noncube $k$,
+Theorem~\ref{thm:min} therefore forces $3m(m-1)\le |k|$.
+
+\begin{corollary}
+In a representation of $114$ as a sum of three integer cubes, no
+coordinate divides another.
+\end{corollary}
+\begin{proof}
+A zero coordinate would express $114\equiv-3\pmod9$ as the sum of two
+cube residues from $\{0,\pm1\}$. Opposite coordinates would leave
+one cube equal to $114$. For two equal coordinates $u$ and a third
+coordinate $w$, the congruence $2u^3=-w^3\bmod19$ forces
+$19\mid u,w$, because $2^6\equiv7\bmod19$ and hence $2$ is a cubic
+nonresidue. This contradicts $19^2\nmid114$.
+
+For a multiplier of absolute value $m\ge2$, the preceding bound gives
+$m\le6$. In the table, each modulus $\ell$ excludes
+$C^3-(m^3+t)B^3\equiv114\pmod{\ell}$. Negation of both coordinates
+also excludes $-114$.
+\[
+ \begin{array}{c|rrrrr}
+ m&2&3&4&5&6\\ \hline
+ t=-1&7&9&7&4&9\\
+ t=+1&9&4&13&7&7
+ \end{array}
+\]
+For example, at $m=4$, $t=1$, the coefficient $65$ vanishes modulo
+$13$, while $114\equiv10$ lies outside the cube residues
+$\{0,1,5,8,12\}$. For the other entries the cube residues modulo $4$,
+$7$, and $9$ are $\{0,\pm1\}$, giving the result by substitution.
+\end{proof}
+Booker and Sutherland use congruences and a square condition on the sum
+of two coordinates for finite searches in the unrestricted equation
+\cite{bs}. The corollary rules out every height on the indicated planes.
+Whether $114$ has an unrestricted representation remains open.
+
+\section*{AI Assistance Disclosure}
+OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discovery to the author.
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{bennett} M.~A. Bennett, Effective measures of irrationality for certain
+algebraic numbers, \emph{J. Austral. Math. Soc. Ser. A} \textbf{62} (1997),
+329--344. \href{https://doi.org/10.1017/S144678870000104X}{doi:10.1017/S144678870000104X}.
+\bibitem{bpr} M.~A. Bennett, I.~Pink and Zs.~R\'abai, On the number of solutions of
+binomial Thue inequalities, \emph{Publ. Math. Debrecen} \textbf{83} (2013),
+241--256. \href{https://doi.org/10.5486/PMD.2013.5754}{doi:10.5486/PMD.2013.5754}.
+\bibitem{waka} I.~Wakabayashi, On a family of cubic Thue inequalities,
+\emph{RIMS K\^oky\^uroku} \textbf{1160} (2000), 80--85.
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1160-11.pdf}{Proceedings paper}.
+\bibitem{hw} G.~H. Hardy and E.~M. Wright, \emph{An Introduction to the
+Theory of Numbers}, sixth edition, revised by D.~R. Heath-Brown and
+J.~H. Silverman, Oxford University Press, 2008.
+\bibitem{bs} A.~R. Booker and A.~V. Sutherland, On a question of Mordell,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{118} (2021), e2022377118.
+\href{https://doi.org/10.1073/pnas.2022377118}{doi:10.1073/pnas.2022377118}.
+\end{thebibliography}
+\endgroup
+\end{document}

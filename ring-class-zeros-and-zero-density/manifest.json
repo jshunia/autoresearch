@@ -1,0 +1,56 @@
+{
+  "title": "Critical-line zeros and zero density in ring class fields",
+  "edition": "2026-11-22",
+  "predecessor": "ring-class-critical-line-zeros (preserved as a distinct local edition)",
+  "research_task": "task:c8ca474d8ca24c6b97d9ea5a00e96e71",
+  "theoretical_proof": "theory:973be5c288180569364f2e0bcf33c4ec858b88e1bef53f30f1982efda168877b",
+  "earlier_mixed_moment_proof": "theory:950486cf4bf5005a884522869c8617a8f5c0b5860bde385a72e5778c004755c4",
+  "artifacts": {
+    "ring-class-zeros-and-zero-density.tex": {
+      "bytes": 39546,
+      "sha256": "7487295e77a367a38eac6a69237a3381c7e9ed0bd76e930139fd44a06d6f45f8"
+    },
+    "ring-class-zeros-and-zero-density.pdf": {
+      "bytes": 457194,
+      "sha256": "dc35dc9ac55d10233de3400ebecf486fc6324689c82c2d33ddc144e4018a9e94"
+    },
+    "ring-class-zeros-and-zero-density-arxiv.tar.gz": {
+      "bytes": 14737,
+      "sha256": "bd1347a1089b5616e618f4f9152331de845158f17d33071affbd3dfc219fabc4"
+    },
+    "ring-class-zeros-and-zero-density.md": {
+      "bytes": 35847,
+      "sha256": "2efc3b9aa1a88e07dcb1222b384533cfa1de5358a0850eef009a9d05903cf2e7"
+    }
+  },
+  "typeset": {
+    "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux)",
+    "archive_members": [
+      "main.tex"
+    ],
+    "command": "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex",
+    "passes_from_clean_archive": 3,
+    "reproducible_environment": {
+      "SOURCE_DATE_EPOCH": "1795348800",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC"
+    },
+    "pages": 11,
+    "page_size": "US letter",
+    "box_or_latex_warnings_final_pass": 0,
+    "visual_review": "All eleven pages rendered and pixel-compared to the visually checked prior edition. Nine pages identical. Pages 9 and 11 inspected visually for Lang’s attribution and the bibliography."
+  },
+  "editorial_research_task": "task:bebf21fedd5f4c7d82da9248e40afc36",
+  "prior_unified_edition": {
+    "path": "editions/93bbb57d18e8502c33b92548a377533076d71347929e0d1cf47ee8ee884bd791",
+    "reader_sha256": "93bbb57d18e8502c33b92548a377533076d71347929e0d1cf47ee8ee884bd791",
+    "manifest_sha256": "1531ef5b9b04f1f09ece1c0bcad1ce83b3a7d8dbde63d0a311f72ba10d238290"
+  },
+  "revision": "Added 1971 priority attribution to S. Lang for the fixed-height zero-counting law under RH when [E:Q]/log|D_E| tends to zero. No theorem changes.",
+  "sources_for_revision": [
+    "https://eudml.org/doc/142083",
+    "https://zbmath.org/0217.04301",
+    "https://doi.org/10.1007/BF01403312",
+    "https://arxiv.org/pdf/math/0205129"
+  ]
+}

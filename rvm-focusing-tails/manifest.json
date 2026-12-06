@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-06",
+  "article": "wiki:rvm-focusing-tails",
+  "article_revision": 8771,
+  "proof": "theory:1abff286c7e8dcf1306bec10e7c5d963168763a82c1b696a09dfe57b781dcda5",
+  "proof_status": "complete written proof; formalization pending",
+  "preprint_review": 47,
+  "headline_score": 68,
+  "pages": 11,
+  "clean_build": {
+    "shell_escape": false,
+    "passes": 3,
+    "pages": 11,
+    "warnings": [],
+    "all_pages_visually_inspected": true,
+    "bundle_root": "main.tex",
+    "pdf_from_clean_build": true
+  },
+  "graph_manuscript": {
+    "edition": 3,
+    "sha": "c7cccba4635cdb58be01d1fe4a5fecfc34aff3106c7d891c73d82c16986a9d74",
+    "reader_url": "http://127.0.0.1:18741/preprints/c7cccba4635cdb58be01d1fe4a5fecfc34aff3106c7d891c73d82c16986a9d74",
+    "reader_http_status": 200,
+    "katex_errors": 0
+  },
+  "written_resolution_review": {
+    "revision": 1,
+    "verdict": "refuted",
+    "project_result": "closure",
+    "preprint_premise": false
+  },
+  "artifacts": {
+    "focusing-tails.tex": "2ce3a35b0c097547a5823987acdd965435093994e92dcbeb0495d4657e9ca063",
+    "focusing-tails.pdf": "5d624c382314b12312dbaf34bece3e6d9ab8de1038d407b4e9df4b8eca2185e6",
+    "focusing-tails-arxiv.tar.gz": "a50d3d92bee0c30b3819280cfb4ac2abdbe8e0d08f1af797a9dbd910edae7d99",
+    "focusing-tails.md": "c7cccba4635cdb58be01d1fe4a5fecfc34aff3106c7d891c73d82c16986a9d74"
+  },
+  "archived_artifacts": {
+    "focusing-tails.tex": "artifacts/2c/2ce3a35b0c097547a5823987acdd965435093994e92dcbeb0495d4657e9ca063.tex",
+    "focusing-tails.pdf": "artifacts/5d/5d624c382314b12312dbaf34bece3e6d9ab8de1038d407b4e9df4b8eca2185e6.pdf",
+    "focusing-tails-arxiv.tar.gz": "artifacts/a5/a50d3d92bee0c30b3819280cfb4ac2abdbe8e0d08f1af797a9dbd910edae7d99.tar.gz",
+    "focusing-tails.md": "artifacts/c7/c7cccba4635cdb58be01d1fe4a5fecfc34aff3106c7d891c73d82c16986a9d74.md"
+  },
+  "proofs": [
+    "theory:1abff286c7e8dcf1306bec10e7c5d963168763a82c1b696a09dfe57b781dcda5",
+    "theory:92cf05ec115b270397fb0de6198e36ae47c0b6d2c977ad521bf062a5a0d5d737",
+    "theory:3b4758f43dba79fac65de1de2746d4fd72d3754c0c10c2f1d0f995911e638d86"
+  ],
+  "previous_manuscript": "11238d52f75ec266e64869e6ed228b93984dffa7923f9721960c77efefa88c0a"
+}
