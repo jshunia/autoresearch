@@ -1,0 +1,670 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,
+            urlcolor=blue!40!black]{hyperref}
+
+\newcommand{\manuscripttitle}{Exact Least Degrees for Mutually Exterior Limit Cycles via Two-Scale Chebyshev Perturbations}
+\newcommand{\manuscriptkeywords}{Hilbert's sixteenth problem, limit cycles, mutually exterior configurations, Chebyshev polynomials, Abelian integrals, Hamiltonian perturbations}
+\hypersetup{
+  pdftitle={\manuscripttitle},
+  pdfauthor={Joseph M. Shunia},
+  pdfsubject={Complete mutually exterior limit-cycle configurations of planar polynomial vector fields},
+  pdfkeywords={\manuscriptkeywords}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\addtolength{\skip\footins}{6pt}
+
+\title{\vspace{-1.5\baselineskip}%
+  \manuscripttitle}
+\author{Joseph M. Shunia\thanks{Independent researcher, Ann Arbor, Michigan, United States.
+  Email: \href{mailto:jshunia@gmail.com}{\texttt{jshunia@gmail.com}}.}}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-\baselineskip}
+
+\begin{abstract}
+Let $D(k)$ denote the least integer degree $d \ge 2$ of a planar polynomial vector field whose complete set of limit cycles in $\mathbb{R}^2$ consists of precisely $k$ hyperbolic, mutually exterior limit cycles (with pairwise disjoint interiors and no other limit cycles anywhere in the plane). Smooth algebraic-curve realizations via Christopher's theorem are capped by the Harnack genus $G(d) = (d-1)(d-2)/2$ and leave a three-degree window $r(k) \le D(k) \le r(k)+2$, where $r(k) = \min\{j \ge 2 : k \le j(j+1)/2\}$. We construct an explicit two-scale separable perturbation of the Chebyshev chessboard Hamiltonian $H_0(x,y) = T_{d+1}(x) - T_{d+1}(y)$ that realizes every count $0 \le k \le \lfloor d^2/2 \rfloor$---indeed, any chosen subset of its $\lfloor d^2/2 \rfloor$ centers---as an exact complete drawing of hyperbolic mutually exterior limit cycles in every exact degree $d \ge 2$. The proof combines orthogonal Discrete Sine Transform surjectivity at all centers, an exact harmonic cancellation collapsing the first-order divergence integral on every cell to a single cell-independent strictly positive ratio $\Psi_d(h) > 0$, separable one-dimensional escape rays and saddle-corner logarithmic dominance across the full saddle transition band, hyperbolic equator nodes at infinity, and a one-line orientation-based Green's-theorem global exclusion. Combined with the B\'ezout--Poincar\'e index upper bound $k \le d(d+1)/2$, this shrinks the universal least-degree window to at most two candidate degrees, $r(k) \le D(k) \le r(k)+1$ for every $k \ge 1$, and uniquely determines $D(k) = d$ for every $d(d-1)/2 < k \le \lfloor d^2/2 \rfloor$---an asymptotic density-$1/2$ subset of all positive integers, including $D(4) = 3$, $D(7) = D(8) = 4$, and $D(106) = \dots = D(112) = 15$ (with $k = 100$ realized in degree $15$ rather than $16$). Nineteen algebraic, trigonometric, analytical-positivity, boundary-layer, equator-node, and arithmetic pillars of the proof are kernel-verified in Lean~4.
+\\[2mm]
+{\bf 2020 Mathematics Subject Classification:} 34C07 (primary), 34C08, 37C27, 14P25 (secondary).
+\\[2mm]
+{\bf Keywords:} \manuscriptkeywords.
+\end{abstract}
+
+\section{Introduction}
+
+The second part of Hilbert's sixteenth problem asks for the possible numbers and topological configurations of limit cycles of a real planar polynomial vector field
+\begin{equation}\label{eq:planar-ode}
+  \dot{x} = P(x,y), \qquad \dot{y} = Q(x,y),
+\end{equation}
+of degree $d := \max(\deg P, \deg Q) \ge 2$. A particularly clean geometric question isolates the \emph{width} of a limit-cycle configuration from its nesting depth: given an integer $k \ge 1$, what is the least degree $D(k) \ge 2$ for which there exists a planar polynomial vector field of exact degree $d = D(k)$ whose \emph{complete} set of limit cycles in $\mathbb{R}^2$ consists of precisely $k$ mutually exterior limit cycles---closed isolated periodic orbits whose bounded interiors are pairwise disjoint, with no nested cycles and no extraneous cycles anywhere in $\mathbb{R}^2$?
+
+To see the gap left by existing methods, consider $k = 4$, $k = 8$, and $k = 100$. Every limit cycle encloses finite equilibria of total Poincar\'e index $+1$; because a degree-$d$ planar polynomial vector field with finitely many equilibria has at most $d^2$ real equilibria (by B\'ezout's theorem) and total finite index at most $d$ (by Poincar\'e--Hopf on the Poincar\'e sphere), the number of equilibria of positive index---and therefore the number $k$ of mutually exterior limit cycles---satisfies
+\begin{equation}\label{eq:index-upper}
+  k \;\le\; T_d \;:=\; \frac{d(d+1)}{2}
+\end{equation}
+(cf.\ Khovanskii~\cite{khovanskii}). Writing $r(k) := \min\{j \ge 2 : k \le T_j\}$, the bound~\eqref{eq:index-upper} immediately gives $D(k) \ge r(k)$: thus $D(4) \ge 3$ (since $T_2 = 3 < 4$), $D(8) \ge 4$ (since $T_3 = 6 < 8$), and $D(100) \ge 14$ (since $T_{13} = 91 < 100 \le 105 = T_{14}$).
+
+On the realization side, the topological realization theorems of Llibre and Rodr\'iguez~\cite{llibre-rodriguez} and Margalef-Bentabol and Peralta-Salas~\cite{margalef-peralta} realize arbitrary finite configurations (even with prescribed periods and stabilities), but at linear degree in $k$ (for instance degree $4k - 1$ for $k$ mutually exterior cycles in~\cite[Theorem~2.1]{margalef-peralta}). Much sharper quadratic-count complete realizations come from smooth real algebraic curves via Christopher's theorem~\cite{christopher}, Llibre--Ram\'irez--Sadovskaia~\cite{lrs}, and independent smoothing of solitary nodes (Brugall\'e--Labs~\cite{brugalle-labs}, Kenyon--Okounkov~\cite{kenyon-okounkov}): starting from the irreducible rational degree-$d$ curve parametrized by $z \mapsto (z^d, (z-1)^d)$ with $G(d) := \binom{d-1}{2} = (d-1)(d-2)/2$ ordinary solitary nodes and smoothing any chosen $k$ of them yields an exact complete drawing of $k$ mutually exterior algebraic limit cycles in every degree $d \ge 3$ for $0 \le k \le G(d)$. Because $G(r+2) = T_r$, this algebraic-curve construction gives
+\begin{equation}\label{eq:old-window}
+  r(k) \;\le\; D(k) \;\le\; r(k) + 2 \qquad \text{for every } k \ge 1,
+\end{equation}
+which leaves three candidate degrees for every $k$ (for instance $D(100) \in \{14, 15, 16\}$) and determines $D(k)$ uniquely for no infinite positive-density family of integers. Moreover, smooth real algebraic curves of degree $d$ cannot be pushed significantly further: by Harnack's inequality they have at most $G(d) + 1$ ovals altogether, and by Petrovskii's inequality~\cite{petrovskii} the number of mutually exterior ovals of a smooth degree-$d$ curve is asymptotically bounded by $\frac{3}{8} d^2 + O(d)$ (indeed $\frac{3}{8} d^2 - \frac{3}{4} d + 1 \le G(d)$ for all $d \ge 6$). Note also that classical and recent lower-bound constructions for the Hilbert number $H(d)$ (such as Christopher--Lloyd~\cite{christopher-lloyd}, Han--Li~\cite{han-li}, and Chebyshev pullback or hierarchical Melnikov schemes~\cite{chebyshev-pullback,qin-sun}) produce \emph{at least} many (typically nested) limit cycles without globally excluding extraneous cycles near saddles, compound annuli, or infinity.
+
+In this paper we cross the Harnack--Petrovskii algebraic-curve barrier in every degree $d \ge 2$ using an explicit non-algebraic two-scale perturbation of the Chebyshev chessboard Hamiltonian $H_0(x,y) = T_{d+1}(x) - T_{d+1}(y)$. Let
+\[
+  \mathcal{C}_d \;:=\; \bigl\{(i,j) \in \{1, \dots, d\}^2 : i + j \text{ is odd}\bigr\},
+  \qquad |\mathcal{C}_d| = \left\lfloor \frac{d^2}{2} \right\rfloor.
+\]
+
+\begin{theorem}\label{thm:main}
+For every integer $d \ge 2$ and every subset $S \subseteq \mathcal{C}_d$ of cardinality $k = |S| \in \{0, 1, \dots, \lfloor d^2/2 \rfloor\}$, there exists an explicit planar polynomial vector field $X_{\varepsilon_1,\varepsilon_2,\eta}$ of exact degree $d$ (defined in~\eqref{eq:field-def}) whose complete set of limit cycles in $\mathbb{R}^2$ consists of precisely $k$ hyperbolic, mutually exterior limit cycles---one inside each chosen Chebyshev cell $(i,j) \in S$ and none elsewhere in $\mathbb{R}^2$---for all parameters satisfying $0 < \varepsilon_2 \ll \varepsilon_1 \ll \eta \ll 1$.
+\end{theorem}
+
+Combining Theorem~\ref{thm:main} with the index bound~\eqref{eq:index-upper} immediately sharpens~\eqref{eq:old-window} for every $k \ge 1$ and pins down $D(k)$ uniquely for half of all positive integers.
+
+\begin{corollary}\label{cor:least-degree}
+Let $T_j = j(j+1)/2$ and $r(k) = \min\{j \ge 2 : k \le T_j\}$.
+\begin{enumerate}
+  \item \emph{(Two-degree window).} For every integer $k \ge 1$,
+  \[
+    r(k) \;\le\; D(k) \;\le\; r(k) + 1.
+  \]
+  In particular, $100$ mutually exterior limit cycles occur as an exact complete drawing in degree $15$ (since $100 \le \lfloor 15^2/2 \rfloor = 112$), rather than degree $16$.
+  \item \emph{(Exact least degree for density $1/2$).} For every integer $d \ge 2$ and every integer $k$ in the lower half of the $d$-th triangular block,
+  \[
+    \frac{d(d-1)}{2} \;<\; k \;\le\; \left\lfloor \frac{d^2}{2} \right\rfloor,
+  \]
+  the least degree is uniquely determined: $D(k) = d$. Each block $(T_{d-1}, T_d]$ of length $d$ contributes $\lfloor d/2 \rfloor$ uniquely determined integers, and among $\{1, \dots, T_N\}$ ($N \ge 2$) the count $E(N) := \sum_{d=2}^N \lfloor d/2 \rfloor$ satisfies $2 E(N) + N \ge T_N$, giving asymptotic density $1/2$.
+  \item \emph{(Surplus over algebraic curves).} For every $d \ge 2$, $\lfloor d^2/2 \rfloor - G(d) = \lfloor (3d-2)/2 \rfloor \ge d$, and $\lfloor d^2/2 \rfloor$ exceeds the Petrovskii smooth-curve bound by $\frac{1}{8} d^2 + O(d)$.
+\end{enumerate}
+\end{corollary}
+
+Table~\ref{tab:comparison} illustrates the exact least degrees certified by Corollary~\ref{cor:least-degree} in low degrees and near $k = 100$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Degree $d$ & Harnack $G(d)$ & Theorem~\ref{thm:main} $\lfloor d^2/2 \rfloor$ & Index cap $T_d$ & Block $(T_{d-1}, T_d]$ & Newly fixed $D(k) = d$ \\
+\midrule
+2 & 0 & 2 & 3 & $\{2, 3\}$ & $k = 2$ \\
+3 & 1 & 4 & 6 & $\{4, 5, 6\}$ & $k = 4$ \\
+4 & 3 & 8 & 10 & $\{7, 8, 9, 10\}$ & $k = 7, 8$ \\
+5 & 6 & 12 & 15 & $\{11, \dots, 15\}$ & $k = 11, 12$ \\
+6 & 10 & 18 & 21 & $\{16, \dots, 21\}$ & $k = 16, 17, 18$ \\
+15 & 91 & 112 & 120 & $\{106, \dots, 120\}$ & $k = 106, \dots, 112$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of the Harnack smooth-curve bound $G(d) = (d-1)(d-2)/2$, Theorem~\ref{thm:main}'s exact complete realization bound $\lfloor d^2/2 \rfloor$, and the index upper bound $T_d = d(d+1)/2$. Note that $D(3) = 3$ is also known since Zhang Pingguang's theorem~\cite{zhang-pingguang} excludes $3$ mutually exterior cycles in degree $2$.}
+\label{tab:comparison}
+\end{table}
+
+\subsection*{Obstruction and proof overview}
+
+Why does a naive one-scale perturbation of $H_0(x,y) = T_{d+1}(x) - T_{d+1}(y)$ fail? Because the $\lfloor d^2/2 \rfloor$ centers of $H_0$ sit on a symmetric chessboard, the first-order Abelian integral of a generic divergence $D \in \mathbb{R}[x,y]_{\le d-1}$ has a nearly two-to-one oscillation ratio across cells and cannot simultaneously assign one sign near the saddles and the opposite sign at arbitrary subsets of centers as $d$ grows; meanwhile, polynomial sum-of-squares divergences of degree $d - 1$ vanishing at all centers are capped by B\'ezout's theorem at $((d-1)/2)^2 \approx d^2/4$ common zeros.
+
+Our resolution uses a \emph{two-scale separable} perturbation. At scale $\varepsilon_1$, we first perturb the Hamiltonian itself by $R(x,y) := U_{d-1}(x) + U_{d-1}(y)$:
+\[
+  H_{\varepsilon_1}(x,y) \;:=\; H_0(x,y) + \varepsilon_1 R(x,y) \;=\; F_{\varepsilon_1}(x) - G_{\varepsilon_1}(y),
+\]
+where $F_{\varepsilon_1}(x) = T_{d+1}(x) + \varepsilon_1 U_{d-1}(x)$ and $G_{\varepsilon_1}(y) = T_{d+1}(y) - \varepsilon_1 U_{d-1}(y)$. Crucially, $R$ integrates to \emph{identically zero} on every unperturbed cell $C_{i,j}(h; 0)$ (Lemma~\ref{lem:dst}), so its first nonzero cell integral appears at order $\varepsilon_1$ as a strictly positive squared boundary integral $(-1)^i \oint R^2 / \|\nabla H_0\|\,ds$. Subtracting the explicit univariate-difference counterterm $\varepsilon_1 \tilde{D}(x,y)$ cancels \emph{every} cell-dependent interior harmonic identically (Lemma~\ref{lem:reynolds}), collapsing all $\lfloor d^2/2 \rfloor$ cells onto one universal ratio $\Psi_d(h)$ whose numerator reduces via Green's theorem to a strictly positive pointwise contour integral for all $d \ge 2$ (Lemma~\ref{lem:psi-pos}).
+
+Controlling extraneous cycles globally across all $\varepsilon_1$-perturbed saddle graphics and $O(\varepsilon_1^2)$ compound period annuli is normally the hardest obstacle in planar perturbation theory. Here, separability of $H_{\varepsilon_1} = F_{\varepsilon_1}(x) - G_{\varepsilon_1}(y)$ reduces the global level-set topology to 1D escape rays, and every bounded Jordan curve in the saddle band borders at least one odd-odd saddle ($R = +2$) and one even-even saddle ($R = -2$), forcing a strictly positive $\Theta(\varepsilon_1 \log(1/\varepsilon_1))$ boundary-layer integral on every compound loop and polycycle (Lemma~\ref{lem:boundary-layer}). Finally, because $(y^d, x^d)$ has only hyperbolic nodes on the equator at infinity, all limit cycles stay in a fixed compact disk as $\varepsilon_2 \to 0^+$, and a one-line Green's-theorem orientation argument rules out all extraneous cycles (including figure-eight graphics) without Dulac-map asymptotics.
+
+Nineteen algebraic, trigonometric, analytical-positivity, boundary-layer, equator-node, and arithmetic pillars of the proof are kernel-verified in Lean~4~\cite{lean-source}; Section~\ref{sec:formalization} lists their exact scope alongside direct RK4 numerical checks for $d = 3$ and $d = 4$.
+
+\section{The Explicit Two-Scale Chebyshev Family}\label{sec:construction}
+
+Fix an integer $d \ge 2$. Let $T_n$ and $U_n$ be the Chebyshev polynomials of the first and second kinds, satisfying $T_n(\cos\theta) = \cos(n\theta)$ and $U_n(\cos\theta) = \sin((n+1)\theta)/\sin\theta$ for $\theta \in (0, \pi)$, together with $T'_n = n U_{n-1}$. Define the unperturbed degree-$(d+1)$ Hamiltonian, its degree-$(d-1)$ perturbation, and the counterterm:
+\begin{align}
+  H_0(x,y) &:= T_{d+1}(x) - T_{d+1}(y), \qquad R(x,y) := U_{d-1}(x) + U_{d-1}(y), \notag \\
+  H_{\varepsilon_1}(x,y) &:= H_0(x,y) + \varepsilon_1 R(x,y) = F_{\varepsilon_1}(x) - G_{\varepsilon_1}(y), \label{eq:H-eps1} \\
+  \tilde{D}(x,y) &:= \frac{y\,U'_{d-1}(y) - x\,U'_{d-1}(x)}{d+1} \;\in\; \mathbb{R}[x,y]_{\le d-1}, \label{eq:D-tilde}
+\end{align}
+where $F_{\varepsilon_1}(x) := T_{d+1}(x) + \varepsilon_1 U_{d-1}(x)$ and $G_{\varepsilon_1}(y) := T_{d+1}(y) - \varepsilon_1 U_{d-1}(y)$. Notice that
+\[
+  \operatorname{div}\!\left(\frac{1}{d} T_d(x),\; \frac{1}{d} T_d(y)\right) = U_{d-1}(x) + U_{d-1}(y) = R(x,y),
+\]
+and choosing polynomial antiderivatives $\tilde{p}(x), \tilde{q}(y)$ of degree $\le d$ with $\tilde{p}'(x) = -\frac{x U'_{d-1}(x)}{d+1}$ and $\tilde{q}'(y) = \frac{y U'_{d-1}(y)}{d+1}$ gives $\operatorname{div}(\tilde{p}(x), \tilde{q}(y)) = \tilde{D}(x,y)$.
+
+The critical points of $H_0$ are the $d^2$ points $p_{i,j} = (x_i, y_j) := (\cos a_i, \cos b_j)$ where
+\[
+  a_i := \frac{i\pi}{d+1}, \qquad b_j := \frac{j\pi}{d+1}, \qquad 1 \le i, j \le d.
+\]
+Since $T_{d+1}(x_i) = (-1)^i$ and $T''_{d+1}(x_i) = -(-1)^i (d+1)^2/\sin^2 a_i \neq 0$, every $p_{i,j}$ is a nondegenerate Morse critical point of $H_0$:
+\begin{itemize}
+  \item For $(i,j) \in \mathcal{C}_d$ ($i+j$ odd), $p_{i,j}$ is a \emph{center} of $X_{H_0} = (-\partial_y H_0, \partial_x H_0)$: a \emph{min-cell} center ($H_0 = -2$) when $i$ is odd and $j$ is even, or a \emph{max-cell} center ($H_0 = +2$) when $i$ is even and $j$ is odd. Note $H_0(p_{i,j}) = 2(-1)^i$ and $(-1)^i H_0 > 0$ on the unperturbed open cell $C_{i,j}(0)$ around $p_{i,j}$.
+  \item For $i + j$ even, $p_{i,j}$ is a \emph{hyperbolic saddle} at level $H_0 = 0$. Since $\sin(d a_i) = \sin(i\pi - a_i) = -(-1)^i \sin a_i$, we have $U_{d-1}(x_i) = -(-1)^i$, so
+  \begin{equation}\label{eq:R-values}
+    R(p_{i,j}) = \begin{cases}
+      0 & \text{if } i+j \text{ is odd (center)}, \\
+      +2 & \text{if } i,j \text{ are both odd (odd-odd saddle)}, \\
+      -2 & \text{if } i,j \text{ are both even (even-even saddle)}.
+    \end{cases}
+  \end{equation}
+\end{itemize}
+
+For all sufficiently small $\varepsilon_1 > 0$, each critical point $p_{i,j}$ perturbs smoothly to a unique nondegenerate critical point $p_{i,j}(\varepsilon_1) = (x_i(\varepsilon_1), y_j(\varepsilon_1))$ of $H_{\varepsilon_1}$, where $x_i(\varepsilon_1)$ is the unique critical point of $F_{\varepsilon_1}$ near $x_i$ and $y_j(\varepsilon_1)$ is the unique critical point of $G_{\varepsilon_1}$ near $y_j$. By Lemma~\ref{lem:dst} below, evaluation $E_{\varepsilon_1} : \mathbb{R}[x,y]_{\le d-1} \to \mathbb{R}^K$ ($K := |\mathcal{C}_d| = \lfloor d^2/2 \rfloor$) at the perturbed centers $\{p_{i,j}(\varepsilon_1) : (i,j) \in \mathcal{C}_d\}$ is surjective for all sufficiently small $\varepsilon_1 \ge 0$. Furthermore, by Lemma~\ref{lem:reynolds}(1), $R(p_{i,j}(\varepsilon_1)) - \varepsilon_1 \tilde{D}(p_{i,j}(\varepsilon_1)) = O(\varepsilon_1^2)$. Fixing a right inverse $E_{\varepsilon_1}^+$ of $E_{\varepsilon_1}$ (smooth in $\varepsilon_1$ near $0$), we obtain smooth families $\widehat{D}_{\varepsilon_1}, D_S \in \mathbb{R}[x,y]_{\le d-1}$ (with uniformly bounded coefficients as $\varepsilon_1 \to 0^+$) such that for every $(i,j) \in \mathcal{C}_d$,
+\begin{align}
+  D_{\varepsilon_1}^*(p_{i,j}(\varepsilon_1)) &:= R(p_{i,j}(\varepsilon_1)) - \varepsilon_1 \tilde{D}(p_{i,j}(\varepsilon_1)) + \varepsilon_1^2 \widehat{D}_{\varepsilon_1}(p_{i,j}(\varepsilon_1)) = 0, \label{eq:Dstar-vanish} \\
+  D_S(p_{i,j}(\varepsilon_1)) &= \begin{cases}
+    -(-1)^i & \text{if } (i,j) \in S, \\
+    +(-1)^i & \text{if } (i,j) \notin S.
+  \end{cases} \label{eq:DS-signs}
+\end{align}
+Integrating each monomial $x^a y^b$ ($a + b \le d - 1$) to $(x^{a+1} y^b/(a+1),\, 0)$ produces polynomial vector fields $(\hat{p}_{\varepsilon_1}, \hat{q}_{\varepsilon_1})$ and $(p_S, q_S)$ of degree $\le d$ with $\operatorname{div}(\hat{p}_{\varepsilon_1}, \hat{q}_{\varepsilon_1}) = \widehat{D}_{\varepsilon_1}$ and $\operatorname{div}(p_S, q_S) = D_S$. We now define our three-parameter degree-$d$ vector field:
+\begin{equation}\label{eq:field-def}
+\begin{aligned}
+  X_{\varepsilon_1,\varepsilon_2,\eta} \;:=\; \bigl(G'_{\varepsilon_1}(y),\; F'_{\varepsilon_1}(x)\bigr)
+  + \varepsilon_2\Bigl[&\bigl(\tfrac{1}{d} T_d(x),\, \tfrac{1}{d} T_d(y)\bigr)
+  - \varepsilon_1\bigl(\tilde{p}(x),\, \tilde{q}(y)\bigr) \\
+  &+ \varepsilon_1^2\bigl(\hat{p}_{\varepsilon_1},\, \hat{q}_{\varepsilon_1}\bigr)
+  + \varepsilon_1\eta\bigl(p_S,\, q_S\bigr)\Bigr].
+\end{aligned}
+\end{equation}
+Note that $(G'_{\varepsilon_1}(y), F'_{\varepsilon_1}(x)) = (-\partial_y H_{\varepsilon_1}, \partial_x H_{\varepsilon_1}) = X_{H_{\varepsilon_1}}$, whose leading homogeneous part is $2^d(d+1)(y^d, x^d)$; hence $X_{\varepsilon_1,\varepsilon_2,\eta}$ has \emph{exact} degree $d$ for all sufficiently small $\varepsilon_2 > 0$, and its divergence is identically
+\begin{equation}\label{eq:div-def}
+  \operatorname{div} X_{\varepsilon_1,\varepsilon_2,\eta} \;=\; \varepsilon_2\,D_{\varepsilon_1,\eta}, \qquad
+  D_{\varepsilon_1,\eta} := D_{\varepsilon_1}^* + \varepsilon_1\eta D_S = R - \varepsilon_1\tilde{D} + \varepsilon_1^2\widehat{D}_{\varepsilon_1} + \varepsilon_1\eta D_S.
+\end{equation}
+
+\begin{remark}[Worked example in degree $d = 3$]\label{rem:d3-example}
+When $d = 3$, $T_4(x) = 8x^4 - 8x^2 + 1$, $U_2(x) = 4x^2 - 1$, and $T_3(x)/3 = \frac{4}{3}x^3 - x$. Then
+\[
+  H_{\varepsilon_1}(x,y) = 8(x^4 - y^4) - 8(x^2 - y^2) + 4\varepsilon_1(x^2 + y^2) - 2\varepsilon_1,
+  \qquad \tilde{D}(x,y) = 2(y^2 - x^2).
+\]
+Its $K = 4$ perturbed centers consist of two minima at $\bigl(\pm\sqrt{(2-\varepsilon_1)/4},\, 0\bigr)$ and two maxima at $\bigl(0,\, \pm\sqrt{(2+\varepsilon_1)/4}\bigr)$, together with four odd-odd saddles at height $+2\varepsilon_1$ and one even-even saddle $(0,0)$ at height $-2\varepsilon_1$. Setting $\widehat{D}_{\varepsilon_1} \equiv \frac{1}{2}$ makes $D_{\varepsilon_1}^*(x,y) = (4 + 2\varepsilon_1)x^2 + (4 - 2\varepsilon_1)y^2 - 2 + \frac{1}{2}\varepsilon_1^2$ vanish identically at all four centers. Taking $S = \mathcal{C}_3$ (all four cells) allows the explicit choice $D_S(x,y) = 2(x^2 - y^2)$ (yielding $D_S = +1$ at both min-cells and $D_S = -1$ at both max-cells, with $O(\varepsilon_1)$ adjustment absorbed into $E_{\varepsilon_1}^+$), producing an explicit cubic vector field with precisely $4$ mutually exterior hyperbolic limit cycles and hence proving $D(4) = 3$.
+\end{remark}
+
+\section{Discrete Sine Surjectivity and Universal Cancellation}\label{sec:dst-reynolds}
+
+For each $(i,j) \in \mathcal{C}_d$ and $h \in (0, 2)$, let $C_{i,j}(h; 0)$ denote the connected component of $\{(-1)^i H_0(x,y) \ge h\}$ containing $p_{i,j}$, and for small $\varepsilon_1 > 0$ let $C_{i,j}(h; \varepsilon_1)$ denote the corresponding component of $\{(-1)^i H_{\varepsilon_1}(x,y) \ge h\}$ containing $p_{i,j}(\varepsilon_1)$. Define the universal diamond
+\[
+  \Omega(h) \;:=\; \bigl\{(u,v) \in (-\pi, \pi)^2 : \cos u + \cos v \ge h\bigr\}, \qquad h \in (0, 2),
+\]
+and the two universal family integrals
+\[
+  \Phi(\alpha, \beta; h) \;:=\; \iint_{\Omega(h)} \cos(\alpha u)\cos(\beta v)\,du\,dv,
+  \qquad C(\alpha, \beta; h) \;:=\; \oint_{\partial\Omega(h)} \cos(\alpha u)\cos(\beta v)\,\frac{dv}{\sin u},
+\]
+where $\partial\Omega(h)$ carries the counterclockwise orientation (along which $\sin u\,du + \sin v\,dv = 0$ and $\frac{dv}{\sin u} = -\frac{du}{\sin v} > 0$ everywhere except at the four axis crossings where it extends smoothly).
+
+\begin{lemma}[DST surjectivity and unperturbed cancellation]\label{lem:dst}
+For every $(i,j) \in \mathcal{C}_d$, every $h \in (0, 2)$, and all integers $k, m \ge 0$,
+\begin{equation}\label{eq:U-cell-int}
+  \iint_{C_{i,j}(h; 0)} U_k(x) U_m(y)\,dx\,dy \;=\; \frac{1}{(d+1)^2}\,\sin\bigl((k+1)a_i\bigr)\sin\bigl((m+1)b_j\bigr)\,\Phi\!\left(\frac{k+1}{d+1},\, \frac{m+1}{d+1};\, h\right).
+\end{equation}
+Consequently:
+\begin{enumerate}
+  \item The evaluation map $E_0 : \mathbb{R}[x,y]_{\le d-1} \to \mathbb{R}^K$ at $\mathcal{C}_d$ is surjective, and hence $E_{\varepsilon_1}$ is surjective for all sufficiently small $\varepsilon_1 \ge 0$.
+  \item For every $(i,j) \in \mathcal{C}_d$ and every $h \in (0, 2)$, $\iint_{C_{i,j}(h; 0)} R(x,y)\,dx\,dy = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $x = \cos\alpha$, $y = \cos\beta$ with $\alpha = a_i + \frac{u}{d+1}$ and $\beta = b_j + \frac{v}{d+1}$. Since $i + j$ is odd, $(-1)^i H_0(\cos\alpha, \cos\beta) = \cos u + \cos v$, so $C_{i,j}(h; 0)$ maps bijectively onto $\Omega(h)$ with Jacobian $dx\,dy = \frac{\sin\alpha\sin\beta}{(d+1)^2}\,du\,dv$. Multiplying by $U_k(\cos\alpha) U_m(\cos\beta) = \frac{\sin((k+1)\alpha)\sin((m+1)\beta)}{\sin\alpha\sin\beta}$ cancels $\sin\alpha\sin\beta$ identically. Expanding $\sin((k+1)(a_i + \frac{u}{d+1}))$ and $\sin((m+1)(b_j + \frac{v}{d+1}))$ and discarding terms odd in $u$ or $v$ (which integrate to zero over the symmetric domain $\Omega(h)$) yields~\eqref{eq:U-cell-int}.
+
+For~(1), consider the $K = \lfloor d^2/2 \rfloor$ degree-$\le (d-1)$ polynomials $U_k(x) U_m(y)$ indexed by $\mathcal{B}_d := \{(k,m) \in \{0,\dots,d-1\}^2 : k+m < d-1 \text{ or } (k+m = d-1 \text{ and } k < m)\}$. Rescaling row $(i,j) \in \mathcal{C}_d$ of their evaluation matrix by $\sin a_i \sin b_j > 0$ gives the $K \times K$ matrix
+\[
+  M_{(i,j),(k,m)} \;=\; \sin\bigl((k+1)a_i\bigr)\sin\bigl((m+1)b_j\bigr).
+\]
+Recall that the full $d^2 \times d^2$ 2D Discrete Sine Transform matrix $S_{(i,j),(k,m)} = \frac{2}{d+1}\sin((k+1)a_i)\sin((m+1)b_j)$ on $\{1,\dots,d\}^2 \times \{0,\dots,d-1\}^2$ is orthogonal. Under the involution $\tau(k,m) := (d-1-k,\, d-1-m)$, we have $\sin((d-k)a_i)\sin((d-m)b_j) = (-1)^{i+j}\sin((k+1)a_i)\sin((m+1)b_j)$, which equals $+S_{(i,j),(k,m)}$ on even sites ($i+j$ even) and $-S_{(i,j),(k,m)}$ on odd sites ($i+j$ odd). Thus the $K$ antisymmetric combinations $\frac{1}{\sqrt{2}}(e_{k,m} - e_{\tau(k,m)})$ ($(k,m) \in \mathcal{B}_d$) vanish identically on all even sites and form an orthonormal basis of $\mathbb{R}^{\mathcal{C}_d}$. On odd sites $(i,j) \in \mathcal{C}_d$, $M_{(i,j),(k,m)}$ agrees with those $K$ orthonormal columns up to a positive constant factor $\frac{d+1}{2\sqrt{2}}$, so $M$ is nonsingular and $E_0$ is surjective. Openness of full rank yields surjectivity of $E_{\varepsilon_1}$ for small $\varepsilon_1 \ge 0$.
+
+For~(2), apply~\eqref{eq:U-cell-int} to $R(x,y) = U_{d-1}(x) U_0(y) + U_0(x) U_{d-1}(y)$. Since $\Phi(\frac{d}{d+1}, \frac{1}{d+1}; h) = \Phi(\frac{1}{d+1}, \frac{d}{d+1}; h)$ by $(u,v) \mapsto (v,u)$ symmetry of $\Omega(h)$, and $\sin(d a_i)\sin b_j + \sin a_i \sin(d b_j) = -((-1)^i + (-1)^j)\sin a_i \sin b_j = 0$ for $i+j$ odd, the two terms cancel identically.
+\end{proof}
+
+\begin{lemma}[First-order Reynolds derivative and universal cancellation]\label{lem:reynolds}
+Set $\mu := \frac{1}{d+1} \in (0, \frac{1}{2})$. For every $(i,j) \in \mathcal{C}_d$:
+\begin{enumerate}
+  \item $R(p_{i,j}(\varepsilon_1)) - \varepsilon_1 \tilde{D}(p_{i,j}(\varepsilon_1)) = O(\varepsilon_1^2)$ as $\varepsilon_1 \to 0$.
+  \item For every $h \in (0, 2)$,
+  \begin{equation}\label{eq:reynolds}
+    \left.\frac{\partial}{\partial \varepsilon_1}\right|_{\varepsilon_1 = 0} \iint_{C_{i,j}(h; \varepsilon_1)} R(x,y)\,dx\,dy = (-1)^i J_{i,j}(h),
+    \quad J_{i,j}(h) := \oint_{\partial C_{i,j}(h; 0)} \frac{R^2}{\|\nabla H_0\|}\,ds.
+  \end{equation}
+  \item \emph{(Cell-independent universal identity).} For every $h \in (0, 2)$,
+  \begin{equation}\label{eq:psi-def}
+    \frac{J_{i,j}(h) - (-1)^i \iint_{C_{i,j}(h; 0)} \tilde{D}(x,y)\,dx\,dy}{\operatorname{Area}(C_{i,j}(h; 0))} \;=\; \Psi_d(h) \;:=\; \frac{\mathcal{N}_d(h)}{\Phi(\mu, \mu; h)},
+  \end{equation}
+  where $\mathcal{N}_d(h) := 2 C(\mu, \mu; h) - 2 C(1-\mu, 1-\mu; h) - 2(1 - 2\mu)\Phi(1-\mu, \mu; h)$ is completely independent of $(i,j)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), differentiating $U_{d-1}(\cos\theta) = \sin(d\theta)/\sin\theta$ at $\theta = a_i$ gives
+\[
+  U'_{d-1}(x_i) = \frac{1}{-\sin a_i}\cdot \frac{d\cos(d a_i)\sin a_i - \sin(d a_i)\cos a_i}{\sin^2 a_i} = -(-1)^i (d+1)\frac{\cos a_i}{\sin^2 a_i}.
+\]
+Together with $T''_{d+1}(x_i) = -(-1)^i (d+1)^2/\sin^2 a_i$, solving $F'_{\varepsilon_1}(x_i(\varepsilon_1)) = 0$ and $G'_{\varepsilon_1}(y_j(\varepsilon_1)) = 0$ yields
+\begin{equation}\label{eq:crit-shift}
+  x_i(\varepsilon_1) = x_i - \frac{\varepsilon_1 x_i}{d+1} + O(\varepsilon_1^2), \qquad
+  y_j(\varepsilon_1) = y_j + \frac{\varepsilon_1 y_j}{d+1} + O(\varepsilon_1^2).
+\end{equation}
+Substituting~\eqref{eq:crit-shift} into $R(x,y) = U_{d-1}(x) + U_{d-1}(y)$ and using $R(p_{i,j}) = 0$ gives
+\[
+  R(p_{i,j}(\varepsilon_1)) = \varepsilon_1 \frac{y_j U'_{d-1}(y_j) - x_i U'_{d-1}(x_i)}{d+1} + O(\varepsilon_1^2) = \varepsilon_1 \tilde{D}(p_{i,j}(\varepsilon_1)) + O(\varepsilon_1^2).
+\]
+
+For~(2), along $\partial C_{i,j}(h; \varepsilon_1) = \{(-1)^i(H_0 + \varepsilon_1 R) = h\}$, the outward unit normal to $C_{i,j}(h; 0)$ is $-(-1)^i \nabla H_0/\|\nabla H_0\|$, so the outward normal velocity of the boundary with respect to $\varepsilon_1$ is $(-1)^i R / \|\nabla H_0\|$. Reynolds' transport theorem yields~\eqref{eq:reynolds}.
+
+For~(3), rewrite $J_{i,j}(h)$ in the coordinates $\alpha = a_i + \frac{u}{d+1}$, $\beta = b_j + \frac{v}{d+1}$. Along $\partial C_{i,j}(h; 0)$, $\frac{ds}{\|\nabla H_0\|} = \frac{\sin\alpha\sin\beta}{(d+1)^2}\,\frac{dv}{\sin u}$, so
+\begin{equation}\label{eq:J-trig}
+  (d+1)^2 J_{i,j}(h) \;=\; \oint_{\partial\Omega(h)} \left(\frac{\sin^2(d\alpha)}{\sin\alpha}\sin\beta + 2\sin(d\alpha)\sin(d\beta) + \sin\alpha\frac{\sin^2(d\beta)}{\sin\beta}\right)\frac{dv}{\sin u}.
+\end{equation}
+Applying the exact telescoping identity (verified in~\cite{lean-source})
+\begin{equation}\label{eq:telescoping}
+  \frac{\sin^2(d\alpha)}{\sin\alpha} \;=\; \sum_{k=0}^{d-1} \sin\bigl((2k+1)\alpha\bigr)
+\end{equation}
+to the first term, expanding $\sin((2k+1)(a_i + \frac{u}{d+1}))\sin(b_j + \frac{v}{d+1})$, and keeping only even-in-$u$, even-in-$v$ terms gives
+\[
+  \oint_{\partial\Omega(h)} \frac{\sin^2(d\alpha)}{\sin\alpha}\sin\beta\,\frac{dv}{\sin u}
+  \;=\; \sum_{k=0}^{d-1} \sin\bigl((2k+1)a_i\bigr)\sin b_j\, C\!\left(\frac{2k+1}{d+1},\, \mu;\, h\right).
+\]
+Now pair the modes in this sum using $\sin((2(d+1)-r)a_i) = -\sin(r a_i)$:
+\begin{itemize}
+  \item For $k = 0$ ($2k+1 = 1$), the term is $\sin a_i \sin b_j\,C(\mu, \mu; h)$.
+  \item For $2k+1 = d+1$ (occurring when $d$ is even), $\sin((d+1)a_i) = \sin(i\pi) = 0$, so this mode drops out.
+  \item Every remaining pair of odd integers $\{r,\, 2(d+1)-r\}$ with $3 \le r \le d$ and $r \equiv 1 \pmod 2$ (noting that $2(d+1) - 1 = 2d + 1 > 2d - 1$, so $r = 1$ stays unpaired) contributes
+  \begin{equation}\label{eq:mode-pair}
+    \sin(r a_i)\sin b_j\left[C\!\left(\frac{r}{d+1},\, \mu;\, h\right) - C\!\left(2 - \frac{r}{d+1},\, \mu;\, h\right)\right].
+  \end{equation}
+\end{itemize}
+To evaluate the bracket in~\eqref{eq:mode-pair}, set $\gamma := \frac{r}{d+1} \in (0, 1)$ and use the elementary identity $\cos(\gamma u) - \cos((2-\gamma)u) = 2\sin u\sin((1-\gamma)u)$ together with Green's theorem on $\Omega(h)$:
+\begin{align*}
+  C(\gamma, \mu; h) - C(2-\gamma, \mu; h)
+  &= 2 \oint_{\partial\Omega(h)} \sin\bigl((1-\gamma)u\bigr)\cos(\mu v)\,dv \\
+  &= 2(1 - \gamma)\iint_{\Omega(h)} \cos\bigl((1-\gamma)u\bigr)\cos(\mu v)\,du\,dv
+   = 2(1 - \gamma)\Phi(1-\gamma, \mu; h).
+\end{align*}
+Setting $p := d - r \in \{0, \dots, d-3\}$ (note $p \equiv d - 1 \pmod 2$ and $p + 1 = d + 1 - r$), we have $1 - \gamma = \frac{p+1}{d+1}$ and $\sin(r a_i) = \sin((d+1-(p+1))a_i) = -(-1)^i \sin((p+1)a_i)$. Hence
+\begin{align*}
+  \oint_{\partial\Omega(h)} \frac{\sin^2(d\alpha)}{\sin\alpha}\sin\beta\,\frac{dv}{\sin u}
+  &= \sin a_i \sin b_j\,C(\mu, \mu; h) \\
+  &\quad - (-1)^i \sum_{\substack{0 \le p \le d-3 \\ p \equiv d-1 \pmod 2}} \frac{2(p+1)}{d+1}\,\sin\bigl((p+1)a_i\bigr)\sin b_j\,\Phi\!\left(\frac{p+1}{d+1},\, \mu;\, h\right).
+\end{align*}
+By symmetry, the third term of~\eqref{eq:J-trig} gives the same expression with $(a_i, u) \leftrightarrow (b_j, v)$ and $(-1)^i$ replaced by $(-1)^j = -(-1)^i$. Meanwhile, the middle cross-term in~\eqref{eq:J-trig} contributes $2\sin(d a_i)\sin(d b_j)\,C(1-\mu, 1-\mu; h) = -2\sin a_i\sin b_j\,C(1-\mu, 1-\mu; h)$ (using $\sin(d a_i)\sin(d b_j) = (-1)^{i+j}\sin a_i\sin b_j = -\sin a_i\sin b_j$).
+
+Now compare this with $(-1)^i(d+1)^2 \iint_{C_{i,j}(h; 0)} \tilde{D}(x,y)\,dx\,dy$ using the standard Chebyshev derivative expansion
+\begin{equation}\label{eq:xUprime}
+  x\,U'_{d-1}(x) \;=\; (d-1)\,U_{d-1}(x) \;+\; \sum_{\substack{0 \le p \le d-3 \\ p \equiv d-1 \pmod 2}} 2(p+1)\,U_p(x),
+\end{equation}
+which follows immediately by differentiating $U_{d-1}(x) = 2x U_{d-2}(x) - U_{d-3}(x)$ inductively (or checking against $x\,\frac{d}{dx}(\frac{\sin d\theta}{\sin\theta}) = \frac{\cos\theta}{\sin^2\theta}(\sin d\theta \cos\theta - d\cos d\theta\sin\theta)$). Applying Lemma~\ref{lem:dst} to $\tilde{D}(x,y) = (y U'_{d-1}(y) - x U'_{d-1}(x))/(d+1)$ gives
+\begin{align*}
+  (-1)^i (d+1)^2 &\iint_{C_{i,j}(h;0)} \tilde{D}\,dx\,dy \\
+  &= \frac{d-1}{d+1}\Bigl((-1)^i \sin a_i \sin(d b_j) - (-1)^i \sin(d a_i)\sin b_j\Bigr)\Phi(1-\mu,\mu;h) \\
+  &\quad + \sum_{\substack{0 \le p \le d-3 \\ p \equiv d-1 \pmod 2}} \frac{2(p+1)}{d+1}\Bigl((-1)^i \sin a_i \sin((p+1)b_j) \\
+  &\qquad\qquad\qquad\qquad\qquad - (-1)^i \sin((p+1)a_i)\sin b_j\Bigr)\Phi\!\left(\frac{p+1}{d+1},\mu;h\right).
+\end{align*}
+Every single interior mode $0 \le p \le d - 3$ matches the interior sums in $(d+1)^2 J_{i,j}(h)$ with the \emph{exact same sign} (since $(-1)^j = -(-1)^i$) and cancels identically upon subtraction. The sole surviving boundary term from $\tilde{D}$ uses $(-1)^i \sin a_i \sin(d b_j) - (-1)^i \sin(d a_i)\sin b_j = (-1)^i((-1)^i - (-1)^j)\sin a_i\sin b_j = 2\sin a_i\sin b_j$ and $\frac{d-1}{d+1} = 1 - 2\mu$. Thus
+\begin{multline*}
+  (d+1)^2\left(J_{i,j}(h) - (-1)^i \iint_{C_{i,j}(h;0)} \tilde{D}\,dx\,dy\right) \\
+  = \sin a_i \sin b_j \Bigl[2 C(\mu,\mu;h) - 2 C(1-\mu,1-\mu;h) - 2(1-2\mu)\Phi(1-\mu,\mu;h)\Bigr].
+\end{multline*}
+Dividing by $(d+1)^2 \operatorname{Area}(C_{i,j}(h;0)) = \sin a_i \sin b_j\,\Phi(\mu,\mu;h)$ (from Lemma~\ref{lem:dst} with $k = m = 0$) cancels $\sin a_i \sin b_j$ identically and proves~\eqref{eq:psi-def}.
+\end{proof}
+
+\section{Pointwise Positivity and Center Slope of \texorpdfstring{$\Psi_d(h)$}{Psi\_d(h)}}\label{sec:psi-pos}
+
+\begin{lemma}[Pointwise positivity and center slope]\label{lem:psi-pos}
+For every integer $d \ge 2$ ($\mu = \frac{1}{d+1}$) and every $h \in (0, 2)$:
+\begin{enumerate}
+  \item The numerator $\mathcal{N}_d(h)$ admits the exact contour representation
+  \begin{equation}\label{eq:N-sym}
+    \mathcal{N}_d(h) \;=\; \oint_{\partial\Omega(h)} (\cos u - \cos v)\,\Bigl[\cos\bigl((1-\mu)u\bigr)\cos(\mu v) - \cos\bigl((1-\mu)v\bigr)\cos(\mu u)\Bigr]\,\frac{dv}{\sin u}.
+  \end{equation}
+  \item The integrand of~\eqref{eq:N-sym} is strictly positive at every point of $\partial\Omega(h)$ with $|u| \neq |v|$. Consequently, $\Psi_d(h) > 0$ for all $h \in (0, 2)$.
+  \item As $s := 2 - h \to 0^+$, $\Psi_d(2 - s)$ extends smoothly to $s = 0$ with $\Psi_d(2) = 0$ and strictly positive center derivative
+  \begin{equation}\label{eq:center-slope}
+    \left.\frac{d}{ds}\right|_{s=0} \Psi_d(2 - s) \;=\; \frac{1 - 2\mu}{2} \;=\; \frac{d - 1}{2(d + 1)} \;>\; 0.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), Green's theorem on $\Omega(h)$ gives
+\begin{align*}
+  (1 - \mu)\Phi(1-\mu, \mu; h) &= \oint_{\partial\Omega(h)} \sin\bigl((1-\mu)u\bigr)\cos(\mu v)\,dv = \oint_{\partial\Omega(h)} \sin\bigl((1-\mu)u\bigr)\sin u\cos(\mu v)\,\frac{dv}{\sin u}, \\
+  \mu\,\Phi(1-\mu, \mu; h) &= \mu\,\Phi(\mu, 1-\mu; h) = \oint_{\partial\Omega(h)} \sin(\mu u)\sin u\cos\bigl((1-\mu)v\bigr)\,\frac{dv}{\sin u},
+\end{align*}
+where we used $\Phi(1-\mu, \mu; h) = \Phi(\mu, 1-\mu; h)$. Subtracting these two equations and applying the exact trigonometric identity (from $\cos(\mu u) = \cos(u - (1-\mu)u)$ and $\cos((1-\mu)u) = \cos(u - \mu u)$)
+\begin{multline*}
+  \cos(\mu u)\cos(\mu v) - \cos\bigl((1-\mu)u\bigr)\cos\bigl((1-\mu)v\bigr) \\
+  - \Bigl[\sin\bigl((1-\mu)u\bigr)\sin u\cos(\mu v) - \sin(\mu u)\sin u\cos\bigl((1-\mu)v\bigr)\Bigr] \\
+  = \cos u\,\Bigl[\cos\bigl((1-\mu)u\bigr)\cos(\mu v) - \cos(\mu u)\cos\bigl((1-\mu)v\bigr)\Bigr]
+\end{multline*}
+yields $\frac{1}{2}\mathcal{N}_d(h) = \oint_{\partial\Omega(h)} \cos u\,[\cos((1-\mu)u)\cos(\mu v) - \cos(\mu u)\cos((1-\mu)v)]\,\frac{dv}{\sin u}$. Swapping $u \leftrightarrow v$ preserves the positive contour measure $\frac{dv}{\sin u} = -\frac{du}{\sin v}$ on $\partial\Omega(h)$ and negates the bracket; adding the original and swapped integrals yields~\eqref{eq:N-sym}.
+
+For~(2), both factors in~\eqref{eq:N-sym} are even in $u$ and $v$, so it suffices to check $u, v \in (0, \pi)$ with $u \neq v$. Because $0 < \mu = \frac{1}{d+1} < \frac{1}{2}$, we have $\cos(\mu t) > 0$ on $(0, \pi)$, and the ratio $g_\mu(t) := \cos((1-\mu)t)/\cos(\mu t)$ satisfies
+\[
+  g'_\mu(t) \;=\; -\frac{\mu\sin\bigl((1-2\mu)t\bigr) + (1-2\mu)\sin\bigl((1-\mu)t\bigr)\cos(\mu t)}{\cos^2(\mu t)} \;<\; 0 \qquad \forall\, t \in (0, \pi),
+\]
+since $(1-2\mu)t \in (0, \pi)$, $(1-\mu)t \in (0, \pi)$, and $\mu t \in (0, \pi/2)$. Hence both $t \mapsto \cos t$ and $t \mapsto g_\mu(t)$ are strictly decreasing on $(0, \pi)$. Rewriting the bracket in~\eqref{eq:N-sym} as $\cos(\mu u)\cos(\mu v)(g_\mu(u) - g_\mu(v))$ shows that $(\cos u - \cos v)$ and $(g_\mu(u) - g_\mu(v))$ carry the same nonzero sign whenever $u \neq v \in (0, \pi)$. Thus the integrand is strictly positive away from the four diagonal points $|u| = |v|$, giving $\mathcal{N}_d(h) > 0$ and $\Psi_d(h) > 0$.
+
+For~(3), set $s = 2 - h \to 0^+$ and parametrize $\partial\Omega(2-s)$ in polar coordinates by $u = \sqrt{2s}\cos\theta + O(s^{3/2})$, $v = \sqrt{2s}\sin\theta + O(s^{3/2})$ ($\theta \in [0, 2\pi]$). Then $\cos u - \cos v = \frac{1}{2}(v^2 - u^2) + O(s^2) = -s\cos(2\theta) + O(s^2)$,
+\begin{align*}
+  \cos\bigl((1-\mu)u\bigr)\cos(\mu v) - \cos\bigl((1-\mu)v\bigr)\cos(\mu u)
+  &= \frac{(1-\mu)^2 - \mu^2}{2}(v^2 - u^2) + O(s^2) \\
+  &= -(1 - 2\mu)s\cos(2\theta) + O(s^2),
+\end{align*}
+and $\frac{dv}{\sin u} = (1 + O(s))\,d\theta$, while $\Phi(\mu,\mu; 2-s) = 2\pi s + O(s^2)$. Integrating over $\theta \in [0, 2\pi]$ gives $\mathcal{N}_d(2-s) = \pi(1-2\mu)s^2 + O(s^3)$, whence $\Psi_d(2-s) = \frac{1-2\mu}{2} s + O(s^2)$ and~\eqref{eq:center-slope} follows. (Smoothness of $\Psi_d(2-s)$ at $s = 0$ follows from the Morse lemma for $\cos u + \cos v$ at $(0,0)$.)
+\end{proof}
+
+\section{Separable Topology and Universal Boundary-Layer Dominance}\label{sec:boundary-layer}
+
+To rule out all extraneous limit cycles near saddle graphics and compound period annuli, we exploit the exact separability $H_{\varepsilon_1}(x,y) = F_{\varepsilon_1}(x) - G_{\varepsilon_1}(y)$. Using~\eqref{eq:crit-shift}, the perturbed 1D critical values expand as
+\begin{align*}
+  F_{\varepsilon_1}(x_i(\varepsilon_1)) &= (-1)^i\Bigl(1 - \varepsilon_1 + \tfrac{1}{2}\varepsilon_1^2 \cot^2 a_i\Bigr) + O(\varepsilon_1^3), \\
+  G_{\varepsilon_1}(y_j(\varepsilon_1)) &= (-1)^j\Bigl(1 + \varepsilon_1 + \tfrac{1}{2}\varepsilon_1^2 \cot^2 b_j\Bigr) + O(\varepsilon_1^3).
+\end{align*}
+Consequently, all saddle critical values of $H_{\varepsilon_1}$ cluster into two disjoint $O(\varepsilon_1^2)$ bands separated by a gap of width $4\varepsilon_1 + O(\varepsilon_1^2)$:
+\begin{align*}
+  I_- &:= \Bigl[\min_{i,j \text{ even}} H_{\varepsilon_1}(p_{i,j}(\varepsilon_1)),\; \max_{i,j \text{ even}} H_{\varepsilon_1}(p_{i,j}(\varepsilon_1))\Bigr] \subset \bigl(-2\varepsilon_1 - C_0\varepsilon_1^2,\; -2\varepsilon_1 + C_0\varepsilon_1^2\bigr), \\
+  I_+ &:= \Bigl[\min_{i,j \text{ odd}} H_{\varepsilon_1}(p_{i,j}(\varepsilon_1)),\; \max_{i,j \text{ odd}} H_{\varepsilon_1}(p_{i,j}(\varepsilon_1))\Bigr] \subset \bigl(+2\varepsilon_1 - C_0\varepsilon_1^2,\; +2\varepsilon_1 + C_0\varepsilon_1^2\bigr).
+\end{align*}
+(Note that for $d \ge 4$, the $O(\varepsilon_1^2)$ splitting within $I_\pm$ can produce horizontal compound ovals and, for odd $d \ge 5$ inside $I_+$, merged multi-row bounded loops enclosing both min-cells and max-cells. Lemma~\ref{lem:boundary-layer} handles \emph{every} such loop uniformly without enumerating saddle-splitting combinatorics.)
+
+\begin{lemma}[Separable escape classification and universal boundary-layer dominance]\label{lem:boundary-layer}
+For all sufficiently small $\varepsilon_1 > 0$:
+\begin{enumerate}
+  \item \emph{(Exact 1D escape classification).}
+  \begin{itemize}
+    \item For every $h < \min I_+$, $\{H_{\varepsilon_1} > h\}$ has zero bounded connected components.
+    \item For every $h > \max I_+$, $\{H_{\varepsilon_1} < h\}$ has zero bounded connected components.
+    \item For every $h < \min I_-$ (resp.\ $h > \max I_+$), every bounded Jordan curve $\Gamma \subset \{H_{\varepsilon_1} = h\}$ is a single-cell regular min-cell oval $\partial C_{i,j}(-h; \varepsilon_1)$ (resp.\ max-cell oval $\partial C_{i,j}(h; \varepsilon_1)$).
+  \end{itemize}
+  \item \emph{(Universal boundary-layer log-dominance).} There exist constants $\delta_0 > 0$ and $\eta_0 > 0$ (depending only on $d$) such that for all $0 < \eta \le \eta_0$ and all sufficiently small $\varepsilon_1 > 0$, \emph{every} bounded Jordan curve $\Gamma \subset \{H_{\varepsilon_1} = h\}$ with $|h| \le \delta_0$, enclosing the Jordan domain $\Omega := \operatorname{int}(\Gamma)$ with side sign $\sigma \in \{-1, +1\}$ (meaning $\sigma(H_{\varepsilon_1} - h) > 0$ immediately inside $\Gamma$), satisfies
+  \begin{equation}\label{eq:boundary-layer-pos}
+    \sigma \iint_{\Omega} D_{\varepsilon_1,\eta}(x,y)\,dx\,dy \;>\; 0.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), because the leading coefficient $2^d$ of $T_{d+1}$ is positive, $F_{\varepsilon_1}(x) \to +\infty$ as $x \to +\infty$ and $G_{\varepsilon_1}(y) \to +\infty$ as $y \to +\infty$ for \emph{every} $d \ge 2$ (both even and odd). Every bounded connected component of $\{H_{\varepsilon_1} > h\}$ must contain a local maximum of $H_{\varepsilon_1}$, i.e.\ a max-cell center $(x_{2m}(\varepsilon_1), y_{2n-1}(\varepsilon_1))$. Along the entire rightward horizontal ray $\{(x, y_{2n-1}(\varepsilon_1)) : x \ge x_{2m}(\varepsilon_1)\}$, $F_{\varepsilon_1}(x)$ stays at or above $\min_{\text{odd }r} F_{\varepsilon_1}(x_r(\varepsilon_1))$, so
+\[
+  H_{\varepsilon_1}(x, y_{2n-1}(\varepsilon_1)) \;\ge\; \min_{\text{odd }r} F_{\varepsilon_1}(x_r(\varepsilon_1)) - G_{\varepsilon_1}(y_{2n-1}(\varepsilon_1)) \;\ge\; \min I_+ \;>\; h
+\]
+for all $h < \min I_+$. Hence every local maximum connects to $x \to +\infty$ inside $\{H_{\varepsilon_1} > h\}$, ruling out any bounded component of $\{H_{\varepsilon_1} > h\}$. Symmetrically, every local minimum $(x_{2m-1}(\varepsilon_1), y_{2n}(\varepsilon_1))$ connects to $y \to +\infty$ along the upward vertical ray $\{(x_{2m-1}(\varepsilon_1), y) : y \ge y_{2n}(\varepsilon_1)\}$ inside $\{H_{\varepsilon_1} < h\}$ whenever $h > \max I_+$. When $h < \min I_-$, all saddles lie strictly above $h$, so the bounded components of $\{H_{\varepsilon_1} < h\}$ cannot cross any saddle wall and are precisely the isolated single-cell min-cell ovals; the case $h > \max I_+$ is symmetric.
+
+For~(2), fix $\rho > 0$ (depending only on $d$) small enough that the disks $B_{2\rho}(p_{i,j})$ around all $d^2$ critical points of $H_0$ are pairwise disjoint and parametric Morse coordinates $(\tilde{u}, \tilde{v})$ centered at each perturbed saddle $s(\varepsilon_1) = p_{i,j}(\varepsilon_1)$ ($i+j$ even) satisfy
+\[
+  H_{\varepsilon_1}(x,y) - H_{\varepsilon_1}(s(\varepsilon_1)) \;=\; \pm \frac{(d+1)^2}{2}\,\tilde{u}\tilde{v},
+  \qquad dx\,dy = \frac{\sin a_i \sin b_j}{2}\bigl(1 + O(|\tilde{u}| + |\tilde{v}| + \varepsilon_1)\bigr)\,d\tilde{u}\,d\tilde{v},
+\]
+inside $B_{2\rho}(s)$, smoothly in $\varepsilon_1$. Note that over any hyperbolic strip between $|\tilde{u}\tilde{v}| = v_1$ and $|\tilde{u}\tilde{v}| = v_2$ inside $|\tilde{u}|, |\tilde{v}| \le \rho$, the area is $O(|v_2 - v_1|\log(\rho^2/\min(v_1,v_2)))$, whereas the integral of $|\tilde{u}| + |\tilde{v}|$ over the same strip is at most $2 \int_0^\rho \tilde{u}\cdot\frac{|v_2 - v_1|}{\tilde{u}}\,d\tilde{u} = O(|v_2 - v_1|\rho)$, with \emph{no logarithmic factor}. Thus replacing $R(x,y)$ by $R(s) = \pm 2$ and replacing the Jacobian by $\frac{1}{2}\sin a_i\sin b_j$ inside $B_\rho(s)$ incurs only a uniform $O(\varepsilon_1)$ error. We now split $|h| \le \delta_0$ into two exhaustive regimes.
+
+\emph{Case A: Saddle band $h \in [\min I_-, \max I_+]$.}
+Let $\Omega_0 \subset (-1, 1)^2$ be the union of all unperturbed chessboard cells $C_{i,j}(0)$ whose center $p_{i,j}$ lies inside $\Omega$. By Lemma~\ref{lem:dst}(2), $\iint_{\Omega_0} R\,dx\,dy = 0$, so
+\[
+  \sigma \iint_{\Omega} R\,dx\,dy \;=\; \sigma \iint_{\Omega \setminus \Omega_0} R\,dx\,dy \;-\; \sigma \iint_{\Omega_0 \setminus \Omega} R\,dx\,dy.
+\]
+Along every smooth arc of $\partial\Omega_0$, we have $\sigma H_0 > 0$ on the interior side ($\Omega_0$) and $\sigma H_0 < 0$ on the exterior side (otherwise $\Gamma$ near the midpoint of the arc, where $\nabla H_0 \neq 0$, would carry the opposite sign $-\sigma$). We claim that $\partial\Omega_0$ contains \emph{at least one} interior odd-odd saddle $s_{++}$ ($R = +2$) and \emph{at least one} interior even-even saddle $s_{--}$ ($R = -2$):
+\begin{itemize}
+  \item If $\sigma = -1$, choose a min-cell $(i,j) \subset \Omega_0$ ($i$ odd, $j$ even) with minimal $j \ge 2$. Its upper vertex $(a_i, b_{j-1})$ satisfies $1 \le i \le d$ and $1 \le j - 1 \le d - 1$, so it is an interior odd-odd saddle on $\partial\Omega_0$. Since $d \ge 2$, at least one of $i - 1$ or $i + 1$ lies in $\{1, \dots, d\}$, giving an interior even-even saddle $(a_{i'}, b_j)$ ($i' = i \pm 1$) adjoining the min-cell $(i,j) \subset \Omega_0$ and the max-cell $(i', j-1)$. By minimality of $j$, no cell of $\Omega_0$ lies above row $j$, so $(i', j-1)$ connects straight upward to the unbounded exterior of $\Omega_0$; thus $(a_{i'}, b_j) \in \partial\Omega_0$.
+  \item If $\sigma = +1$, choosing a max-cell $(i,j) \subset \Omega_0$ ($i$ even, $j$ odd) with minimal $i \ge 2$ symmetrically yields the interior odd-odd saddle $(a_{i-1}, b_j) \in \partial\Omega_0$ and an interior even-even saddle $(a_i, b_{j'}) \in \partial\Omega_0$ ($j' = j \pm 1 \in \{1,\dots,d\}$) bordering the exterior min-cell $(i-1, j')$.
+\end{itemize}
+At any saddle corner $s = p_{i,j} \in \partial\Omega_0$, the perturbed level curve $H_{\varepsilon_1} = h$ corresponds to $H_0 = h - \varepsilon_1 R(s) + O(\varepsilon_1^2)$. Counting $+1$ where $\Omega$ expands beyond $\Omega_0$ and $-1$ where it shrinks inside $\Omega_0$, the signed area change of one corner quadrant inside $B_\rho(s)$ is
+\[
+  \Delta A_{\mathrm{corner}}(s) \;=\; -\sigma\,c_s\,\bigl(h - \varepsilon_1 R(s)\bigr)\log\!\left(\frac{\rho^2}{\max(|h - \varepsilon_1 R(s)|,\,\varepsilon_1^2)}\right) + O(\varepsilon_1),
+  \qquad c_s := \frac{\sin a_i \sin b_j}{(d+1)^2} > 0.
+\]
+Multiplying by $\sigma R(s)$ cancels $\sigma^2 = 1$ and contributes
+\[
+  c_s\,R(s)\bigl(\varepsilon_1 R(s) - h\bigr)\log\!\left(\frac{\rho^2}{\max(|h - \varepsilon_1 R(s)|,\,\varepsilon_1^2)}\right) + O(\varepsilon_1)
+\]
+to $\sigma \iint_{\Omega} R\,dx\,dy$. Because $h \in [\min I_-, \max I_+] \subset [-2\varepsilon_1 - C_0\varepsilon_1^2, 2\varepsilon_1 + C_0\varepsilon_1^2]$:
+\begin{itemize}
+  \item At every odd-odd corner ($R(s) = +2$), $R(s)(\varepsilon_1 R(s) - h) = 2(2\varepsilon_1 - h) \ge -2 C_0 \varepsilon_1^2$.
+  \item At every even-even corner ($R(s) = -2$), $R(s)(\varepsilon_1 R(s) - h) = 2(2\varepsilon_1 + h) \ge -2 C_0 \varepsilon_1^2$.
+  \item For the guaranteed pair $\{s_{++}, s_{--}\} \subset \partial\Omega_0$, at least one of $2(2\varepsilon_1 - h)$ and $2(2\varepsilon_1 + h)$ is at least $4\varepsilon_1$ (since their sum is $8\varepsilon_1$ identically), and at that corner $|h - \varepsilon_1 R(s)| \in [2\varepsilon_1, 5\varepsilon_1]$, so its logarithmic contribution is at least $4 c_{\min}\,\varepsilon_1 \log(\rho^2 / (5\varepsilon_1))$ where $c_{\min} := \min_s c_s > 0$.
+\end{itemize}
+Meanwhile, every other corner contributes at least $-O(\varepsilon_1^2 \log(1/\varepsilon_1))$, the smooth arcs of $\partial\Omega_0 \setminus \bigcup B_\rho(s)$ (where $\|\nabla H_0\|$ is uniformly bounded below) contribute $O(\varepsilon_1)$, and the remaining terms $-\varepsilon_1\tilde{D} + \varepsilon_1^2\widehat{D}_{\varepsilon_1} + \varepsilon_1\eta D_S$ integrate on $\Omega \subset [-2, 2]^2$ to at most $C_1 \varepsilon_1$. Hence for all sufficiently small $\varepsilon_1 > 0$,
+\[
+  \sigma \iint_{\Omega} D_{\varepsilon_1,\eta}\,dx\,dy \;\ge\; 4 c_{\min}\,\varepsilon_1 \log\!\left(\frac{\rho^2}{5\varepsilon_1}\right) - C_2 \varepsilon_1 \;>\; 0.
+\]
+
+\emph{Case B: Intermediate single-cell band $h \in [-\delta_0, \min I_-) \cup (\max I_+, \delta_0]$.}
+By part~(1), $\Omega = C_{i,j}(u; \varepsilon_1)$ is a single cell at $u := |h| \in (2\varepsilon_1 + O(\varepsilon_1^2),\, \delta_0]$ with $\sigma = (-1)^i$. Here we compare $C_{i,j}(u; \varepsilon_1)$ directly against the \emph{same-level} unperturbed oval $C_{i,j}(u; 0)$, on which $\iint_{C_{i,j}(u; 0)} R\,dx\,dy = 0$ by Lemma~\ref{lem:dst}(2).
+\begin{itemize}
+  \item Outside $\bigcup B_\rho(s)$, $\|\nabla H_0\|$ is uniformly bounded below independent of $u \in (0, \delta_0]$, so the boundary shift between $\{(-1)^i H_0 = u\}$ and $\{(-1)^i(H_0 + \varepsilon_1 R) = u\}$ gives
+  \[
+    \sigma \iint_{\text{smooth}} R\,dx\,dy \;=\; +\varepsilon_1 \int_{\partial C_{i,j}(u; 0) \setminus \bigcup B_\rho} \frac{R^2}{\|\nabla H_0\|}\,ds + O(\varepsilon_1^2) \;\ge\; -C_3 \varepsilon_1^2.
+  \]
+  \item Inside each saddle ball $B_\rho(s)$ at the four corners of $C_{i,j}(0)$, let $g(v) := v \log(\rho^2 / v)$, which satisfies $g'(v) = \log(\rho^2/v) - 1 > 0$ on $(0, \rho^2/e)$. For a min-cell ($\sigma = -1$, $H_0 < -u$; the max-cell case $\sigma = +1$ is identical):
+  \begin{itemize}
+    \item At an odd-odd corner ($R = +2$), $C_{i,j}(u; \varepsilon_1)$ shrinks from $v = u$ to $v = u + 2\varepsilon_1 + O(\varepsilon_1^2)$, contributing $+2 c_s [g(u + 2\varepsilon_1) - g(u)] \ge 4 c_s \varepsilon_1(\log\frac{\rho^2}{u+2\varepsilon_1} - 1) - O(\varepsilon_1)$ to $-\iint R\,dx\,dy$.
+    \item At an even-even corner ($R = -2$), $C_{i,j}(u; \varepsilon_1)$ expands from $v = u$ to $v = u - 2\varepsilon_1 + O(\varepsilon_1^2) > 0$, contributing $+2 c_s [g(u) - g(u - 2\varepsilon_1)] \ge 4 c_s \varepsilon_1(\log\frac{\rho^2}{u} - 1) - O(\varepsilon_1)$ to $-\iint R\,dx\,dy$.
+  \end{itemize}
+  Both saddle types contribute the \emph{same positive sign}. Summing over the corners (and noting that the total weight of the odd-odd corners equals that of the even-even corners, $W_{i,j} = \frac{2\sin a_i \sin b_j \cos(\pi/(d+1))}{(d+1)^2} > 0$, even for boundary cells since $\sin 0 = \sin\pi = 0$) gives
+  \[
+    \sigma \iint_{C_{i,j}(u;\varepsilon_1)} D_{\varepsilon_1,\eta}\,dx\,dy \;\ge\; 8 W_{\min}\,\varepsilon_1\left(\log\frac{\rho^2}{2\delta_0} - 1\right) - C_4 \varepsilon_1.
+  \]
+\end{itemize}
+Fixing $\delta_0 \in (0, \min(\frac{1}{4}, \frac{\rho^2}{4e}))$ small enough that $8 W_{\min}(\log\frac{\rho^2}{2\delta_0} - 1) > 2 C_4$ (with $\eta_0$ chosen so $\eta_0 \|D_S\|_\infty \operatorname{Area}([-2,2]^2)$ is absorbed into $C_4$) makes the right-hand side strictly positive for all $u \in (2\varepsilon_1 + O(\varepsilon_1^2), \delta_0]$ and all sufficiently small $\varepsilon_1 > 0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:least-degree}}\label{sec:main-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We organize the proof into three steps: compact confinement via the equator at infinity, parameter hierarchy and Abelian-integral zeros, and global exclusion as $\varepsilon_2 \to 0^+$.
+
+\emph{Step 1: Compact confinement at infinity.}
+The leading degree-$d$ homogeneous part of $X_{\varepsilon_1,\varepsilon_2,\eta}$ is $2^d(d+1)(y^d, x^d) + O(\varepsilon_2)$. On the Poincar\'e equator $\mathbb{S}^1_\infty$, passing to the standard chart $(z, u) = (1/x, y/x)$ (and symmetrically $x/y = 0$, which is not a root since $Q_d(0, 1) = 0$ while $P_d(0, 1) = 1 \neq 0$) reduces the equator equilibrium equation $x Q_d(x, y) - y P_d(x, y) = 0$ for $(P_d, Q_d) = (y^d, x^d)$ to
+\[
+  1 - u^{d+1} = 0.
+\]
+Its real roots are $u = 1$ (for even $d$, giving one antipodal pair at $45^\circ$ and $225^\circ$) and $u = \pm 1$ (for odd $d$, giving two antipodal pairs at $45^\circ, 225^\circ$ and $135^\circ, 315^\circ$). At every real root $u$, the angular eigenvalue is $-(d+1) u^d \neq 0$ and the radial eigenvalue is $-u^d \neq 0$, giving the strictly positive eigenvalue ratio
+\[
+  \frac{\lambda_{\mathrm{rad}}}{\lambda_{\mathrm{ang}}} \;=\; \frac{-u^d}{-(d+1)u^d} \;=\; \frac{1}{d+1} \;>\; 0.
+\]
+Hence every singular point on $\mathbb{S}^1_\infty$ is a \emph{hyperbolic node} (zero saddles, zero polycycles at infinity). Because hyperbolic nodes persist under $O(\varepsilon_2)$ perturbations, there exists a fixed radius $R_0 > 2$ (independent of $\varepsilon_1, \varepsilon_2, \eta$) such that for all sufficiently small $\varepsilon_2 > 0$, every periodic orbit of $X_{\varepsilon_1,\varepsilon_2,\eta}$ lies inside the compact disk $B_{R_0}(0)$.
+
+\emph{Step 2: Parameter selection ($\delta_0 \to \eta \to \varepsilon_1 \to \varepsilon_2$).}
+Fix $\delta_0, \eta_0 > 0$ from Lemma~\ref{lem:boundary-layer}. For each cell $(i,j) \in \mathcal{C}_d$ and $|h| \ge \delta_0$, write $s := 2 - |h| \in [0, 2 - \delta_0]$ and consider the normalized base average
+\[
+  A_{i,j}(s; \varepsilon_1) \;:=\; \frac{(-1)^i}{\operatorname{Area}(C_{i,j}(2-s; \varepsilon_1))} \iint_{C_{i,j}(2-s; \varepsilon_1)} D_{\varepsilon_1}^*(x,y)\,dx\,dy,
+\]
+where we re-center $s$ at the perturbed critical value $|H_{\varepsilon_1}(p_{i,j}(\varepsilon_1))| = 2 + O(\varepsilon_1^2)$ so that $s = 0$ is the perturbed center $p_{i,j}(\varepsilon_1)$ for every small $\varepsilon_1$. Observe that $A_{i,j}(s; \varepsilon_1)$ is smooth on $[0, 2 - \delta_0] \times [0, \varepsilon_0]$ and satisfies:
+\begin{itemize}
+  \item $A_{i,j}(s; 0) \equiv 0$ for all $s \in [0, 2 - \delta_0]$ (by Lemma~\ref{lem:dst}(2));
+  \item $A_{i,j}(0; \varepsilon_1) \equiv 0$ for all $\varepsilon_1 \in [0, \varepsilon_0]$ (because $D_{\varepsilon_1}^*(p_{i,j}(\varepsilon_1)) = 0$ by~\eqref{eq:Dstar-vanish});
+  \item $\partial_{\varepsilon_1} A_{i,j}(s; 0) = \Psi_d(2 - s)$ (by Lemma~\ref{lem:reynolds}(3)).
+\end{itemize}
+By Hadamard's lemma applied in both $\varepsilon_1$ and $s$,
+\[
+  \frac{1}{\varepsilon_1}\,A_{i,j}(s; \varepsilon_1) \;=\; \Psi_d(2 - s) + \varepsilon_1 E_{i,j}(s; \varepsilon_1),
+\]
+where $|E_{i,j}(s; \varepsilon_1)| \le M s$ and $|\partial_s E_{i,j}(s; \varepsilon_1)| \le M$ uniformly on $[0, 2 - \delta_0] \times [0, \varepsilon_0]$ for a constant $M$ depending only on $d$ and $\delta_0$.
+
+By Lemma~\ref{lem:psi-pos}(3), choose $s_1 \in (0, 2 - \delta_0)$ so that $\frac{d}{ds}\Psi_d(2 - s) \ge \frac{d-1}{4(d+1)}$ on $[0, s_1]$ and $\Psi_d(2 - s) \ge \frac{d-1}{4(d+1)} s$ on $[0, s_1]$. Set $m_0 := \min_{s \in [s_1/2,\, 2-\delta_0]} \Psi_d(2 - s) > 0$ (strictly positive by Lemma~\ref{lem:psi-pos}(2) and compactness). Next choose $\eta \in (0, \eta_0]$ small enough that:
+\begin{itemize}
+  \item $\eta \|D_S\|_{C^0([-2,2]^2)} < \frac{1}{4} m_0$;
+  \item on $[0, s_1]$, the smooth function $B_{i,j}(s; \varepsilon_1) := \frac{(-1)^i}{\operatorname{Area}(C_{i,j}(2-s;\varepsilon_1))} \iint_{C_{i,j}(2-s;\varepsilon_1)} D_S\,dx\,dy$ (which equals $-1$ at $s = 0$ for $(i,j) \in S$ and $+1$ at $s = 0$ for $(i,j) \notin S$) satisfies $\eta |\partial_s B_{i,j}(s; \varepsilon_1)| \le \frac{d-1}{16(d+1)}$ and $|B_{i,j}(s; \varepsilon_1) - B_{i,j}(0; \varepsilon_1)| \le \frac{1}{2}$, with $\frac{2(d+1)}{d-1}\eta < \frac{1}{4} s_1$.
+\end{itemize}
+Now fix $\varepsilon_1 > 0$ small enough (depending on $\eta$) that Lemma~\ref{lem:boundary-layer} holds, $\varepsilon_1 M < \min\bigl(\frac{d-1}{16(d+1)},\, \frac{m_0}{4}\bigr)$, and all perturbed centers stay inside $B_\rho(p_{i,j})$. Consider the full divergence integral
+\[
+  I_{i,j}(s) \;:=\; \frac{(-1)^i}{\varepsilon_1 \operatorname{Area}(C_{i,j}(2-s;\varepsilon_1))} \iint_{C_{i,j}(2-s;\varepsilon_1)} D_{\varepsilon_1,\eta}\,dx\,dy \;=\; \Psi_d(2-s) + \varepsilon_1 E_{i,j}(s;\varepsilon_1) + \eta B_{i,j}(s;\varepsilon_1).
+\]
+Then:
+\begin{itemize}
+  \item On $[s_1/2, 2 - \delta_0]$: $I_{i,j}(s) \ge m_0 - \frac{1}{4} m_0 - \frac{1}{4} m_0 = \frac{1}{2} m_0 > 0$ for \emph{every} $(i,j) \in \mathcal{C}_d$.
+  \item On $[0, s_1]$ for every \emph{unchosen} cell $(i,j) \notin S$: $B_{i,j}(s;\varepsilon_1) \ge \frac{1}{2}$ and $\Psi_d(2-s) + \varepsilon_1 E_{i,j}(s;\varepsilon_1) \ge 0$, so $I_{i,j}(s) \ge \frac{1}{2}\eta > 0$ throughout $[0, 2 - \delta_0]$.
+  \item On $[0, s_1]$ for every \emph{chosen} cell $(i,j) \in S$: $I_{i,j}(0) = -\eta < 0$, $I_{i,j}(s_1/2) > 0$, and $I'_{i,j}(s) \ge \frac{d-1}{4(d+1)} - \frac{d-1}{16(d+1)} - \frac{d-1}{16(d+1)} = \frac{d-1}{8(d+1)} > 0$. Thus $I_{i,j}$ has a \emph{unique} zero $s_{i,j}^* \in (0, s_1/2)$, and it is \emph{simple} ($I'_{i,j}(s_{i,j}^*) > 0$).
+\end{itemize}
+
+\emph{Step 3: Existence and global Green's-theorem exclusion as $\varepsilon_2 \to 0^+$.}
+Along any regular oval $\gamma_{i,j}(s) = \partial C_{i,j}(2-s; \varepsilon_1)$ of $X_{H_{\varepsilon_1}}$, the first-order Poincar\'e--Pontryagin--Melnikov integral of~\eqref{eq:field-def} equals $\pm \iint_{C_{i,j}(2-s;\varepsilon_1)} D_{\varepsilon_1,\eta}\,dx\,dy$ by Green's theorem. Since $s_{i,j}^*$ is a simple zero for every $(i,j) \in S$, the Implicit Function Theorem yields pairwise disjoint tubular neighborhoods $N_{i,j}$ of the ovals $\gamma_{i,j}(s_{i,j}^*)$ such that for all sufficiently small $\varepsilon_2 > 0$, each $N_{i,j}$ contains a \emph{unique} periodic orbit of $X_{\varepsilon_1,\varepsilon_2,\eta}$, which is a hyperbolic limit cycle. Because the ovals $\gamma_{i,j}(s_{i,j}^*)$ lie in pairwise disjoint cells of $H_{\varepsilon_1}$, these $k = |S|$ hyperbolic limit cycles are mutually exterior.
+
+Suppose for contradiction that there exist $\varepsilon_{2,n} \to 0^+$ and periodic orbits $\gamma_n$ of $X_{\varepsilon_1,\varepsilon_{2,n},\eta}$ lying outside $\bigcup_{(i,j)\in S} N_{i,j}$. By Step~1, $\gamma_n \subset B_{R_0}(0)$ for all large $n$. Moreover, because $X_{H_{\varepsilon_1}}$ is tangent to the level sets of $H_{\varepsilon_1}$, integrating $dH_{\varepsilon_1} = \varepsilon_{2,n}(H_{\varepsilon_1,x} P_{\mathrm{div}} + H_{\varepsilon_1,y} Q_{\mathrm{div}})\,dt = \varepsilon_{2,n}(P_{\mathrm{div}}\,dy - Q_{\mathrm{div}}\,dx)$ around $\gamma_n$ and applying Green's theorem gives the exact identity
+\begin{equation}\label{eq:green-zero}
+  \iint_{\operatorname{int}(\gamma_n)} D_{\varepsilon_1,\eta}(x,y)\,dx\,dy \;=\; \pm \frac{1}{\varepsilon_{2,n}} \oint_{\gamma_n} dH_{\varepsilon_1} \;=\; 0.
+\end{equation}
+Passing to a subsequence, $\gamma_n$ converges in Hausdorff distance inside $B_{R_0}(0)$ to a compact connected invariant set $\Gamma \subset L := \{H_{\varepsilon_1} = h_*\}$ for some $h_* \in \mathbb{R}$.
+\begin{itemize}
+  \item \emph{Shrinking case ($\operatorname{Area}(\operatorname{int}(\gamma_n)) \to 0$).} Each $\gamma_n$ encloses equilibria of total Poincar\'e index $+1$, so $\Gamma$ must be a single critical point of $H_{\varepsilon_1}$ of index $+1$, i.e.\ one of the $K$ centers $p_{i,j}(\varepsilon_1)$. By~\eqref{eq:Dstar-vanish}--\eqref{eq:DS-signs}, $D_{\varepsilon_1,\eta}(p_{i,j}(\varepsilon_1)) = \pm \varepsilon_1 \eta \neq 0$, so $D_{\varepsilon_1,\eta}$ has strict constant sign on a small ball $B_r(p_{i,j}(\varepsilon_1))$. For large $n$, $\operatorname{int}(\gamma_n) \subset B_r(p_{i,j}(\varepsilon_1))$, contradicting~\eqref{eq:green-zero}.
+  \item \emph{Non-shrinking case ($\operatorname{Area}(\operatorname{int}(\gamma_n)) \not\to 0$).} Because $H_{\varepsilon_1}$ is a nondegenerate polynomial Morse function, $L = \{H_{\varepsilon_1} = h_*\}$ is a finite 1-dimensional real algebraic graph of 2D Lebesgue measure $0$, and $\mathbb{R}^2 \setminus L$ has finitely many connected components. Passing to a further subsequence, $\mathbf{1}_{\operatorname{int}(\gamma_n)} \to \mathbf{1}_W$ pointwise on $\mathbb{R}^2 \setminus L$, where $W$ is a nonempty finite union of bounded connected components of $\mathbb{R}^2 \setminus L$, and Dominated Convergence applied to~\eqref{eq:green-zero} gives $\iint_W D_{\varepsilon_1,\eta}\,dx\,dy = 0$.
+
+  Now observe the global orientation of $\gamma_n$: each $\gamma_n$ is a single oriented Jordan curve whose interior lies strictly to the left (if counterclockwise) or strictly to the right (if clockwise) of $\dot{\gamma}_n$. Passing to a subsequence with constant orientation, at every smooth point $q \in \partial W \setminus \operatorname{Crit}(H_{\varepsilon_1})$, the limit vector $\dot{\gamma}_n \to X_{H_{\varepsilon_1}}(q) = (-\partial_y H_{\varepsilon_1}, \partial_x H_{\varepsilon_1})$ has $W$ strictly to that same side. Since rotating $(-\partial_y H_{\varepsilon_1}, \partial_x H_{\varepsilon_1})$ by $+90^\circ$ gives $-\nabla H_{\varepsilon_1}$, the side sign $\sigma \in \{-1, +1\}$ of $H_{\varepsilon_1} - h_*$ just inside $\partial W$ is \emph{identical} along every smooth boundary arc of $W$, even if $\Gamma$ is a figure-eight or multi-loop saddle graphic. Decomposing the filled domain $\operatorname{int}(\overline{W}) = \bigcup_{r=1}^m \Omega_r$ (up to measure zero) into the interiors $\Omega_r = \operatorname{int}(\Gamma_r)$ of finitely many bounded Jordan loops $\Gamma_r \subset L$ all carrying the \emph{same} side sign $\sigma$, none of the loops $\Gamma_r$ can coincide with any chosen oval $\gamma_{i,j}(s_{i,j}^*)$ (as $\gamma_n \notin N_{i,j}$). By Step~2 (when $|h_*| > \delta_0$) and Lemma~\ref{lem:boundary-layer}(2) (when $|h_*| \le \delta_0$), every $\Omega_r$ satisfies $\sigma \iint_{\Omega_r} D_{\varepsilon_1,\eta}\,dx\,dy > 0$, whence
+  \[
+    \sigma \iint_W D_{\varepsilon_1,\eta}\,dx\,dy \;=\; \sum_{r=1}^m \sigma \iint_{\Omega_r} D_{\varepsilon_1,\eta}\,dx\,dy \;>\; 0,
+  \]
+  contradicting $\iint_W D_{\varepsilon_1,\eta}\,dx\,dy = 0$.
+\end{itemize}
+Therefore, for all sufficiently small $\varepsilon_2 > 0$, $X_{\varepsilon_1,\varepsilon_2,\eta}$ possesses precisely the $k$ chosen hyperbolic mutually exterior limit cycles and no others in $\mathbb{R}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:least-degree}]
+For~(1), if $r = r(k) \ge 2$ then $k \le T_r = \frac{r(r+1)}{2}$. Since $(r+1)^2 - r(r+1) = r + 1 \ge 3$, we have $T_r \le \lfloor (r+1)^2 / 2 \rfloor$, so Theorem~\ref{thm:main} realizes $k$ in exact degree $r + 1$; together with~\eqref{eq:index-upper} this gives $r(k) \le D(k) \le r(k) + 1$.
+
+For~(2), if $d \ge 2$ and $T_{d-1} < k \le \lfloor d^2/2 \rfloor$, then every degree $j < d$ satisfies $T_j \le T_{d-1} < k$, excluding degree $j$ by~\eqref{eq:index-upper}, while degree $d$ realizes $k$ by Theorem~\ref{thm:main}; hence $D(k) = d$. Checking even and odd $d$ gives $\lfloor d^2/2 \rfloor - T_{d-1} = \lfloor d/2 \rfloor$ out of $T_d - T_{d-1} = d$ integers in $(T_{d-1}, T_d]$, and induction on $N \ge 2$ gives $2 \sum_{d=2}^N \lfloor d/2 \rfloor + N \ge T_N$, proving asymptotic density $1/2$.
+
+For~(3), $(d-1)(d-2) + 2d = d^2 - d + 2 \le d^2$ for all $d \ge 2$, so $\lfloor d^2/2 \rfloor - G(d) = \lfloor (3d-2)/2 \rfloor \ge d$.
+\end{proof}
+
+\section{Formal Verification, Numerical Checks, and Open Gap}\label{sec:formalization}
+
+\subsection*{Scope of Lean~4 verification and numerical confirmation}
+
+The accompanying Lean~4 module \texttt{ChebyshevExteriorCycles.lean}~\cite{lean-source} (Lean~4.32.2, Mathlib revision \texttt{905b9581}, checked with \texttt{leanchecker} and zero forbidden axioms) formalizes $19$ core pillars of the proof:
+{\raggedright
+\begin{itemize}
+  \item \emph{Trigonometric and Chebyshev identities:} \texttt{telescoping\_sin\_sq} (equation~\eqref{eq:telescoping}), \texttt{center\_R\_vanishes}, \texttt{even\_even\_saddle\_R}, \texttt{odd\_odd\_saddle\_R} (equation~\eqref{eq:R-values}), and \texttt{corner\_weight\_balance}.
+  \item \emph{Universal positivity of $\Psi_d(h)$:} \texttt{psi\_integrand\_trig\_identity}, \texttt{psi\_integrand\_strict\_pos}, \texttt{psi\_integrand\_strict\_pos\_degree} (pointwise positivity of~\eqref{eq:N-sym} for all $d \ge 2$), and \texttt{psi\_center\_slope\_eq} (equation~\eqref{eq:center-slope}).
+  \item \emph{Boundary-layer and infinity criteria:} \texttt{saddle\_corner\_nonneg\_and\_sum}, \texttt{log\_strip\_bound} ($t\log(1+1/t) < 1$ for $t > 0$), and \texttt{equator\_roots\_simple\_nodes}.
+  \item \emph{Exact counting and least-degree arithmetic:} \texttt{card\_centerGrid} ($|\mathcal{C}_d| = \lfloor d^2/2 \rfloor$), \texttt{two\_degree\_window\_bound}, \texttt{exact\_least\_degree\_block}, \texttt{exact\_block\_width}, \texttt{density\_half\_cumulative}, \texttt{surpasses\_harnack}, and \texttt{concrete\_exact\_degrees}.
+\end{itemize}
+}
+The analytic ODE steps (Hadamard's lemma, Reynolds transport, parametric Morse coordinates, Pontryagin--Melnikov persistence, and the Hausdorff-limit Green's-theorem exclusion in Sections~\ref{sec:dst-reynolds}--\ref{sec:main-proof}) are presented as complete written proofs.
+
+As an independent numerical sanity check of Theorem~\ref{thm:main}, direct RK4 integration of the explicit vector field~\eqref{eq:field-def} with Newton section refinement to $y = y_j(\varepsilon_1)$ confirms:
+\begin{itemize}
+  \item At $d = 3$ ($\varepsilon_1 = 0.04$, $\varepsilon_2 = 0.01$, $\eta = 0.05$): all $4$ cells in $S = \mathcal{C}_3$ contain a unique hyperbolic limit cycle ($r^* \in [0.1018, 0.1566]$, $|P'(r^*) - 1| = 5.91 \times 10^{-6}$); selecting the subset $S = \{(1,2), (2,1)\}$ yields exactly $2$ hyperbolic limit cycles and strictly monotone return maps on both unchosen cells.
+  \item At $d = 4$ ($\varepsilon_1 = 0.005$, $\varepsilon_2 = 0.01$, $\eta = 0.04$): all $8$ cells in $S = \mathcal{C}_4$ contain a unique hyperbolic limit cycle ($r^* \in [0.0556, 0.0987]$, $|P'(r^*) - 1| \in [1.84, 4.74] \times 10^{-7}$); selecting a $5$-cell subset yields exactly $5$ hyperbolic limit cycles and strictly monotone return maps on all $3$ unchosen cells.
+\end{itemize}
+
+\subsection*{The remaining upper-half gap and a Hamiltonian ceiling}
+
+Let $M_{\mathrm{ext}}(d)$ be the maximum number of mutually exterior limit cycles realized as a complete drawing in exact degree $d$. Theorem~\ref{thm:main} and~\eqref{eq:index-upper} bracket $M_{\mathrm{ext}}(d)$ within $\lceil d/2 \rceil$ integers for every $d \ge 2$:
+\[
+  \left\lfloor \frac{d^2}{2} \right\rfloor \;\le\; M_{\mathrm{ext}}(d) \;\le\; \frac{d(d+1)}{2} = T_d.
+\]
+For $d = 2$, Zhang Pingguang's theorem~\cite{zhang-pingguang} implies $M_{\mathrm{ext}}(2) = 2 < T_2 = 3$ (so $D(3) = 3$). For $d \ge 3$, determining $M_{\mathrm{ext}}(d)$ inside the upper half $(\lfloor d^2/2 \rfloor, T_d]$ remains open (for example, whether $M_{\mathrm{ext}}(3)$ equals $4$, $5$, or $6$).
+
+Interestingly, our construction essentially exhausts what planar \emph{Hamiltonian} center perturbations can achieve. For any degree-$(d+1)$ polynomial $H(x,y)$ whose leading homogeneous part has $r$ distinct real linear factors, the winding number of $\nabla H_{d+1}$ on a large circle is $1 - r \le 1$, so the numbers $N_+, N_-$ of centers and saddles of $X_H$ satisfy $N_+ - N_- \le 1$ and $N_+ + N_- \le d^2$, giving the \emph{Hamiltonian center ceiling}
+\[
+  N_+ \;\le\; \left\lfloor \frac{d^2 + 1}{2} \right\rfloor.
+\]
+For every even $d$, $\lfloor (d^2+1)/2 \rfloor = d^2/2$ coincides identically with Theorem~\ref{thm:main}. For odd $d$, the elliptic Chebyshev Hamiltonian $H_0^+(x,y) = T_{d+1}(x) + T_{d+1}(y)$ achieves $\frac{d^2+1}{2} = \lfloor d^2/2 \rfloor + 1$ centers, but because $H_0^+ \to +\infty$ in every direction, infinity is surrounded by a period annulus whose leading divergence integral reverses sign at large radius, spawning an extraneous outer limit cycle enclosing all inner cycles. Closing the remaining gap between $\lfloor d^2/2 \rfloor$ and $T_d$ for $d \ge 3$ therefore requires either a new general-degree upper obstruction refining~\eqref{eq:index-upper} (analogous to Zhang Pingguang's bound at $d = 2$) or genuinely non-Hamiltonian complete drawings with more than $\lfloor (d^2+1)/2 \rfloor$ mutually exterior limit cycles.
+
+\section*{AI Assistance Disclosure}
+
+Google DeepMind's Antigravity agent was used in a ProofGraph autoresearch loop and reported this discovery and its accompanying Lean~4 formalization to the author, building on earlier ProofGraph Hilbert~16th notes.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{14}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{khovanskii}
+A.~G. Khovanskii,
+\emph{Index of a polynomial vector field},
+Functional Analysis and Its Applications \textbf{13} (1979), 38--45.
+\href{https://doi.org/10.1007/BF01076439}{doi:10.1007/BF01076439}.
+
+\bibitem{llibre-rodriguez}
+J.~Llibre and G.~Rodr\'iguez,
+\emph{Configurations of limit cycles and planar polynomial vector fields},
+Journal of Differential Equations \textbf{198} (2004), 374--380.
+\href{https://doi.org/10.1016/j.jde.2003.10.008}{doi:10.1016/j.jde.2003.10.008}.
+
+\bibitem{margalef-peralta}
+J.~Margalef-Bentabol and D.~Peralta-Salas,
+\emph{Realization problems for limit cycles of planar polynomial vector fields},
+Journal of Differential Equations \textbf{260} (2016), 2733--2749.
+\href{https://arxiv.org/abs/1507.00698}{arXiv:1507.00698}.
+
+\bibitem{christopher}
+C.~Christopher,
+\emph{Polynomial vector fields with prescribed algebraic limit cycles},
+Qualitative Theory of Dynamical Systems \textbf{2} (2001), 23--37.
+\href{https://doi.org/10.1007/BF02972663}{doi:10.1007/BF02972663}.
+
+\bibitem{lrs}
+J.~Llibre, R.~Ram\'irez, and N.~Sadovskaia,
+\emph{On the 16th Hilbert problem for algebraic limit cycles},
+Journal of Differential Equations \textbf{250} (2011), 983--999.
+\href{https://doi.org/10.1016/j.jde.2010.07.022}{doi:10.1016/j.jde.2010.07.022}.
+
+\bibitem{brugalle-labs}
+E.~Brugall\'e and O.~Labs,
+\emph{Many real isolated singularities on rational curves},
+Preprint.
+\href{https://erwan.brugalle.perso.math.cnrs.fr/articles/Singsurf/manyRealSings.pdf}{PDF}.
+
+\bibitem{kenyon-okounkov}
+R.~Kenyon and A.~Okounkov,
+\emph{Planar dimers and Harnack curves},
+Duke Mathematical Journal \textbf{131} (2006), 499--524.
+\href{https://arxiv.org/abs/math/0311062}{arXiv:math/0311062}.
+
+\bibitem{petrovskii}
+I.~G. Petrovskii,
+\emph{On the topology of real plane algebraic curves},
+Annals of Mathematics \textbf{39} (1938), 189--209.
+\href{https://doi.org/10.2307/1968723}{doi:10.2307/1968723}.
+
+\bibitem{christopher-lloyd}
+C.~J. Christopher and N.~G. Lloyd,
+\emph{Polynomial systems: a lower bound for the Hilbert numbers},
+Proceedings of the Royal Society of London A \textbf{450} (1995), 219--224.
+\href{https://doi.org/10.1098/rspa.1995.0081}{doi:10.1098/rspa.1995.0081}.
+
+\bibitem{han-li}
+M.~Han and J.~Li,
+\emph{Lower bounds for the Hilbert number of polynomial systems},
+Journal of Differential Equations \textbf{252} (2012), 3278--3304.
+\href{https://doi.org/10.1016/j.jde.2011.11.007}{doi:10.1016/j.jde.2011.11.007}.
+
+\bibitem{chebyshev-pullback}
+O.~Eshkobilov, S.~Kadyrov, and K.~Mamayusupov,
+\emph{Limit-cycle replication via Chebyshev pullbacks and a quadratic ceiling for separable schemes},
+Preprint, April 2026.
+\href{https://arxiv.org/abs/2604.12883}{arXiv:2604.12883}.
+
+\bibitem{qin-sun}
+C.~Qin and X.~Sun,
+\emph{Hierarchical Melnikov realization: logarithmic factor improvement to Hilbert number lower bounds},
+Preprint, October 2026.
+
+\bibitem{zhang-pingguang}
+P.~Zhang,
+\emph{On the distribution and number of limit cycles for quadratic systems with two foci},
+Qualitative Theory of Dynamical Systems \textbf{3} (2002), 437--463.
+\href{https://doi.org/10.1007/BF02969351}{doi:10.1007/BF02969351}.
+
+\bibitem{lean-source}
+J.~M. Shunia,
+\emph{Lean~4 formalization of Chebyshev mutually exterior limit-cycle pillars},
+\texttt{ChebyshevExteriorCycles.lean}, in the \texttt{jshunia/autoresearch} repository.
+\href{https://github.com/jshunia/autoresearch/tree/main/chebyshev-exterior-limit-cycles/lean}{github.com/jshunia/autoresearch}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
