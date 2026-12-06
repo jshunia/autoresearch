@@ -70,6 +70,12 @@ Assign independent nonnegative travel times to the edges of the square lattice. 
 
 [ProofAtlas problem, ranked 439th on December 5, 2026](https://www.proofatlas.ai/open-problems/#problem-strict-convexity-planar-fpp-limit-shape) · [Paper (PDF)](fpp-absolutely-continuous/strict-convexity.pdf) · [LaTeX source](fpp-absolutely-continuous/strict-convexity.tex) · [Lean proofs and build instructions](fpp-absolutely-continuous/lean/README.md)
 
+### Exact least degrees for mutually exterior limit cycles via two-scale Chebyshev perturbations
+
+How small can the degree $d$ of a planar polynomial vector field be when its entire limit-cycle set in $\mathbb{R}^2$ consists of precisely $k$ hyperbolic, mutually exterior limit cycles with no nested or extraneous cycles anywhere in the plane? Using an explicit two-scale separable perturbation of the Chebyshev chessboard Hamiltonian $T_{d+1}(x) - T_{d+1}(y)$, the paper realizes every count $0 \le k \le \lfloor d^2/2 \rfloor$ in every exact degree $d \ge 2$, surpassing the Harnack and Petrovskii algebraic-curve ceilings. Combined with the Bézout–Poincaré index upper bound $k \le d(d+1)/2$, this narrows the least-degree window $D(k)$ to at most two candidate degrees for every $k \ge 1$ and uniquely determines $D(k) = d$ for every $d(d-1)/2 < k \le \lfloor d^2/2 \rfloor$ (asymptotic density $1/2$, including $D(4) = 3$, $D(7) = D(8) = 4$, and $k = 100$ in degree $15$ rather than $16$). Lean verifies 19 algebraic, trigonometric, analytical-positivity, boundary-layer, equator-node, and least-degree arithmetic pillars of the proof.
+
+[Paper (PDF)](chebyshev-exterior-limit-cycles/chebyshev-exterior-limit-cycles.pdf) · [LaTeX source](chebyshev-exterior-limit-cycles/chebyshev-exterior-limit-cycles.tex) · [Lean proofs and build instructions](chebyshev-exterior-limit-cycles/lean/README.md)
+
 ## Lean versions
 
 The planar first-passage project uses Lean 4.35.0-rc2 and mathlib revision
@@ -78,6 +84,6 @@ The planar first-passage project uses Lean 4.35.0-rc2 and mathlib revision
 The ProofAtlas 418 and Vlasov–Maxwell proofs use Lean 4.34.1 and mathlib revision
 `d13f23b723b8a846827a245b89c10fc7d3f11612`.
 
-The Boolean-slice, carry-free, and signed-power projects use Lean 4.32.2 and mathlib revision
-`905b95818eb32af7874a58b427f50c1711a5e96c`. In each of these three projects, run
+The Boolean-slice, carry-free, signed-power, and Chebyshev exterior limit-cycle projects use Lean 4.32.2 and mathlib revision
+`905b95818eb32af7874a58b427f50c1711a5e96c`. In each of these four projects, run
 `lake exe cache get` from the paper’s `lean/` directory, then `lake build` to check its modules.

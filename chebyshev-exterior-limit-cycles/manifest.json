@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-06",
+  "article": "wiki:chebyshev-exterior-limit-cycles",
+  "article_revision": 8913,
+  "proof": "theory:f2ccf32ad8abd262bb89ae6a83907d9551bf245af93ebe791c4fd7d1a67e6374",
+  "proof_status": "Complete written proof of Theorem 1.1 and Corollary 1.2, with 19 algebraic, trigonometric, positivity, boundary-layer, equator-node, and least-degree arithmetic pillars kernel-checked in Lean 4 (ChebyshevExteriorCycles.lean, leanchecker, zero forbidden axioms) and independent RK4 Poincar\u00e9-section verification at d = 3 (k = 4, 2) and d = 4 (k = 8, 5).",
+  "preprint_review": 52,
+  "headline_score": 64,
+  "pages": 18,
+  "clean_build": {
+    "shell_escape": false,
+    "passes": 3,
+    "warnings": [],
+    "all_pages_visually_inspected": true,
+    "source_bundle_members": [
+      "main.tex"
+    ]
+  },
+  "artifacts": {
+    "chebyshev-exterior-limit-cycles.tex": "8d61965436d779f34738aa90c290110044aedab60ea44903ebe8e781d5b08bf9",
+    "chebyshev-exterior-limit-cycles.md": "483fd682aa182648db7420e45396e1813c7232dd9ce955936005fb7d44a7e818",
+    "chebyshev-exterior-limit-cycles.pdf": "97b859fdddbb85e4753d859401f7c6650e3652cc1f5bc0854bbb7b6e0d13b8a0",
+    "chebyshev-exterior-limit-cycles-arxiv.tar.gz": "e34d257d5c8fb5f2a2f7651b419c1c8d64d41fb22f49662c3dc53fab89ed39c9",
+    "lean/ChebyshevExteriorCycles.lean": "33d6e2d9f47440cad83ed0ebb7aaf6683373a9e5845ba77f9a735c9d7064e782"
+  },
+  "graph_manuscript": {
+    "edition": 2,
+    "sha": "483fd682aa182648db7420e45396e1813c7232dd9ce955936005fb7d44a7e818"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.32.2",
+    "mathlib_rev": "905b95818eb32af7874a58b427f50c1711a5e96c",
+    "declarations_checked": 19,
+    "forbidden_axioms": []
+  }
+}
