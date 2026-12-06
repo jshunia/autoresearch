@@ -80,6 +80,7 @@ its boundary contains no nontrivial line segment.
 Theorem~\ref{thm:main} answers the question in the ProofAtlas entry on strict convexity. In its December 5, 2026 edition, ProofAtlas ranks the problem 439th of 500 by LLM-assessed mathematical importance. Its original rank was 485~\cite{proofatlas}.
 
 Armstrong and Bou-Rabee state the same conclusion for a broader class of edge laws in their preprint~\cite[Theorem D]{ab}. They require a finite moment of some order greater than one and probability less than one half at the essential infimum. Absolute continuity gives zero mass there, and a finite exponential moment gives all positive moments.
+The \href{https://github.com/jshunia/autoresearch/tree/2d6679aa113e960f47013d417273ccdf57b337f4/fpp-absolutely-continuous/lean}{companion Lean formalization} derives Theorem~\ref{thm:main} from their atomless theorem~\cite{lean}.
 
 All constants below may depend on the fixed law $\nu$. We do not assert
 uniformity over distributions, differentiability of $\mu_\nu$, or a
@@ -582,6 +583,10 @@ Official Top 500, v36, status correction 4, December 5, 2026.
 \bibitem{ab}
 S. Armstrong and A. Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, preprint, December 3, 2026 version, Theorem D, p.~5.
 \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{Versioned manuscript}.
+
+\bibitem{lean}
+J.~M. Shunia, \emph{Lean formalization of strict convexity for absolutely continuous edge laws}, 2026.
+\href{https://github.com/jshunia/autoresearch/blob/2d6679aa113e960f47013d417273ccdf57b337f4/fpp-absolutely-continuous/lean/PlanarFPP.lean#L62-L73}{Theorem source in the \texttt{jshunia/autoresearch} repository}.
 
 \bibitem{dep}
 B. Dembin, D. Elboim, and R. Peled,

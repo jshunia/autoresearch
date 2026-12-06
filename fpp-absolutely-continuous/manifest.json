@@ -13,19 +13,23 @@
     "warnings": [],
     "text_identical": true,
     "all_rendered_pages_identical": true,
-    "all_pages_visually_inspected": true
+    "all_pages_visually_inspected": true,
+    "pdf_embedded_files": 0,
+    "source_bundle_members": [
+      "main.tex"
+    ]
   },
   "artifacts": {
-    "strict-convexity.tex": "784ac060b8aaa7f566e8334bace3f213ed59499d516ab204eafcc4317e789f70",
-    "strict-convexity.md": "269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320",
-    "strict-convexity.pdf": "b1ca42825be8f7742b548b004f8029120a1ad66392a5511705037cf9f04366e0",
-    "strict-convexity-arxiv.tar.gz": "13caeb1cd0794a75ecab01ed22633d86a5617570efba23a31edc733f15562475",
+    "strict-convexity.tex": "11e1ad8461011a02e9ba0dc9b707cd0f5a6a6eb23d76736a2592444e1c23e3df",
+    "strict-convexity.md": "68f72d17267297ce1ec16188a6fd88122a4abc915b30c85f3bddf7a56953e923",
+    "strict-convexity.pdf": "f68f31abb75d776e5d830c14efea7db92585996d64180e229d2864f04dfbfd75",
+    "strict-convexity-arxiv.tar.gz": "1abbb8ad6aba9c2a0e77131fe7d8e842899faf6dbe5cdaa871db1b7c2caf0351",
     "headline.md": "d991c3d070ab5f19b57513069630eb98adf322c2a67a1fd172665aeab5f4b8ec"
   },
   "graph_manuscript": {
-    "edition": 2,
-    "sha": "269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320",
-    "reader_url": "http://127.0.0.1:18741/preprints/269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320",
+    "edition": 3,
+    "sha": "68f72d17267297ce1ec16188a6fd88122a4abc915b30c85f3bddf7a56953e923",
+    "reader_url": "http://127.0.0.1:18741/preprints/68f72d17267297ce1ec16188a6fd88122a4abc915b30c85f3bddf7a56953e923",
     "reader_http_status": 200,
     "katex_errors": 0
   },
@@ -36,10 +40,10 @@
     "board_state": "proved from a preprint"
   },
   "archived_artifacts": {
-    "strict-convexity.tex": "artifacts/78/784ac060b8aaa7f566e8334bace3f213ed59499d516ab204eafcc4317e789f70.tex",
-    "strict-convexity.md": "artifacts/26/269972b5c8eb52f082ed68d45708c09476e5fd55a8a7e8a23cf0c196577c9320.md",
-    "strict-convexity.pdf": "artifacts/b1/b1ca42825be8f7742b548b004f8029120a1ad66392a5511705037cf9f04366e0.pdf",
-    "strict-convexity-arxiv.tar.gz": "artifacts/13/13caeb1cd0794a75ecab01ed22633d86a5617570efba23a31edc733f15562475.tar.gz",
+    "strict-convexity.tex": "artifacts/11/11e1ad8461011a02e9ba0dc9b707cd0f5a6a6eb23d76736a2592444e1c23e3df.tex",
+    "strict-convexity.md": "artifacts/68/68f72d17267297ce1ec16188a6fd88122a4abc915b30c85f3bddf7a56953e923.md",
+    "strict-convexity.pdf": "artifacts/f6/f68f31abb75d776e5d830c14efea7db92585996d64180e229d2864f04dfbfd75.pdf",
+    "strict-convexity-arxiv.tar.gz": "artifacts/1a/1abbb8ad6aba9c2a0e77131fe7d8e842899faf6dbe5cdaa871db1b7c2caf0351.tar.gz",
     "headline.md": "artifacts/d9/d991c3d070ab5f19b57513069630eb98adf322c2a67a1fd172665aeab5f4b8ec.md"
   },
   "proofatlas": {
@@ -53,7 +57,7 @@
     "entry_url": "https://www.proofatlas.ai/open-problems/#problem-strict-convexity-planar-fpp-limit-shape",
     "edition_url": "https://www.proofatlas.ai/data/open-problems/top500-v36-status-4.json"
   },
-  "previous_manifest": "artifacts/2a/2add4b41e0d06c40647c8f6ca5cebd176384151af3946f05603f6bc7fbb34c25.json",
+  "previous_manifest": "artifacts/02/02423d78d9948090a525380183246db2be381be1384b0752a9e07811ec35ef24.json",
   "lean_formalization": {
     "directory": "lean/",
     "guide": "lean/README.md",
@@ -87,6 +91,8 @@
       "real-scale": "artifacts/d1/d146a350134cb93b1866a9ff9d40f79fa71f38fdbcf2199ead2b3a8a8f4054b5.json",
       "gamma": "artifacts/79/79fc5b2fb798efc7c0329049b5014ac16f07f40c97c5d7ff87272a68bef03203.json"
     },
-    "proofgraph_commit": "4e36db9cefc3375981bcf4bc25c22e17a99170f3"
+    "proofgraph_commit": "4e36db9cefc3375981bcf4bc25c22e17a99170f3",
+    "repository_url": "https://github.com/jshunia/autoresearch/tree/2d6679aa113e960f47013d417273ccdf57b337f4/fpp-absolutely-continuous/lean",
+    "theorem_url": "https://github.com/jshunia/autoresearch/blob/2d6679aa113e960f47013d417273ccdf57b337f4/fpp-absolutely-continuous/lean/PlanarFPP.lean#L62-L73"
   }
 }
