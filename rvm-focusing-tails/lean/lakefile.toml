@@ -18,5 +18,8 @@ globs = ["OAI.Analysis.VlasovMaxwell.+"]
 name = "RVMTails"
 roots = [
   "RVMTailEnvelope", "RVMElectricImpulse", "RVMConeDensity", "RVMFocusing",
-  "RVMShellMass", "RVMFocusingObstruction", "RVMCompactApproximations"
+  "RVMShellMass", "RVMFocusingObstruction", "RVMCompactApproximations",
+  "ProofAtlasKinetic", "RVMPrimaryPackets", "RVMCorrectedPackets", "RVMDatumEnergy",
+  "RVMGaussDatum", "RVMNativeObstruction", "RVMFocusingDatum", "RVMLocalMomentTails",
+  "RVMTruncationLimit"
 ]

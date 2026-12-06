@@ -1,6 +1,6 @@
 # Lean proofs for finite-energy momentum tails
 
-These seven modules formalize parts of *Finite-energy momentum tails obstructing classical Vlasov–Maxwell continuation* in OpenAI’s normalization of the one-species system. [Manuscript (PDF)](../focusing-tails.pdf)
+These modules formalize parts of *Finite-energy momentum tails obstructing classical Vlasov–Maxwell continuation* using both OpenAI’s normalization and the original Gaussian-unit ProofAtlas equations. [Manuscript (PDF)](../focusing-tails.pdf)
 
 | Result | What Lean proves |
 | --- | --- |
@@ -8,7 +8,9 @@ These seven modules formalize parts of *Finite-energy momentum tails obstructing
 | [Charge bound on a backward light cone](RVMConeDensity.lean) | An initial radial envelope with finite momentum integral bounds the charge at the cone tip if the electric field on each cone slice has a time-integrable majorant, as in §6. |
 | [Compact approximations](RVMCompactApproximations.lean) | OpenAI’s global theorem supplies a smooth solution for each admissible compact datum. A common initial envelope and a common electric majorant give a uniform tip-density bound for the family. |
 
-The data construction in §3 and short-time classical existence in §4 remain written proofs. They supply the hypotheses that turn the focusing obstruction into the manuscript’s counterexample. The localization and gluing argument of §7 also remains a written proof.
+The new modules construct smooth nonnegative particle data and compatible finite-energy fields and prove that this explicit datum has no global finite-energy classical solution in the frozen ProofAtlas equations. The compact truncations have smooth global solutions. Under a common short-time force bound their high-momentum tails are uniformly small, and pointwise convergence of their particle profiles gives convergence of charge and current. [Explicit datum and global obstruction](RVMFocusingDatum.lean) · [Momentum tails](RVMLocalMomentTails.lean) · [Moment convergence](RVMTruncationLimit.lean)
+
+The missing step for the local-to-global refutation is short-time classical existence for the infinite datum in §4. The particle derivative and Sobolev estimates in §3 and the localization argument in §7 also remain written proofs. All eight new proof modules compiled against the pinned dependencies. A fresh replay of the expanded package was paused.
 
 ## Build
 
