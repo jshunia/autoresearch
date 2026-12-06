@@ -22,7 +22,7 @@ OpenAI [2] proves global classical existence and uniqueness for the three-dimen
 
 ProofAtlas [3] asks whether *every* sufficiently regular finite-energy datum yields a global classical solution. Its scope note allows momentum tails. For the broad class that includes smooth compatible data admitting a local classical solution, Theorem 1.1 gives a negative answer. Sections 3 and 4 construct one such datum and prove short-time existence. Any global classical solution for this datum would have finite charge density at the origin at time one. Section 5 proves that the focusing packets make this density diverge.
 
-The [accompanying Lean formalization](focusing-tails-lean.zip) [4] verifies the transport step in this contradiction. For a proposed classical solution satisfying the initial packet lower bounds, Lean proves $f(1,0,\cdot)\notin L^1(\mathbb R^3)$. It also verifies the finite-electric-impulse upper bound in Section 6. The smooth data construction, its energy estimates and short-time existence are proved on paper. Section 7 gives a separate written proof of global evolution when initial momenta are bounded on each spatial ball.
+The [accompanying Lean formalization](https://github.com/jshunia/autoresearch/tree/main/rvm-focusing-tails/lean) [4] verifies the transport step in this contradiction. For a proposed classical solution satisfying the initial packet lower bounds, Lean proves $f(1,0,\cdot)\notin L^1(\mathbb R^3)$. It also verifies the finite-electric-impulse upper bound in Section 6. The smooth data construction, its energy estimates and short-time existence are proved on paper. Section 7 gives a separate written proof of global evolution when initial momenta are bounded on each spatial ball.
 
 We work in Gaussian units, writing
 
@@ -502,7 +502,7 @@ OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discov
 
 [3] ProofAtlas, *Global existence of classical solutions to the relativistic Vlasov–Maxwell system*, Top 500 Open Math Problems, December 5, 2026 edition, no. 192 (originally no. 210). [Problem statement and scope note](https://www.proofatlas.ai/open-problems/#problem-global-existence-of-classical-solutions-to-the-relativistic-vlasov-maxwell-system).
 
-[4] J. M. Shunia, *Lean formalization accompanying this paper*, revision `2e39fdc`, Lean 4.34.1 (2026). [Source of the focusing theorem](lean/RVMFocusingObstruction.lean). The supplementary archive includes the seven Lean modules and build instructions.
+[4] J. M. Shunia, *Lean formalization accompanying this paper*, revision `2e39fdc`, Lean 4.34.1 (2026). [Source of the focusing theorem](https://github.com/jshunia/autoresearch/blob/2e39fdc7fd1b280849bc20cfbc167c4ae7f500c3/rvm-focusing-tails/lean/RVMFocusingObstruction.lean#L41). The repository includes the seven Lean modules and build instructions.
 
 [5] R. T. Glassey and W. A. Strauss, *Singularity formation in a collisionless plasma could occur only at high velocities*, Arch. Rational Mech. Anal. **92** (1986), 59–90. [doi:10.1007/BF00250732](https://doi.org/10.1007/BF00250732).
 

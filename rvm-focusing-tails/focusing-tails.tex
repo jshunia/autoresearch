@@ -6,8 +6,6 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,
             urlcolor=blue!40!black]{hyperref}
-\usepackage{attachfile2}
-\newcommand{\leansource}[3]{\textattachfile[mimetype={#1}]{#2}{\textcolor{blue!40!black}{#3}}}
 \newcommand{\manuscripttitle}{Finite-energy momentum tails obstructing classical Vlasov--Maxwell continuation}
 \newcommand{\manuscriptkeywords}{relativistic Vlasov--Maxwell system, momentum tails, classical continuation, charge concentration}
 \hypersetup{pdftitle={Finite-energy momentum tails obstructing classical Vlasov-Maxwell continuation},
@@ -85,7 +83,7 @@ classical solution for this datum would have finite charge density at the
 origin at time one. Section~\ref{sec:focus} proves that the focusing
 packets make this density diverge.
 
-The \leansource{application/zip}{focusing-tails-lean.zip}{accompanying Lean formalization}~\cite{LeanTails}
+The \href{https://github.com/jshunia/autoresearch/tree/main/rvm-focusing-tails/lean}{accompanying Lean formalization}~\cite{LeanTails}
 verifies the transport step
 in this contradiction. For a proposed classical solution satisfying the initial packet lower bounds, Lean proves $f(1,0,\cdot)\notin L^1(\mathbb R^3)$. It also verifies
 the finite-electric-impulse upper bound in Section~\ref{sec:envelopes}.
@@ -768,8 +766,8 @@ edition, no.~192 (originally no.~210).
 \bibitem{LeanTails}
 J. M. Shunia, \emph{Lean formalization accompanying this paper},
 revision \texttt{2e39fdc}, Lean 4.34.1 (2026).
-\leansource{text/plain}{lean/RVMFocusingObstruction.lean}{Source of the focusing theorem}.
-The supplementary archive includes the seven Lean modules and build instructions.
+\href{https://github.com/jshunia/autoresearch/blob/2e39fdc7fd1b280849bc20cfbc167c4ae7f500c3/rvm-focusing-tails/lean/RVMFocusingObstruction.lean#L41}{Source of the focusing theorem}.
+The repository includes the seven Lean modules and build instructions.
 \bibitem{GS}
 R. T. Glassey and W. A. Strauss,
 \emph{Singularity formation in a collisionless plasma could occur only at high velocities},

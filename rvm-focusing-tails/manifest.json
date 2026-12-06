@@ -4,7 +4,7 @@
   "article_revision": 8771,
   "proof": "theory:1abff286c7e8dcf1306bec10e7c5d963168763a82c1b696a09dfe57b781dcda5",
   "proof_status": "complete written proof; partial Lean formalization",
-  "preprint_review": 49,
+  "preprint_review": 51,
   "headline_score": 68,
   "pages": 11,
   "clean_build": {
@@ -15,15 +15,15 @@
     "all_pages_visually_inspected": true,
     "bundle_root": "main.tex",
     "pdf_from_clean_build": true,
-    "pdf_attachments_verified": [
-      "focusing-tails-lean.zip",
-      "lean/RVMFocusingObstruction.lean"
-    ]
+    "bundle_files": [
+      "main.tex"
+    ],
+    "pdf_embedded_files": 0
   },
   "graph_manuscript": {
-    "edition": 4,
-    "sha": "4ea6000e4c006bf9f79c5d3eb005c74755a2f81c971b9d7579214bf973c2ec3c",
-    "reader_url": "http://127.0.0.1:18741/preprints/4ea6000e4c006bf9f79c5d3eb005c74755a2f81c971b9d7579214bf973c2ec3c",
+    "edition": 5,
+    "sha": "5e275202e403a0016621e147c0d2d17c40e0b712151d10c9a9454fa06bc7290f",
+    "reader_url": "http://127.0.0.1:18741/preprints/5e275202e403a0016621e147c0d2d17c40e0b712151d10c9a9454fa06bc7290f",
     "reader_http_status": 200,
     "katex_errors": 0
   },
@@ -34,25 +34,23 @@
     "preprint_premise": false
   },
   "artifacts": {
-    "focusing-tails.tex": "911cd31c725ab3daf27ce514927fa90fd01b95333c5b96cf457f29406839d643",
-    "focusing-tails.pdf": "ea3b18f1d73db386e3b29f124d2475527ee7287360cdf1e3329f58b5d6b38378",
-    "focusing-tails-arxiv.tar.gz": "20b539efd250cb5ada21c58be3dee2caae95feb5f150882014dcf9f76600c97d",
-    "focusing-tails.md": "131b2d07f78a07091b004f67dbbb1db7e34b95d1831306dc9ca41278a1558bf1",
-    "focusing-tails-lean.zip": "a01713b130b1e0a52786489a9143df7c44bb76aa0ee3a8c1ed5b8aa8dee072d0"
+    "focusing-tails.tex": "a5be7ad610e3adb61ccdfa7affbd51a924832bcdea9ca55914630c2872c43017",
+    "focusing-tails.pdf": "e51288d0b3469207f92e24d7136489d9ed35c260166d6400961c94bc2c14681b",
+    "focusing-tails.md": "5e275202e403a0016621e147c0d2d17c40e0b712151d10c9a9454fa06bc7290f",
+    "focusing-tails-arxiv.tar.gz": "5f36aed127a9bafe8f9c9cf7e6350dbcf268f36dc27c988d3046c0ef6218c160"
   },
   "archived_artifacts": {
-    "focusing-tails.tex": "artifacts/91/911cd31c725ab3daf27ce514927fa90fd01b95333c5b96cf457f29406839d643.tex",
-    "focusing-tails.pdf": "artifacts/ea/ea3b18f1d73db386e3b29f124d2475527ee7287360cdf1e3329f58b5d6b38378.pdf",
-    "focusing-tails-arxiv.tar.gz": "artifacts/20/20b539efd250cb5ada21c58be3dee2caae95feb5f150882014dcf9f76600c97d.tar.gz",
-    "focusing-tails.md": "artifacts/13/131b2d07f78a07091b004f67dbbb1db7e34b95d1831306dc9ca41278a1558bf1.md",
-    "focusing-tails-lean.zip": "artifacts/a0/a01713b130b1e0a52786489a9143df7c44bb76aa0ee3a8c1ed5b8aa8dee072d0.zip"
+    "focusing-tails.tex": "artifacts/a5/a5be7ad610e3adb61ccdfa7affbd51a924832bcdea9ca55914630c2872c43017.tex",
+    "focusing-tails.pdf": "artifacts/e5/e51288d0b3469207f92e24d7136489d9ed35c260166d6400961c94bc2c14681b.pdf",
+    "focusing-tails.md": "artifacts/5e/5e275202e403a0016621e147c0d2d17c40e0b712151d10c9a9454fa06bc7290f.md",
+    "focusing-tails-arxiv.tar.gz": "artifacts/5f/5f36aed127a9bafe8f9c9cf7e6350dbcf268f36dc27c988d3046c0ef6218c160.tar.gz"
   },
   "proofs": [
     "theory:1abff286c7e8dcf1306bec10e7c5d963168763a82c1b696a09dfe57b781dcda5",
     "theory:92cf05ec115b270397fb0de6198e36ae47c0b6d2c977ad521bf062a5a0d5d737",
     "theory:3b4758f43dba79fac65de1de2746d4fd72d3754c0c10c2f1d0f995911e638d86"
   ],
-  "previous_manuscript": "c7cccba4635cdb58be01d1fe4a5fecfc34aff3106c7d891c73d82c16986a9d74",
+  "previous_manuscript": "4ea6000e4c006bf9f79c5d3eb005c74755a2f81c971b9d7579214bf973c2ec3c",
   "lean_formalization": {
     "directory": "lean/",
     "guide": "lean/README.md",
@@ -66,18 +64,17 @@
       "ProofGraph.RVMTails.compact_approximations_cone_bound"
     ],
     "source_commit": "2e39fdc7fd1b280849bc20cfbc167c4ae7f500c3",
-    "archive": "focusing-tails-lean.zip",
     "kernel_checked_proofs": {
       "ProofGraph.RVMTails.manuscript_plateaus_force_nonintegrable": "proof:3c61c73a6ffacdb35b9d140509a967b973264fbff2a1d11345ca76ba279ab76a",
       "ProofGraph.RVMTails.cone_charge_bound": "proof:c08b3e3a2c4cca27646c7ce0df9779fc6080a13e49a1685dc669e43e3d95b59b",
       "ProofGraph.RVMTails.compact_approximations_cone_bound": "proof:254da5ee31ee589431a9840694c846abfb0fcfb224e2532e8d0684fa5c03496d"
     },
     "verified_local_modules": 7,
-    "built_upstream_modules": 207
+    "built_upstream_modules": 207,
+    "repository_url": "https://github.com/jshunia/autoresearch/tree/main/rvm-focusing-tails/lean"
   },
   "reader_sources": {
-    "repository_sha256": "131b2d07f78a07091b004f67dbbb1db7e34b95d1831306dc9ca41278a1558bf1",
-    "graph_sha256": "4ea6000e4c006bf9f79c5d3eb005c74755a2f81c971b9d7579214bf973c2ec3c",
-    "difference": "Both editions contain the same text. Supplement links are relative in the repository and use the local research library in the graph."
+    "repository_sha256": "5e275202e403a0016621e147c0d2d17c40e0b712151d10c9a9454fa06bc7290f",
+    "graph_sha256": "5e275202e403a0016621e147c0d2d17c40e0b712151d10c9a9454fa06bc7290f"
   }
 }
