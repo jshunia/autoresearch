@@ -18,9 +18,11 @@ A particle of momentum magnitude $P$ has relativistic speed close to one. A boun
 
 Ben-Artzi, Calogero and Pankavich [1] constructed spherically symmetric smooth global solutions with arbitrarily large finite charge density and electric field. Their Theorems 1–2 allow initially small density and field, or prescribed mass and focusing time. We use a similar comparison with free streaming to follow infinitely many packets aimed at one point.
 
-OpenAI [2] reports a proof and Lean formalization of global classical existence and uniqueness for the three-dimensional one-species system with smooth nonnegative particle data compactly supported in position and momentum. The initial fields satisfy both Gauss constraints, have finite energy and have bounded derivatives of all orders. Our check was limited to the stated scope of the formalization.
+OpenAI [2] proves global classical existence and uniqueness for the three-dimensional one-species system with smooth nonnegative particle data compactly supported in position and momentum. The initial fields satisfy both Gauss constraints, have finite energy and have bounded derivatives of all orders. We replayed the published Lean proof on its pinned toolchain. The data constructed here have unbounded momentum support.
 
-ProofAtlas [3] asks about “sufficiently regular finite-energy” initial data and explicitly permits momentum tails. If smooth compatible data admitting a local classical solution qualify, Theorem 1.1 gives a negative answer. Its particles start in a bounded spatial annulus, yet their focusing momentum tail precludes classical evolution through time one. Section 6 gives the sharp envelope criterion. Section 7 deduces global evolution when initial momenta are bounded on each spatial ball.
+ProofAtlas [3] asks whether *every* sufficiently regular finite-energy datum yields a global classical solution. Its scope note allows momentum tails. For the broad class that includes smooth compatible data admitting a local classical solution, Theorem 1.1 gives a negative answer. Sections 3 and 4 construct one such datum and prove short-time existence. Any global classical solution for this datum would have finite charge density at the origin at time one. Section 5 proves that the focusing packets make this density diverge.
+
+The [accompanying Lean formalization](focusing-tails-lean.zip) [4] verifies the transport step in this contradiction. For a proposed classical solution satisfying the initial packet lower bounds, Lean proves $f(1,0,\cdot)\notin L^1(\mathbb R^3)$. It also verifies the finite-electric-impulse upper bound in Section 6. The smooth data construction, its energy estimates and short-time existence are proved on paper. Section 7 gives a separate written proof of global evolution when initial momenta are bounded on each spatial ball.
 
 We work in Gaussian units, writing
 
@@ -76,7 +78,7 @@ $$
 
  with the following properties. The Gauss constraints hold and $\mathcal E(f_0,E_0,B_0)<\infty$. For some $\tau>0$ there is a finite-energy classical solution on $[0,\tau]$ with these data. There is no classical solution with these data on $[0,1]$. The initial data are invariant under simultaneous rotations of position and momentum, but the last assertion places no symmetry assumption on a putative continuation.
 
-The local-existence input for finite truncations is the established compact-data theory and bounded-momentum continuation of Glassey–Strauss [4]; we use the precise formulation recorded by Luk–Strain [5, Theorem 1.1 and footnote 1]. Each truncation meets its compact-support and $H^5$ hypotheses. We derive all uniform estimates needed to pass to the noncompact datum. Both counterexample constructions use only this local theory and its continuation criterion.
+The local-existence input for finite truncations is the established compact-data theory and bounded-momentum continuation of Glassey–Strauss [5]; we use the precise formulation recorded by Luk–Strain [6, Theorem 1.1 and footnote 1]. Each truncation meets its compact-support and $H^5$ hypotheses. We derive all uniform estimates needed to pass to the noncompact datum. Both counterexample constructions use only this local theory and its continuation criterion.
 
 ## 2. High-momentum trajectories
 
@@ -290,7 +292,7 @@ $$
 \tag{4.4}
 $$
 
-throughout the bootstrap interval. Particle speeds are less than one, so spatial support stays in $|x|\le3$. Lemma 4.1 bounds the field by $CD$. Choose $M>2CD$, enlarging it if necessary to dominate all initial fields, and then choose $\tau$ as above. The bootstrap improves strictly. For each fixed $N$ its momentum support remains bounded by its initial bound plus $M\tau$. Compact-data continuation [5, Theorem 1.1] therefore extends it to this common $\tau$.
+throughout the bootstrap interval. Particle speeds are less than one, so spatial support stays in $|x|\le3$. Lemma 4.1 bounds the field by $CD$. Choose $M>2CD$, enlarging it if necessary to dominate all initial fields, and then choose $\tau$ as above. The bootstrap improves strictly. For each fixed $N$ its momentum support remains bounded by its initial bound plus $M\tau$. Compact-data continuation [6, Theorem 1.1] therefore extends it to this common $\tau$.
 
 To obtain a classical limit, (4.2) first bounds $D_xE^N$ uniformly. The variational equations and Gronwall’s inequality give uniform first derivatives of the characteristic flows and their inverses. The initial first-derivative envelopes of $F_k,G_k$ are, respectively, 
 
@@ -476,9 +478,9 @@ $$
 
 $\square$
 
-For Schwartz particle data, Theorem 6.1 always gives the finite-impulse density bound. Wang’s cylindrical-symmetry theorem [6] gives global solutions for arbitrarily large such data when the fields also have the required symmetry, satisfy the constraints and belong to $H^s$ for an integer $s\ge6$. For general large nonsymmetric Schwartz particle data, controlling the field up to every finite time remains a separate question. Luk and Strain [7] give a continuation criterion under a uniform bound on the time integrals of the field along characteristics, subject to their data hypotheses. Obtaining such an impulse bound for this data class remains open in our argument.
+For Schwartz particle data, Theorem 6.1 always gives the finite-impulse density bound. Wang’s cylindrical-symmetry theorem [7] gives global solutions for arbitrarily large such data when the fields also have the required symmetry, satisfy the constraints and belong to $H^s$ for an integer $s\ge6$. For general large nonsymmetric Schwartz particle data, controlling the field up to every finite time remains a separate question. Luk and Strain [8] give a continuation criterion under a uniform bound on the time integrals of the field along characteristics, subject to their data hypotheses. Obtaining such an impulse bound for this data class remains open in our argument.
 
-Huang, Wu and Xiong [8, Remark 1.4] announce global classical evolution for the full three-dimensional relativistic Vlasov–Maxwell system with compatible $C_b^2$ fields and nonnegative $C^1$ particle data satisfying, for some $a>1$ and $b_1,b_2>3$, 
+Huang, Wu and Xiong [9, Remark 1.4] announce global classical evolution for the full three-dimensional relativistic Vlasov–Maxwell system with compatible $C_b^2$ fields and nonnegative $C^1$ particle data satisfying, for some $a>1$ and $b_1,b_2>3$,
 
 $$
 f_0(x,p)\lesssim\langle x\rangle^{-a}\langle p\rangle^{-b_1},
@@ -500,12 +502,14 @@ OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discov
 
 [3] ProofAtlas, *Global existence of classical solutions to the relativistic Vlasov–Maxwell system*, Top 500 Open Math Problems, December 5, 2026 edition, no. 192 (originally no. 210). [Problem statement and scope note](https://www.proofatlas.ai/open-problems/#problem-global-existence-of-classical-solutions-to-the-relativistic-vlasov-maxwell-system).
 
-[4] R. T. Glassey and W. A. Strauss, *Singularity formation in a collisionless plasma could occur only at high velocities*, Arch. Rational Mech. Anal. **92** (1986), 59–90. [doi:10.1007/BF00250732](https://doi.org/10.1007/BF00250732).
+[4] J. M. Shunia, *Lean formalization accompanying this paper*, revision `2e39fdc`, Lean 4.34.1 (2026). [Source of the focusing theorem](lean/RVMFocusingObstruction.lean). The supplementary archive includes the seven Lean modules and build instructions.
 
-[5] J. Luk and R. M. Strain, *A new continuation criterion for the relativistic Vlasov–Maxwell system*, arXiv:1406.0165 (2014), Theorem 1.1 and footnote 1. [arXiv:1406.0165](https://arxiv.org/abs/1406.0165).
+[5] R. T. Glassey and W. A. Strauss, *Singularity formation in a collisionless plasma could occur only at high velocities*, Arch. Rational Mech. Anal. **92** (1986), 59–90. [doi:10.1007/BF00250732](https://doi.org/10.1007/BF00250732).
 
-[6] X. Wang, *Large data global solution of the 3D RVM system with cylindrical symmetry II: Pointwise estimates*, Theorem 1.1 (2026). [arXiv:2607.14685](https://arxiv.org/abs/2607.14685).
+[6] J. Luk and R. M. Strain, *A new continuation criterion for the relativistic Vlasov–Maxwell system*, arXiv:1406.0165 (2014), Theorem 1.1 and footnote 1. [arXiv:1406.0165](https://arxiv.org/abs/1406.0165).
 
-[7] J. Luk and R. M. Strain, *Strichartz estimates and moment bounds for the relativistic Vlasov–Maxwell system II. Continuation criteria in the 3D case* (2014). [arXiv:1406.0169](https://arxiv.org/abs/1406.0169).
+[7] X. Wang, *Large data global solution of the 3D RVM system with cylindrical symmetry II: Pointwise estimates*, Theorem 1.1 (2026). [arXiv:2607.14685](https://arxiv.org/abs/2607.14685).
 
-[8] F. Huang, J. Wu and H. Xiong, *Global classical solutions of the repulsive relativistic Vlasov–Poisson system*, version 2, Remark 1.4 (2026). [arXiv:2611.01004v2](https://arxiv.org/abs/2611.01004v2).
+[8] J. Luk and R. M. Strain, *Strichartz estimates and moment bounds for the relativistic Vlasov–Maxwell system II. Continuation criteria in the 3D case* (2014). [arXiv:1406.0169](https://arxiv.org/abs/1406.0169).
+
+[9] F. Huang, J. Wu and H. Xiong, *Global classical solutions of the repulsive relativistic Vlasov–Poisson system*, version 2, Remark 1.4 (2026). [arXiv:2611.01004v2](https://arxiv.org/abs/2611.01004v2).

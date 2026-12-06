@@ -6,6 +6,8 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,
             urlcolor=blue!40!black]{hyperref}
+\usepackage{attachfile2}
+\newcommand{\leansource}[3]{\textattachfile[mimetype={#1}]{#2}{\textcolor{blue!40!black}{#3}}}
 \newcommand{\manuscripttitle}{Finite-energy momentum tails obstructing classical Vlasov--Maxwell continuation}
 \newcommand{\manuscriptkeywords}{relativistic Vlasov--Maxwell system, momentum tails, classical continuation, charge concentration}
 \hypersetup{pdftitle={Finite-energy momentum tails obstructing classical Vlasov-Maxwell continuation},
@@ -66,21 +68,31 @@ density and electric field. Their Theorems~1--2 allow initially small
 density and field, or prescribed mass and focusing time. We use a similar comparison
 with free streaming to follow infinitely many packets aimed at one point.
 
-OpenAI~\cite{OAI} reports a proof and Lean formalization of global
-classical existence and uniqueness for the three-dimensional one-species
-system with smooth nonnegative particle data compactly supported in
-position and momentum. The initial fields satisfy both Gauss constraints,
-have finite energy and have bounded derivatives of all orders. Our check
-was limited to the stated scope of the formalization.
+OpenAI~\cite{OAI} proves global classical existence and uniqueness for the
+three-dimensional one-species system with smooth nonnegative particle data
+compactly supported in position and momentum. The initial fields satisfy
+both Gauss constraints, have finite energy and have bounded derivatives
+of all orders. We replayed the published Lean proof on its pinned toolchain.
+The data constructed here have unbounded momentum support.
 
-ProofAtlas~\cite{Atlas} asks about “sufficiently regular finite-energy”
-initial data and explicitly permits momentum tails. If smooth compatible
-data admitting a local classical solution qualify, Theorem~\ref{thm:main}
-gives a negative answer. Its particles start in a bounded spatial annulus,
-yet their focusing momentum tail precludes classical evolution through
-time one. Section~\ref{sec:envelopes} gives the sharp envelope criterion.
-Section~\ref{sec:localization} deduces global evolution when initial
-momenta are bounded on each spatial ball.
+ProofAtlas~\cite{Atlas} asks whether \emph{every} sufficiently regular
+finite-energy datum yields a global classical solution. Its scope note
+allows momentum tails. For the broad class that includes smooth compatible
+data admitting a local classical solution, Theorem~\ref{thm:main} gives a
+negative answer. Sections~\ref{sec:packets} and~\ref{sec:lifespan}
+construct one such datum and prove short-time existence. Any global
+classical solution for this datum would have finite charge density at the
+origin at time one. Section~\ref{sec:focus} proves that the focusing
+packets make this density diverge.
+
+The \leansource{application/zip}{focusing-tails-lean.zip}{accompanying Lean formalization}~\cite{LeanTails}
+verifies the transport step
+in this contradiction. For a proposed classical solution satisfying the initial packet lower bounds, Lean proves $f(1,0,\cdot)\notin L^1(\mathbb R^3)$. It also verifies
+the finite-electric-impulse upper bound in Section~\ref{sec:envelopes}.
+The smooth data construction, its energy estimates and short-time
+existence are proved on paper. Section~\ref{sec:localization} gives a
+separate written proof of global evolution when initial momenta are
+bounded on each spatial ball.
 
 We work in Gaussian units, writing
 \begin{equation}\label{eq:moments}
@@ -308,7 +320,7 @@ The field assertions follow from \eqref{eq:initial-field}, including
 its smoothness near zero and its differentiated Coulomb tail.
 \end{proof}
 
-\section{A common local classical lifespan}
+\section{A common local classical lifespan}\label{sec:lifespan}
 
 Let $f_0^N$ be \eqref{eq:datum} truncated at $k=N$ and let
 $E_0^N$ be the field of $\rho_0^N=C_0H\sum_{k\le N}\delta_k^2$.
@@ -457,7 +469,7 @@ particle and field energy at each time of $[0,\tau]$.
 This proves local finite-energy classical solvability.
 \end{proof}
 
-\section{Excluding classical continuation}
+\section{Excluding classical continuation}\label{sec:focus}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 The construction and Propositions~\ref{prop:regularity}
@@ -753,6 +765,11 @@ ProofAtlas, \emph{Global existence of classical solutions to the relativistic
 Vlasov--Maxwell system}, Top 500 Open Math Problems, December 5, 2026
 edition, no.~192 (originally no.~210).
 \href{https://www.proofatlas.ai/open-problems/#problem-global-existence-of-classical-solutions-to-the-relativistic-vlasov-maxwell-system}{Problem statement and scope note}.
+\bibitem{LeanTails}
+J. M. Shunia, \emph{Lean formalization accompanying this paper},
+revision \texttt{2e39fdc}, Lean 4.34.1 (2026).
+\leansource{text/plain}{lean/RVMFocusingObstruction.lean}{Source of the focusing theorem}.
+The supplementary archive includes the seven Lean modules and build instructions.
 \bibitem{GS}
 R. T. Glassey and W. A. Strauss,
 \emph{Singularity formation in a collisionless plasma could occur only at high velocities},
