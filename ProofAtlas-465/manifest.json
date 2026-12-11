@@ -1,0 +1,118 @@
+{
+  "title": "Nested masks for Kazhdan–Lusztig polynomials",
+  "author": "Joseph M. Shunia",
+  "date": "2026-12-11",
+  "proofatlas": {
+    "id": "problem.nonrecursive-combinatorial-interpretation-of-kazhdan-lusztig-polynomials",
+    "url": "https://www.proofatlas.ai/open-problems/#problem-nonrecursive-combinatorial-interpretation-of-kazhdan-lusztig-polynomials",
+    "ranks": {
+      "2026-11-12": 465,
+      "2026-12-05": 421
+    },
+    "source": "https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf",
+    "source_problem": "Brenti, Problem 1.10"
+  },
+  "proof_status": "Theorem 1.1 has a written proof for ordinary equal-parameter Kazhdan–Lusztig polynomials of every Coxeter system. The Lean supplement checks parts of the argument.",
+  "pages": 14,
+  "clean_build": {
+    "passes": 3,
+    "shell_escape": false,
+    "warnings": [],
+    "source_bundle_members": [
+      "main.tex"
+    ],
+    "main.tex": "nested-kl-masks.tex",
+    "source_bundle_sha256": "967f843fb9aede71ff778b1064fa7a7cae96e182f8bdb4461db614ef3b32d3c5",
+    "pdf_bytes_identical": true,
+    "all_pages_visually_inspected": true
+  },
+  "lean": {
+    "repository": "https://github.com/jshunia/autoresearch",
+    "path": "ProofAtlas-465/lean",
+    "commit": "3ebf64398ba7c82bc388364da2090a6197944a97",
+    "toolchain": "leanprover/lean4:v4.32.2",
+    "mathlib_rev": "905b95818eb32af7874a58b427f50c1711a5e96c",
+    "modules_replayed": 11,
+    "declarations_checked": 26,
+    "kernel": "leanchecker",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden_axioms": [],
+    "audit_file": "lean/Audit.lean",
+    "instructions": "lean/README.md",
+    "declarations_by_module": {
+      "KLCoxeterLetters": [
+        "ProofGraph.KLRoots.coxeterWordDivision"
+      ],
+      "KLDefectFibres": [
+        "ProofGraph.KLTransfer.divideGluedPair",
+        "ProofGraph.KLTransfer.dividePrefix",
+        "ProofGraph.KLTransfer.nestedLabels",
+        "ProofGraph.KLTransfer.oneNewLabel",
+        "ProofGraph.KLTransfer.sharedReflection"
+      ],
+      "KLJointDivision": [
+        "ProofGraph.KLTransfer.cancelDistinctRoot",
+        "ProofGraph.KLTransfer.divideGluedModule"
+      ],
+      "KLLabelWitness": [
+        "ProofGraph.KLLabels.separationReachesOrigin"
+      ],
+      "KLMaskSelection": [
+        "ProofGraph.KLTransfer.defectExponent",
+        "ProofGraph.KLTransfer.flipMonomial",
+        "ProofGraph.KLTransfer.oppositeRoot",
+        "ProofGraph.KLTransfer.transferImage"
+      ],
+      "KLMaskWitness": [
+        "ProofGraph.KLLabels.selectionDescends",
+        "ProofGraph.KLLabels.uniqueSelectedMask"
+      ],
+      "KLOrderedQuotient": [
+        "ProofGraph.KLTransfer.orderedRank"
+      ],
+      "KLTopQuotient": [
+        "ProofGraph.KLTransfer.topQuotientFinrank"
+      ],
+      "KLTransferGraph": [
+        "ProofGraph.KLTransfer.hitGraph",
+        "ProofGraph.KLTransfer.imageGraph",
+        "ProofGraph.KLTransfer.shearNormalForm"
+      ],
+      "KLTransferQuotient": [
+        "ProofGraph.KLTransfer.detectedSchur",
+        "ProofGraph.KLTransfer.headQuotient",
+        "ProofGraph.KLTransfer.soleHead",
+        "ProofGraph.KLTransfer.solveFiber"
+      ],
+      "KLWordDivision": [
+        "ProofGraph.KLTransfer.cancelAlongWord",
+        "ProofGraph.KLTransfer.divideAlongWord"
+      ]
+    }
+  },
+  "artifacts": {
+    "lean/Audit.lean": "f61a5e24d4c0fcd693b39b8fb2d1e3951b7db23a5037b8a2c11c1ed5426f081d",
+    "lean/KLCoxeterLetters.lean": "6074a0782286f9871e13be397a3532aef73b6d39eeedc8950054fcdac281850a",
+    "lean/KLDefectFibres.lean": "7634bdc68a7c8c6d7e99e41c9170187a5f46f80b1a6e1094273074760c52a8c4",
+    "lean/KLJointDivision.lean": "dbffdd20818ab0b8f661633af06eb1878afe3882a2d1f58d01c400102d28be88",
+    "lean/KLLabelWitness.lean": "ed7b32425e2823f4e32d18c53a2cf1ae87600b526b863a5e86695aca537ca9f6",
+    "lean/KLMaskSelection.lean": "7467b7d41db85e6631b306387ee6b6997440320106d704bd2f13e1c023039bf1",
+    "lean/KLMaskWitness.lean": "650464f3b7a71e436f139a19f84a15e894df21f6599579a3f1a936682522cfef",
+    "lean/KLOrderedQuotient.lean": "c58ee671f4863db73eb02c1bc6de9ee8d9a8f3728e953736e74dbf1bf0f92462",
+    "lean/KLTopQuotient.lean": "961f2fc85473e12917f2a1ddeda8f1eb201a5715fcb80d958b8683a8fc16a64a",
+    "lean/KLTransferGraph.lean": "93ffe9dc1e189edd78a0b93ed18b7913a7dbd2213f15d4c081fc57c348a08e3b",
+    "lean/KLTransferQuotient.lean": "68f75af1f98b7b806598423ed22996ea2b775466acb34f4ae0ff5c2ce0334b09",
+    "lean/KLWordDivision.lean": "3a67500660cffef75befbdcaea2d603a1761cbb94052e767c970cd01c8fe1f2e",
+    "lean/README.md": "09ea1cd551e05c48638fd8d0c6e600742df3ac85eb8656ecb080d06d4c96badd",
+    "lean/lake-manifest.json": "5f314a3fd1734082fe2d440343e85b4e2ac9617dc1555c798227b9732c1fbf2e",
+    "lean/lakefile.toml": "55389149119acdfe57cd2a8f502914f2dd2eac8b02f53e20c9be78123a907be4",
+    "lean/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "nested-kl-masks.md": "7874b2dfe55c052fb23bbf996c9a6393f85408c6154bc7eb43dec6873f38e0ae",
+    "nested-kl-masks.pdf": "b47fd22acdbb4091ce219f192e6aa5e05464d9f9d709ec4f20addad94fa9843f",
+    "nested-kl-masks.tex": "d22fd1f1b7736f877bfd7104b81ec98029ed319fc997ff5001c60eeb7a88682c"
+  }
+}

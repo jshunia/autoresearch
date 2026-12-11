@@ -27,6 +27,18 @@ gives the minimum output entropy of an optical channel that mixes its input with
 
 [ProofAtlas problem 418](https://www.proofatlas.ai/open-problems/#problem-top500-omission-w045049-entropy-photon-number-inequality) · [Paper (PDF)](ProofAtlas-418/entropy-photon-number.pdf) · [LaTeX source](ProofAtlas-418/entropy-photon-number.tex) · [Lean proof of Theorem 1.1](ProofAtlas-418/lean/FiniteEntropyEPnI.lean)
 
+## ProofAtlas 465
+
+### Nested masks for Kazhdan–Lusztig polynomials
+
+In the reduced word $12321$ for the permutation $4231$, two masks with product the identity have one defect.
+The polynomial $1+q$ calls for just one of them. Section 8 shows why the rule keeps $10001$ and discards $01010$.
+For any Coxeter system, Theorem 1.1 selects masks directly from a reduced word and counts them by defects to
+obtain the ordinary Kazhdan–Lusztig polynomial. As the endpoint moves down in Bruhat order, every selected
+defect set persists. The theorem has a written proof, with supporting lemmas checked in Lean.
+
+[ProofAtlas problem 465, ranked 421st on December 5, 2026](https://www.proofatlas.ai/open-problems/#problem-nonrecursive-combinatorial-interpretation-of-kazhdan-lusztig-polynomials) · [Paper (PDF)](ProofAtlas-465/nested-kl-masks.pdf) · [LaTeX source](ProofAtlas-465/nested-kl-masks.tex) · [26 supporting results in Lean and build instructions](ProofAtlas-465/lean/README.md)
+
 ## Research preprints
 
 ### Minimum support of Boolean functions on a slice
