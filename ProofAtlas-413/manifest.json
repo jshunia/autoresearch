@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-11",
+  "article": "wiki:dynamical-special-subvarieties",
+  "article_revision": 8949,
+  "proof": "theory:f49eca4c23b51934a7576ff00da1a67b582d974e9fafe479ada5ca44e9a1b515",
+  "headline_proof": "theory:9b15cc361c665e70fe99a2e1c44f8da05f1236bbb4f83935665eeb3440cc706c",
+  "proof_status": "The counterexample and the classification of the 125 components have written proofs. Lean verifies three supporting results on multipliers and a finite fiber.",
+  "preprint_review": 54,
+  "headline_score": 66,
+  "proofatlas": {
+    "id": "problem.omission-w057061.dynamical-manin-mumford-special-subvarieties",
+    "url": "https://www.proofatlas.ai/open-problems/#problem-omission-w057061.dynamical-manin-mumford-special-subvarieties",
+    "ranks": {
+      "2026-11-12": 413,
+      "2026-12-05": 372
+    }
+  },
+  "pages": 6,
+  "clean_build": {
+    "shell_escape": false,
+    "passes": 3,
+    "warnings": [],
+    "all_pages_visually_inspected": true,
+    "source_bundle_members": [
+      "main.tex"
+    ],
+    "pdf_from_clean_build": true
+  },
+  "artifacts": {
+    "dynamical-special-preimage-arxiv.tar.gz": "ec019f19830463b285d3732db0e05dfc9d06caf387efd5456eb534f8a1c704b0",
+    "dynamical-special-preimage.md": "c6c4727de184e46795e9432c5de0fd56cf9a738a8743729328e412bbb35672eb",
+    "dynamical-special-preimage.pdf": "b9c17eeb6f1b9fbe66d06ce3e6f764afdebe09e6b7fddacfd7f331b9f103c721",
+    "dynamical-special-preimage.tex": "f5e406a95b4f5b52482b7fac1452fe3d926fd3d1c66afd752878551b053de90a",
+    "lean/Audit.lean": "0ce8ecf731da8dbaddb4b38e0368c14af401aee285bfe480ff38947fe5211f8d",
+    "lean/DynamicalSpecialMultiplier.lean": "3c00b7401eb53e5df218a6f2d65adff065a882fb31e5939e3ddef379d445ac6c",
+    "lean/DynamicalSpecialPeriodicFiber.lean": "3788cffde5a7f9ce62f34b1957b1fcf2e83b7e5a7330964ad15d9befec1d3c28",
+    "lean/DynamicalSpecialPowerFixed.lean": "8722aea9a4f1ad09a381eb309924869bbbfa64fbb08b61e688ce4b09d9f1bacb",
+    "lean/README.md": "c9deab54e36660c3d98ab25560af047588cd4247e73c2acc9731c08b9c3e09af",
+    "lean/lake-manifest.json": "963b66391aac4661a60c33e3dcf9a5b2007f787d6e427f0e04954abcb6a595d7",
+    "lean/lakefile.toml": "0a13a1cba33def137cd06eb2e70c81936490c76e8e38e24ff2055a9ee2afb95f",
+    "lean/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+  },
+  "graph_manuscript": {
+    "edition": 3,
+    "sha": "c6c4727de184e46795e9432c5de0fd56cf9a738a8743729328e412bbb35672eb"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.32.2",
+    "mathlib_rev": "905b95818eb32af7874a58b427f50c1711a5e96c",
+    "declarations_checked": 3,
+    "entry_points": [
+      "ProofGraph.DynamicalSpecial.multiplier_of_semiconjugate_germs",
+      "ProofGraph.DynamicalSpecial.multiplier_at_nonzero_fixed_point_of_power",
+      "ProofGraph.DynamicalSpecial.nonzero_periodic_preimage_of_zero"
+    ],
+    "kernel": "leanchecker",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": []
+  }
+}
