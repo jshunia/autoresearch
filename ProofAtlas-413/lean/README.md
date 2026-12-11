@@ -1,4 +1,4 @@
-# A counterexample to the Ghioca–Tucker formulation of dynamical Manin–Mumford
+# A number-field counterexample to the Ghioca–Tucker formulation of dynamical Manin–Mumford
 
 These files verify three supporting results for the [paper](../dynamical-special-preimage.pdf).
 The complete counterexample in Theorem 1.1 and the classification of all 125 components in

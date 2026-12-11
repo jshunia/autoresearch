@@ -1,4 +1,4 @@
-# A counterexample to the Ghioca–Tucker formulation of dynamical Manin–Mumford
+# A number-field counterexample to the Ghioca–Tucker formulation of dynamical Manin–Mumford
 
 Joseph M. Shunia  
 Independent researcher, Ann Arbor, Michigan, United States. Email: [jshunia@gmail.com](mailto:jshunia@gmail.com).  
@@ -6,7 +6,7 @@ December 11, 2026
 
 ## Abstract
 
-We give a counterexample over a number field to Ghioca and Tucker's reformulation of the dynamical Manin–Mumford conjecture. On a $\mathbb P^1$-bundle over an abelian surface we construct a polarized endomorphism $f$ and a dynamically special elliptic curve $C$. All 125 geometric components of $f^{-1}(C)$ map isomorphically onto $C$ and contain Zariski-dense sets of preperiodic points. Exactly 25 are dynamically special. The proof compares multipliers on periodic fibers to determine how a polarized endomorphism commuting with an iterate of $f$ can act on the base.
+We give a counterexample over $\mathbb Q(i,\sqrt[3]{2})$ to Ghioca and Tucker's formulation of dynamical Manin–Mumford. Henriksson's earlier preprint proposes an example on $\mathbb P^3_{\mathbb C}$ using algebraically independent coefficients. We construct a polarized endomorphism $f$ of a $\mathbb P^1$-bundle over an abelian surface and a dynamically special elliptic curve $C$. All 125 geometric components of $f^{-1}(C)$ map isomorphically onto $C$ and have Zariski-dense preperiodic points. By comparing multipliers on periodic fibers we show that exactly 25 are dynamically special.
 
 **2020 Mathematics Subject Classification:** 37P55 (primary), 37P35, 14K22 (secondary).
 
@@ -26,15 +26,17 @@ They conjectured that $Z$ is dynamically special whenever it contains a Zariski-
 
 **Theorem 1.1.** Over $K=\mathbb Q(i,\sqrt[3]{2})$ there exist a smooth projective threefold $X$, a polarized endomorphism $f$ of $X$ and an elliptic curve $Z\subset X$ with Zariski-dense preperiodic points and exactly one periodic point. The curve $Z$ is not dynamically special, even over $\mathbb C$. The map $f$ takes $Z$ isomorphically onto a dynamically special curve $C$ with Zariski-dense periodic points.
 
-Preperiodicity of a point is unaffected by deleting the first term of its orbit. Thus the isomorphism in Theorem 1.1 identifies the preperiodic points on the two curves. What changes in one step is the locus on which the two maps in (1.1) must commute.
+Henriksson [4, Theorem 1] proposed a counterexample on $\mathbb P^3_{\mathbb C}$. His degree-five map preserves a quadric. He uses 80 algebraically independent coefficients to distinguish periodic orbits on the quadric by their normal multipliers [4, §§3–5]. Over a number field those multipliers would all be algebraic.
 
-Ghioca and Tucker proved their conjecture for abelian varieties and powers of the projective line over number fields [2, §2]. For an isogeny their argument uses Raynaud's theorem [4] to write the subvariety as $P+B$, where $P$ is torsion and $B$ is an abelian subvariety. Doubling commutes with the isogeny and the translates $2^jP+B$ form a finite set.
+Both constructions exploit a difference between points and curves. A point is preperiodic if and only if its image is preperiodic. For a curve, passage to its image can change the locus on which the maps in (1.1) must commute. In both arguments a preimage curve forces $Y=X$, and a comparison of derivatives rules out every polarized $g$ that could satisfy (1.1).
 
-Our threefold is a $\mathbb P^1$-bundle over $A$. The zero section is a copy of $A$ on which $f$ acts as $F$. We take $C$ to be the copy of $F(D)$ in this section. Doubling extends to a polarized endomorphism of the threefold, and commutation on the section suffices for $C$. We obtain $Z$ by lifting $D$ along a different section. The union of its later images is dense in the zero section, so any $Y$ in (1.1) contains that surface as well as points outside it. This forces $Y=X$.
+Ghioca and Tucker proved their conjecture for abelian varieties and powers of the projective line over number fields [2, §2]. For an isogeny, Raynaud's theorem [5] gives a torsion translate $P+B$ of an abelian subvariety. Doubling commutes with the isogeny and the translates $2^jP+B$ form a finite set.
 
-How much freedom does $g$ have if it must commute with $f^n$ everywhere? The key is to distinguish the fiber over the origin from the fibers over all other periodic points of $F$. Only the latter have return maps with a fixed point whose multiplier has absolute value strictly between zero and one. By comparing these multipliers we show that every such polarized $g$ induces a map $G$ on $A$ with $G^4=F^{4a}$ for some integer $a\geq1$. The slope calculation then shows that the curves $g^j(Z)$ are pairwise distinct.
+On the zero section of our $\mathbb P^1$-bundle over $A$, the map $f$ acts as $F$. Doubling extends to the threefold and witnesses specialness of $C$, the copy of $F(D)$ on that section. We lift $D$ along a different section to obtain $Z$. Its later images fill the zero section densely.
 
-We allow $g$ its own polarization. Since $Y=X$ here, the proof also works if $g$ need only be defined on $Y$, a convention used for projective space by DeMarco and Mavraki [5, §§1, 3.1].
+It suffices to distinguish the fiber over the origin from all other periodic fibers. Since $\sqrt[3]{2}$ lies outside the torsion field of $E$ over $\mathbb Q(i)$, we can choose a section whose only torsion zero is the origin. Comparing return multipliers and using polarization, we show that $g$ induces a map $G$ on $A$ with $G^4=F^{4a}$ for some $a\geq1$. The opening slope calculation then rules out a finite orbit for $Z$.
+
+We allow $g$ its own polarization. Since $Y=X$, the proof also works if $g$ need only be defined on $Y$, as in the projective-space formulation of DeMarco and Mavraki [6, §§1, 3.1].
 
 ## 2. An elliptic curve above the diagonal
 
@@ -44,9 +46,9 @@ $$
 E:\ V^2W=U^3-UW^2,\qquad 0=[0:1:0]
 $$
 
-over $K_0=\mathbb Q(i)$. On the affine chart $W=1$ the automorphism $(u,v)\mapsto(-u,iv)$ acts by $i$ on the invariant differential. By complex uniformization [6, Ch. VI, §5], the period lattice is stable under $i$. It is a rank-one module over the principal ideal domain $O$, hence homothetic to $O$. In this model $F$ acts by $\alpha$ and $\beta$ on the two factors. The numbers $\alpha$ and $\beta$ are nonassociate Gaussian primes of norm five.
+over $K_0=\mathbb Q(i)$. On the affine chart $W=1$ the automorphism $(u,v)\mapsto(-u,iv)$ acts by $i$ on the invariant differential. By complex uniformization [7, Ch. VI, §5], the period lattice is stable under $i$. It is a rank-one module over the principal ideal domain $O$, hence homothetic to $O$. On the two factors $F$ acts by the nonassociate Gaussian primes $\alpha,\beta$ of norm five.
 
-Put $L_0=\mathcal O_E(1)=\mathcal O_E(3[0])$ and $L=L_0\boxtimes L_0$ on $A$. To lift the diagonal into the total space of $L$ we need a section whose zeros among torsion points we can control. With $\tau$ the real cube root of $2$, take the section of $L$ over $K$ given by
+Put $L_0=\mathcal O_E(1)=\mathcal O_E(3[0])$ and $L=L_0\boxtimes L_0$ on $A$. Write $\tau$ for the real cube root of $2$. To lift the diagonal we use the section of $L$ over $K$ given by
 
 $$
 b(P,Q)=V_PW_Q+W_PV_Q-\tau W_PW_Q . \tag{2.1}
@@ -54,7 +56,7 @@ $$
 
 **Lemma 2.1.** The origin is the only torsion point of $A$ at which $b$ vanishes.
 
-*Proof.* All torsion points of $E$ are defined over the maximal abelian extension $B$ of $K_0$ in $\mathbb C$. Indeed, $E[N]\simeq O/NO$ as an $O$-module by uniformization. The Galois action over $K_0$ commutes with $[i]$, so its image lies in the abelian group $(O/NO)^\times$.
+*Proof.* The torsion points of $E$ are defined over the maximal abelian extension $B$ of $K_0$ in $\mathbb C$. Indeed, $E[N]\simeq O/NO$ as an $O$-module by uniformization. The Galois action over $K_0$ commutes with $[i]$, so its image lies in the abelian group $(O/NO)^\times$.
 
 We claim that $\tau\notin B$. The extension $K_0(\tau)/K_0$ has degree three since $T^3-2$ is irreducible over $\mathbb Q$ and has no root in the quadratic field $K_0$. If it were normal it would contain a primitive cube root of unity, which has degree two over $K_0$. Thus $K_0(\tau)/K_0$ is not normal, whereas every finite subextension of $B/K_0$ is normal.
 
@@ -68,7 +70,7 @@ $$
 
 To send $Z$ onto $C$ while preserving $S$, we use a fiber polynomial with roots $b(x)$ and $0$.
 
-The kernels of $\alpha$ and $\beta$ each have order five by the lattice index. In each kernel the points sum to zero by pairing opposites, and the four points of $E[2]$ also sum to zero. Applying the divisor criterion [6, Corollary III.3.5] to the pullbacks of $[0]$ gives isomorphisms
+The kernels of $\alpha$ and $\beta$ each have order five by the lattice index. In each kernel the points sum to zero by pairing opposites, and the four points of $E[2]$ also sum to zero. Applying the divisor criterion [7, Corollary III.3.5] to the pullbacks of $[0]$ gives isomorphisms
 
 $$
 \theta:L^{\otimes5}\longrightarrow F^*L,\qquad \eta:L^{\otimes4}\longrightarrow [2]^*L .
@@ -168,7 +170,7 @@ $$
 
 Apply (4.2) to $(1/u,0)$ and $(0,1/v)$ modulo $O^2$. It gives $u\mid\alpha^M$ and $v\mid\beta^M$ in $O$. Since $\alpha$ and $\beta$ have prime norm five, $u=\varepsilon\alpha^{a_1}$ and $v=\delta\beta^{a_2}$ for units $\varepsilon,\delta$ and nonnegative integers $a_1,a_2$.
 
-To compare the two exponents, choose $\ell$ large enough that $J^{\otimes\ell}\otimes\pi^*L^{-1}$ is globally generated [7, part (7)]. Its pullback by $g^k$ has nonnegative degree on the curve $E_1=\sigma(E\times\{0\})$. As $L$ has degree three on the first factor,
+To compare the two exponents, choose $\ell$ large enough that $J^{\otimes\ell}\otimes\pi^*L^{-1}$ is globally generated [8, part (7)]. Its pullback by $g^k$ has nonnegative degree on the curve $E_1=\sigma(E\times\{0\})$. As $L$ has degree three on the first factor,
 
 $$
 3\cdot5^{a_1 k}=\deg\bigl((\pi g^k)^*L|_{E_1}\bigr) \leq \ell d^k\deg(J|_{E_1}) .
@@ -204,7 +206,7 @@ Ghioca and Tucker [2, Conjecture 3.2] ask whether dense preperiodic points imply
 
 ## AI Assistance Disclosure
 
-OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discovery to the author.
+OpenAI's GPT-6.3 Astra was used in an autoresearch loop and reported this discovery to the author.
 
 ## References
 
@@ -214,10 +216,12 @@ OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discov
 
 3. ProofAtlas, *Dynamical Manin–Mumford Conjecture: Special-Subvariety Formulation*, Top 500 Open Math Problems, original rank 413, rank 372 in the December 5, 2026 edition. [Problem statement](https://www.proofatlas.ai/open-problems/#problem-omission-w057061.dynamical-manin-mumford-special-subvarieties).
 
-4. M. Raynaud, *Sous-variétés d'une variété abélienne et points de torsion*, in *Arithmetic and Geometry*, Vol. I, Progress in Mathematics **35**, Birkhäuser, Boston, 1983, 327–352. [doi:10.1007/978-1-4757-9284-3_14](https://doi.org/10.1007/978-1-4757-9284-3_14).
+4. A. Henriksson, *A counterexample to the special-subvariety form of dynamical Manin–Mumford*, Zenodo preprint, version 1, December 8, 2026. [doi:10.5281/zenodo.24961306](https://doi.org/10.5281/zenodo.24961306).
 
-5. L. DeMarco and N. M. Mavraki, *The geometry of preperiodic points in families of maps on $\mathbb P^N$*, preprint, version 2 (2026). [arXiv:2407.10894v2](https://arxiv.org/abs/2407.10894v2).
+5. M. Raynaud, *Sous-variétés d'une variété abélienne et points de torsion*, in *Arithmetic and Geometry*, Vol. I, Progress in Mathematics **35**, Birkhäuser, Boston, 1983, 327–352. [doi:10.1007/978-1-4757-9284-3_14](https://doi.org/10.1007/978-1-4757-9284-3_14).
 
-6. J. H. Silverman, *The Arithmetic of Elliptic Curves*, second edition, Graduate Texts in Mathematics **106**, Springer, Dordrecht, 2009. [doi:10.1007/978-0-387-09494-6](https://doi.org/10.1007/978-0-387-09494-6).
+6. L. DeMarco and N. M. Mavraki, *The geometry of preperiodic points in families of maps on $\mathbb P^N$*, preprint, version 2 (2026). [arXiv:2407.10894v2](https://arxiv.org/abs/2407.10894v2).
 
-7. The Stacks Project Authors, *The Stacks Project*, Ample invertible sheaves, [Tag 01Q3](https://stacks.math.columbia.edu/tag/01Q3).
+7. J. H. Silverman, *The Arithmetic of Elliptic Curves*, second edition, Graduate Texts in Mathematics **106**, Springer, Dordrecht, 2009. [doi:10.1007/978-0-387-09494-6](https://doi.org/10.1007/978-0-387-09494-6).
+
+8. The Stacks Project Authors, *The Stacks Project*, Ample invertible sheaves, [Tag 01Q3](https://stacks.math.columbia.edu/tag/01Q3).

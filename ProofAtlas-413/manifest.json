@@ -27,22 +27,22 @@
     "pdf_from_clean_build": true
   },
   "artifacts": {
-    "dynamical-special-preimage-arxiv.tar.gz": "ec019f19830463b285d3732db0e05dfc9d06caf387efd5456eb534f8a1c704b0",
-    "dynamical-special-preimage.md": "c6c4727de184e46795e9432c5de0fd56cf9a738a8743729328e412bbb35672eb",
-    "dynamical-special-preimage.pdf": "b9c17eeb6f1b9fbe66d06ce3e6f764afdebe09e6b7fddacfd7f331b9f103c721",
-    "dynamical-special-preimage.tex": "f5e406a95b4f5b52482b7fac1452fe3d926fd3d1c66afd752878551b053de90a",
+    "dynamical-special-preimage-arxiv.tar.gz": "b4bcb4774e2a1a296afcfc9f10895a8df4fa09f154e2cce26d0b301794620161",
+    "dynamical-special-preimage.md": "922a9e8661115dfee1facb53bc2b47d992eb07d3ed89a49d1ae6a1f5a4056d0b",
+    "dynamical-special-preimage.pdf": "17400537b675b2b8ee21a848b947b8ba6bca690ee18ab3147d037345803798c9",
+    "dynamical-special-preimage.tex": "7eb8f1837a7c66e243421cf766eab150649d5fc755db86e179ca92f57d214384",
     "lean/Audit.lean": "0ce8ecf731da8dbaddb4b38e0368c14af401aee285bfe480ff38947fe5211f8d",
     "lean/DynamicalSpecialMultiplier.lean": "3c00b7401eb53e5df218a6f2d65adff065a882fb31e5939e3ddef379d445ac6c",
     "lean/DynamicalSpecialPeriodicFiber.lean": "3788cffde5a7f9ce62f34b1957b1fcf2e83b7e5a7330964ad15d9befec1d3c28",
     "lean/DynamicalSpecialPowerFixed.lean": "8722aea9a4f1ad09a381eb309924869bbbfa64fbb08b61e688ce4b09d9f1bacb",
-    "lean/README.md": "c9deab54e36660c3d98ab25560af047588cd4247e73c2acc9731c08b9c3e09af",
+    "lean/README.md": "06bb46e2b7d7b7d6158ac07905b63c7ee41547cfee8d5b9f106d08ccde940052",
     "lean/lake-manifest.json": "963b66391aac4661a60c33e3dcf9a5b2007f787d6e427f0e04954abcb6a595d7",
     "lean/lakefile.toml": "0a13a1cba33def137cd06eb2e70c81936490c76e8e38e24ff2055a9ee2afb95f",
     "lean/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
   },
   "graph_manuscript": {
-    "edition": 3,
-    "sha": "c6c4727de184e46795e9432c5de0fd56cf9a738a8743729328e412bbb35672eb"
+    "edition": 4,
+    "sha": "922a9e8661115dfee1facb53bc2b47d992eb07d3ed89a49d1ae6a1f5a4056d0b"
   },
   "lean": {
     "toolchain": "leanprover/lean4:v4.32.2",
@@ -60,5 +60,14 @@
       "Quot.sound"
     ],
     "forbidden_axioms": []
+  },
+  "earlier_preprint": {
+    "author": "Adam Henriksson",
+    "title": "A counterexample to the special-subvariety form of dynamical Manin–Mumford",
+    "date": "2026-12-08",
+    "version": 1,
+    "doi": "10.5281/zenodo.24961306",
+    "cited_in": "Abstract and Section 1, reference 4",
+    "scope": "Theorem 1 proposes a counterexample on complex projective three-space. Sections 3–5 use 80 algebraically independent coefficients, a preimage curve and normal multipliers."
   }
 }

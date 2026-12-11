@@ -7,9 +7,9 @@
 \usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,
             urlcolor=blue!40!black]{hyperref}
 \hypersetup{
-  pdftitle={A counterexample to the Ghioca–Tucker formulation of dynamical Manin–Mumford},
+  pdftitle={A number-field counterexample to the Ghioca–Tucker formulation of dynamical Manin–Mumford},
   pdfauthor={Joseph M. Shunia},
-  pdfsubject={Preimages of dynamically special curves under polarized endomorphisms},
+  pdfsubject={Preimages of dynamically special elliptic curves over a number field},
   pdfkeywords={dynamical Manin–Mumford conjecture, preperiodic points, polarized endomorphisms, complex multiplication}
 }
 \newtheorem{theorem}{Theorem}[section]
@@ -21,7 +21,7 @@
 \addtolength{\skip\footins}{6pt}
 
 \title{\vspace{-1.5\baselineskip}%
-  A counterexample to the Ghioca--Tucker\\
+  A number-field counterexample to the Ghioca--Tucker\\
   formulation of dynamical Manin--Mumford}
 \author{Joseph M. Shunia\thanks{Independent researcher, Ann Arbor, Michigan, United States.
   Email: \href{mailto:jshunia@gmail.com}{\texttt{jshunia@gmail.com}}.}}
@@ -32,15 +32,14 @@
 \vspace{-\baselineskip}
 
 \begin{abstract}
-We give a counterexample over a number field to Ghioca and Tucker's
-reformulation of the dynamical Manin--Mumford conjecture. On a $\mathbb P^1$-bundle
-over an abelian surface we construct a polarized endomorphism
-$f$ and a dynamically special elliptic curve $C$. All 125 geometric
-components of $f^{-1}(C)$ map isomorphically onto $C$ and contain
-Zariski-dense sets of preperiodic points. Exactly 25 are dynamically
-special. The proof compares multipliers on periodic fibers to determine
-how a polarized endomorphism commuting with an iterate of $f$ can act
-on the base.
+We give a counterexample over $\mathbb Q(i,\sqrt[3]{2})$ to Ghioca and
+Tucker's formulation of dynamical Manin--Mumford. Henriksson's earlier
+preprint proposes an example on $\mathbb P^3_{\mathbb C}$ using algebraically
+independent coefficients. We construct a polarized endomorphism $f$ of a
+$\mathbb P^1$-bundle over an abelian surface and a dynamically special elliptic
+curve $C$. All 125 geometric components of $f^{-1}(C)$ map isomorphically
+onto $C$ and have Zariski-dense preperiodic points. By comparing multipliers
+on periodic fibers we show that exactly 25 are dynamically special.
 \\[2mm]
 {\bf 2020 Mathematics Subject Classification:} 37P55 (primary), 37P35, 14K22 (secondary).
 \\[2mm]
@@ -84,38 +83,40 @@ $\mathbb C$. The map $f$ takes $Z$ isomorphically onto a dynamically
 special curve $C$ with Zariski-dense periodic points.
 \end{theorem}
 
-Preperiodicity of a point is unaffected by deleting the first term of
-its orbit. Thus the isomorphism in Theorem~\ref{thm:main} identifies the
-preperiodic points on the two curves. What changes in one step is the
-locus on which the two maps in~\eqref{eq:special} must commute.
+Henriksson~\cite[Theorem~1]{henriksson} proposed a counterexample on
+$\mathbb P^3_{\mathbb C}$. His degree-five map preserves a quadric.
+He uses 80 algebraically independent coefficients to distinguish periodic
+orbits on the quadric by their normal multipliers~\cite[\S\S3--5]{henriksson}.
+Over a number field those multipliers would all be algebraic.
+
+Both constructions exploit a difference between points and curves.
+A point is preperiodic if and only if its image is preperiodic.
+For a curve, passage to its image can change the locus on which the
+maps in~\eqref{eq:special} must commute. In both arguments a preimage
+curve forces $Y=X$, and a comparison of derivatives rules out every
+polarized $g$ that could satisfy~\eqref{eq:special}.
 
 Ghioca and Tucker proved their conjecture for abelian varieties and
-powers of the projective line over number fields~\cite[\S2]{gt}. For
-an isogeny their argument uses Raynaud's theorem~\cite{raynaud} to
-write the subvariety as $P+B$, where $P$ is torsion and $B$ is an
-abelian subvariety. Doubling commutes with the isogeny and the
-translates $2^jP+B$ form a finite set.
+powers of the projective line over number fields~\cite[\S2]{gt}.
+For an isogeny, Raynaud's theorem~\cite{raynaud} gives a torsion translate
+$P+B$ of an abelian subvariety. Doubling commutes with the isogeny and
+the translates $2^jP+B$ form a finite set.
 
-Our threefold is a $\mathbb P^1$-bundle over $A$. The zero section
-is a copy of $A$ on which $f$ acts as $F$. We take $C$ to be the copy of
-$F(D)$ in this section. Doubling extends to a polarized endomorphism of
-the threefold, and commutation on the section suffices for $C$.
-We obtain $Z$ by lifting $D$ along a different section. The union of its later images
-is dense in the zero section, so any $Y$ in~\eqref{eq:special} contains
-that surface as well as points outside it. This forces $Y=X$.
+On the zero section of our $\mathbb P^1$-bundle over $A$, the map $f$
+acts as $F$. Doubling extends to the threefold and witnesses specialness
+of $C$, the copy of $F(D)$ on that section. We lift $D$ along a different
+section to obtain $Z$. Its later images fill the zero section densely.
 
-How much freedom does $g$ have if it must commute with $f^n$ everywhere?
-The key is to distinguish the fiber over the origin from the fibers over
-all other periodic points of $F$. Only the latter have return maps with
-a fixed point whose multiplier has absolute value strictly between zero
-and one. By comparing these multipliers we show that every such polarized
-$g$ induces a map $G$ on $A$ with $G^4=F^{4a}$ for some integer $a\geq1$.
-The slope calculation then shows that the curves $g^j(Z)$ are pairwise
-distinct.
+It suffices to distinguish the fiber over the origin from all other
+periodic fibers. Since $\sqrt[3]{2}$ lies outside the torsion field
+of $E$ over $\mathbb Q(i)$, we can choose a section whose only torsion
+zero is the origin. Comparing return multipliers and using polarization,
+we show that $g$ induces a map $G$ on $A$ with $G^4=F^{4a}$ for some
+$a\geq1$. The opening slope calculation then rules out a finite orbit for $Z$.
 
-We allow $g$ its own polarization. Since $Y=X$ here, the proof also
-works if $g$ need only be defined on $Y$, a convention used for projective
-space by DeMarco and Mavraki~\cite[\S\S1, 3.1]{dm}.
+We allow $g$ its own polarization. Since $Y=X$, the proof also works if
+$g$ need only be defined on $Y$, as in the projective-space formulation
+of DeMarco and Mavraki~\cite[\S\S1, 3.1]{dm}.
 
 \section{An elliptic curve above the diagonal}
 
@@ -127,14 +128,12 @@ over $K_0=\mathbb Q(i)$. On the affine chart $W=1$ the automorphism
 $(u,v)\mapsto(-u,iv)$ acts by $i$ on the invariant differential. By
 complex uniformization~\cite[Ch.~VI, \S5]{silverman}, the period lattice
 is stable under $i$. It is a rank-one module over the principal ideal
-domain $O$, hence homothetic to $O$. In this model $F$ acts by $\alpha$
-and $\beta$ on the two factors. The numbers $\alpha$ and $\beta$ are nonassociate
-Gaussian primes of norm five.
+domain $O$, hence homothetic to $O$. On the two factors $F$ acts by
+the nonassociate Gaussian primes $\alpha,\beta$ of norm five.
 
 Put $L_0=\mathcal O_E(1)=\mathcal O_E(3[0])$ and $L=L_0\boxtimes L_0$
-on $A$. To lift the diagonal into the total space of $L$ we need a section
-whose zeros among torsion points we can control. With $\tau$ the real
-cube root of $2$, take the section of $L$ over $K$ given by
+on $A$. Write $\tau$ for the real cube root of $2$. To lift the diagonal
+we use the section of $L$ over $K$ given by
 \begin{equation}\label{eq:section}
  b(P,Q)=V_PW_Q+W_PV_Q-\tau W_PW_Q .
 \end{equation}
@@ -143,7 +142,7 @@ cube root of $2$, take the section of $L$ over $K$ given by
 The origin is the only torsion point of $A$ at which $b$ vanishes.
 \end{lemma}
 \begin{proof}
-All torsion points of $E$ are defined over the maximal abelian extension
+The torsion points of $E$ are defined over the maximal abelian extension
 $B$ of $K_0$ in $\mathbb C$. Indeed, $E[N]\simeq O/NO$ as an $O$-module
 by uniformization. The Galois action over $K_0$ commutes with $[i]$,
 so its image lies in the abelian group $(O/NO)^\times$.
@@ -433,10 +432,11 @@ these 100 curves, one iterate is necessary and sufficient.
 
 \section*{AI Assistance Disclosure}
 
-OpenAI's GPT-6.2 Astra was used in an autoresearch loop and reported this discovery to the author.
+OpenAI's GPT-6.3 Astra was used in an autoresearch loop and reported this discovery to the author.
 
 \begingroup\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
 \bibitem{gtz}
 D.~Ghioca, T.~J.~Tucker and S.~Zhang, \emph{Towards a dynamical Manin--Mumford conjecture},
 Int. Math. Res. Not. IMRN \textbf{2011} (2011), no.~22, 5109--5122.
@@ -451,6 +451,11 @@ Bull. Aust. Math. Soc. \textbf{103} (2021), no.~1, 154--161.
 ProofAtlas, \emph{Dynamical Manin--Mumford Conjecture: Special-Subvariety Formulation},
 Top 500 Open Math Problems, original rank 413, rank 372 in the December~5, 2026 edition.
 \href{https://www.proofatlas.ai/open-problems/\#problem-omission-w057061.dynamical-manin-mumford-special-subvarieties}{Problem statement}.
+
+\bibitem{henriksson}
+A.~Henriksson, \emph{A counterexample to the special-subvariety form of
+dynamical Manin--Mumford}, Zenodo preprint, version~1, December~8, 2026.
+\href{https://doi.org/10.5281/zenodo.24961306}{doi:10.5281/zenodo.24961306}.
 
 \bibitem{raynaud}
 M.~Raynaud, \emph{Sous-variétés d'une variété abélienne et points de torsion},

@@ -4,13 +4,14 @@ Mathematical preprints by Joseph M. Shunia, with LaTeX sources and accompanying 
 
 ## ProofAtlas 413
 
-### A counterexample to the Ghioca–Tucker formulation of dynamical Manin–Mumford
+### A number-field counterexample to the Ghioca–Tucker formulation of dynamical Manin–Mumford
 
 Ghioca and Tucker asked whether a curve with a dense set of preperiodic points must itself have finite orbit
-under a compatible polarized map. Theorem 1.1 gives a counterexample over $\mathbb{Q}(i,\sqrt[3]{2})$.
-One iteration maps the curve isomorphically onto a dynamically special elliptic curve. Proposition 5.1
-describes all 125 components of its inverse image. All have dense preperiodic points, yet only 25 are
-dynamically special.
+under a compatible polarized map. [Adam Henriksson’s earlier preprint](https://doi.org/10.5281/zenodo.24961306)
+proposes a counterexample on complex projective three-space using algebraically independent coefficients.
+Theorem 1.1 gives a counterexample over $\mathbb{Q}(i,\sqrt[3]{2})$. One iteration maps the curve isomorphically
+onto a dynamically special elliptic curve. Proposition 5.1 classifies all 125 components of its inverse image.
+All have dense preperiodic points, yet only 25 are dynamically special.
 
 [ProofAtlas problem 413, ranked 372nd on December 5, 2026](https://www.proofatlas.ai/open-problems/#problem-omission-w057061.dynamical-manin-mumford-special-subvarieties) · [Paper (PDF)](ProofAtlas-413/dynamical-special-preimage.pdf) · [LaTeX source](ProofAtlas-413/dynamical-special-preimage.tex) · [Three supporting lemmas in Lean and build instructions](ProofAtlas-413/lean/README.md)
 
