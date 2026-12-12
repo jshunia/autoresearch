@@ -1,0 +1,192 @@
+{
+  "title": "Rational menus and optimal policies for Witsenhausen's counterexample",
+  "author": "Joseph M. Shunia",
+  "date": "2026-12-12",
+  "proofatlas": {
+    "id": "problem.witsenhausen-counterexample-optimal-strategy-and-cost",
+    "url": "https://www.proofatlas.ai/open-problems/#problem-witsenhausen-counterexample-optimal-strategy-and-cost",
+    "ranks": {
+      "2026-11-12": 422,
+      "2026-12-05": 380
+    },
+    "statement": "Determine the optimal control strategies and exact minimum expected cost for the two-stage Witsenhausen problem x1 = x0 + u1, x2 = x1 + u2, where x0 ~ N(0, sigma^2), decision maker 1 observes x0 and incurs k u1^2, and decision maker 2 observes z2 = x1 + v with v ~ N(0,1) and incurs x2^2."
+  },
+  "proof_status": "Lean proves the exact policies and value in Theorem 1.1(1) for all positive parameters, the zero-variance case and an abstract selection lemma used in part (3). The two-sided N⁻² estimate, the numerical guarantees for the finite search and the worked stability estimate have written proofs.",
+  "pages": 11,
+  "clean_build": {
+    "passes": 3,
+    "shell_escape": false,
+    "warnings": [],
+    "source_bundle_members": [
+      "main.tex"
+    ],
+    "source_bundle_sha256": "87fe7194dcc23232d0c9ee46404e04d6b73a80b65c503d411d9325f6f5d4dde1",
+    "pdf_bytes_identical": true,
+    "all_pages_visually_inspected": true,
+    "source_date_epoch": 1797073200,
+    "main.tex": "witsenhausen-rational-menus.tex"
+  },
+  "lean": {
+    "repository": "https://github.com/jshunia/autoresearch",
+    "path": "ProofAtlas-422/lean",
+    "commit": "c4969fb7e2e380accc2d96b811c434cf1d479c56",
+    "toolchain": "leanprover/lean4:v4.32.2",
+    "mathlib_rev": "905b95818eb32af7874a58b427f50c1711a5e96c",
+    "modules_replayed": 14,
+    "declarations_checked": 93,
+    "optimality_closure": 84,
+    "abstract_selection": 9,
+    "kernel": "leanchecker",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden_axioms": [],
+    "audit_file": "lean/Audit.lean",
+    "instructions": "lean/README.md",
+    "declarations_by_module": {
+      "WitsenhausenBayes": [
+        "ProofGraph.Witsenhausen.w_pos",
+        "ProofGraph.Witsenhausen.w_le",
+        "ProofGraph.Witsenhausen.w_sq_le",
+        "ProofGraph.Witsenhausen.w_moment_le",
+        "ProofGraph.Witsenhausen.w_first_le",
+        "ProofGraph.Witsenhausen.w_tendsto",
+        "ProofGraph.Witsenhausen.int_w",
+        "ProofGraph.Witsenhausen.int_wt",
+        "ProofGraph.Witsenhausen.int_wtt",
+        "ProofGraph.Witsenhausen.mass_pos",
+        "ProofGraph.Witsenhausen.bayes_tendsto",
+        "ProofGraph.Witsenhausen.bayes_continuous"
+      ],
+      "WitsenhausenRisk": [
+        "ProofGraph.Witsenhausen.loss_meas",
+        "ProofGraph.Witsenhausen.loss_nonneg",
+        "ProofGraph.Witsenhausen.posterior_quadratic",
+        "ProofGraph.Witsenhausen.posterior_optimal",
+        "ProofGraph.Witsenhausen.observation_integral",
+        "ProofGraph.Witsenhausen.static_cost",
+        "ProofGraph.Witsenhausen.score_le",
+        "ProofGraph.Witsenhausen.score_fatou"
+      ],
+      "WitsenhausenTruncation": [
+        "ProofGraph.Witsenhausen.source_sq",
+        "ProofGraph.Witsenhausen.int_loss",
+        "ProofGraph.Witsenhausen.state_sq_le",
+        "ProofGraph.Witsenhausen.int_state",
+        "ProofGraph.Witsenhausen.clip_le",
+        "ProofGraph.Witsenhausen.clip_continuous",
+        "ProofGraph.Witsenhausen.clip_contracts",
+        "ProofGraph.Witsenhausen.clip_eq",
+        "ProofGraph.Witsenhausen.clip_loss_le",
+        "ProofGraph.Witsenhausen.clip_cost",
+        "ProofGraph.Witsenhausen.le_of_bounded"
+      ],
+      "WitsenhausenMenu": [
+        "ProofGraph.Witsenhausen.menu_encode",
+        "ProofGraph.Witsenhausen.state_empty",
+        "ProofGraph.Witsenhausen.state_spec",
+        "ProofGraph.Witsenhausen.state_mono",
+        "ProofGraph.Witsenhausen.policy_mono",
+        "ProofGraph.Witsenhausen.rational_menu"
+      ],
+      "WitsenhausenConditional": [
+        "ProofGraph.Witsenhausen.risk_nonneg",
+        "ProofGraph.Witsenhausen.risk_bound",
+        "ProofGraph.Witsenhausen.int_risk",
+        "ProofGraph.Witsenhausen.risk_continuous",
+        "ProofGraph.Witsenhausen.row_continuous",
+        "ProofGraph.Witsenhausen.row_integral",
+        "ProofGraph.Witsenhausen.J_eq_rows",
+        "ProofGraph.Witsenhausen.row_zero_finite"
+      ],
+      "WitsenhausenValue": [
+        "ProofGraph.Witsenhausen.leastRow_meas",
+        "ProofGraph.Witsenhausen.leastRow_le",
+        "ProofGraph.Witsenhausen.leastRow_finite",
+        "ProofGraph.Witsenhausen.leastRow_directed",
+        "ProofGraph.Witsenhausen.value_le_finite",
+        "ProofGraph.Witsenhausen.value_ne_top",
+        "ProofGraph.Witsenhausen.finite_rows_le",
+        "ProofGraph.Witsenhausen.value_le"
+      ],
+      "WitsenhausenCuts": [
+        "ProofGraph.Witsenhausen.viable_univ",
+        "ProofGraph.Witsenhausen.viable_narrow",
+        "ProofGraph.Witsenhausen.viable_cuts",
+        "ProofGraph.Witsenhausen.cuts_anti",
+        "ProofGraph.Witsenhausen.slack_pos",
+        "ProofGraph.Witsenhausen.slack_le",
+        "ProofGraph.Witsenhausen.slack_limit",
+        "ProofGraph.Witsenhausen.pick_spec",
+        "ProofGraph.Witsenhausen.pick_limit",
+        "ProofGraph.Witsenhausen.pick_bounded",
+        "ProofGraph.Witsenhausen.pick_decides"
+      ],
+      "WitsenhausenHelly": [
+        "ProofGraph.Witsenhausen.sample_decides",
+        "ProofGraph.Witsenhausen.lower_mono",
+        "ProofGraph.Witsenhausen.sample_no_gap",
+        "ProofGraph.Witsenhausen.sample_converges",
+        "ProofGraph.Witsenhausen.sample_ae"
+      ],
+      "WitsenhausenBounds": [
+        "ProofGraph.Witsenhausen.energy_source",
+        "ProofGraph.Witsenhausen.energy_bound",
+        "ProofGraph.Witsenhausen.energy_local",
+        "ProofGraph.Witsenhausen.energy_upper",
+        "ProofGraph.Witsenhausen.energy_lower",
+        "ProofGraph.Witsenhausen.bounded_states"
+      ],
+      "WitsenhausenOptimal": [
+        "ProofGraph.Witsenhausen.sequence_mono",
+        "ProofGraph.Witsenhausen.sequence_bounded",
+        "ProofGraph.Witsenhausen.first_mono",
+        "ProofGraph.Witsenhausen.first_limit",
+        "ProofGraph.Witsenhausen.attain",
+        "ProofGraph.Witsenhausen.control_cost",
+        "ProofGraph.Witsenhausen.control_zero",
+        "ProofGraph.Witsenhausen.optimal_answer"
+      ],
+      "WitsenhausenCertificate": [
+        "witsenhausen_certificate"
+      ],
+      "CertifiedPrefixSelection": [
+        "ProofGraph.PrefixSelection.optimal_passes",
+        "ProofGraph.PrefixSelection.survivor_bound",
+        "ProofGraph.PrefixSelection.optimal_iff_passes",
+        "ProofGraph.PrefixSelection.score_minimum_bound",
+        "ProofGraph.PrefixSelection.cluster_matches",
+        "ProofGraph.PrefixSelection.cluster_optimal",
+        "ProofGraph.PrefixSelection.cluster_first",
+        "ProofGraph.PrefixSelection.winner_exists",
+        "ProofGraph.PrefixSelection.first_survivor_converges"
+      ]
+    }
+  },
+  "artifacts": {
+    "lean/Audit.lean": "c2578ead0aed77a2253a00df0004ae7eb29940d5cf40c71f6fd638eae877d50c",
+    "lean/CertifiedPrefixSelection.lean": "52fa126b9c7d9b6628b99ea4b9d23cfaa56d94d99387d700dab49b932bb9a0ca",
+    "lean/PGAtlasAnswer.lean": "1745a3fbf364f5ca31fd6b414ab5a8e5c5c0ececc0249c023a8ee4d40f9b637b",
+    "lean/ProofAtlasControlAndEnergies.lean": "9810633d591307f733b09930aa61df309a2224531ebaa4df801cfd38e5f9c697",
+    "lean/README.md": "fb68991cc59dcbf30f24dd1de9ee4e1699576cd818a81884cb50f44342cea9c0",
+    "lean/WitsenhausenBayes.lean": "db0b584edfed977be36a0db958660d6acbecec15347d112c1983831708a51f2e",
+    "lean/WitsenhausenBounds.lean": "050005e531d900074fdbb0915534e8ad993758949763c4198eb91e31c8696371",
+    "lean/WitsenhausenCertificate.lean": "24a6813d1139dcbf50b9874abf8fd4e872bef9dc8f6a46f48946ce676a6dc0c8",
+    "lean/WitsenhausenConditional.lean": "76efbb22620d50f46d14abf8f26c873ba9eacb881a807370846821a97d4c6d7d",
+    "lean/WitsenhausenCuts.lean": "3e8326f2ef91bd8511b3e996618717f8c6567ef49a3df958ff73e042795ad0a5",
+    "lean/WitsenhausenHelly.lean": "0f02cb69e6eb0b216e59813f4aa027977b582e32c9e46191b03c4a4e68711845",
+    "lean/WitsenhausenMenu.lean": "6105666940f2f6b6d6c2d53460160cd73aa2f0eb265c9dc14bb3b672d88683c2",
+    "lean/WitsenhausenOptimal.lean": "0aee15df19604e1ffd6711ceaa8dae62b33305974966232c24b5aeb3b6884f07",
+    "lean/WitsenhausenRisk.lean": "2afd0b3b5b654dc89e70d496ee8b6c9159e299715594eb1ea48574bb3495d9fe",
+    "lean/WitsenhausenTruncation.lean": "746238153c5ce36723a231292fceab9955fe9db398731669695f55c6300db5a6",
+    "lean/WitsenhausenValue.lean": "8f82b15c22bc3c676d82a4c6d00d1fe288eff75be7c25e47a1899285b6a546df",
+    "lean/lake-manifest.json": "426a7a668a5d0b9c361eb83f2606830d20324cdebef8e2b2f5e67d96e68fbb3f",
+    "lean/lakefile.toml": "f3dbae851912669d9d2158d371f7f15824949192861de277ed391f76344054d8",
+    "lean/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "witsenhausen-rational-menus.md": "c4a2252a83ceff06dd0bc8acbe7643d71c421ca45cb4c0ff1a63b41f08baed80",
+    "witsenhausen-rational-menus.pdf": "3424cd18c12dbbb6c11818b482b506155ff1b708857e4607dbd7fb3df8f7738c",
+    "witsenhausen-rational-menus.tex": "59cfe20092484b896754b476994e49623f7d869729c8eb8a387bf753243610b0"
+  }
+}

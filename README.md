@@ -27,6 +27,18 @@ gives the minimum output entropy of an optical channel that mixes its input with
 
 [ProofAtlas problem 418](https://www.proofatlas.ai/open-problems/#problem-top500-omission-w045049-entropy-photon-number-inequality) · [Paper (PDF)](ProofAtlas-418/entropy-photon-number.pdf) · [LaTeX source](ProofAtlas-418/entropy-photon-number.tex) · [Lean proof of Theorem 1.1](ProofAtlas-418/lean/FiniteEntropyEPnI.lean)
 
+## ProofAtlas 422
+
+### Rational menus and optimal policies for Witsenhausen’s counterexample
+
+Two signals can beat every affine first controller in Witsenhausen’s example. How much do we lose by using
+only $N$ signals? For each positive effort weight and source variance, the excess cost is of order $N^{-2}$.
+Theorem 1.1 selects an optimal pair by comparing rational menus and gives a finite search with two-sided
+cost bounds. Lean verifies the exact pair and value, including the zero-variance case. The estimates have
+written proofs. The introduction credits He’s benchmark solution and the concurrent construction by Li and ChatGPT.
+
+[ProofAtlas problem 422, ranked 380th on December 5, 2026](https://www.proofatlas.ai/open-problems/#problem-witsenhausen-counterexample-optimal-strategy-and-cost) · [Paper (PDF)](ProofAtlas-422/witsenhausen-rational-menus.pdf) · [LaTeX source](ProofAtlas-422/witsenhausen-rational-menus.tex) · [Lean proofs and build instructions](ProofAtlas-422/lean/README.md)
+
 ## ProofAtlas 465
 
 ### Nested masks for Kazhdan–Lusztig polynomials
