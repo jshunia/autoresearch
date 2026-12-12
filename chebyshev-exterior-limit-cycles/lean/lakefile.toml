@@ -1,5 +1,5 @@
 name = "chebyshev_exterior_limit_cycles"
-defaultTargets = ["ChebyshevExteriorCycles"]
+defaultTargets = ["ChebyshevExteriorCycles", "ChebyshevOddCeiling"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,6 @@ rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
 
 [[lean_lib]]
 name = "ChebyshevExteriorCycles"
+
+[[lean_lib]]
+name = "ChebyshevOddCeiling"
