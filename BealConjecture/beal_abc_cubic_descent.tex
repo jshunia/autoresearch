@@ -1,0 +1,1662 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,booktabs,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{inputthm}[theorem]{External input}
+\newtheorem{todolemma}[theorem]{TODO lemma}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Ocal}{\mathcal O}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\tow}{tow}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.4em,itemsep=3pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=3pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{
+ pdftitle={An approach to Beal's conjecture via effective abc and cubic descent},
+ pdfauthor={Joseph M. Shunia},
+ pdfsubject={Incomplete research preprint: proved reductions, conditional consequences, and explicit remaining lemmas},
+ pdfkeywords={Beal conjecture, abc, generalized Fermat, Eisenstein integers, cubic descent}
+}
+\title[Effective abc and cubic descent for Beal's conjecture]
+{An approach to Beal's conjecture\\via effective \(abc\) and cubic descent}
+\author{Joseph M. Shunia}
+\date{December 14, 2026}
+\subjclass[2020]{Primary 11D41; Secondary 11D61, 11G05, 11J97}
+\keywords{Beal's conjecture, effective abc, generalized Fermat equation, arithmetic derivatives, Eisenstein integers, Lucas sequences}
+
+\begin{document}
+\begin{abstract}
+We investigate an approach to Beal's conjecture based on effective \(abc\),
+the polynomial \(abc\) theorem, and reductions to equations involving two
+cubes. The explicit \(abc\) estimate stated in the December 2026 OpenAI
+preprint gives a uniform height bound for a hypothetical counterexample.
+We give complete proofs of the elementary reductions, an
+Eisenstein--Lucas reduction and reconstruction, and two families of mixed
+exponents excluded by the two-cube statements in a preprint of Jaswal.
+We also determine the obstruction in a natural primitive cubic
+compression: away from \(3\), its right-hand side can never be a higher
+perfect power. The corresponding inverse \(3\)-isogeny, at three
+canonical points, requires two original terms already to be cubes.
+A ramification argument rules out a specified class of universal
+rational transformations, and an arithmetic Wronskian calculation
+explains a limitation of the direct polynomial analogy. The general
+mixed-signature step is not proved. It is isolated in explicitly marked
+TODO lemmas, with the dependence of a possible completion stated
+precisely. This manuscript is an incomplete research preprint, not a
+proof of Beal's conjecture.
+\end{abstract}
+\maketitle
+\begin{center}
+\small\textsc{Research preprint --- incomplete draft}
+\end{center}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\section{Introduction and logical status}\label{sec:intro}
+
+Beal's conjecture \cite{Mauldin} asserts that
+\begin{equation}\label{eq:beal}
+ A^p+B^q=C^r,\qquad A,B,C\in\Z_{>0},\qquad p,q,r\in\Z_{\ge3}
+\end{equation}
+has no solution with \(\gcd(A,B,C)=1\).
+For a relation of the form \eqref{eq:beal}, this condition is equivalent
+to pairwise coprimality: a prime dividing two bases divides the third.
+We call such a relation \emph{primitive}, and call \((p,q,r)\) its
+signature.
+
+The polynomial analogue follows from Mason--Stothers
+\cite{Mason,Stothers}. Indeed, the generalized Fermat consequence is
+already explicit in Darmon--Granville \cite[Proposition 5.1 and the
+following paragraph]{DG}. Over the integers, \(abc\) bounds the size of
+a solution but does not, by itself, exclude all exceptional solutions.
+The distinction is central here: the polynomial proof has a strict
+degree deficit, whereas the arithmetic estimate has a height threshold.
+
+We examine whether a primitive arithmetic transformation can supply
+the missing nonexistence argument. The principal reductions are as
+follows. First, the effective estimate stated in \cite{OpenAIabc}
+yields the uniform bound in Proposition~\ref{prop:height}. Second, an
+exact Eisenstein calculation turns a ramified two-cube equation into a
+perfect-power problem for a Lucas sequence;
+Proposition~\ref{prop:reconstruct} reconstructs a primitive two-cube
+equation from the resulting terminal system. Third, quadratic norm
+identities give the mixed families in Theorems~\ref{thm:familyone} and
+\ref{thm:familythree}, conditional on the appropriate statements of
+\cite{Jaswal}.
+
+These reductions do not settle arbitrary signatures. In
+Sections~\ref{sec:compression} and \ref{sec:maps} we prove precise
+limitations of two natural attempts to do so.
+Section~\ref{sec:todos} states the remaining obligations.
+Appendices~\ref{app:derivatives} and \ref{app:formal} record the
+arithmetic differentiation and formal deformation calculations that
+motivate, but do not supply, the missing step.
+
+\subsection{External results and unfinished statements}
+The classical theorems of Mason--Stothers, Fermat--Wiles, and
+Mih\u{a}ilescu are used with their usual hypotheses. The recent
+statements of OpenAI and Jaswal are recorded explicitly as external
+inputs. All conclusions depending on them are conditional on their
+validity; their full proofs are not independently verified in this
+manuscript. The mixed-signature modularity result of
+Mocanu--Pacetti--Villagra Torcomian is discussed separately in
+Section~\ref{sec:modular}.
+
+Every statement labelled \emph{TODO lemma} is unproved. Such a
+statement is not used as a theorem elsewhere, except in a proposition
+that explicitly assumes it. We do not assert historical novelty for
+the elementary identities or their restricted Diophantine consequences.
+
+\subsection{Notation and initial reductions}
+For a positive integer \(n\), let
+\[
+ \rad(n)=\prod_{\ell\mid n}\ell,
+\]
+where \(\ell\) always denotes a rational prime. Write \(v_\ell(n)\)
+for the usual valuation, also for nonzero signed integers.
+For a primitive relation, put
+\begin{equation}\label{eq:terms}
+ a=A^p,\qquad b=B^q,\qquad c=C^r=a+b.
+\end{equation}
+Its \emph{powered height} is \(c\). We retain the actual terms when
+changing their presentations as powers.
+
+\begin{lemma}\label{lem:initial}
+It suffices to consider \(A,B,C>1\) and
+\[
+ p,q,r\in\{4\}\cup\{\text{odd primes}\}.
+\]
+\end{lemma}
+\begin{proof}
+The case \(C=1\) is impossible. If \(A=B=1\), then \(C^r=2\),
+also impossible. If exactly one left-hand base is \(1\), two powers
+of integers greater than \(1\), both with exponent at least \(3\),
+differ by \(1\). Mih\u{a}ilescu's theorem \cite{Mihailescu}
+excludes this, since the only consecutive powers are \(2^3\) and
+\(3^2\). Finally, every integer at least \(3\) is divisible by \(4\)
+or an odd prime. Replacing a base by a suitable positive power
+reduces each exponent to such a divisor and preserves the actual
+terms and primitivity.
+\end{proof}
+
+Fermat's Last Theorem \cite{Wiles,TaylorWiles} is used as an established
+input, not re-proved from \(abc\). In particular,
+Proposition~\ref{prop:compression-obstruction} below is not intended
+as an alternative proof of FLT.
+
+\section{The polynomial model and the effective height bound}
+\label{sec:abc}
+
+\subsection{The polynomial argument}
+For \(f\in K[T]\setminus\{0\}\), where \(K\) has characteristic zero,
+\(\rad(f)\) denotes the monic product of its distinct irreducible
+factors.
+
+\begin{theorem}[Mason--Stothers]\label{thm:mason}
+Let \(f,g,h\in K[T]\setminus\{0\}\) be pairwise coprime, not all
+constant, and satisfy \(f+g=h\). Then
+\[
+ \max\{\deg f,\deg g,\deg h\}\le \deg\rad(fgh)-1.
+\]
+\end{theorem}
+\begin{proof}
+The Wronskian \(W=f'g-fg'\) is nonzero. Otherwise \(f/g\) has zero
+derivative, hence is constant in characteristic zero; coprimality
+would make \(f,g,h\) constant. We also have
+\[
+ W=f'h-fh'=h'g-hg'.
+\]
+At every irreducible factor of multiplicity \(e\) in one of \(f,g,h\),
+these identities show that its \((e-1)\)-st power divides \(W\).
+Pairwise coprimality therefore gives \(fgh/\rad(fgh)\mid W\). Thus
+\[
+ \deg f+\deg g+\deg h-\deg\rad(fgh)
+ \le\deg W\le\deg f+\deg g-1.
+\]
+This proves the estimate for \(h\); the other two follow by permutation.
+\end{proof}
+
+\begin{corollary}[Polynomial Beal]\label{cor:polynomial}
+Let \(A,B,C\) be nonzero pairwise coprime polynomials over a
+characteristic-zero field. If \(p,q,r\ge3\) and
+\(A^p+B^q=C^r\), then \(A,B,C\) are constant.
+\end{corollary}
+\begin{proof}
+Suppose \(M=\max\{p\deg A,q\deg B,r\deg C\}>0\).
+Theorem~\ref{thm:mason} gives
+\[
+ \begin{split}
+ M&\le\deg\rad(ABC)-1
+ \le\deg A+\deg B+\deg C-1\\
+ &\le M\left(\frac1p+\frac1q+\frac1r\right)-1
+ \le M-1,
+ \end{split}
+\]
+a contradiction.
+\end{proof}
+
+This is the classical consequence cited above. Its role is to identify
+the strict inequality one would need to reproduce arithmetically.
+
+\subsection{The precise effective \texorpdfstring{\(abc\)}{abc} input}
+Define
+\[
+ \tow_0(t)=t,\qquad \tow_{j+1}(t)=2^{\tow_j(t)}.
+\]
+\begin{inputthm}[OpenAI, Theorem A]\label{input:abc}
+For every real \(\varepsilon>0\), put
+\(N=1+\lceil1/\varepsilon\rceil\). For coprime positive integers
+\(a+b=c\),
+\begin{equation}\label{eq:abc-input}
+ c\le
+ \max\{\tow_6(10^{15}N),\ \rad(abc)^{1+\varepsilon}\}.
+\end{equation}
+\end{inputthm}
+This is the statement of the December 11, 2026 edition of
+\cite[Theorem A]{OpenAIabc}. No sharper numerical \(abc\) inequality
+is assumed.
+
+\begin{proposition}[Uniform height reduction]\label{prop:height}
+Assume External input~\ref{input:abc}. Every primitive solution of
+\eqref{eq:beal}, if one exists, satisfies
+\begin{equation}\label{eq:height}
+ C^r\le\tow_6(12\cdot10^{15}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+With \eqref{eq:terms},
+\[
+ \rad(abc)=\rad(ABC)\le ABC<c^{1/p+1/q+1/r}.
+\]
+The signature \((3,3,3)\) is excluded by FLT. For every other triple
+of integers \(p,q,r\ge3\), the reciprocal sum is at most \(11/12\).
+Taking \(\varepsilon=1/11\) gives \(N=12\) and
+\(\rad(abc)^{12/11}<c\). If \(c\) exceeded the first entry in the
+maximum in \eqref{eq:abc-input}, both entries would be strictly less
+than \(c\), a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:finite}
+The estimate is uniform in the signature. Together with
+Lemma~\ref{lem:initial}, it also bounds the exponents, since every
+base is at least \(2\). It does not prove that the bounded set is
+empty. No exhaustive verification below \eqref{eq:height} is supplied
+or used. For comparison, Darmon--Granville \cite[Theorem 2]{DG}
+gives unconditional finiteness of primitive integer solutions for each fixed signature with
+reciprocal sum less than \(1\), and fixed nonzero coefficients.
+That theorem and Proposition~\ref{prop:height} have different scopes,
+and neither is a nonexistence statement.
+\end{remark}
+
+\section{Two-cube inputs and conditional mixed families}
+\label{sec:norm}
+
+\begin{inputthm}[Jaswal, Theorems A and B]\label{input:jaswal}
+For every integer \(n\ge3\), neither
+\[
+ X^3+Y^3=Z^n
+ \quad\text{nor}\quad
+ X^3+Y^3=3Z^n
+\]
+has a solution in nonzero signed integers with \(\gcd(X,Y,Z)=1\).
+We refer to these assertions as \(J_1\) and \(J_3\), respectively.
+\end{inputthm}
+These are the precise statements used from \cite{Jaswal}.
+Our constructions satisfy the stronger condition \(\gcd(X,Y)=1\).
+Neither arbitrary coefficients nor arbitrary number fields are
+included in the input.
+
+\begin{corollary}\label{cor:two-cubes}
+Assume \(J_1\). A primitive Beal relation cannot have two actual cube
+terms, in any positions.
+\end{corollary}
+\begin{proof}
+If the two left-hand terms are cubes, apply \(J_1\) directly.
+If a left-hand term and the right-hand term are cubes, move the
+former to the right and write its negative as a cube. Pairwise
+coprimality and nonvanishing are preserved.
+\end{proof}
+
+After this exclusion, at most one displayed exponent is \(3\).
+The reciprocal sum is then at most \(5/6\), and the proof of
+Proposition~\ref{prop:height} with \(\varepsilon=1/5\) gives the
+optional refinement \(C^r\le\tow_6(6\cdot10^{15})\). This does not
+address the nonexistence problem.
+
+\subsection{The primitive norm identities}
+The identities
+\begin{align}
+ (P+Q)^3+(P-Q)^3&=2P(P^2+3Q^2),\label{eq:norm0}\\
+ (P-Q)^3+(-2Q)^3&=(P-3Q)(P^2+3Q^2),\label{eq:normminus}\\
+ (P+Q)^3+(2Q)^3&=(P+3Q)(P^2+3Q^2)\label{eq:normplus}
+\end{align}
+give a useful, but restricted, conversion.
+
+\begin{proposition}\label{prop:norm}
+Assume \(J_\kappa\), where \(\kappa\in\{1,3\}\).
+Let \(P,Q,C\) be nonzero integers and let \(n\ge3\) be an integer.
+Suppose
+\[
+ P^2+3Q^2=\kappa C^n,\qquad
+ \gcd(P,Q)=1.
+\]
+Then none of \(2P,P-3Q,P+3Q\) is a nonzero integral \(n\)-th power.
+\end{proposition}
+\begin{proof}
+If \(P,Q\) were odd, the norm would have \(2\)-adic valuation
+exactly \(2\), impossible for \(\kappa C^n\). They cannot both be
+even, so have opposite parity. Hence all three pairs of cube bases
+in \eqref{eq:norm0}--\eqref{eq:normplus} are nonzero and coprime:
+\[
+ \gcd(P+Q,P-Q)=\gcd(P-Q,2Q)=\gcd(P+Q,2Q)=1.
+\]
+If the corresponding linear factor equals \(D^n\), the identity
+gives a primitive equation \(X^3+Y^3=\kappa(DC)^n\), contradicting
+\(J_\kappa\).
+\end{proof}
+
+\begin{theorem}[A coefficient-one family]\label{thm:familyone}
+Assume \(J_1\). Let \(m\ge2\), let \(q\ge3\) be odd, and let
+\(n\ge3\) with \(\gcd(m,n)=1\). If \(e\ge1\) satisfies
+\(me\equiv-1\pmod n\), then
+\begin{equation}\label{eq:familyone}
+ (2^e a^n)^{2m}+(3b^2)^q=C^n
+\end{equation}
+has no positive solution with \(\gcd(2^e a^n,3b^2)=1\).
+\end{theorem}
+\begin{proof}
+Set \(P=2^{em}a^{mn}\) and \(Q=3^{(q-1)/2}b^q\).
+Then \(P^2+3Q^2=C^n\), \(\gcd(P,Q)=1\), and
+\[
+ 2P=\left(2^{(em+1)/n}a^m\right)^n.
+\]
+Apply Proposition~\ref{prop:norm}.
+\end{proof}
+
+For \(m=2,q=7,n=5,e=2\), the reduction is
+\[
+ \begin{gathered}
+ (4a^5)^4+(3b^2)^7=C^5
+ \\ \Longrightarrow\quad
+ (16a^{10}+27b^7)^3+(16a^{10}-27b^7)^3=(2a^2C)^5.
+ \end{gathered}
+\]
+With \(a\) odd and \(3\nmid b\), the original two terms have
+valuations \(v_2=8\) and \(v_3=7\), respectively, and neither is a
+cube. This does not assert nonexistence for every base of signature
+\((4,7,5)\).
+
+\begin{theorem}[A coefficient-three family]\label{thm:familythree}
+Assume \(J_3\). Let \(n\ge3\) satisfy \(n\equiv2\pmod5\), and let
+\(m\ge2\). There are no positive solutions of
+\begin{equation}\label{eq:familythree}
+ \left(2^{(6n-2)/5}3^{(8n-1)/5}a^{2n}\right)^5+B^{2m}=C^n
+\end{equation}
+for which the two bases on the left are coprime.
+\end{theorem}
+\begin{proof}
+The displayed exponents are positive integers. Put
+\(P=2^{3n-1}3^{4n}a^{5n}\). Multiplication of
+\eqref{eq:familythree} by \(3\) gives
+\[
+ P^2+3B^{2m}=3C^n,\qquad 2P=(648a^5)^n.
+\]
+Thus
+\[
+ (P+B^m)^3+(P-B^m)^3=3(648a^5C)^n.
+\]
+The original coprimality makes \(B\) odd and prime to \(3a\).
+The two cube bases are therefore odd and coprime, and neither is
+zero. This contradicts \(J_3\).
+\end{proof}
+
+For example, \(n=7,m=2\) excludes
+\((2^8 3^{11}a^{14})^5+B^4=C^7\) under the same primitivity
+condition. Both theorems allow composite or even \(n\) when their
+stated conditions hold. A negative cube summand is permitted by
+External input~\ref{input:jaswal}.
+
+\subsection{The exact scope of the norm conversion}
+\begin{proposition}\label{prop:exactnorm}
+Consider a primitive relation \(A^{2m}+B^q=C^n\), with odd
+\(q\ge3\) and \(m\ge2,n\ge3\). The construction
+\[
+ P=A^m,\qquad 3Q^2=B^q,\qquad (X,Y)=(P+Q,P-Q)
+\]
+produces a primitive equation \(X^3+Y^3=Z^n\) over the integers
+if and only if
+\[
+ B=3b^2,\qquad 2A^m=D^n
+\]
+for integers \(b,D>0\). The latter power condition is equivalent to
+\[
+ \gcd(m,n)=1,\quad A=2^e a^n,\quad
+ 1\le e<n,\quad me\equiv-1\pmod n.
+\]
+\end{proposition}
+\begin{proof}
+Valuations in \(3Q^2=B^q\) show that a rational \(Q\) exists exactly
+when \(B=3b^2\); then \(Q=3^{(q-1)/2}b^q\) is integral.
+Primitivity and parity are as in Proposition~\ref{prop:norm}.
+Identity \eqref{eq:norm0} gives \(X^3+Y^3=2A^mC^n\).
+An integer is a rational \(n\)-th power only if it is an integral
+\(n\)-th power, so the required condition is precisely
+\(2A^m=D^n\). At \(2\), this gives
+\(1+m v_2(A)\equiv0\pmod n\), forcing \(\gcd(m,n)=1\).
+At every odd prime, \(n\mid v_\ell(A)\). Separate the residue of
+\(v_2(A)\) modulo \(n\) to obtain the assertion. The converse is
+immediate.
+\end{proof}
+
+For the coefficient-one norm \(P^2+3Q^2=C^n\), primitivity also
+gives \(3\nmid PC\): otherwise its \(3\)-adic valuation would be
+exactly \(1\). Accordingly, these conversions land in older excluded
+parts of the two-cube equation discussed in \cite{Freitas,Jaswal}.
+No novelty or dependence on the difficult new cases is asserted for
+Theorem~\ref{thm:familyone}.
+
+\begin{proposition}[Linear square-class obstruction]\label{prop:linear}
+Let \(D>0\) be rational. There are independent rational linear forms
+\(L,M\) and a nonzero rational linear form \(H\) satisfying
+\[
+ L(X,Y)^3+M(X,Y)^3=H(X,Y)(X^2+DY^2)
+\]
+if and only if \(D/3\in\Q^{\times2}\).
+\end{proposition}
+\begin{proof}
+Factor the left side as \((L+M)(L^2-LM+M^2)\).
+The positive definite form \(X^2+DY^2\) is irreducible over \(\Q\);
+thus \(L^2-LM+M^2=k(X^2+DY^2)\) for \(k\in\Q^\times\).
+If \(\Delta\ne0\) is the determinant of \(L,M\), comparison of
+quadratic discriminants gives \(-3\Delta^2=-4Dk^2\), so
+\(D/3=(\Delta/(2k))^2\).
+Conversely, for \(D=3h^2\), take \(L=X+hY,M=X-hY,H=2X\).
+\end{proof}
+
+This proposition concerns linear substitutions only. Neither it nor
+Proposition~\ref{prop:exactnorm} excludes a different nonlinear
+construction.
+
+\section{Eisenstein descent and the terminal Lucas system}
+\label{sec:lucas}
+
+This section separates an unconditional algebraic reduction from its
+conditional closure by \(J_1\). In particular, the final terminal
+system is not a remaining gap once \(J_1\) is assumed.
+
+\subsection{Factorization in the Eisenstein integers}
+Put
+\[
+ \omega=\frac{-1+\sqrt{-3}}2,\qquad
+ \Ocal=\Z[\omega],\qquad \lambda=1-\omega.
+\]
+The norm \(N(a+b\omega)=a^2-ab+b^2\) is Euclidean.
+Indeed, rounding the two real coordinates of a complex number in the
+basis \(1,\omega\) gives an error of norm at most \(3/4<1\).
+The Euclidean division algorithm follows, so \(\Ocal\) is a unique
+factorization domain. Its units are
+\(\{\pm1,\pm\omega,\pm\omega^2\}\), and \(3\) is associated to
+\(\lambda^2\).
+
+For coprime integers \(x,y\),
+\[
+ (x+y)(x^2-xy+y^2)=x^3+y^3,\qquad
+ \gcd(x+y,x^2-xy+y^2)\mid3.
+\]
+When \(3\mid x+y\), the second factor has valuation exactly one at
+\(3\), since \((x+y)^2-3xy=x^2-xy+y^2\) and \(3\nmid xy\).
+
+Define the integer sequences
+\begin{align*}
+ U_0(P,u)&=0,& U_1(P,u)&=1,&
+ U_{j+2}(P,u)&=P U_{j+1}(P,u)-uU_j(P,u),\\
+ S_0(P,u)&=2,& S_1(P,u)&=P,&
+ S_{j+2}(P,u)&=P S_{j+1}(P,u)-uS_j(P,u).
+\end{align*}
+If \(\gamma,\bar\gamma\) are the roots of \(T^2-PT+u\), then
+\[
+ S_j=\gamma^j+\bar\gamma^j,\qquad
+ U_j=\frac{\gamma^j-\bar\gamma^j}{\gamma-\bar\gamma}
+\]
+when the roots are distinct. These formulas also prove, or the
+recurrences verify directly, the identities
+\begin{equation}\label{eq:lucas-identities}
+ S_j=2U_{j+1}-PU_j,\qquad
+ S_j^2-(P^2-4u)U_j^2=4u^j.
+\end{equation}
+
+\begin{proposition}[Ramified extraction]\label{prop:extraction}
+Suppose
+\[
+ x^3+y^3=z^r,\quad x,y,z>0,\quad \gcd(x,y)=1,
+\]
+where \(r\ge5\) is prime, \(3\mid z\), and \(r\nmid x+y\).
+Then there are \(P,s,v\in\Z\), \(s,v\ne0\), and \(u>0\) with
+\(sv>0\) and \(\gcd(P,u)=1\), such that
+\begin{equation}\label{eq:terminal}
+ P^2+3^{2r-3}s^{2r}=4u,\qquad U_r(P,u)=v^r.
+\end{equation}
+Moreover,
+\[
+ z=3usv,\quad x+y=3^{r-1}(sv)^r,\quad x-y=S_r(P,u).
+\]
+\end{proposition}
+\begin{proof}
+The factorization above gives
+\begin{equation}\label{eq:ramified-factors}
+ x+y=3^{r-1}t^r,\quad x^2-xy+y^2=3u^r,\quad z=3tu,
+\end{equation}
+where \(t,u>0\), \(\gcd(t,u)=1\), and \(3\nmid u\).
+The quadratic factor is odd, so \(u\) is odd.
+
+A common prime of \(x+\omega y\) and its conjugate can only lie over
+\(3\). Since \(x+\omega y=(x+y)-\lambda y\), its
+\(\lambda\)-adic valuation is exactly one. After division by
+\(\lambda\), it and its conjugate are coprime and their product is
+\(u^r\). Unique factorization, with the unit absorbed because
+\(\gcd(r,6)=1\), gives
+\[
+ x+\omega y=\lambda\gamma^r,\qquad
+ \gamma=\frac{P+Q\sqrt{-3}}2,\qquad N(\gamma)=u.
+\]
+The elements \(\gamma,\bar\gamma\) are coprime. Thus
+\[
+ P^2+3Q^2=4u,\qquad \gcd(P,u)=1,\qquad 3\nmid P.
+\]
+For the gcd assertion, a prime dividing both the rational trace \(P\)
+and norm \(u\) would force a prime ideal to divide both conjugates.
+The identity
+\[
+ \frac{x+\omega y}{1-\omega}
+ =\frac{x-y}{2}+\frac{x+y}{6}\sqrt{-3}
+\]
+now yields
+\begin{equation}\label{eq:lucas-product}
+ S_r(P,u)=x-y,\qquad Q U_r(P,u)=3^{r-2}t^r.
+\end{equation}
+
+The binomial expansion gives
+\begin{equation}\label{eq:lucas-binomial}
+ 2^{r-1}U_r=
+ \sum_{j=0}^{(r-1)/2}
+ \binom r{2j+1}P^{r-2j-1}(-3Q^2)^j.
+\end{equation}
+An odd prime dividing \(Q\) can divide \(U_r\) only if it equals
+\(r\). If \(r\mid Q\), the first summand has \(r\)-adic valuation
+one and all the others have higher valuation, so \(v_r(U_r)=1\).
+At \(2\), the recurrence modulo \(2\) has period \(2\) if \(P\)
+is even and period \(3\) if \(P\) is odd; since \(u\) is odd and
+\(r\ge5\) is prime, \(U_r\) is odd. Hence
+\(\gcd(Q,U_r)\mid r\).
+Also \eqref{eq:lucas-binomial} modulo \(3\) gives
+\[
+ U_r\equiv r(P/2)^{r-1}\not\equiv0\pmod3.
+\]
+The hypothesis \(r\nmid x+y\) says \(r\nmid t\); thus
+\eqref{eq:lucas-product} makes \(Q,U_r\) coprime.
+All factors of \(3\) lie in \(Q\), and unique prime factorization gives
+\[
+ Q=3^{r-2}s^r,\qquad U_r=v^r,\qquad t=sv.
+\]
+Substitution proves the proposition.
+\end{proof}
+
+\subsection{Reconstruction and conditional closure}
+\begin{proposition}[Integral reconstruction]\label{prop:reconstruct}
+Let \(n\ge3\) be any integer, and let
+\(P\in\Z\), \(u\in\Z_{>0}\), and
+\(s,v\in\Z\setminus\{0\}\). Suppose
+\[
+ \gcd(P,u)=1,\qquad
+ P^2+3^{2n-3}s^{2n}=4u,\quad U_n(P,u)=v^n.
+\]
+Then these data produce coprime nonzero signed integers \(X,Y,Z\)
+with \(3\mid Z\) and \(X^3+Y^3=Z^n\).
+\end{proposition}
+\begin{proof}
+Put \(Q=3^{n-2}s^n\), \(U=U_n(P,u)\), and \(S=S_n(P,u)\).
+The norm equation implies \(P\equiv Q\pmod2\). By
+\eqref{eq:lucas-identities},
+\[
+ S\equiv QU\pmod2,\qquad S^2+3Q^2U^2=4u^n.
+\]
+Therefore the quantities
+\[
+ X=\frac{S+3QU}{2},\qquad Y=\frac{3QU-S}{2}
+\]
+are integers, and
+\[
+ X+Y=3QU,\qquad X^2-XY+Y^2=3u^n.
+\]
+It follows that
+\[
+ X^3+Y^3=9QUu^n=(3usv)^n.
+\]
+Take \(Z=3usv\).
+
+The norm equation and \(\gcd(P,u)=1\) imply \(3\nmid u\) and
+\(\gcd(Q,u)=1\); at \(2\), use \(P\equiv Q\pmod2\).
+The recurrence gives \(U_n\equiv P^{n-1}\pmod u\), so
+\(\gcd(U,u)=1\).
+If a prime \(\ell\ne3\) divided both \(X,Y\), the quadratic factor
+would force \(\ell\mid u\), while the sum would force
+\(\ell\mid QU\), a contradiction. The prime \(3\) cannot divide
+both because \(3u^n\) has \(3\)-adic valuation exactly one.
+Thus \(\gcd(X,Y)=1\). If one cube base were zero, the other would
+be \(\pm1\), contradicting \(\abs{Z}\ge3\).
+\end{proof}
+
+\begin{corollary}[Conditional terminal closure]\label{cor:terminal}
+Assume \(J_1\). For any integer \(n\ge3\), the system in
+Proposition~\ref{prop:reconstruct} has no solution.
+\end{corollary}
+\begin{proof}
+Apply \(J_1\) to the reconstructed primitive equation.
+\end{proof}
+
+The reconstruction permits signed cube bases. To recover the positive
+solutions of Proposition~\ref{prop:extraction}, one additionally
+requires \(sv>0\) and
+\(\abs{S_r(P,u)}<3^{r-1}(sv)^r\).
+No such positivity condition, or primality restriction on \(n\), is
+needed for Corollary~\ref{cor:terminal}. This corollary repackages a
+part of \(J_1\); it is not an independent proof of that input.
+
+\subsection{Additional restrictions without the two-cube input}
+The next consequence records what can be proved directly in the
+previously isolated branch. The condition \(r\equiv1\pmod3\) is
+natural in view of the published exclusion for primes
+\(r\equiv2\pmod3\) in \cite{Freitas}; it is stated explicitly here.
+
+\begin{proposition}\label{prop:lucas-support}
+In Proposition~\ref{prop:extraction}, assume \(r\equiv1\pmod3\) and put
+\(k=v_3(r-1)\). Then
+\[
+ v\equiv1\pmod{6r},\qquad v_3(v-1)=k,\qquad
+ \abs v\ge2\cdot3^k r-1.
+\]
+Every prime divisor \(\ell\) of \(v\) satisfies
+\(\ell\equiv\pm1\pmod{6r}\).
+\end{proposition}
+\begin{proof}
+The extraction gives
+\(\gcd(v,6rQu)=1\); for primes dividing \(u\), use
+\(U_r\equiv P^{r-1}\pmod u\).
+Since \(v_3(Q)\ge r-2\), \eqref{eq:lucas-binomial} gives
+\[
+ v^r\equiv r(P/2)^{r-1}\pmod{3^{2r-3}}.
+\]
+The exponent \(r-1\) is divisible by \(2\cdot3^k\), so the
+power of the \(3\)-adic unit \(P/2\) is \(1\pmod{3^{k+1}}\).
+Thus \(v^r\equiv r\pmod{3^{k+1}}\).
+First \(v\equiv1\pmod3\), and then
+\(v^{r-1}\equiv1\pmod{3^{k+1}}\), whence
+\(v\equiv r\pmod{3^{k+1}}\).
+This proves \(v_3(v-1)=k\), in particular \(v\ne\pm1\).
+
+For \(\ell\mid v\), the reduction of
+\(\gamma/\bar\gamma\) is defined and different from \(1\).
+Its order is exactly \(r\). If \(\ell\) splits in
+\(\Q(\sqrt{-3})\), then \(r\mid\ell-1\) and
+\(\ell\equiv1\pmod3\). If it is inert, the quotient is in the
+norm-one subgroup of \(\F_{\ell^2}^{\times}\), so
+\(r\mid\ell+1\) and \(\ell\equiv-1\pmod3\).
+Parity gives \(\ell\equiv\pm1\pmod{6r}\).
+
+Finally, \eqref{eq:lucas-binomial} modulo \(r\) gives
+\[
+ U_r\equiv(-3Q^2)^{(r-1)/2}\equiv1\pmod r,
+\]
+since \(\left(\frac{-3}{r}\right)=1\).
+Hence \(v\equiv1\pmod r\). Combining this with parity and the
+congruence at \(3\), write \(v=1+6rh\), where
+\(v_3(h)=k-1\). It follows that
+\(\abs v\ge6r3^{k-1}-1=2\cdot3^kr-1\).
+\end{proof}
+
+The local conditions do not contradict one another. For example,
+\[
+ r=19,\quad P=41,\quad Q=-3^{17},\quad
+ u=\frac{41^2+3^{35}}4=12507886274750347
+\]
+satisfy \(\gcd(P,u)=1\) and
+\(U_{19}(P,u)\equiv1\pmod{19^2}\).
+Thus this Lucas value has a nineteenth root in \(\Z_{19}\).
+It also has a nineteenth root in \(\Z_3\), because the nineteenth-power
+map is an automorphism of \(\Z_3^\times\); the root is
+\(19\pmod{27}\). These are compatible local norm data, not a global
+solution of \eqref{eq:terminal}.
+
+\subsection{Why the norm decrease is not yet a Beal descent}
+For a primitive positive solution \(x^3+y^3=z^r\) with prime
+\(r\ge5\), in the unramified case \(3\nmid z\), factorization gives
+\[
+ x+y=t^r,\qquad x^2-xy+y^2=u^r,\qquad z=tu.
+\]
+For positive \(x,y\), \(t>1\), so \(u<z\).
+An Eisenstein unit change produces
+\(\alpha\in\Ocal\) with
+\[
+ \alpha^r+\bar\alpha^r=t^r,\qquad N(\alpha)=u.
+\]
+Explicitly, if \(x+\omega y=\gamma^r\), choose a unit \(\eta\)
+with \(\eta^r=-\omega\) and take \(\alpha=\eta\gamma\).
+The trace is \(x+y\).
+The elements \(\alpha,\bar\alpha\) need not be rational integers.
+Their trace and norm instead satisfy \(P^2+3Q^2=4u\).
+The smaller norm is therefore not automatically the base of another
+primitive relation with all exponents at least \(3\).
+
+In the ramified case the same issue appears in
+\(P^2+3^{2r-3}s^{2r}=4u\): the right side has exponent one.
+A further extraction in \(\Q(\zeta_{3r})\) yields
+\[
+ U_r(P,u)=\prod_{i=1}^{r-1}
+     (\gamma-\zeta_r^i\bar\gamma)=v^r.
+\]
+Under the hypotheses above the factor ideals are pairwise coprime.
+A common prime would divide both conjugates or a difference of
+distinct \(r\)-th roots of unity; the latter lies above \(r\), while
+\(r\nmid v\). Thus every factor ideal is an \(r\)-th power.
+This is not an extraction of an element: a class-group obstruction
+can intervene, and even a principal root ideal leaves a unit.
+Complex conjugation does not remove the real unit classes.
+
+Likewise, the primitive-divisor theorem of Bilu--Hanrot--Voutier
+\cite{BHV} guarantees a primitive divisor for a valid nondegenerate
+Lucas or Lehmer term of index greater than \(30\), but does not say
+that this divisor has valuation one. Excluding \(U_r=v^r\) by that
+route requires a separate valuation theorem. These observations
+concern an independent proof of \(J_1\); they are not additional gaps
+in Corollary~\ref{cor:terminal} after \(J_1\) has been adopted.
+
+\section{A primitive cubic compression and its obstruction}
+\label{sec:compression}
+
+\subsection{The exact identity and normalization}
+\begin{proposition}\label{prop:compression}
+Let \(a,b>0\), \(\gcd(a,b)=1\), and \(c=a+b\). Put
+\[
+ F=a^2+ab+b^2,\quad
+ N_1=a^3+6a^2b+3ab^2-b^3,\quad
+ N_2=-a^3+3a^2b+6ab^2+b^3.
+\]
+Then \(N_1^3+N_2^3=27abcF^3\). Moreover,
+\[
+ \gcd(N_1,N_2)=
+ \begin{cases}1,&3\mid abc,\\9,&3\nmid abc.\end{cases}
+\]
+The triples
+\begin{equation}\label{eq:compression-triples}
+ (X,Y,Z)=
+ \begin{cases}
+ (N_1,N_2,3F),&3\mid abc,\\
+ (N_1/9,N_2/9,F/3),&3\nmid abc
+ \end{cases}
+\end{equation}
+consist of nonzero integers and satisfy
+\begin{equation}\label{eq:compressed}
+ X^3+Y^3=abcZ^3,\qquad \gcd(X,Y)=1.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expansion gives
+\[
+ N_1+N_2=9abc,\qquad
+ N_1-N_2=(a-b)(2a+b)(a+2b)
+\]
+and
+\[
+ (a-b)^2(2a+b)^2(a+2b)^2+27a^2b^2(a+b)^2=4F^3.
+\]
+Using \(4(U^3+V^3)=(U+V)((U+V)^2+3(U-V)^2)\)
+proves the cubic identity.
+
+Reduction modulo \(a,b,c\) gives
+\[
+ \gcd(N_1,abc)=1,\qquad\gcd(F,abc)=1.
+\]
+For \(N_1\), the respective residues are \(-b^3,a^3,-a^3\).
+Since \(N_1+N_2=9abc\), their gcd divides \(9\).
+If \(3\mid abc\), this gcd is \(1\).
+Otherwise \(a\equiv b\pmod3\); write \(a=b+3k\). Then
+\[
+ N_1=9(b^3+6b^2k+9bk^2+3k^3),\qquad
+ F=3(b^2+3bk+3k^2).
+\]
+Both parenthesized integers are prime to \(3\). This proves the
+normalization and \(v_3(F)=1\) in the second branch.
+Finally, \(N_1=0\) would make \(a/b\) a rational root of
+\(T^3+6T^2+3T-1\); its only possible rational roots are
+\(\pm1\), neither a root. Swapping \(a,b\) proves \(N_2\ne0\).
+\end{proof}
+
+The coefficient \(abc\) in \eqref{eq:compressed} is indispensable.
+For a Beal input it is \(A^pB^qC^r\), with disjoint prime supports.
+Primitivity has been preserved, but a common perfect-power exponent
+has not been created.
+
+\begin{proposition}\label{prop:compression-obstruction}
+If \(3\nmid abc\), the right side \(abcZ^3\) in
+\eqref{eq:compressed} is neither a nontrivial perfect power nor
+\(3\) times an integral perfect power.
+\end{proposition}
+\begin{proof}
+In this branch \(Z=F/3\), \(\gcd(abc,Z)=1\), and
+\(3\nmid abcZ\). If \(abcZ^3=W^n\), \(n\ge2\), then
+disjoint prime supports force \(abc\) to be an \(n\)-th power.
+Pairwise coprimality forces each of \(a,b,c\) to be an \(n\)-th
+power. For \(n\ge3\), this contradicts FLT. For \(n=2\), all
+three are squares prime to \(3\), giving \(1+1\equiv1\pmod3\).
+The possibility \(abcZ^3=3W^n\) is excluded by its valuation at \(3\).
+\end{proof}
+
+This proposition applies to every primitive positive sum prime to
+\(3\), without any power hypotheses on its terms. It proves that this
+particular compression cannot supply an application of \(J_1\) or
+\(J_3\) in that branch. It does not exclude other transformations.
+
+For completeness, when \(abc=3^eD_0\), \(e\ge1\), \(3\nmid D_0\),
+one has
+\[
+ abcZ^3=3^{e+3}D_0F^3,\qquad
+ \gcd(D_0,F)=1,\qquad 3\nmid F.
+\]
+For a positive integer \(t>1\), let \(E(t)\) be the gcd of its
+positive prime valuations, and put \(E(1)=0\). Then the exact tests are
+\begin{align}
+ abcZ^3=W^n
+ &\iff n\mid e+3,\quad n\mid E(D_0),\quad n\mid3E(F),\label{eq:power-test}\\
+ abcZ^3=3W^n
+ &\iff n\mid e+2,\quad n\mid E(D_0),\quad n\mid3E(F).\label{eq:three-power-test}
+\end{align}
+The compression identity does not force these divisibilities.
+Furthermore, its new powered magnitude is \(abcZ^3=c(abZ^3)>c\)
+for every Beal input. Equality could occur only for \(a=b=Z=1\),
+giving \(c=2\), which is not a Beal input.
+
+\subsection{The three canonical inverse-isogeny lifts}
+The preceding identity has a standard interpretation by \(3\)-isogeny
+descent; see \cite[Definition 1.3 and Proposition 1.4]{CohenPazuki}.
+Set \(D=abc\), and consider
+\[
+ E_+:\ Y^2=X^3+16D^2,\qquad
+ E_-:\ y^2=x^3-432D^2.
+\]
+The dual degree-\(3\) isogenies are
+\begin{align}
+ \phi(X,Y)&=
+ \left(\frac{X^3+64D^2}{X^2},
+       \frac{Y(X^3-128D^2)}{X^3}\right),\label{eq:phi}\\
+ \psi(x,y)&=
+ \left(\frac{x^3-1728D^2}{9x^2},
+       \frac{y(x^3+3456D^2)}{27x^3}\right).\label{eq:psi}
+\end{align}
+The formulas extend across their poles and satisfy
+\(\psi\phi=[3]\), \(\phi\psi=[3]\).
+For
+\[
+ \mathcal P=(-4ab,4ab(a-b))\in E_+(\Q)
+\]
+one finds
+\[
+ \phi(\mathcal P)=
+ (4F,4(a-b)(2a+b)(a+2b)).
+\]
+The associated rational cube coordinates are \(N_1/(3F),N_2/(3F)\),
+whose cubes sum to \(D\).
+
+\begin{proposition}[Exact lifting criterion]\label{prop:lift}
+For \((X,Y)\in E_+(\Q)\) with \(X\ne0\), a rational
+\(\psi\)-preimage exists if and only if \(Y-4D\in\Q^{\times3}\).
+Consequently, with \(\mathcal T=(0,4D)\),
+\[
+\begin{array}{c|c}
+ \text{point to lift under }\psi & \text{necessary and sufficient condition}\\ \hline
+ \mathcal P & a,b\text{ are integer cubes}\\
+ \mathcal P+\mathcal T & b,c\text{ are integer cubes}\\
+ \mathcal P-\mathcal T & a,c\text{ are integer cubes}.
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+On \(E_-\), direct substitution gives
+\begin{equation}\label{eq:psi-cube}
+ \psi_Y(x,y)-4D=\left(\frac{y-36D}{3x}\right)^3.
+\end{equation}
+Indeed,
+\((y-36D)^3=y(x^3+3456D^2)-108Dx^3\).
+There is no finite rational point of \(E_-\) with \(x=0\), since
+\(-432D^2<0\). Thus \eqref{eq:psi-cube} proves necessity.
+
+Conversely, suppose \(Y-4D=t^3\). Then \(t\ne0\). Put
+\(s=X/t\); the curve equation gives
+\[
+ s^3=Y+4D,\qquad s^3-t^3=8D.
+\]
+With \(S=s^2+st+t^2\), direct substitution gives
+\[
+ \mathcal Q=\left(3S,\frac92(s+t)S\right)\in E_-(\Q),
+ \qquad
+ \psi(\mathcal Q)=\left(st,\frac{s^3+t^3}{2}\right)=(X,Y).
+\]
+This proves sufficiency.
+
+The point \(\mathcal T\) has order \(3\). The addition formula gives
+\[
+ \mathcal P_Y-4D=-8ab^2,\quad
+ (\mathcal P+\mathcal T)_Y-4D=-8bc^2,\quad
+ (\mathcal P-\mathcal T)_Y-4D=8a^2c.
+\]
+Pairwise coprimality and prime valuations prove the three
+equivalences. Negation changes no condition because
+\((Y-4D)(Y+4D)=X^3\).
+\end{proof}
+
+The scope is the three specified points and their negatives.
+It would be incorrect to claim that every use of the isogeny
+requires two original cubes: for instance, \([3]\mathcal P\)
+always lifts.
+That observation does not give a descent either. If \(k\ne0\) and
+\(\psi(\mathcal Q)=[3k]\mathcal P\), canonical-height functoriality gives
+\begin{equation}\label{eq:height-isogeny}
+ \widehat h_{E_-}(\mathcal Q)=3k^2\widehat h_{E_+}(\mathcal P).
+\end{equation}
+For this standard property see \cite[Chapter VIII, \S9]{Silverman}.
+It also follows by applying
+\(h_x(\psi Q)=3h_x(Q)+O(1)\) to \([2^j]Q\) and taking the
+defining normalized limit. Thus there is no strict height decrease
+from \(\mathcal P\) by this procedure, even if a lift is supplied
+by first multiplying the point.
+
+\section{An obstruction to universal rational transformations}
+\label{sec:maps}
+
+The previous obstruction concerns a specific cubic identity. The
+next result applies to any rational map satisfying an explicit
+symbolic multiplicity condition.
+
+Give the source projective line weights \(p,q,r\ge3\) at
+\(0,1,\infty\), respectively, and weight one elsewhere.
+Give the target weights \(p',q',r'\ge3\) at its three marks and
+weight one elsewhere. Let \(m_s,m_t\) denote these functions.
+For a nonconstant rational map \(f:\PP^1\to\PP^1\) in
+characteristic zero, consider the condition
+\begin{equation}\label{eq:orbifold-condition}
+ m_t(f(x))\mid e_f(x)m_s(x)
+ \qquad\text{at every geometric point }x,
+\end{equation}
+where \(e_f(x)\) is the ramification index.
+
+Condition \eqref{eq:orbifold-condition} expresses symbolic
+preservation of the target multiplicities. It is not a necessary
+condition for a map that happens to carry a finite set of arithmetic
+solutions to other solutions.
+
+\begin{theorem}\label{thm:rational-map}
+Suppose \(f\) satisfies \eqref{eq:orbifold-condition} and has degree
+\(d>1\). Then one of the following is necessary:
+\begin{enumerate}
+\item The target weights are \((3,3,3)\), and all source weights
+are divisible by \(3\).
+\item \(d=3\), the target weights are a permutation of
+\((3,3,m)\), \(m>3\), and all source weights are divisible by \(m\).
+\end{enumerate}
+Both source cases have no positive primitive integer solutions,
+by FLT.
+\end{theorem}
+\begin{proof}
+Let \(F=f^{-1}\{0,1,\infty\}\), put \(n=\#F\), and let \(k\le3\)
+be the number of source marks in \(F\).
+Ramification above the target marks totals \(3d-n\).
+Riemann--Hurwitz gives \(3d-n\le2d-2\), hence \(n\ge d+2\).
+Every unmarked point of \(F\) has ramification index at least \(3\)
+by \eqref{eq:orbifold-condition}. Thus
+\[
+ 3d=\sum_{x\in F}e_f(x)
+ \ge3(n-k)+k
+ =3n-2k
+ \ge3(d+2)-6=3d.
+\]
+Equality holds throughout. All three source marks lie in \(F\)
+and are unramified; every other point in \(F\) has index \(3\);
+there is no ramification outside \(F\).
+
+If all target weights are \(3\), the divisibility at the source
+marks gives (i). Otherwise a target weight is \(m>3\).
+Its fiber contains no unmarked point, since \(m\nmid3\).
+It consists of \(d\) unramified source marks, so \(d\le3\).
+Degree \(2\) is impossible, since \(n-k=d-1\) would require a
+point of index \(3\) in a degree-\(2\) map.
+Hence \(d=3\), all source marks lie above this weight-\(m\)
+mark, and their weights are divisible by \(m\).
+The other two target fibers consist of single index-\(3\)
+points, forcing both remaining target weights to equal \(3\).
+\end{proof}
+
+For \(d=1\), the map permutes the three marks and each target
+weight divides the corresponding source weight. Thus a universal
+map of this particular kind cannot create the missing mixed-to-cubic
+reduction. Arithmetic normalization, additional branch points,
+correspondences, and constructions depending on an individual
+integral point are not covered by the theorem.
+
+\subsection{The cubic amplifier}
+The degree-\(4\) map
+\[
+ f(t)=\frac{t(2-t)^3}{(2t-1)^3},\qquad
+ 1-f(t)=-\frac{(1-t)(1+t)^3}{(2t-1)^3}
+\]
+realizes the cubic pattern. Its integer identity is
+\begin{equation}\label{eq:amplifier}
+ a(a+2b)^3-b(2a+b)^3=(a+b)(a-b)^3.
+\end{equation}
+This is the familiar tangent construction on a cubic; compare
+\cite{Cohn}. For coprime integers \(0<a<b\), write \(c=a+b\). The normalized
+positive image is
+\[
+ \left(\frac{a(a+2b)^3}{g},\
+       \frac{c(b-a)^3}{g},\
+       \frac{b(2a+b)^3}{g}\right),
+\]
+where \(g=27\) if \(3\mid a-b\), and \(g=1\) otherwise.
+To check the gcd, any common prime is prime to \(abc\) and
+must divide all three linear factors, hence is \(3\).
+When \(a=b+3k\), the minimum valuation among
+\(3k,3(b+k),3(b+2k)\) is one, giving exactly \(g=27\).
+
+The product height \(H=abc\) consequently changes by
+\[
+ \frac{H'}H=
+ \left(\frac{(b-a)(a+2b)(2a+b)}g\right)^3\ge216.
+\]
+For \(g=1\), the numerator is at least \(20\). For \(g=27\),
+\(b-a\ge3\) makes it at least \(162\).
+The normalization divides by a cube, so the three cube classes
+are preserved, up to permutation. A term with exponent relatively
+prime to \(3\) need not retain its original exponent after
+multiplication by one of the new cubes. Thus this construction
+both increases this integer height and introduces further
+perfect-power conditions in mixed signatures.
+
+\section{Mixed-signature modularity: the available input and its scope}
+\label{sec:modular}
+
+There is a second possible continuation, through generalized Fermat
+Frey representations. We record the relevant new input accurately,
+without treating modularity as a nonexistence theorem.
+Write \(H((a,b),(c,d)\mid t)\) for the rank-two hypergeometric motive
+with these parameters, in the normalization of \cite{MPV}.
+This notation is used only in the present research outlook; none of
+the elementary propositions above depends on motives.
+
+\begin{inputthm}[Mocanu--Pacetti--Villagra Torcomian,
+Theorem 5.2]\label{input:modular}
+Let \(q,r\) be distinct odd primes and
+\[
+ t\in\Q\setminus
+ \left\{0,1,2,\tfrac12,4,\tfrac14,\tfrac43,\tfrac34\right\}.
+\]
+Both motives
+\[
+ H((1/r,-1/r),(1/q,-1/q)\mid t),\qquad
+ H((1/(2r),-1/(2r)),(1/q,-1/q)\mid t)
+\]
+are modular over
+\(K=\Q(\zeta_q)^+\Q(\zeta_r)^+\).
+\end{inputthm}
+
+For a positive primitive relation \(A^q+B^p=C^r\), the parameter
+in the signed convention of \cite{MPV} is \(t=A^q/C^r\).
+It lies in \((0,1)\). The only excluded values in this interval are
+\(1/4,1/2,3/4\). Pairwise coprimality would force \(C^r\) to
+equal \(4,2,4\), respectively, so none occurs when \(r\ge3\).
+
+The introduction of \cite{MPV} distinguishes the construction of a
+Frey representation, its modularity, residual irreducibility, and
+elimination after level lowering. The quoted theorem supplies
+modularity. Irreducibility of an auxiliary representation used in a
+chain of modularity congruences must not be transferred without
+proof to the original representation at the Diophantine exponent.
+We restrict the cited theorem to the stated mixed odd-prime case;
+no broader GRH-dependent case is used.
+
+Nor can the cubic motive of \cite{Jaswal} simply be inserted at a
+mixed solution. Its monodromy at one marked point has order \(3\),
+and its projective monodromy at another has order \(3\).
+For a cubic solution the relevant valuation multiples kill these
+actions. At a mixed solution the corresponding valuations involve
+the distinct Diophantine exponents and need not be divisible by
+\(3\). A scalar twist cannot remove nontrivial projective inertia.
+Obtaining an appropriate replacement with the required global
+ramification properties is a further problem.
+
+\section{The unfinished lemmas and a precise completion criterion}
+\label{sec:todos}
+
+Let \(\Bcal\) be the class of tuples
+\[
+ \mathbf b=(A,B,C;p,q,r),\qquad
+ A,B,C>0,\quad p,q,r\ge3,\quad
+ \gcd(A,B,C)=1,\quad A^p+B^q=C^r.
+\]
+Define the positive integer height \(H(\mathbf b)=C^r\).
+The following is the missing statement for the proposed descent.
+
+\begin{todolemma}[Primitive descent with cubic terminal outputs]
+\label{todo:descent}
+\textbf{Unproved.}
+Construct explicit arithmetic transformation rules, with an
+exhaustive case division, which take any \(\mathbf b\in\Bcal\)
+to one of the following:
+\begin{enumerate}
+\item nonzero signed integers \(X,Y,Z\), an integer \(n\ge3\),
+and \(\kappa\in\{1,3\}\), such that
+\[
+ \gcd(X,Y)=1,\qquad X^3+Y^3=\kappa Z^n;
+\]
+\item a tuple \(\mathbf b'\in\Bcal\) with
+\[
+ H(\mathbf b')<H(\mathbf b).
+\]
+\end{enumerate}
+The rules must be defined from the input arithmetic data and
+must establish the asserted properties after every normalization.
+\end{todolemma}
+
+\noindent
+\textbf{TODO proof obligations.}
+A completion must prove coverage of every remaining signature,
+integrality of all extracted quantities, nonvanishing, primitivity,
+preservation of all three exponent conditions in the nonterminal
+branch, and strict decrease of the integer height. The weighted
+equation \(X^3+Y^3=abcZ^3\) is not a nonterminal member of
+\(\Bcal\). A smaller norm in a number field is not, by itself, a
+smaller integer Beal tuple. Defining the output by searching for a
+smaller counterexample would not provide the requested arithmetic
+construction.
+
+\begin{proposition}[Conditional completion criterion]
+\label{prop:completion}
+If \(J_1,J_3\) and TODO Lemma~\ref{todo:descent} hold, then
+Beal's conjecture holds.
+\end{proposition}
+\begin{proof}
+If \(\Bcal\ne\varnothing\), choose a member of least positive
+integer height. A terminal output is excluded by \(J_1\) or
+\(J_3\); a nonterminal output contradicts minimality.
+\end{proof}
+
+Proposition~\ref{prop:completion} is a logical criterion, not a
+completion of the proof. No transformation satisfying
+TODO Lemma~\ref{todo:descent} has been established. The explicit
+maps studied above fail either the perfect-power condition, the
+rational-lifting condition, or the height decrease. In particular,
+the TODO does not follow from the choice of a least counterexample.
+The principal arithmetic construction remains to be supplied.
+The effective \(abc\) bound is independent of this minimal-height
+argument and does not supply its missing map.
+
+\subsection{Alternative obligations in the modular approach}
+The following statements specify a different route for pairwise
+distinct odd-prime signatures. Fix a hypothetical primitive
+\(A^q+B^p=C^r\), with \(p,q,r\) pairwise distinct odd primes,
+and choose \(p\ge5\) by interchanging the two left-hand terms if necessary.
+For each of the two Frey motives in External
+input~\ref{input:modular}, let \(\bar\rho\) denote the associated
+residual representation in characteristic \(p\), valued in
+\(\GL_2(\overline{\F}_p)\). Let \(\mathfrak n(\bar\rho)\) denote
+its prime-to-\(p\) Artin conductor.
+
+\begin{todolemma}[Residual irreducibility and level lowering]
+\label{todo:level}
+\textbf{Unproved in this manuscript.}
+For at least one of the two Frey motives, prove that
+\(\bar\rho\) is absolutely irreducible and satisfies the local
+hypotheses for a level-lowering conclusion
+\[
+ \bar\rho\simeq\bar\rho_{f,\mathfrak p},
+\]
+where \(f\) is a Hilbert cuspidal newform over \(K\), of parallel
+weight \(2\) and level \(\mathfrak n(\bar\rho)\), and
+\(\mathfrak p\) is a coefficient prime above \(p\).
+\end{todolemma}
+
+\begin{todolemma}[Elimination using the mixed power conditions]
+\label{todo:elimination}
+\textbf{Unproved.}
+For a motive to which TODO Lemma~\ref{todo:level} applies,
+use the original primitive power conditions to prove
+\[
+ \bar\rho\not\simeq\bar\rho_{f,\mathfrak p}
+\]
+for every newform and coefficient prime allowed by that conclusion.
+\end{todolemma}
+
+These two TODOs must concern the same representation.
+The second is not a consequence of modularity: genuine modular
+forms may survive all preliminary level comparisons. A proof
+would have to distinguish their residual representations from
+those forced by a hypothetical mixed solution.
+
+\begin{todolemma}[Coverage of the other canonical signatures]
+\label{todo:coverage}
+\textbf{Unproved.}
+Extend an arithmetic or modular exclusion to the canonical
+signatures from Lemma~\ref{lem:initial} not covered by the preceding
+pairwise-distinct odd-prime treatment, \(J_1\), or FLT.
+In particular, provide a justified argument for the remaining
+signatures involving \(4\) or a repeated odd prime.
+\end{todolemma}
+
+The two-cube terminal system of
+Proposition~\ref{prop:reconstruct} is deliberately absent from this
+list: \(J_1\) already excludes it. An independent elementary proof
+of that exclusion would be valuable, but would not itself fill
+the general mixed-signature gap.
+
+\subsection{Present status}
+The complete arguments in this manuscript establish the polynomial
+analogue, the conditional uniform height bound, the exact
+Eisenstein--Lucas reduction and reconstruction, the conditional
+mixed families, and the stated obstructions to particular
+transformations. They do not establish TODO
+Lemma~\ref{todo:descent}, or the modular TODOs that could replace it.
+Accordingly, no proof of Beal's conjecture is asserted.
+
+\appendix
+\section{Arithmetic Wronskians and the lost exponent factor}
+\label{app:derivatives}
+
+This appendix makes one aspect of the polynomial analogy precise.
+The general framework is due to Pasten \cite{Pasten}; the exact
+Wronskian image below is \cite[Lemma 4.1]{LM}. We include the
+calculation to identify the particular gain that cannot be assumed.
+
+For finitely supported integer prime weights \(w_\ell\), define
+\[
+ D(n)=\sum_{\ell\mid n}\frac{n\,v_\ell(n)}{\ell}w_\ell
+ \quad(n>0).
+\]
+This satisfies \(D(mn)=mD(n)+nD(m)\), but is not in general additive.
+For a fixed primitive sum \(a+b=c\), impose only
+\(D(a)+D(b)=D(c)\), and put \(W=aD(b)-bD(a)\).
+Assume \(a,b,c>1\), as is permitted by Lemma~\ref{lem:initial}.
+Define
+\[
+ \delta(n)=\gcd_{\ell\mid n}\frac{n\,v_\ell(n)}{\ell},
+ \qquad \delta_a=\delta(a),\quad
+ \delta_b=\delta(b),\quad\delta_c=\delta(c).
+\]
+Bezout's identity shows that \(D(n)\) ranges over
+\(\delta(n)\Z\). The three prime supports are disjoint, so these
+outputs can be selected independently before imposing additivity.
+
+\begin{proposition}[Exact image]\label{prop:wronskian}
+As the integer weights vary subject to additivity on \(a+b=c\),
+the Wronskians form exactly \(\Delta\Z\), where
+\[
+ \Delta=
+ \frac{\gcd(c\delta_a\delta_b,\ b\delta_a\delta_c,\
+                  a\delta_b\delta_c)}
+      {\gcd(\delta_a,\delta_b,\delta_c)}.
+\]
+\end{proposition}
+\begin{proof}
+The output triples are
+\((\delta_a x,\delta_b y,\delta_c z)\) with
+\(\delta_a x+\delta_b y-\delta_c z=0\).
+The two relevant rows are
+\[
+ \begin{pmatrix}
+ \delta_a&\delta_b&-\delta_c\\
+ -b\delta_a&a\delta_b&0
+ \end{pmatrix}.
+\]
+A unimodular column operation transforms the first row into
+\((g,0,0)\), where \(g=\gcd(\delta_a,\delta_b,\delta_c)\).
+If the last two entries of the transformed second row are \(u,v\),
+its values on the kernel are exactly \(\gcd(u,v)\Z\).
+The gcd of the two-by-two minors is invariant, and equals
+\(g\gcd(u,v)\). The original three minors give the formula.
+\end{proof}
+
+One can also write
+\begin{equation}\label{eq:delta-lambda}
+ \Delta=\frac{\delta_a\delta_b\delta_c}{g\lambda},
+ \qquad
+ \lambda=\lcm\left(
+ \frac{\delta_a}{\gcd(a,\delta_a)},\
+ \frac{\delta_b}{\gcd(b,\delta_b)},\
+ \frac{\delta_c}{\gcd(c,\delta_c)}\right).
+\end{equation}
+Indeed, at a prime \(\ell\), write the valuations of the three
+\(\delta\)'s as \(u,v,w\), and those of \(a,b,c\) as
+\(\alpha,\beta,\gamma\). The numerator in
+Proposition~\ref{prop:wronskian} has valuation
+\[
+ u+v+w-\max(u-\alpha,v-\beta,w-\gamma).
+\]
+At most one of \(\alpha,\beta,\gamma\) is positive, so this maximum
+is nonnegative and equals \(v_\ell(\lambda)\).
+The zero-Wronskian output triples are precisely
+\[
+ t\lambda(a,b,c),\qquad t\in\Z.
+\]
+Indeed, \(W=0\) makes the logarithmic derivatives equal;
+coprimality of \(a,b\) makes their common ratio integral, and the
+output divisibilities give the multiple of \(\lambda\).
+
+\begin{corollary}[Cancellation for coprime exponents]
+\label{cor:exponent-cancellation}
+Suppose the bases \(A,B,C>1\) are squarefree and pairwise coprime,
+\(\gcd(ABC,pqr)=1\), and \(A^p+B^q=C^r\).
+Then
+\[
+ \Delta=A^{p-1}B^{q-1}C^{r-1}
+ \frac{pqr}{\gcd(p,q,r)\lcm(p,q,r)}.
+\]
+If \(p,q,r\) are pairwise coprime, this is exactly
+\[
+ \Delta=\frac{abc}{\rad(abc)}.
+\]
+\end{corollary}
+\begin{proof}
+Squarefreeness gives
+\(\delta_a=pA^{p-1}\), \(\delta_b=qB^{q-1}\),
+\(\delta_c=rC^{r-1}\). The support assumption makes
+\(g=\gcd(p,q,r)\) and \(\lambda=\lcm(p,q,r)\).
+Substitute into \eqref{eq:delta-lambda}.
+\end{proof}
+
+This is not a reduction to squarefree bases. It exhibits a case
+not otherwise excluded by the present argument in which the
+purported additional product of exponent factors cancels exactly.
+The generator \(\Delta\) is attained, so a stronger divisibility
+claim cannot be obtained merely by retaining those factors.
+One still needs a small \emph{nonzero} Wronskian.
+For example, putting \(M=\max_\ell|w_\ell|\) gives
+\[
+ |W|\le abM\left(
+ \sum_{\ell\mid a}\frac{v_\ell(a)}{\ell}
+ +\sum_{\ell\mid b}\frac{v_\ell(b)}{\ell}\right).
+\]
+An arithmetic replacement for the polynomial strict degree deficit
+would have to force this upper bound below \(\Delta\), while
+preserving \(W\ne0\). No such Beal-specific choice of weights
+is established here. Pasten's small-derivative theory and an
+effective \(abc\) bound do not automatically give that strict
+inequality for every exceptional triple.
+
+\begin{remark}[Multiplicity is not a common exponent]
+The exact primitive identity
+\[
+ 271^3+2^3\,3^5\,73^3=919^3
+\]
+has every prime valuation at least \(3\), but its middle term is
+not a perfect power, because \(\gcd(3,5,3)=1\).
+Thus replacing \emph{each term is a higher power} by
+\emph{each term is cube-full} would make the desired nonexistence
+statement false. Infinite families of primitive cube-full sums
+were studied by Nitaj and Cohn \cite{Nitaj,Cohn}.
+Any successful arithmetic argument must retain the common divisor
+of valuations within each individual term.
+\end{remark}
+
+\section{Formal deformations and global primitivity}
+\label{app:formal}
+
+The polynomial obstruction does not prevent formal deformations of
+an arithmetic point. This distinction explains why constructing
+arbitrarily many compatible derivative conditions is insufficient.
+
+\begin{lemma}[Integral formal lifting after tangent scaling]
+\label{lem:formal}
+Let \(F\in\Z[X_1,\ldots,X_s]\), \(x\in\Z^s\), \(F(x)=0\), and
+\(\nabla F(x)\ne0\). Let \(g>0\) be the gcd of the entries of
+\(\nabla F(x)\). Every integer tangent \(v\) with
+\(\nabla F(x)\cdot v=0\) extends, after multiplication by \(g\),
+to an arc \(X(T)\in\Z[[T]]^s\) satisfying
+\[
+ X(0)=x,\qquad X'(0)=gv,\qquad F(X(T))=0.
+\]
+\end{lemma}
+\begin{proof}
+Choose \(h\in\Z^s\) with \(\nabla F(x)\cdot h=g\).
+Then
+\[
+ G(t,z)=F(x+vt+hz)=gz+Q(t,z),\qquad Q\in(t,z)^2\Z[t,z].
+\]
+The polynomial
+\[
+ \frac{G(gT,gV)}{g^2}
+ =V+\sum_{i+j\ge2}q_{ij}g^{i+j-2}T^iV^j
+\]
+has integral coefficients. Recursive coefficient comparison gives
+a unique \(V(T)\in T^2\Z[[T]]\) making it zero.
+Now take \(X(T)=x+gvT+ghV(T)\).
+\end{proof}
+
+For a primitive sum \(a+b=c\), use a variable for each prime
+dividing \(abc\) and the polynomial
+\[
+ F(X)=
+ \prod_{\ell\mid a}X_\ell^{v_\ell(a)}
+ +\prod_{\ell\mid b}X_\ell^{v_\ell(b)}
+ -\prod_{\ell\mid c}X_\ell^{v_\ell(c)}.
+\]
+At \(x_\ell=\ell\), its tangent equation is precisely the
+restricted-additivity equation for the arithmetic derivative.
+The resulting prime series extend multiplicatively:
+\[
+ \Phi_T(n)=\prod_\ell X_\ell(T)^{v_\ell(n)}\quad(n>0),
+\]
+with \(X_\ell(T)=\ell\) off the original prime support.
+Then \(\Phi_T(a)+\Phi_T(b)=\Phi_T(c)\) and
+\(\Phi_T(A^p)=\Phi_T(A)^p\).
+
+Pairwise coprime constant terms make the base series pairwise
+comaximal in \(\Z[[T]]\): a constant Bezout relation becomes
+\(1+TH(T)\), a unit. But a nonconstant polynomial with constant
+term \(1\) is also a unit in this ring. Formal comaximality
+therefore does not imply coprimality in \(\Q[T]\).
+
+\begin{proposition}[An explicit common-factor continuation]
+\label{prop:formal-counter}
+Suppose \(A^p+B^q=C^r\), with integers \(A,B,C\ge2\),
+integers \(p,q,r\ge3\), and
+\(\gcd(r,\lcm(p,q))=1\).
+There is a nonconstant integral polynomial continuation through
+\((A,B,C)\) preserving the equation and with nonconstant powered
+ratio, but all three polynomial bases have a common nonconstant
+factor with constant term \(1\).
+\end{proposition}
+\begin{proof}
+Choose \(k\ge1\) with \(kr\equiv1\pmod{\lcm(p,q)}\), and put
+\[
+ \alpha=(kr-1)/p,\qquad \beta=(kr-1)/q,\qquad
+ U(T)=A+C^rT,\qquad
+ Q(T)=\frac{U(T)^p+B^q}{C^r}.
+\]
+The integers \(\alpha,\beta\) are positive.
+Expansion shows \(Q\in\Z[T]\), since its constant numerator
+is \(C^r\) and every other coefficient is divisible by \(C^r\).
+Also \(Q(0)=1\) and \(\deg Q=p\).
+Define
+\[
+ \widetilde A=UQ^\alpha,\qquad
+ \widetilde B=BQ^\beta,\qquad
+ \widetilde C=CQ^k.
+\]
+Then
+\[
+ \widetilde A^p+\widetilde B^q
+ =Q^{kr-1}(U^p+B^q)
+ =C^rQ^{kr}
+ =\widetilde C^r.
+\]
+The family has the prescribed constant terms and powered ratio
+\(U^p/B^q\), which is nonconstant. Every base is divisible by
+the nonconstant polynomial \(Q\), although \(Q\) is a unit
+in \(\Z[[T]]\).
+\end{proof}
+
+In fact this continuation gives no primitive specialization at a
+nonzero integer \(T\). Write \(c=C^r\); then \(c\ge16\) and
+\(c>4A\). If \(T\ge1\), \(U(T)>c\), so \(Q(T)>1\).
+If \(T\le-1\), then \(\abs{U(T)}>c/2\), whence
+\(\abs{U(T)}^p>2c\). For even \(p\) this gives \(Q(T)>1\),
+and for odd \(p\) it gives \(Q(T)<-1\).
+Thus \(\abs{Q(T)}>1\) for every nonzero integer \(T\).
+
+The difficulty is global polynomial coprimality, rather than an
+unproved prime-values assertion, as the next elementary lemma shows.
+
+\begin{lemma}[Uniform primitive specialization]\label{lem:specialization}
+Let \(f_1,\ldots,f_s\in\Z[T]\) be pairwise coprime over
+\(\Q[T]\), with pairwise coprime nonzero constant terms.
+There exists \(M>0\) such that
+\[
+ \gcd(f_i(Mu),f_j(Mu))=1
+ \quad(i\ne j,\ u\in\Z).
+\]
+\end{lemma}
+\begin{proof}
+Choose \(M\) divisible by all nonzero pairwise resultants;
+pairs of constant polynomials need no factor.
+A prime dividing two specialized values divides the corresponding
+resultant, hence \(M\). Reduction at \(Mu\equiv0\) would make it
+divide both constant terms, a contradiction.
+\end{proof}
+
+An exact nonconstant coprime polynomial continuation in the Beal
+range would already contradict Corollary~\ref{cor:polynomial}.
+Neither the formal lifting lemma nor the explicit continuation
+produces such a family. A proof that simply replaces a formal
+arc by a globally coprime polynomial arc would therefore omit
+the essential arithmetic step.
+
+\section*{Computational and drafting note}
+The draft was developed with assistance from OpenAI's ChatGPT in
+algebraic exploration, exposition, and reference checking.
+Exact symbolic expansion was used to check the displayed norm,
+compression, and isogeny identities. The two numerical identities
+used as illustrations were checked by integer arithmetic.
+These checks are not substituted for the proofs in the text.
+No finite search is offered as a proof of nonexistence.
+
+\begin{thebibliography}{99}
+
+\bibitem{BHV}
+Yu.~Bilu, G.~Hanrot, and P.~M.~Voutier, with an appendix by
+M.~Mignotte,
+\emph{Existence of primitive divisors of Lucas and Lehmer numbers},
+J.~Reine Angew. Math. \textbf{539} (2001), 75--122.
+\href{https://doi.org/10.1515/crll.2001.080}{doi:10.1515/crll.2001.080}.
+
+\bibitem{Cohn}
+J.~H.~E.~Cohn,
+\emph{A conjecture of Erd\H{o}s on 3-powerful numbers},
+Math. Comp. \textbf{67} (1998), no.~221, 439--440.
+\href{https://pub.math.leidenuniv.nl/~smitbde/edu/bachsem/3-powerful_abc-triple.pdf}{Published article}.
+
+\bibitem{CohenPazuki}
+H.~Cohen and F.~Pazuki,
+\emph{Elementary 3-descent with a 3-isogeny},
+Acta Arith. \textbf{140} (2009), no.~4, 369--404.
+\href{https://doi.org/10.4064/aa140-4-6}{doi:10.4064/aa140-4-6}.
+Revised preprint:
+\href{https://arxiv.org/abs/0903.4963}{arXiv:0903.4963v3} (2015).
+
+\bibitem{DG}
+H.~Darmon and A.~Granville,
+\emph{On the equations \(z^m=F(x,y)\) and \(Ax^p+By^q=Cz^r\)},
+Bull. London Math. Soc. \textbf{27} (1995), no.~6, 513--543.
+\href{https://doi.org/10.1112/blms/27.6.513}{doi:10.1112/blms/27.6.513}.
+\href{https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf}{Author-hosted published article}.
+
+\bibitem{Freitas}
+N.~Freitas,
+\emph{On the Fermat-type equation \(x^3+y^3=z^p\)},
+Comment. Math. Helv. \textbf{91} (2016), no.~2, 295--304.
+\href{https://doi.org/10.4171/CMH/386}{doi:10.4171/CMH/386}.
+\href{https://arxiv.org/abs/1601.06361}{arXiv:1601.06361}.
+
+\bibitem{Jaswal}
+M.~Jaswal,
+\emph{The generalized Fermat equation \(x^3+y^3=z^n\)},
+preprint, October 2, 2026, Theorems A and B.
+\href{https://doi.org/10.5281/zenodo.23096423}{doi:10.5281/zenodo.23096423}.
+\href{https://manvirjaswal.github.io/papers/x3-y3-zn/jaswal-x3y3zn.pdf}{Manuscript}.
+Accessed December 14, 2026.
+
+\bibitem{LM}
+R.~Laniewski and K.~M\"uller,
+\emph{Pasten's arithmetic derivatives and the decomposition into gains},
+preprint, October 19, 2026,
+\href{https://arxiv.org/abs/2610.26490}{arXiv:2610.26490v1}.
+\href{https://borowiecki.dev/pdf/2610.26490}{Manuscript}.
+
+\bibitem{Mason}
+R.~C.~Mason,
+\emph{Diophantine Equations over Function Fields},
+London Mathematical Society Lecture Note Series, vol.~96,
+Cambridge University Press, Cambridge, 1984.
+\href{https://doi.org/10.1017/CBO9780511752490}{doi:10.1017/CBO9780511752490}.
+
+\bibitem{Mauldin}
+R.~D.~Mauldin,
+\emph{A generalization of Fermat's Last Theorem: the Beal conjecture
+and prize problem},
+Notices Amer. Math. Soc. \textbf{44} (1997), no.~11, 1436--1437.
+\href{https://www.ams.org/notices/199711/beal.pdf}{Published article}.
+
+\bibitem{Mihailescu}
+P.~Mih\u{a}ilescu,
+\emph{Primary cyclotomic units and a proof of Catalan's conjecture},
+J.~Reine Angew. Math. \textbf{572} (2004), 167--195.
+\href{https://doi.org/10.1515/crll.2004.048}{doi:10.1515/crll.2004.048}.
+
+\bibitem{MPV}
+D.~Mocanu, A.~Pacetti, and L.~Villagra Torcomian,
+\emph{On modularity of totally real rank 2 hypergeometric motives
+and Darmon's program},
+preprint, December 11, 2026,
+\href{https://arxiv.org/abs/2612.18507}{arXiv:2612.18507v1}.
+Theorem 5.2 and Theorem C.
+
+\bibitem{Nitaj}
+A.~Nitaj,
+\emph{On a conjecture of Erd\H{o}s on 3-powerful numbers},
+Bull. London Math. Soc. \textbf{27} (1995), no.~4, 317--318.
+\href{https://doi.org/10.1112/blms/27.4.317}{doi:10.1112/blms/27.4.317}.
+
+\bibitem{OpenAIabc}
+OpenAI,
+\emph{The \(abc\) conjecture},
+OpenAI Math Release preprint, December 11, 2026 edition.
+\href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/README.md}{Official edition and citation};
+\href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex}{Theorem source},
+Theorem A. Accessed December 14, 2026.
+
+\bibitem{Pasten}
+H.~Pasten,
+\emph{Arithmetic derivatives through geometry of numbers},
+Canad. Math. Bull. \textbf{65} (2022), no.~4, 906--923.
+\href{https://doi.org/10.4153/S0008439521000990}{doi:10.4153/S0008439521000990}.
+\href{https://arxiv.org/abs/2106.16165}{arXiv:2106.16165}.
+
+\bibitem{Silverman}
+J.~H.~Silverman,
+\emph{The Arithmetic of Elliptic Curves}, second edition,
+Graduate Texts in Mathematics, vol.~106,
+Springer, New York, 2009.
+\href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+
+\bibitem{Stothers}
+W.~W.~Stothers,
+\emph{Polynomial identities and Hauptmoduln},
+Quart. J.~Math. Oxford (2) \textbf{32} (1981), no.~3, 349--370.
+\href{https://doi.org/10.1093/qmath/32.3.349}{doi:10.1093/qmath/32.3.349}.
+
+\bibitem{TaylorWiles}
+R.~Taylor and A.~Wiles,
+\emph{Ring-theoretic properties of certain Hecke algebras},
+Ann. of Math. (2) \textbf{141} (1995), no.~3, 553--572.
+\href{https://doi.org/10.2307/2118560}{doi:10.2307/2118560}.
+
+\bibitem{Wiles}
+A.~Wiles,
+\emph{Modular elliptic curves and Fermat's Last Theorem},
+Ann. of Math. (2) \textbf{141} (1995), no.~3, 443--551.
+\href{https://doi.org/10.2307/2118559}{doi:10.2307/2118559}.
+
+\end{thebibliography}
+\end{document}

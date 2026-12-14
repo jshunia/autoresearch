@@ -1,0 +1,406 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.9in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Cubic descent for a mixed-exponent Beal family},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Cubic descent for a mixed-exponent Beal family}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Proof addendum and remaining obligations}
+\author{}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+Proof checkpoint, 2026-12-14. The main statements below use classical
+modularity, level lowering and standard elliptic-curve results. They do
+not assume abc, Jaswal, or a global Beal claim. No claim of priority.
+The special level calculations build directly on the method of
+Bennett--Bruni--Freitas (BBF). A separate JavaScript replay documents
+the low-height verification.
+
+\section{1. Strongest small-support
+conclusion}\label{strongest-small-support-conclusion}
+
+\textbf{Theorem.} Let p\ensuremath{\geq}11 be prime. Let m\ensuremath{\geq}2 and q\ensuremath{\geq}3 be integers, q odd.
+There is no solution \[
+ A^{2m}+(3v^2)^q=w^p,\qquad A,v,w>0,\qquad (A,3v)=1
+\] if \(m v_2(A)\ge3\) and \(p\mid m v_\ell(A)\) for every odd prime
+\(\ell\ne5\).
+
+Thus, for any k\ensuremath{\geq}2, h\ensuremath{\geq}0, the primitive equation \[
+ (2^k5^h u^p)^4+(3v^2)^q=w^p
+\] is impossible. No condition modulo p on k or h is needed. For example
+this includes the concrete (k,h,p,q)=(6,7,13,7). In that example the
+direct terminal equation is \(X^3+Y^3=5(10u^2w)^{13}\), excluded already
+by
+\href{https://personal.math.ubc.ca/~bennett/BeBrFr-final.pdf\#page=4}{BBF,
+Theorem 1.9}. The proof below treats all the parameters simultaneously;
+we do not apply the stated congruence list of that theorem outside its
+range.
+
+\textbf{Reduction.} Write \(P=A^m,\ Q=3^{(q-1)/2}v^q\). Then
+\(P^2+3Q^2=w^p,\ (P,Q)=1,\ 3\nmid Pw\). If P,Q were both odd, the left
+side would be 4 modulo 8, impossible. Hence they have opposite parity.
+Now \(X=P+Q,\ Y=P-Q\) are nonzero, odd and coprime. Their sum of cubes
+\[
+ U=X^3+Y^3=2P w^p
+\] is prime to 3. Set \(e=v_2(U)\), and
+\(T=\{\ell\ge5\text{ prime}: p\nmid v_\ell(U)\}\), allowing T empty. The
+norm hypotheses give e\ensuremath{\geq}4 and \(T\subseteq\{5\}\). We prove a terminal
+statement for any such X,Y, independent of the form of P,Q.
+
+\section{2. The Frey curve and the exact lowered
+level}\label{the-frey-curve-and-the-exact-lowered-level}
+
+For nonzero coprime signed X,Y, U nonzero and prime to 3, use \[
+ F:\ y^2=x^3+3XYx+Y^3-X^3,\quad c_4=-144XY,\quad
+ \Delta=-2^4 3^3 U^2.
+\] The rational root \(X-Y\) gives rational 2-torsion. Shifting x by
+this root gives \[
+ y^2=t^3+3(X-Y)t^2+3(X^2-XY+Y^2)t.
+\] The remaining quadratic has discriminant \(-3(X+Y)^2\), so F has full
+2-torsion over \(K=\mathbb Q(\sqrt{-3})\).
+
+At 3 the model is minimal with discriminant valuation 3. Substitute
+\(t=3^{1/2}t',\ y=3^{3/4}y'\); the resulting cubic has unit
+discriminant, since \(X^2-XY+Y^2\equiv(X+Y)^2\not\equiv0\bmod3\). Good
+reduction requires ramification divisible by 4 by the discriminant
+valuation modulo 12. Over the maximal unramified extension this tame
+degree-four extension gives cyclic inertia image of order 4, by
+Néron--Ogg--Shafarevich. There are no inertia invariants (determinant
+trivial on inertia and the action is nontrivial of finite order). Thus
+the conductor exponent at 3 is 2. The same order 4 persists on F{[}p{]},
+since the kernel of reduction on p-adic matrices is pro-p.
+
+At any \(\ell\ge5\) dividing U there is multiplicative reduction:
+\(\ell\nmid XY\), so \(c_4\) is a unit. The minimal discriminant
+valuation is \(2v_\ell(U)\). At all other \(\ell\ge5\) there is good
+reduction.
+
+If e\ensuremath{\geq}4, then \(v_2(X+Y)=e\) since the quadratic factor of U is odd.
+Interchange X,Y to have \(Y\equiv-1\bmod4\), so \(Y-X\equiv6\bmod8\).
+With \(x=4x'+(Y-X)/2,\ y=8y'+4x'\) one gets \[
+ y'^2+x'y'=x'^3+\frac{3(Y-X)-2}{8}x'^2
+   +\frac{3(X+Y)^2}{64}x'+\frac{9(Y-X)(X+Y)^2}{512}.
+\] All coefficients are integral already at e=4. The minus sign in the
+first numerator is by direct substitution; do not use the printed plus
+sign in the
+\href{https://personal.math.ubc.ca/~bennett/BeBrFr-final.pdf\#page=5}{BBF
+p.~5 model}. Here \(c'_4=-9XY\) is a 2-unit, \(v_2(\Delta')=2e-8\). Thus
+e=4 gives good reduction and e\textgreater4 multiplicative reduction.
+
+For p\ensuremath{\geq}11 a rational p-isogeny together with the rational point of order
+2 would give a cyclic rational 2p-isogeny. This is excluded by
+\href{https://hdaniels.people.amherst.edu/Rank_and_Isogeny.pdf\#page=2}{Mazur--Kenku's
+classification, as stated in Daniels--Goodwillie, p.~2}. Therefore
+F{[}p{]} is irreducible, and absolutely so: a stable line over the
+algebraic closure would be one of the two distinct, rational eigenspaces
+of complex conjugation.
+
+Apply modularity over \(\mathbb Q\) and Ribet lowering as in
+\href{https://samirsiksek.github.io/siksek.github.io/papers/ihpnotes7.pdf\#page=6}{Siksek,
+Theorem 3 and (2)} or
+\href{https://personal.math.ubc.ca/~bennett/BeMuSi-Springer-2016.pdf\#page=20}{Bennett--Mihăilescu--Siksek,
+Theorem 8}. In our applications \(p\notin T\); at p either reduction is
+good, or multiplicative with discriminant valuation divisible by p (the
+finite-flat case). One obtains a normalized weight-2 newform of trivial
+character with residual representation isomorphic to F{[}p{]} and level
+\[
+ N=9\cdot 2^\epsilon\prod_{\ell\in T}\ell,\qquad
+ \epsilon=\begin{cases}0&e\equiv4\bmod p,\\1&e\not\equiv4\bmod p\end{cases}
+ \quad(e\ge4).
+\] Indeed the lowering recipe deletes exactly primes dividing the
+conductor once with minimal discriminant valuation divisible by p.~If
+\(0\le e<4\), the same formula with an unspecified \(0\le\epsilon\le10\)
+suffices: the short equation's discriminant has 2-valuation
+\(4+2e\le10\), and the conductor exponent is at most the minimal
+discriminant valuation by Ogg's formula. No special model at 2 is used
+in this branch.
+
+\section{3. Elimination at 9, 18, 45 and
+90}\label{elimination-at-9-18-45-and-90}
+
+Assume e\ensuremath{\geq}4, \(T\subseteq\{5\}\), p\ensuremath{\geq}11. The four possible levels are
+exhausted as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  Levels 9 and 18 have no weight-2 cusp forms: see
+  \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/18/2/a/}{level
+  18}; level 9 embeds there.
+\item
+  \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/45/2/a/}{Level
+  45} has new dimension one, represented by
+  \href{https://www.lmfdb.org/EllipticCurve/Q/45a1/}{45a1}, \(j=-1/15\).
+  This curve is potentially multiplicative at 3, whereas F{[}p{]} has
+  inertia of order 4. A potentially multiplicative curve has inertia
+  image on p-torsion of order dividing 2p at 3, by a quadratic twist of
+  the Tate description. This is impossible for p odd.
+\item
+  \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/90/2/a/}{Level
+  90} has new dimension three. Its three rational classes are 90a, 90b,
+  90c; the first two have \(a_7=2\) as in
+  \href{https://personal.math.ubc.ca/~bennett/BeBrFr-final.pdf\#page=33}{BBF
+  §7.3}. At a good 7, F has full 2-torsion over \(\mathbb F_7\), so
+  \(a_7(F)\in\{-4,0,4\}\) by divisibility of the group order by 4 and
+  Hasse. At a removed 7, the trace to compare modulo p is ±8 by the
+  local multiplicative representation. None of these is congruent to 2
+  for p\ensuremath{\geq}11. Finally
+  \href{https://www.lmfdb.org/EllipticCurve/Q/90c2/}{90c2} has
+  \(j=702595369/72900\) with negative 3-valuation, excluded like 45a1.
+\end{itemize}
+
+This proves §1, including arbitrarily large exponents. Only these
+fixed-dimensional modular data enter. A Sage cross-check is: for N in
+{[}9,18,45,90{]}, compute
+CuspForms(Gamma0(N),2).new\_subspace().dimension(); for N in
+{[}45,90{]}, list one Cremona curve per isogeny class and compute
+E.ap(7), E.j\_invariant().valuation(3). The modular data above were
+checked against the cited sources, not by running Sage here.
+
+\textbf{Local persistence.} For the displayed parameter family in §1 and
+any modulus \(M=3^a M'\), \(3\nmid M'\), impose
+\(u=0,\ v=3^{(p-1)/2},\ w=3^q\bmod M'\); this works because
+\((3v^2)^q=3^{pq}\). Modulo \(3^a\) use \(u=v=1\) and choose w the p-th
+root of the unit \((2^k5^h)^4+3^q\), possible because p is prime to
+\(\varphi(3^a)\). Use CRT and Dirichlet to take u equal to \(M'\) times
+a prime giving its specified 3-adic class, then v and w distinct primes
+in their unit classes avoiding \(2\cdot3\cdot5u\). The displayed bases
+are pairwise coprime. Thus every fixed modulus admits positive primitive
+congruence witnesses; this does not assert equality.
+
+\section{4. Finite prime support, with an explicit
+threshold}\label{finite-prime-support-with-an-explicit-threshold}
+
+The terminal theorem has a larger branch in which S can have arbitrarily
+many primes. The threshold below is deliberately crude.
+
+Fix any finite set S of primes \ensuremath{\geq}5. Use
+\(L=2^{10}9\prod_{\ell\in S}\ell\), or \(L=18\prod_{\ell\in S}\ell\) if
+treating only e\ensuremath{\geq}4. Set \[
+ V=\operatorname{rad}(L),\quad d=\frac L6\prod_{\ell\mid L}(1+1/\ell),\quad B=dV,\qquad p_0=(4B)^d.
+\] For p prime greater than \(p_0\) and X,Y,U as in §2, assume
+\(T\subseteq S\). Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If all primes of T are inert in K (i.e.~2 modulo 3), there is no such
+  tuple whenever \(T\ne\varnothing\) \textbf{or} \(e\ge4\).
+\item
+  If e\ensuremath{\geq}4 and \(e\not\equiv4\bmod p\), the residues modulo 8 of those
+  primes of T which are 1 modulo 3 must generate a subgroup containing
+  3. In particular there is no solution if all those split primes are 1
+  modulo 4, or if they all belong to \(\{\pm1\}\bmod8\).
+\end{enumerate}
+
+For the norm equation in §1 take \(T=\{\ell\ge5:p\nmid m v_\ell(A)\}\)
+and \(e=1+m v_2(A)\); the latter holds since P,Q have opposite parity so
+w is odd. Thus (1) requires no parity assumption on A if at least one
+inert prime survives. The condition on S concerns only valuations
+\emph{modulo p}; other factors can be arbitrary p-th powers. The theorem
+also applies to any primitive twisted two-cube right side \(D Z^p\)
+prime to 3 under these conditions.
+
+\subsection{Proof: a finite trace
+bound}\label{proof-a-finite-trace-bound}
+
+The lowered level N divides L; p exceeds all primes of L and B. Let f be
+the newform. Its coefficient field degree is at most d by independence
+of its conjugates and the dimension bound from the weight-2 Sturm bound
+at level L. For a prime \(\ell\le B\) outside N, \(a_\ell(f)\) is
+congruent to the integer \(t_\ell=a_\ell(F)\) at good reduction, or
+\(\pm(\ell+1)\) when \(\ell\) was removed by lowering. If the difference
+is nonzero its norm is divisible by p, whereas the absolute norm is at
+most \((\ell+1+2\sqrt\ell)^d\le(4B)^d\) by the weight-2 eigenvalue
+bound. Hence there is equality, impossible in the removed case by the
+same eigenvalue bound. At primes of N the newform coefficients are 0 or
+±1 by trivial character and weight 2. Hecke multiplicativity now gives
+rational coefficients through B. Comparing all Galois conjugates by the
+characteristic-zero vanishing bound shows f rational. By
+Eichler--Shimura it corresponds to an elliptic curve E over
+\(\mathbb Q\) of conductor N.
+
+At all primes \(\ell\le B,\ \ell\nmid L\), the order of
+\(E(\mathbb F_\ell)\) is even, and divisible by 4 when
+\(\ell\equiv1\bmod3\), by the equality with the Frey trace. To see that
+these congruences hold at \textbf{all} primes outside L, put
+\(G(z)=(2E_2(2z)-E_2(z))/24\), with
+\(E_2=1-24\sum_{n\ge1}\sigma_1(n)e^{2\pi i n z}\). This is weight 2 on
+\(\Gamma_0(2)\), with coefficient \(\sigma_1(n)\) at odd n.~Deplete
+\(f-G\) successively at primes \(\ell\mid L\) by \(1-V_\ell U_\ell\),
+where \(U_\ell\) extracts coefficients of multiples of \(\ell\) and
+\(V_\ell\) substitutes \(\ell z\). Since \(\ell\) divides the starting
+level each time, \(U_\ell\) preserves that level and \(V_\ell\) raises
+it by \(\ell\). The resulting form H is of weight 2 and level LV, has
+zero constant term, and integral coefficients \(a_n(f)-\sigma_1(n)\) for
+\((n,L)=1\), zero otherwise.
+
+These coefficients through B vanish modulo 2, and modulo 4 at indices
+\(n\equiv1\bmod3\). Indeed on split prime powers the two Hecke
+recurrences agree modulo 4. At inert primes the trace and \(1+\ell\) are
+even; on even powers \(\ell^{2h}\) both sequences equal
+\((-\ell)^h\bmod4\) by the recurrence, and on odd powers both are even.
+An index 1 modulo 3 has an even number of odd inert exponents, so either
+two even factors or none. Use multiplicativity. The projection of H to
+\(n\equiv1\bmod3\) by averaging translations \(z+j/3\) with coefficients
+\(e^{-2\pi i j/3}/3\) stays at level LV: these translations normalize
+\(\Gamma_0(LV)\), because \(9\mid LV\) and the two diagonal entries
+agree modulo 3. The \href{https://doi.org/10.1007/BFb0072985}{Sturm
+congruence bound} is exactly B at level LV. Apply it to H modulo 2 and
+to its projection modulo 4 (apply modulo 2 twice after division by 2).
+This proves the stated divisibility for all good primes outside L.
+
+\subsection{Proof: forcing the comparator's 2-division
+field}\label{proof-forcing-the-comparators-2-division-field}
+
+If E has no rational 2-torsion its 2-division cubic has a transitive
+Galois group containing a 3-cycle. By Chebotarev some good prime outside
+L has that Frobenius and odd group order, impossible. Write
+\(E:y^2=x(x^2+a x+b)\) over the rationals. If neither \(a^2-4b\) nor b
+is a square over K, there is a rational prime outside L and the bad
+primes of this equation splitting in K but nonsplit in both quadratic
+extensions. Indeed in the compositum over K of these two quadratic
+extensions the sign pair (−,−) occurs whether they are equal or
+independent, and all the fields are multiquadratic over the rationals.
+At this prime there is a unique nonzero rational point of order 2, and
+it cannot be halved: the duplication formula would require \(x^2=b\).
+Thus the group order is 2 modulo 4, a contradiction. Consequently E or
+its rational 2-isogenous curve with quadratic factor \(x^2-2ax+a^2-4b\)
+has full 2-torsion over K. Denote that curve by E'. Conductor and the
+residual representation at odd p are unchanged.
+
+The inertia on E'{[}p{]} at 3 has order 4 by §2, so E' is potentially
+good there (the alternative has order dividing 2p). Its full 2-torsion
+cannot already be rational. Otherwise finite 3-inertia on its 2-adic
+Tate module lies in \(1+2M_2(\mathbb Z_2)\), whose finite subgroups have
+exponent at most 2: squaring lands in the torsion-free
+\(1+4M_2(\mathbb Z_2)\). By Néron--Ogg--Shafarevich this would give good
+reduction over an inertia-killing extension whose inertia quotient has
+exponent at most 2, incompatible with the cyclic order-4 image on
+E'{[}p{]}. Equivalently the inertia kernels for the Tate modules
+coincide for potentially good reduction.
+
+Thus the three roots of a completed-square equation for E' may be
+labelled
+\(e_1\in\mathbb Q,\ e_2,\ e_3=\bar e_2\in K\setminus\mathbb Q\). Write
+\[
+ \lambda=(e_1-e_2)/(e_1-e_3),\qquad
+ j=2^8(1-\lambda+\lambda^2)^3/(\lambda^2(1-\lambda)^2).
+\] Then \(\lambda\bar\lambda=1\). Outside primes dividing
+\(6\prod_{T}\ell\), a nonzero valuation of λ forces a pole of j,
+impossible by good reduction. At every inert or ramified prime its
+valuation is zero by norm one and uniqueness of the place. If T is all
+inert, λ is therefore a global unit, a sixth root of unity other than 1.
+For these possibilities \(j\in\{0,1728,2048/3\}\), integral at 2 and
+every prime \ensuremath{\geq}5. But any prime of T has conductor exponent one and hence
+multiplicative reduction, a contradiction if T is nonempty. When T is
+empty and e\ensuremath{\geq}4, the possible levels 9 and 18 have no cusp forms. This
+proves (1).
+
+For (2), the retained 2 gives \(v_2(j)<0\). Write
+\(\lambda=(a+b\sqrt{-3})/(a-b\sqrt{-3})\) with coprime integers a,b,
+using the numerator and denominator of the original ratio. At 2, λ is a
+unit, so \(v_2(1-\lambda)>4\), whence \(16\mid b\) and a is odd (use
+\(1-\lambda=-2b\sqrt{-3}/(a-b\sqrt{-3})\)). If 3 did not divide a then
+\(v_3(1-\lambda)>0\), giving a forbidden pole at 3. Thus \[
+ M=(a^2+3b^2)/3=3(a/3)^2+b^2\equiv3\bmod8,\qquad (M,6)=1.
+\] Each prime factor splits in K and is a prime of T: the two conjugate
+factors of \(a^2+3b^2\) cannot share a place away from 2,3 by
+coprimality, hence λ has a nonzero valuation there. This proves (2). The
+example a=3,b=16 gives \(M=259=7\cdot37\), so the residue condition
+really can be met by valuation data. It is not a Diophantine solution.
+
+\section{5. Scope and remaining gap}\label{scope-and-remaining-gap}
+
+These are genuine terminal exclusions for a subclass of §3. They do not
+produce a rule on all primitive tuples. The direct conversion still
+requires an even-exponent term and the square class \(3v^2\) in the
+odd-exponent base. Moreover, arbitrary retained prime supports,
+exponents below the support-dependent threshold and the other small
+2-adic cases are not all covered. A proper proof of Beal in the draft's
+sense still needs either an exhaustive primitive arithmetic descent
+preserving the exponent conditions, or an actual elimination at every
+remaining signature. No assertion of a proof from the stated December
+inputs.
+
+The
+\href{https://raw.githubusercontent.com/openai/math/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex\#L121}{OpenAI
+abc statement, lines 121--128},
+\href{https://manvirjaswal.github.io/papers/x3-y3-zn/jaswal-x3y3zn.pdf\#page=3}{Jaswal,
+Theorems A and B} and
+\href{https://arxiv.org/pdf/2612.18507\#page=17}{Mocanu--Pacetti--Villagra
+Torcomian, Theorem 5.2} match the draft's quoted scopes. Their full
+proofs were not independently certified. The first is a six-tower
+maximum with N=1+ceil(1/\ensuremath{\varepsilon}), not a small uniform constant. The next
+excludes coefficients 1 and 3 in primitive nonzero two-cube equations,
+not arbitrary twists. The last supplies modularity at the stated
+parameters, not the required irreducibility, level comparison and
+elimination. \href{https://hexagonmath.org/pdf/2612.00637v3}{Różański},
+\href{https://hexagonmath.org/pdf/2612.00786v1}{Yao} and
+\href{https://hexagonmath.org/pdf/2612.00808v6}{Younso} develop
+different stronger numerical hypotheses; none is substituted for the
+stated theorem here. The (3,5,11) specialization proposed separately
+uses the same cover as
+\href{https://raw.githubusercontent.com/CPutz/etale-algebra-family/master/GFE/3511.m}{Putz's
+companion code} after T=−15t; a field census alone is not an exclusion.
+
+\end{document}

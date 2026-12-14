@@ -1,0 +1,863 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,booktabs,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{problem}[theorem]{TODO}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.4em,itemsep=3pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{
+pdftitle={Further reductions for Beal's conjecture},
+pdfauthor={Joseph M. Shunia},
+pdfsubject={Research addendum: classical reductions, recent external inputs, and explicit remaining gaps}
+}
+\title[Further reductions for Beal's conjecture]
+{Further reductions for Beal's conjecture:\\
+recent inputs and a cyclotomic argument}
+\author{Joseph M. Shunia}
+\date{December 14, 2026}
+\subjclass[2020]{Primary 11D41; Secondary 11G05, 11G18, 11J97}
+\keywords{Beal's conjecture, generalized Fermat equation, effective abc, cyclotomic factorization, residual representations}
+\begin{document}
+\begin{abstract}
+We supplement an approach to Beal's conjecture by comparing its remaining
+obligations with classical results and preprints available on December 14,
+2026. Classical signature exclusions imply that every hypothetical
+counterexample, reduced to exponents that are odd primes or \(4\), has
+reciprocal-exponent sum at most \(71/105\). We identify an exact use of the
+all-number-field ERH statement in OpenAI's release: it supplies the GRH
+hypotheses in several generalized Fermat classifications.
+We also prove an elementary cyclotomic restriction which, under the
+additional numerical inequality
+\(c\le1024\rad(abc)^{5/4}\), excludes every repeated canonical exponent
+and every canonical signature with minimum at least \(7\), without a
+search through bases. That numerical inequality is not supplied by the
+effective \(abc\) bounds examined here. Recent work on signature
+\((3,5,p)\) leaves explicit reducible and CM-congruence alternatives;
+we explain the extra uniform-image or torsion assertions that address
+them. The mixed-signature descent remains incomplete. This addendum
+does not assert a proof of Beal's conjecture.
+\end{abstract}
+\maketitle
+\begin{center}
+\small\textsc{Research addendum --- incomplete program}
+\end{center}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\section{Scope and conventions}
+
+Beal's conjecture concerns primitive positive relations
+\begin{equation}\label{eq:beal}
+ A^p+B^q=C^r,\qquad p,q,r\ge3.
+\end{equation}
+Here primitive means \(\gcd(A,B,C)=1\), equivalently pairwise
+coprimality. A prime dividing two bases necessarily divides the third.
+Mih\u{a}ilescu's theorem \cite{Mih} excludes a base equal to \(1\):
+the two other powered terms would be consecutive nontrivial perfect
+powers with both exponents at least \(3\). We therefore take all bases
+greater than \(1\).
+
+Every exponent at least \(3\) has a divisor in
+\[
+ \Pcal=\{4\}\cup\{\text{odd primes}\}.
+\]
+Replacing \(A^p\) by \((A^{p/d})^d\), and similarly for the other terms,
+preserves the equation, primitivity and powered height. We call such
+a presentation a \emph{canonical reduction}. There may be several
+choices; every conclusion below applies to any choice satisfying its
+hypotheses. Put
+\[
+ H=C^r,\qquad R=\rad(ABC),\qquad
+ \sigma=\frac1p+\frac1q+\frac1r .
+\]
+For signed versions of the equation, \(H\) denotes the largest absolute
+powered term. Rearrangement gives a positive sum, and
+\begin{equation}\label{eq:radheight}
+ R\le\abs{ABC}<H^\sigma.
+\end{equation}
+The strict inequality follows because the other two powered terms are
+strictly smaller than their sum.
+
+The classical inputs below are used as published theorems. Recent
+OpenAI and other preprint statements are distinguished explicitly:
+their exact relevant statements and hypotheses were examined, but
+their entire proofs and computational dependencies have not been
+independently audited here. Consequences of these new inputs are
+conditional on their validity. No novelty claim is made for the
+elementary deductions in this note.
+
+This addendum sharpens the remaining obligations in
+\emph{An approach to Beal's conjecture via effective \(abc\) and cubic
+descent}. It does not replace that manuscript's unresolved descent
+lemma by an assumption disguised as a proof.
+
+\section{Classical exclusions and an unconditional exponent bound}
+
+The following statements already remove substantial parts of the
+canonical signature space.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.25\textwidth}p{0.67\textwidth}@{}}
+\toprule
+Signature & Input and reduction\\
+\midrule
+\((p,p,3)\), \(p\ge5\) &
+Darmon--Merel, Main Theorem, part 3, together with elliptic
+modularity over \(\Q\) \cite{DM,BCDT}.\\[3pt]
+\((p,p,4)\), \(p\ge5\) &
+Darmon--Merel, part 2: a fourth power is a square.\\[3pt]
+\((4,4,r)\), \(r\in\Pcal\) &
+For a sum of fourth powers use Darmon--Merel when \(r=3\),
+FLT when \(r=4\), and Bennett--Ellenberg--Ng for \(r\ge5\).
+For a difference use Kihel--Levesque, Theorem 2.1(i), with \(m=0\)
+\cite{BEN,KL}.\\[3pt]
+\((3,3,r)\), \(3\le r\le10^9\) &
+Chen--Siksek, Theorem 2 \cite{CS}.\\[3pt]
+\((3,4,5)\) &
+Siksek--Stoll, Theorem 1.1 \cite{SS}.\\[3pt]
+\((3,4,7)\) &
+The deduction from Poonen--Schaefer--Stoll below \cite{PSS}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These uses include every placement of the exponents. Odd exponents
+absorb signs. When two fourth powers occur on opposite sides, the
+difference-of-fourths theorem is needed; a permutation of even
+exponents alone does not justify that case.
+
+For completeness, the \((3,4,7)\) deduction is particularly short.
+After changing signs in the odd-power variables, a putative solution
+gives \(U^4+V^3=W^7\). In Poonen--Schaefer--Stoll's complete list of
+primitive solutions to \(x^2+y^3=z^7\) with nonzero coordinates,
+\[
+ \abs{x}\in\{3,71,2213459,15312283,21063928\}.
+\]
+Their residues modulo \(16\) are \(3,7,3,11,8\); none is a square.
+But here \(x=U^2\). This is impossible.
+
+\begin{theorem}\label{thm:sigma}
+Every canonical reduction of a hypothetical primitive Beal
+counterexample satisfies
+\begin{equation}\label{eq:sigma}
+ \sigma\le\frac{71}{105}.
+\end{equation}
+Equality is possible only for the unordered signature \(\{3,5,7\}\).
+This assertion uses only classical results, not a new two-cube theorem.
+\end{theorem}
+\begin{proof}
+Order the canonical exponents \(p\le q\le r\). If \(p\ge4\), the
+two-fourth-power exclusion rules out \(p=q=4\). Hence
+\[
+ \sigma\le\frac14+\frac25=\frac{13}{20}<\frac{71}{105}.
+\]
+Suppose \(p=3\). If \(q=3\), Chen--Siksek excludes \(r=4\) and all
+prime \(r\le103\), so any remaining \(r\) is at least \(107\). Thus
+\[
+ \sigma\le\frac23+\frac1{107}=\frac{217}{321}<\frac{71}{105}.
+\]
+If \(q=4\), the excluded signatures \((3,4,4),(3,4,5),(3,4,7)\)
+give \(r\ge11\), and
+\[
+ \sigma\le\frac13+\frac14+\frac1{11}=\frac{89}{132}<\frac{71}{105}.
+\]
+If \(q=5\), Darmon--Merel excludes \(r=5\); therefore \(r\ge7\)
+and \(\sigma\le71/105\). Finally, if \(q\ge7\), then
+\(\sigma\le1/3+2/7=13/21<71/105\).
+The equality statement follows.
+\end{proof}
+
+Chen--Siksek's theorem involves computations in its published proof.
+The present deduction invokes that theorem; it performs no new
+enumeration of exponents or bases.
+
+\section{An exact application of the OpenAI ERH statement}
+
+The December 11 OpenAI release \cite{OAIERH} states the extended
+Riemann hypothesis for the Dedekind zeta function of every number
+field. That scope matches the GRH assumptions used in the following
+classifications. It is not necessary to infer an unstated
+generalization from RH over \(\Q\).
+
+Jaswal \cite[Theorems A, B and D]{Jaswal237} gives the following
+primitive nonzero signed solutions to \(x^2+y^3=z^n\):
+\[
+ (x,y,z)=(\pm3,-2,1)
+\]
+for \(n=11,17,19\), and for \(n=13,23,29\) under specified
+class-number conditions verified in that paper under GRH.
+For the latter three exponents, accepting the stated OpenAI ERH
+result supplies the required GRH premise.
+
+\begin{proposition}\label{prop:erh}
+Assume the stated OpenAI ERH theorem and Jaswal's cited
+classifications. Then every placement of the signature
+\[
+ (3,4,p),\qquad p\in\{11,13,17,19,23,29\},
+\]
+is excluded. For \(p=11,17,19\), Jaswal's result needs no ERH input.
+\end{proposition}
+\begin{proof}
+The fourth-power term is a square whose square root is itself a
+positive square. Signs in the other two variables convert every
+placement to \(x^2+y^3=z^p\). In a nonzero classified solution
+\(\abs{x}=3\), which cannot be the square of an integer.
+\end{proof}
+
+The same reasoning works whenever the original exponents are
+respectively divisible by \(3,4,p\). More generally an even exponent
+at least \(4\), together with a multiple of \(3\) and a multiple of
+the indicated \(p\), suffices: the resulting \(x\) is then a
+nontrivial perfect power and cannot equal \(3\).
+
+A second exact application uses an older paper. Dahmen--Siksek
+\cite[Theorem 3]{DS} excludes
+\[
+ (5,5,11),\quad (5,5,13),\quad (7,7,11)
+\]
+under GRH, explicitly meaning GRH for Dedekind zeta functions.
+Their Theorems 1 and 2 already exclude
+\[
+ (5,5,7),\quad (5,5,19),\quad (7,7,5)
+\]
+without GRH. Thus the released ERH statement supplies three further
+fixed-signature exclusions. None of these applications gives a
+classification for arbitrary \(p\); Jaswal's table explicitly leaves
+the square--cube exponent \(31\) unresolved.
+
+\subsection{The fixed signature \((3,5,7)\)}
+Chocian \cite[Theorem 1.1]{Chocian} and Jaswal
+\cite[Theorem 1.3]{Jaswal357} assert the complete signed primitive
+exclusion for \((3,5,7)\). The former is unconditional as stated;
+the latter explicitly imports the Dahmen--Siksek descent and
+Putz's complete field classification. Both arguments also use
+cited modular results and exact computations. Subject to our
+preprint-validity convention, this removes every placement of
+\((3,5,7)\), and every signature whose respective exponents are
+divisible by \(3,5,7\). It also excludes the only equality signature
+in Theorem~\ref{thm:sigma}. We do not claim an independent audit
+of these two proofs.
+
+\section{The numerical gap in the \(abc\) route}
+
+Define \(T_0(t)=t\) and \(T_{j+1}(t)=2^{T_j(t)}\). The explicit
+statement examined in the OpenAI release \cite[Theorem A]{OAIabc} is
+\begin{equation}\label{eq:oai}
+ c\le
+ \max\left\{T_6\!\left(10^{15}(1+\lceil1/\varepsilon\rceil)\right),
+ \rad(abc)^{1+\varepsilon}\right\}
+\end{equation}
+for coprime positive \(a+b=c\). It also asserts computability of
+the optimal multiplier for rational \(\varepsilon>0\).
+Computability is not a numerical evaluation of that multiplier.
+
+\begin{corollary}\label{cor:height}
+Assuming \eqref{eq:oai}, every primitive Beal counterexample has
+\[
+ H\le T_6(4\cdot10^{15}).
+\]
+No recent two-cube input is required for this implication.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:oai} with \(\varepsilon=1/3\).
+By Theorem~\ref{thm:sigma},
+\[
+ R^{4/3}<H^{284/315}<H.
+\]
+The radical term in the maximum cannot account for \(H\), so the
+threshold term must.
+\end{proof}
+
+This refines a height restriction; it supplies no nonexistence
+argument inside the permitted range.
+
+Several December Hexagon preprints prove conditional Beal implications
+from substantially more specific inequalities:
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.28\textwidth}p{0.64\textwidth}@{}}
+\toprule
+Source & Additional numerical hypothesis\\
+\midrule
+R\'o\.za\'nski \cite{Rozanski} &
+\(c<(6/5)R(\log R)^k/k!\), where \(k=\omega(R)\).\\[3pt]
+Younso \cite{Younso1024} &
+\(c\le1024R^{5/4}\), as a separate sufficient premise.\\[3pt]
+Younso \cite{YounsoPiecewise}, version 6 &
+\(c\le65714R^{3/2}\), in its global-bound corollary.\\[3pt]
+Yao \cite{YaoConditional} &
+\(c\le3300R^{9/7}\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(R=\rad(abc)\), and the inequalities are required for every
+primitive positive sum. These papers also use classification or
+computational inputs. We have not substituted their conditional
+conclusions for a proof of their numerical premises.
+
+The rational \(abc\) statement in the publicly mirrored
+Alp\"oge--Claude statement archive \cite{AlpogeABC} has multiplier
+\[
+ T_3(12n+90),\qquad \varepsilon=\frac1{n+1}.
+\]
+Thus at \(\varepsilon=1/4\) it gives \(T_3(126)\), rather than the
+specific multiplier \(1024\). The archive contains statements with
+placeholder proof terms; a complete proof was not available there
+for examination. The archive is not an official Anthropic theorem
+publication, and its mirror has not been authenticated here against
+the original archive.
+
+Neither this displayed multiplier nor \eqref{eq:oai} supplies any of
+the small multipliers in the table. A threshold bound
+\(c\le\max\{H_0,R^\beta\}\) allows exceptional triples below \(H_0\);
+it does not imply \(c\le K R^\beta\) for an independently chosen
+small \(K\). This is the exact missing implication in an attempt to
+combine the new \(abc\) claims with those conditional Beal papers.
+
+Yao's later \emph{Routes to Effective Height Bounds for the Beal
+Conjecture} \cite{YaoHeight} advertises a stronger height argument
+and reductions to exceptional sets on fixed genus-two curves.
+Only its public entry and abstract were accessible in this review;
+its complete maps and exceptional loci were not inspected.
+Accordingly, no step here depends on that advertised reduction.
+
+\section{A cyclotomic restriction without a search through bases}
+
+The following lemma gives a structural use for a small
+numerical multiplier.
+
+\begin{lemma}\label{lem:prime}
+Let \(p\ge5\) be an odd prime, \(r\ge2\), and let
+\[
+ x^p+y^p=z^r
+\]
+be a primitive relation in nonzero signed integers. Then \(z\)
+has a prime divisor \(\ell\equiv1\pmod{2p}\). In particular,
+\(\abs{z}\ge2p+1\).
+\end{lemma}
+\begin{proof}
+The bases are pairwise coprime and \(x+y\ne0\). Set
+\[
+ \Phi=\frac{x^p+y^p}{x+y}.
+\]
+This is a positive integer. Reduction modulo \(x+y\), followed
+by the lifting-the-exponent calculation at \(p\), gives
+\begin{equation}\label{eq:gcdphi}
+ \gcd(x+y,\Phi)\mid p,\qquad
+ p\mid\Phi\ \Longleftrightarrow\ p\mid x+y,\qquad
+ p\mid\Phi\ \Longrightarrow\ v_p(\Phi)=1.
+\end{equation}
+These are also the standard identities in
+\cite[Lemma 2.2]{DS}.
+
+We verify that \(\Phi\) has a prime factor different from \(p\).
+The case \(\abs{x}=\abs{y}=1\) would give \(z^r=0\) or \(\pm2\),
+which is impossible. Thus \(M=\max(\abs{x},\abs{y})\ge2\).
+For equal signs,
+\[
+ \Phi=\frac{\abs{x}^p+\abs{y}^p}{\abs{x}+\abs{y}}
+ \ge\frac{M^{p-1}}2>1.
+\]
+For opposite signs, the difference-of-powers formula makes
+\(\Phi\) a sum of \(p\) positive integer monomials, so again
+\(\Phi>1\). If \(p\nmid x+y\), any prime factor of \(\Phi\)
+is different from \(p\).
+
+If \(p\mid x+y\), expansion about \((x+y)/2\) gives the exact identity
+\[
+ \Phi=\frac1{2^{p-1}}
+ \sum_{j=0}^{(p-1)/2}
+ \binom p{2j}(x+y)^{p-1-2j}(x-y)^{2j}.
+\]
+All terms are nonnegative, even when \(x,y\) have opposite signs.
+Consequently
+\[
+ \Phi\ge\left(\frac{\abs{x+y}}2\right)^{p-1}
+ \ge\left(\frac p2\right)^{p-1}>p.
+\]
+Together with \(v_p(\Phi)=1\), this rules out a pure power of \(p\).
+Choose \(\ell\mid\Phi\) with \(\ell\ne p\).
+Then \(\ell\nmid xy(x+y)\) by primitivity and \eqref{eq:gcdphi},
+and \(-x/y\) has exact order \(p\) in \(\F_\ell^\times\).
+Thus \(p\mid\ell-1\), and \(\ell\) is odd, whence \(2p\mid\ell-1\).
+Finally \(\ell\mid z^r\), so \(\ell\mid z\).
+\end{proof}
+
+\begin{proposition}\label{prop:cyclobound}
+Let \(K>0\) and \(\beta>0\). Suppose the positive sum obtained from a primitive signed
+\(x^p+y^p=z^r\), with \(p\ge5\) prime and \(r\ge2\), satisfies
+\(H\le K R^\beta\), where \(R=\rad(\abs{xyz})\).
+If \(\beta(2/p+1/r)<1\), then
+\begin{equation}\label{eq:cyclobound}
+ (2p+1)^{\,r(1-2\beta/p)-\beta}\le K.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The radical bound yields
+\[
+ H^{1-\beta(2/p+1/r)}\le K.
+\]
+The exponent on the left is positive. Lemma~\ref{lem:prime}
+gives \(H\ge\abs{z}^r\ge(2p+1)^r\), proving the assertion.
+\end{proof}
+
+\begin{hypothesis}\label{hyp:1024}
+For every coprime positive sum \(a+b=c\),
+\[
+ c\le1024\rad(abc)^{5/4}.
+\]
+\end{hypothesis}
+This is an additional numerical hypothesis, not a consequence
+established here of either recent \(abc\) statement.
+
+\begin{theorem}\label{thm:repeats}
+Under Hypothesis~\ref{hyp:1024}, a hypothetical Beal counterexample
+has the following properties.
+\begin{enumerate}
+\item Every canonical reduction has three distinct exponents.
+\item Every canonical reduction has an exponent in \(\{3,4,5\}\).
+\item The gcd of any two original exponents is at most \(2\).
+\end{enumerate}
+The proof uses only classical signature exclusions and elementary
+inequalities, without a new search through bases or a new
+two-cube preprint.
+\end{theorem}
+\begin{proof}
+First consider repeated odd primes \(p\ge5\), with the remaining
+canonical exponent \(r\). The cases \(r=3,4\) are already excluded
+by Darmon--Merel. For odd prime \(r\ge5\), the positive-exponent
+condition in Proposition~\ref{prop:cyclobound} holds, and
+\begin{equation}\label{eq:1024repeat}
+ (2p+1)^{\,r(1-5/(2p))-5/4}\le1024.
+\end{equation}
+If \(p\ge11\) and \(r\ge5\), its left side is at least
+\[
+ 23^{115/44}>23^{5/2}>4\cdot23^2>1024.
+\]
+If \(p=7\) and \(r\ge11\), it is at least
+\(15^{163/28}>15^5>1024\).
+If \(p=5\) and \(r\ge11\), it is at least
+\(11^{17/4}>11^3>1024\).
+Equal primes are excluded by FLT. The only remaining pairs
+\((p,r)=(5,7),(7,5)\) are excluded by
+Dahmen--Siksek's unconditional Theorems 1 and 2.
+
+If the repeated canonical exponent is \(3\), Chen--Siksek excludes
+the remaining exponent \(r\le10^9\). For \(r>10^9\), use
+\(H\ge2^r\) and
+\[
+ H^{1/6-5/(4r)}\le1024.
+\]
+The exponent is positive, so
+\[
+ 2^{r/6-5/4}\le2^{10},\qquad r\le135/2,
+\]
+a contradiction. Repeated \(4\)'s were excluded in Section 2.
+This proves (i).
+
+For (ii), suppose all three canonical exponents are at least \(7\).
+By (i), the two larger exponents are at least \(11\).
+Their bases are distinct integers greater than \(1\), by
+coprimality, so at least one is at least \(3\). Hence
+\[
+ H\ge3^{11}.
+\]
+But \(\sigma\le1/7+2/11=25/77\), and the numerical hypothesis gives
+\[
+ H^{183/308}\le1024,\qquad
+ H\le2^{3080/183}<2^{17}<3^{11}.
+\]
+This contradiction proves (ii).
+
+If two original exponents have a common odd prime divisor, choose
+that divisor for both in a canonical reduction, contrary to (i).
+If their gcd is divisible by \(4\), choose \(4\) for both.
+Every integer greater than \(2\) either has an odd prime divisor
+or is divisible by \(4\), which proves (iii).
+\end{proof}
+
+As another consequence of the same hypothesis and
+Theorem~\ref{thm:sigma},
+\[
+ H<1024H^{71/84},\qquad H<2^{840/13}.
+\]
+We do not use this last bound to propose an exhaustive search.
+Theorem~\ref{thm:repeats} gives a structural reduction directly.
+It does not eliminate the remaining signatures with three distinct exponents, and
+Hypothesis~\ref{hyp:1024} remains unproved.
+
+\section{What the mixed \((3,5,p)\) papers actually remove}
+
+Let \(p\) be prime and write the primitive nonzero signed equation as
+\[
+ X^5+Y^3=Z^p,\qquad
+ K=\Q(\sqrt5),\qquad t=-X^5/Y^3.
+\]
+Jaswal \cite{Jaswal53p} studies the real-multiplication Jacobian
+associated with this equation. His Theorem 6.20, under the cited
+local, level-lowering and newform-elimination inputs, excludes
+\(3\nmid XYZ\) whenever
+\[
+ p\notin\{2,3,5,7,11,13,19,29,31,41,61,71,79,89,101,109\}.
+\]
+His Theorem 6.21 applies for \(p\ge139\) with
+\[
+ p\equiv19,29,31,41\pmod{60}.
+\]
+Combining the two gives the following remaining alternatives.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.07\textwidth}p{0.32\textwidth}p{0.52\textwidth}@{}}
+\toprule
+Case & Necessary divisibility & Residual representation\\
+\midrule
+E & \(30\mid Z\) &
+Reducible, with semisimplification
+\(\theta_{15}\oplus\theta_{15}\bar\chi_p\).\\[3pt]
+Z & \(6\mid X,\ \gcd(Z,30)=1,\ 5\nmid Y\) &
+Congruent to a form with CM by \(\Q(\zeta_5)\).\\[3pt]
+T & \(15\mid Y,\ \gcd(Z,30)=1\) &
+Congruent to a form with CM by \(K(\sqrt{-3})\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(\bar\chi_p\) is the mod-\(p\) cyclotomic character and
+\(\theta_{15}\) is the quadratic character of
+\(\Q(\zeta_{15})^+/K\).
+The strengthening \(15\mid Y\) in T is our immediate deduction:
+Theorem 6.21 gives \(5\mid Y\) and \(3\nmid XZ\);
+Theorem 6.20 then forces \(3\mid Y\).
+
+For precision, this table retains \emph{all} the hypotheses of
+Jaswal's Theorem 6.21:
+\[
+ (\mathrm{LL}),\quad(\mathrm{Ex}_0),\quad(\mathrm{EL}),\quad
+ (\mathrm{T2.1}),\quad(\mathrm{P7.4})(a)\text{ at }3.
+\]
+They refer to the following assertions in the cited preprints
+\cite{PVPT,GP}: modularity and level lowering at the actual residual
+prime; the stated elimination lists; finite-flat and local
+ramification assertions; the conductor condition
+\(\varepsilon_3\in\{2,3\}\) with \(\varepsilon_3=2\) if \(3\mid Z\);
+and potentially multiplicative reduction when \(v_3(t-1)>3\).
+They are presented as proved inputs, but Jaswal explicitly does
+not recheck every imported proof. They are not omitted from our
+logical assumptions.
+
+Outside the displayed residue classes of \(p\), additional
+congruences to special Jacobians may survive. Moreover, a congruence
+of a residual representation to a CM representation does not imply
+that the original Jacobian itself has CM. This distinction prevents
+one from disposing of the last two rows merely by showing that
+the generic Jacobian is non-CM.
+
+\subsection{A conditional asymptotic exclusion}
+
+Cazorla Garc\'ia--Pacetti--Villagra Torcomian
+\cite[Theorem A and its proof in Section 4]{CGPVT} examine the same
+generalized Fermat motive. Assuming Darmon's stated uniform
+large-image conjecture for varieties of \(\GL_2\)-type, their
+proof gives, for fixed distinct odd primes \(q,r\), a constant
+\(C(q,r)\) such that the residual image at the original exponent
+\(p>C(q,r)\) contains \(\SL_2(\F_p)\).
+The version 2 argument includes the geometrically decomposable case
+by passage to a building block over a bounded polyquadratic
+extension.
+
+Consequently, assuming this uniform-image conjecture and all the
+preceding preprint inputs, there is no primitive nonzero signed
+solution to \(X^5+Y^3=Z^p\) for
+\[
+ p\ge139,\qquad p>C(5,3),\qquad
+ p\equiv19,29,31,41\pmod{60}.
+\]
+Indeed, large image excludes reducibility and a CM congruence,
+thereby excluding all three rows of the table. This is a
+conditional exclusion of an infinite mixed family. The
+uniform-image conjecture is an additional assumption.
+
+\subsection{A precise use of a torsion theorem}
+
+The torsion statement in the Alp\"oge--Claude archive
+\cite{AlpogeTorsion}, if established, would imply a uniform bound
+for rational torsion on abelian surfaces over quadratic fields.
+Only that weaker rational-torsion consequence is needed below.
+
+\begin{proposition}\label{prop:torsion}
+Suppose every abelian surface over every quadratic number field
+has at most \(T\) rational torsion points. Under the hypotheses
+of the E row above, \(p\le T\).
+\end{proposition}
+\begin{proof}
+Twist the surface by the quadratic character \(\theta_{15}\).
+Its two-dimensional torsion component \(A[\mathfrak p]\), for
+\(\mathfrak p\mid p\) in the real-multiplication field, has semisimplification
+\(1\oplus\bar\chi_p\). The primes in the displayed residue classes
+split in \(K\), so this component is defined over \(\F_p\).
+A stable line therefore has character \(1\) or \(\bar\chi_p\).
+In the first case it supplies a rational point of order \(p\).
+In the second case the surface contains a subgroup scheme
+isomorphic to \(\mu_p\). Quotient by that subgroup and dualize
+the resulting isogeny. The dual isogeny's kernel is the Cartier
+dual \(\Z/p\Z\), so another abelian surface over \(K\) has a
+rational point of order \(p\). In either case \(p\le T\).
+\end{proof}
+
+This argument gives a concrete connection to a proposed torsion
+result. It does not exclude the E row for every \(p\), and it does
+not address Z or T. Similarly, the elliptic Serre-uniformity statement
+in the same archive \cite{AlpogeSerre}
+does not apply directly to a geometrically simple
+real-multiplication abelian surface. A theorem for the relevant
+\(\GL_2\)-type family, at the equation's own residual prime, is
+needed.
+
+\section{Remaining obligations}
+
+The current evidence suggests three mathematically distinct routes.
+None has been completed.
+
+\begin{problem}[Numerical \(abc\)]
+Prove a sufficiently strong pointwise numerical radical inequality,
+such as Hypothesis~\ref{hyp:1024}, or another estimate that excludes
+the remaining mixed signatures by a structural argument.
+\end{problem}
+The displayed effective thresholds are insufficient for this step.
+Proving that an optimal constant can be computed does not prove the
+needed upper bound for it. The conditional Beal papers in Section 4
+cannot discharge their own numerical premise.
+
+\begin{problem}[Mixed residual representations]
+For the actual representations arising from every remaining
+canonical signature, establish the required irreducibility and local
+level-lowering hypotheses, and exclude every surviving newform or
+special-Jacobian congruence.
+\end{problem}
+The \((3,5,p)\) table makes this task explicit for one important
+family and four residue classes. Its CM-congruence rows are genuine
+remaining cases. Proving modularity, or proving eventual large
+image with a bound depending on the hypothetical solution, does
+not give the required uniform assertion at its exponent \(p\).
+Even an asymptotic exclusion leaves smaller exponents and the
+other signatures to be handled.
+
+\begin{problem}[Arithmetic descent]
+Construct an explicit transformation from every remaining primitive
+Beal solution either to a forbidden two-cube equation with all
+required hypotheses preserved, or to another primitive Beal
+solution of strictly smaller positive integer powered height.
+\end{problem}
+The cited literature supplies no such transformation. Divisibility
+conditions such as \(3\mid XYZ\) do not imply the square-class
+conditions in a quadratic norm identity, and a residual CM
+congruence does not produce the missing two cubes.
+
+The verified progress is therefore a sharper classical reduction,
+an exact ERH-to-classification implication, the conditional
+cyclotomic theorem, and more precise mixed-signature obligations.
+The remaining arithmetic step is stated openly. A complete proof
+of Beal's conjecture is not contained in this addendum.
+
+\section*{Provenance and verification}
+
+This note was prepared with assistance from OpenAI ChatGPT.
+Online sources were checked on December 14, 2026. References
+\cite{OAIabc,OAIERH} identify official OpenAI repository statements.
+References \cite{AlpogeABC,AlpogeTorsion} identify public copies of
+statement files, not completed formal proof objects.
+The recent classifications and modular arguments are external
+inputs; the elementary proofs in Sections 2 and 5 and
+Proposition~\ref{prop:torsion} are given in full.
+No exhaustive search was run for this note.
+
+\begin{thebibliography}{99}
+\bibitem{AlpogeABC}
+L.~Alp\"oge and collaborators,
+\emph{AbcInequalityRationals.lean}, announced statement archive, 2026.
+Public mirror:
+\url{https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/AbcInequalityRationals.lean}.
+Statement only; proof not examined.
+
+\bibitem{AlpogeTorsion}
+L.~Alp\"oge and collaborators,
+\emph{TorsionConjecture.lean}, announced statement archive, 2026.
+Public mirror:
+\url{https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/TorsionConjecture.lean}.
+Statement only; proof not examined.
+
+\bibitem{BEN}
+M.~A. Bennett, J.~S. Ellenberg and N.~Ng,
+The Diophantine equation \(A^4+2^\delta B^2=C^n\),
+\emph{Int. J. Number Theory} \textbf{6} (2010), 311--338.
+\url{https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf}.
+
+\bibitem{AlpogeSerre}
+L.~Alp\"oge and collaborators,
+\emph{SerreUniformityQuestion.lean}, announced statement archive, 2026.
+Public mirror:
+\url{https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/SerreUniformityQuestion.lean}.
+Statement only; proof not examined.
+
+\bibitem{BCDT}
+C.~Breuil, B.~Conrad, F.~Diamond and R.~Taylor,
+On the modularity of elliptic curves over \(\Q\): wild 3-adic exercises,
+\emph{J. Amer. Math. Soc.} \textbf{14} (2001), 843--939.
+
+\bibitem{CGPVT}
+P.-J.~Cazorla Garc\'ia, A.~Pacetti and L.~Villagra Torcomian,
+\emph{Trivial solutions in Generalized Fermat equations},
+arXiv:2611.10667v2, November 17, 2026.
+\url{https://arxiv.org/abs/2611.10667v2}.
+
+\bibitem{CS}
+I.~Chen and S.~Siksek,
+Perfect powers expressible as sums of two cubes,
+\emph{J. Algebra} \textbf{322} (2009), 638--656.
+\url{https://doi.org/10.1016/j.jalgebra.2009.03.010}.
+Author's text:
+\url{https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf}.
+
+\bibitem{Chocian}
+P.~Chocian,
+\emph{The Primitive Generalized Fermat Equation \(x^3+y^5=z^7\):
+A computer-assisted proof}, arXiv:2609.26996v1, 2026.
+\url{https://arxiv.org/abs/2609.26996}.
+
+\bibitem{DS}
+S.~R. Dahmen and S.~Siksek,
+Perfect powers expressible as sums of two fifth or seventh powers,
+\emph{Acta Arith.} \textbf{164} (2014), 65--100.
+\url{https://doi.org/10.4064/aa164-1-5};
+\url{https://arxiv.org/abs/1309.4030}.
+
+\bibitem{DM}
+H.~Darmon and L.~Merel,
+Winding quotients and some variants of Fermat's Last Theorem,
+\emph{J. Reine Angew. Math.} \textbf{490} (1997), 81--100.
+\url{https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf}.
+
+\bibitem{GP}
+F.~Golfieri Madriaga and A.~Pacetti,
+\emph{Hypergeometric motives and the generalized Fermat equation},
+arXiv:2412.08804v2.
+\url{https://arxiv.org/abs/2412.08804v2}.
+
+\bibitem{Jaswal237}
+M.~Jaswal,
+\emph{New exponents for the generalized Fermat equation \(x^2+y^3=z^n\)},
+preprint, 2026, version accessed December 14.
+\url{https://manvirjaswal.github.io/papers/x2-y3-zn/}.
+\url{https://doi.org/10.5281/zenodo.23088578}.
+
+\bibitem{Jaswal53p}
+M.~Jaswal,
+\emph{Real multiplication and the generalized Fermat equation \(x^5+y^3=z^p\)},
+preprint, 2026, version accessed December 14.
+\url{https://manvirjaswal.github.io/papers/x5-y3-zp/}.
+\url{https://doi.org/10.5281/zenodo.23149237}.
+
+\bibitem{Jaswal357}
+M.~Jaswal,
+\emph{The generalized Fermat equation \(X^5+Y^3=Z^7\)},
+preprint, 2026, version accessed December 14.
+\url{https://manvirjaswal.github.io/papers/x5-y3-z7/jaswal-generalized-fermat-357.pdf}.
+\url{https://doi.org/10.5281/zenodo.22949748}.
+
+\bibitem{KL}
+O.~Kihel and C.~Levesque,
+On a few Diophantine equations related to Fermat's Last Theorem,
+\emph{Canad. Math. Bull.} \textbf{45} (2002), 247--256.
+\url{https://doi.org/10.4153/CMB-2002-028-1}.
+
+\bibitem{Mih}
+P.~Mih\u{a}ilescu,
+Primary cyclotomic units and a proof of Catalan's conjecture,
+\emph{J. Reine Angew. Math.} \textbf{572} (2004), 167--195.
+
+\bibitem{OAIabc}
+OpenAI,
+\emph{The \(abc\) conjecture},
+OpenAI Math Release preprint, December 11, 2026.
+\url{https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026}.
+
+\bibitem{OAIERH}
+OpenAI,
+\emph{The extended Riemann hypothesis for Dedekind zeta functions},
+OpenAI Math Release preprint, December 11, 2026.
+\url{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}.
+
+\bibitem{PVPT}
+A.~Pacetti and L.~Villagra Torcomian,
+\emph{On the generalized Fermat equation of signature \((5,p,3)\)},
+arXiv:2512.17845.
+\url{https://arxiv.org/abs/2512.17845}.
+
+\bibitem{PSS}
+B.~Poonen, E.~F. Schaefer and M.~Stoll,
+Twists of \(X(7)\) and primitive solutions to \(x^2+y^3=z^7\),
+\emph{Duke Math. J.} \textbf{137} (2007), 103--158.
+\url{https://math.mit.edu/~poonen/papers/pss.pdf}.
+
+\bibitem{Rozanski}
+P.~T. R\'o\.za\'nski,
+\emph{A proof of the Beal conjecture under Baker's explicit \(abc\) inequality},
+Hexagon 2612.00637v3, 2026.
+\url{https://hexagonmath.org/2612.00637v3}.
+
+\bibitem{SS}
+S.~Siksek and M.~Stoll,
+Partial descent on hyperelliptic curves and the generalized Fermat
+equation \(x^3+y^4+z^5=0\),
+\emph{Bull. London Math. Soc.} \textbf{44} (2012), 151--166.
+\url{https://arxiv.org/abs/1103.1979}.
+
+\bibitem{YaoConditional}
+Y.~Yao,
+\emph{A Conditional Proof of Beal's Conjecture, with Geometric and Arithmetic Reductions},
+Hexagon 2612.00786v1, 2026.
+\url{https://hexagonmath.org/2612.00786v1}.
+
+\bibitem{YaoHeight}
+Y.~Yao,
+\emph{Routes to Effective Height Bounds for the Beal Conjecture},
+Hexagon 2612.01748v1, 2026.
+\url{https://hexagonmath.org/2612.01748v1}.
+Public entry and abstract only examined.
+
+\bibitem{Younso1024}
+A.~Younso,
+\emph{Beal's conjecture follows from Baker's explicit \(abc\) conjecture},
+Hexagon 2612.00605v2, 2026.
+\url{https://hexagonmath.org/2612.00605v2}.
+
+\bibitem{YounsoPiecewise}
+A.~Younso,
+\emph{A piecewise numerical \(abc\) bound implying Beal's conjecture},
+Hexagon 2612.00808v6, 2026.
+\url{https://hexagonmath.org/2612.00808v6}.
+\end{thebibliography}
+\end{document}
