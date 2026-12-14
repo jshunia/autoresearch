@@ -43,7 +43,7 @@
 }
 \title{A conditional computer-assisted proof\\of Beal's conjecture}
 \author{Joseph M. Shunia}
-\date{14 December 2026\\\small Research preprint, version 1.0}
+\date{14 December 2026\\\small Research preprint, version 2.0}
 
 \begin{document}
 \maketitle
@@ -55,21 +55,25 @@ integer solutions of \(a^x+b^y=c^z\) with \(x,y,z>2\). The
 arithmetic input is Zhou's explicit reduction and quantitative
 inequalities derived using inter-universal Teichm\"uller theory.
 Additional classification, local-representation and modularity inputs
-are stated individually, including an unpublished mixed lifting
-dependency in the real-quadratic Serre-modularity argument.
-Under these inputs and the specified exact arithmetic outcomes, the
-four remaining signature families \((3,4,p)\), \((3,5,p)\),
-\((3,7,p)\), and \((4,5,p)\) are excluded.
+are stated individually. In this second version, the earlier
+real-quadratic weak Serre-modularity assumption and its unpublished
+mixed-patching dependency are removed: modularity for the
+quartic--quintic Frey Jacobian is proved directly for all prime
+exponents \(p\ge11\) by an all-height rational \(5\)-isogeny
+exclusion, the characteristic-\(5\) elliptic switch, cyclic base
+change, and Khare--Thorne automorphy lifting.
+Under the remaining stated inputs and the specified exact arithmetic
+outcomes, the four remaining signature families \((3,4,p)\),
+\((3,5,p)\), \((3,7,p)\), and \((4,5,p)\) are excluded.
 We supply the Frey constructions, conductor and irreducibility
 arguments, automorphic coverage, quaternionic models, exact local
 trace sieves, rational height-certificate principle and signed
 terminal searches in one exposition. A reproducibility appendix and
 complete source supplement identify the finite verification
-obligations. The supplement preserves the original reported runs;
-the smaller checks freshly repeated in preparing this manuscript are
-listed separately. This is a conditional completion with explicit
-mathematical and computational premises, not an unconditional proof
-or a fresh independent replay of every supplied calculation.
+obligations, distinguishing freshly replayed stages from stages
+that require Zhou's external rational-bound repository. This is a
+conditional completion with explicit mathematical and computational
+premises, not an unconditional proof.
 \end{abstract}
 
 \vspace{0.7em}
@@ -99,11 +103,19 @@ The quantitative reduction is imported from Zhou
 \cite{ZhouI,ZhouII}. Its input is substantially more specific than an
 effective form of the \(abc\) conjecture: the proof needs the actual
 local inequalities, valuation restrictions and numerical bounds
-identified in Section~\ref{sec:inputs}. The modular arguments have
-additional inputs. In particular, the Serre-modularity statement
-over \(\mathbb Q(\sqrt5)\) used for the quartic--quintic family retains
-the compatible-system and lifting hypotheses of \cite{Serre},
-including a mixed lifting result cited there as work in preparation.
+identified in Section~\ref{sec:inputs}. The modular arguments have additional inputs, stated individually
+in Section~\ref{sec:inputs}. In this revision, modularity of the
+quartic--quintic Frey system over \(\mathbb Q(\sqrt5)\) no longer
+depends on a general real-quadratic Serre-modularity preprint or its
+unpublished mixed-patching input: it is established directly in
+Section~\ref{sec:quartic-quintic} via an all-height rational
+\(5\)-isogeny exclusion (using \cite{BennettSkinner}), the
+characteristic-five comparison of \cite{CKVT}, cyclic quadratic
+base change, and \cite{KhareThorne}. Zhou's IUT-based height and
+valuation bounds, the cited low-exponent classifications, the
+cubic--quintic local and level-lowering inputs of \cite{Jaswal35},
+and the prescribed-type lifting theorem of \cite{BreuilDiamond}
+remain explicit external inputs.
 
 \subsection{The mathematical statement and the computational status}
 
@@ -131,12 +143,14 @@ specified statement about the supplied verifiers. It is not an
 additional conjectural height estimate. The original replay package
 \cite{Replay} reports successful completion of these checks. This
 expanded manuscript gives their mathematical coverage, exact input
-conventions, and soundness arguments. Its preparation included fresh
-checks of the residual-character obstruction, the small cube-base
-cases, and the four final cubic--seventh CRT searches. It did not
-include a fresh execution of every full Hecke and rational-height run.
-The distinction between a recorded calculation and a freshly repeated
-calculation is maintained in Section~\ref{sec:computation}.
+conventions, and soundness arguments. Its version~2.0 preparation freshly compiled and replayed every
+self-contained C++ and Python stage (including the full cubic--quartic,
+cubic--quintic, quartic--quintic, and cubic--seventh Hecke and CRT
+replays, together with the mod-\(121\) and level-\(200\) checks for
+Proposition~\ref{prop:45-no-5-isog}), while the six Python rational-height
+scripts that import Zhou's external repository \cite{ZhouCode} were
+audited statically and not re-executed offline.
+The exact verification scope is recorded in Section~\ref{sec:computation}.
 
 Thus Theorem~\ref{thm:main} separates two independently reviewable
 obligations: the mathematical implications under the specified
@@ -228,13 +242,26 @@ therefore been excluded, a contradiction.
 \end{proof}
 
 \paragraph{Provenance.}
-This exposition consolidates the proof and arithmetic package at
+Version~1.0 consolidated the proof and arithmetic package at
 repository commit
 \texttt{d70d80f8402e966ac58eac040d22942a934b0244}.
-It corrects the division-algebra coordinate law in the cubic--seventh
-note and repairs malformed mathematical notation. The supplied
-original sources are preserved separately from this exposition.
-The manuscript was prepared with assistance from OpenAI ChatGPT,
+This version~2.0 incorporates the companion updates at commit
+\texttt{1bb6de3f0f05406e5ed0d104b9b51dbe6c705c12}
+(\texttt{ASSUMPTIONS.md},
+\texttt{quartic-quintic-modularity-supplement.md},
+\texttt{beal-quartic-quintic-exact-replay-v2.zip}, and the corrected
+cubic--seventh note): it removes the real-quadratic weak
+Serre-modularity and mixed-patching dependencies by inserting the
+all-height characteristic-five modularity switch into
+Section~\ref{sec:quartic-quintic}, harmonizes the division-algebra
+coordinate law in Section~\ref{sec:cubic-seventh}, and corrects two
+minor errors identified during audit (the curve-scaling exponents in
+Section~\ref{sec:quartic-quintic} and the exact primitivity reason
+for rejecting the \(p=23\) modular survivor \((71,715822)\)).
+The supplied original sources are preserved separately from this
+exposition. The arithmetic software and exact replay data are
+unchanged.
+The manuscript was prepared with assistance from AI tools,
 including mathematical review, source checking, organization and
 typesetting. No priority claim is made for the imported results.
 
@@ -579,7 +606,7 @@ Exact level is essential when discarding a packet unramified at
 \textup{(LI)}. The local assertions and characteristic-zero
 comparator levels remain necessary.
 
-\subsection{Quartic--quintic geometry and weak modularity}
+\subsection{Quartic--quintic geometry and local inputs}
 
 For \(a=X^2,b=Y,d=Z^p=a^2+b^5\), put
 \[
@@ -598,50 +625,17 @@ The toric specialization conclusions of
 degenerations whose hypotheses are checked in the family section.
 \end{hypothesis}
 
-Theorem 4.1 of \cite{CKVT} is used for a comparison of
-representations. Its Theorem 4.5 excludes \(r=5\) and is not
-invoked. The dyadic conductor bound and crystalline lifts at
-the exponent prime are supplied by the family argument. Its
-level \((2)^6\mathfrak q_5^3\) is an upper bound, unlike the
+Theorem 4.1 of \cite{CKVT} is used for the characteristic-five
+comparison with the rational elliptic curve
+\(E:y^2=x^3-2ax^2+dx\) up to quadratic twist.
+Its Theorem 4.5 excludes \(r=5\) and is not invoked.
+The dyadic conductor bound, crystalline lifts at the exponent prime,
+and modularity of the compatible system of \(J\) are proved in
+Section~\ref{sec:quartic-quintic}; no weak Serre-modularity
+conjecture or unpublished mixed-patching theorem over
+\(\mathbb Q(\sqrt5)\) is assumed.
+Its level \((2)^6\mathfrak q_5^3\) is an upper bound, unlike the
 exact level in Hypothesis~\ref{hyp:35}.
-
-\begin{hypothesis}[Weak Serre modularity over \(\mathbb Q(\sqrt5)\)]
-\label{hyp:modularity}
-For every prime \(p\ge11\), every continuous, totally odd,
-absolutely irreducible representation
-\[
- G_{\mathbb Q(\sqrt5)}
- \longrightarrow\operatorname{GL}_2(\overline{\mathbb F}_p)
-\]
-is modular. We use the \(d=5\) assertion of
-\cite[Theorem 1.1]{Serre}, retaining its compatible-system and
-lifting inputs in \S2 and its invocation of Theorem 6.4.
-\end{hypothesis}
-
-This statement does not prescribe weight two or the needed level.
-Those follow separately from local lifts and Breuil--Diamond.
-The \(d=5\) assertion has no GRH assumption, but retains other
-inputs. Theorem 6.4 of \cite{Serre} is attributed to
-Dieulefait--Zhang, \cite[Theorem A]{Mixed}, explicitly described
-there as \emph{in preparation}. The cited draft does not prove
-that external theorem, which remains a dependency here.
-
-Precisely, the mixed statement retained is as follows. Let
-\(F/\mathbb Q\) be totally real and abelian, let an odd prime
-\(\ell\) split completely in \(F\), and let
-\(\rho:G_F\to\operatorname{GL}_2(\overline{\mathbb Q}_\ell)\)
-be continuous, absolutely irreducible, totally odd, and ramified
-at finitely many places. Partition the places above \(\ell\) as
-\(\Sigma_{\mathrm n}\sqcup\Sigma_{\mathrm o}\). Require local
-absolute irreducibility on \(\Sigma_{\mathrm n}\), local
-reducibility on \(\Sigma_{\mathrm o}\), and distinct de Rham
-Hodge--Tate weights throughout. If
-\(\bar\rho^{\mathrm{ss}}=\bar\chi_1\oplus\bar\chi_2\), require
-\(\bar\chi_1/\bar\chi_2\) to extend to \(G_{\mathbb Q}\) and be
-nontrivial on every \(G_{F_v}\), \(v\mid\ell\).
-The conclusion is modularity of \(\rho\).
-Split reducible local restrictions are allowed, and no ordinary
-condition is imposed at the locally absolutely irreducible places.
 
 \subsection{Automorphy lifting and prescribed types}
 \label{subsec:automorphy-inputs}
@@ -658,12 +652,18 @@ and de Rham of weights \(\{0,1\}\) at every embedding above
 \(\ell\), is automorphic if its residue remains irreducible on
 \(G_{F(\mu_\ell)}\) and arises from a cuspidal Hilbert modular
 form of parallel weight two.
-For the cubic--seventh application \(\ell=7\); the rational
-elliptic switch and cyclic base change supply the residual
-modular witness. The de Rham property, weights, and
-irreducibility over the cyclotomic extension are checked first.
-No general Serre conjecture over the cubic field is used, and
-the theorem imposes no ordinary condition at seven.
+In particular, \cite[Theorem 1.1]{KhareThorne} covers the
+characteristic-five case even when the projective residual image is
+\(S_5\) or \(A_5\) and \(\zeta_5\) lies in the splitting field.
+We apply this theorem twice: at \(\ell=5\) over
+\(F=\mathbb Q(\sqrt5)\) in the quartic--quintic family and at
+\(\ell=7\) over \(F=\mathbb Q(\zeta_7)^+\) in the cubic--seventh
+family. In both cases a rational elliptic switch and cyclic base
+change supply the residual modular witness, and the de Rham
+property, weights, and irreducibility over the cyclotomic extension
+are proved first. No general Serre conjecture over either field is
+used, and the theorem imposes no ordinary or unramifiedness
+condition at \(\ell\).
 
 \paragraph{Breuil--Diamond.}
 We use the \(\ell>5\), cyclotomic-determinant specialization of
@@ -706,6 +706,12 @@ hypergeometric family is irreducible is used.
 The isogeny classification for the residual-seven switch is
 \cite{ChiloyanLR}: the required rational \(21\)-isogeny
 \(j\)-invariants have reduced denominators \(2,2^3,2^7,2^{21}\).
+For the all-height rational \(5\)-isogeny exclusion in the
+quartic--quintic family we use the published ternary Diophantine
+theorems and Frey-curve level-lowering recipes of
+\cite[Theorems 1.1 and 1.2, and \S\S2--3, Lemmas 2.1, 3.2, and 3.3]{BennettSkinner}
+(together with the non-existence of rational cyclic \(22\)-isogenies
+from Mazur's classification).
 The quaternionic model over \(\mathbb Q(\sqrt5)\) uses
 \cite[Theorem 2.3, Proposition 3.1, \S3.1]{Dembele}.
 For local conductor exponent \(c\), oldvectors at exponent
@@ -1588,7 +1594,10 @@ The sole recorded modular survivor has
 \[
  Z=71,\qquad Y=715822.
 \]
-The integer \(71^{23}-715822^7\) is not a cube.
+Here \(71^{23}-715822^7=71^{21}(71^2-2^7)=(17\cdot 71^7)^3\)
+is an exact cube corresponding to the non-primitive scaling of
+\(17^3+2^7=71^2\), so \(\gcd(X,Y,Z)=71>1\) and the primitivity
+check in \texttt{audit-additional.py} rejects it.
 
 \begin{proposition}[Cubic--seventh higher-exponent replay]
 \label{prop:37-tail}
@@ -1604,8 +1613,9 @@ For each remaining base, Lemma~\ref{lem:height-certificate} and
 Proposition~\ref{prop:fixed-base-height} give a valid finite interval.
 The exact CRT enumeration covers both signs in each such interval.
 For \(p=29,31,37,41\), the recorded modular survivors are exactly
-those in (37d); for \(p=23\), the sole recorded modular survivor is
-the displayed entry. Their exact cube tests fail. In the upper-tail
+those in (37d), and their exact cube tests fail; for \(p=23\), the
+sole recorded modular survivor is the displayed entry, which fails
+the primitivity test (\(\gcd=71\)). In the upper-tail
 ranges, the complete fixed-base replay and exact-root audit exclude
 every remaining candidate.
 \end{proof}
@@ -1740,9 +1750,10 @@ is a single two-dimensional real-multiplication component at
 \(\mathfrak p\); the argument keeps this component fixed even when
 \(p\) splits in \(K\).
 
-The external inputs are Hypotheses~\ref{hyp:zhou},
-\ref{hyp:45}, and \ref{hyp:modularity}, together with the
-specified lifting theorem in Section~\ref{subsec:automorphy-inputs}.
+The external inputs are Hypotheses~\ref{hyp:zhou} and \ref{hyp:45},
+together with the published theorems of \cite{BennettSkinner},
+\cite{KhareThorne}, and \cite{BreuilDiamond} specified in
+Section~\ref{subsec:automorphy-inputs}.
 The relevant rounded height bounds are
 \[
 \begin{array}{c|rr}
@@ -1755,8 +1766,8 @@ p&p\log Z_{\mathrm{odd}}<&p\log|Z|<\\ \hline
 and \(Z_{\mathrm{odd}}\ge3\). The valuation caps for \(p\,v_q(Z)\)
 are \(234,73,51,43,35,31\) at
 \(q=2,3,5,7,\{11,13\},\ge17\), respectively.
-We retain these separate numerical inputs throughout; weak
-modularity supplies none of them.
+We retain these separate numerical inputs throughout; the
+characteristic-five modularity switch below supplies none of them.
 
 \subsection{The Frey Jacobian and its integral real multiplication}
 
@@ -2090,9 +2101,262 @@ Lemma~\ref{lem:no-exchange}, using the finite-flat weights
 and the absence of ramification of \(K\) at \(p\), shows that
 it remains absolutely irreducible over \(K(\mu_p)\).
 
+\subsection{All-height characteristic-five modularity switch}
+\label{subsec:45-char5-switch}
+
+Instead of importing weak Serre modularity over \(K=\mathbb Q(\sqrt5)\),
+we prove modularity of the compatible system of \(J\) directly for
+every primitive nonzero solution of \(X^4+Y^5=Z^p\) (\(p\ge11\) prime),
+with no height assumption, by excluding a rational \(5\)-isogeny on
+the comparison elliptic curve
+\[
+ E:\quad y^2=x^3-2ax^2+dx,\qquad a=X^2,\quad d=Z^p,
+\]
+and applying cyclic base change and Khare--Thorne at \(\ell=5\).
+
+\begin{proposition}[All-height rational \(5\)-isogeny exclusion]
+\label{prop:45-no-5-isog}
+Let \(X^4+Y^5=Z^p\) be a primitive nonzero integer solution with
+\(p\ge11\) prime. Then the elliptic curve
+\(E:y^2=x^3-2X^2x^2+Z^px\) has no rational \(5\)-isogeny.
+\end{proposition}
+\begin{proof}
+Suppose for contradiction that \(E\) has a rational \(5\)-isogeny.
+Let \(r,s\) be the two abscissas of the four nonzero points in its
+kernel; they are nonzero and distinct with rational sum \(S=r+s\) and
+product \(R=rs\). Since multiplication by \(2\) swaps \(r\) and \(s\),
+the duplication formula \(x(2P)=(x^2-d)^2/(4x(x^2-2ax+d))\) gives
+\(x\cdot x(2P)=R\), hence
+\[
+ (x^2-d)^2=4R(x^2-2ax+d)\qquad (x=r,s).
+\]
+Reducing modulo \(x^2-Sx+R\) and equating both coefficients to zero
+yields
+\[
+ S^2=5R-2d+\frac{d^2}{R},\qquad
+ 8a=\left(1+\frac{4d}{R}-\frac{d^2}{R^2}\right)S.
+\]
+Write \(5R/d-1=u/v\) in lowest terms with \(v>0\), and set \(W=u+v\).
+Substituting \(R=dW/(5v)\) into \(S^2\) and \(a^2=(a/S)^2S^2\) gives
+\begin{equation}\label{eq:45-5isog-param}
+ -\frac{Y^5}{Z^p}=\frac{u(u-4v)^5}{64vW^5},
+ \qquad
+ \frac{X^4}{Z^p}=\frac{A^2B}{64vW^5},
+\end{equation}
+where \(A=u^2+22uv-4v^2\) and \(B=u^2+4v^2\).
+None of \(u,v,W,u-4v,A\) vanishes because \(X,Y,Z\) are nonzero.
+Put \(\delta=[2\mid u]\) and \(e=[5\mid W]\). We claim that the
+greatest common divisor of the numerator and denominator of the first
+fraction in \eqref{eq:45-5isog-param} is precisely
+\(G=2^{6\delta}5^{5e}\). Indeed, since \(\gcd(u,v)=1\), every prime
+away from \(2,5\) dividing a linear factor on one side cannot divide
+any linear factor on the other; at \(2\), even \(u\) forces \(v,W\)
+odd and \(v_2(u(u-4v)^5)\ge6\), while odd \(u\) makes the numerator
+odd; at \(5\), \(5\mid W\) implies \(5\nmid v\) and \(u-4v=W-5v\),
+so \(\min(v_5(W),v_5(u-4v))=1\) and the common \(5\)-power is \(5^5\).
+Hence
+\begin{equation}\label{eq:45-5isog-int}
+ |Z|^p=\frac{64v|W|^5}{G},\qquad
+ X^4=\frac{A^2B}{G},\qquad
+ |Y|^5=\frac{|u(u-4v)^5|}{G}.
+\end{equation}
+The third identity gives \(u=2^\delta U^5\) for a signed integer \(U\);
+the first gives that the odd part of \(v\) is a \(p\)-th power; and
+the second shows that the squareclass of \(B\) is \(5^e\).
+Moreover, \(A-B=2v(11u-4v)\) and \(11^2\cdot 4+4^2=500=4\cdot 5^3\),
+so with \(\gcd(u,v)=1\) the only possible odd common prime of \(A\)
+and \(B\) is \(5\), which occurs precisely when \(5\mid W\).
+
+\emph{Case 1: \(Z\) is odd.}
+Then \(2\mid u\) (\(\delta=1\)), so \(v=V^p\) is odd and \(u=2U^5\).
+If \(U\) were odd then \(v_2(B)=v_2(4U^{10}+4v^2)=3\), incompatible
+with the squareclass \(5^e\) of \(B\). Thus \(U\) is even, and
+\(B/4=U^{10}+v^2\equiv1\pmod8\) forces \(e=0\) (since \(B/4\) has
+squareclass \(5^e\)). Then \(A/4\) and \(B/4\) are odd and coprime,
+so \((A/4)^2(B/4)=X^4\) yields \(U^{10}+V^{2p}=L^4\) for a positive
+odd integer \(L\). The positive coprime odd integers \(L^2\pm U^5\)
+multiply to \(V^{2p}\), hence are distinct \(2p\)-th powers summing
+to \(2L^2\). This contradicts
+\cite[Theorem 1.1]{BennettSkinner} at \(n=2p\), \(C=2\).
+
+\emph{Case 2: \(Z\) is even and \(v\) is even.}
+Since \(Z\) is even, \(u\) is odd (\(\delta=0\)) and \(W\) is odd.
+Then \(B=u^2+4v^2\equiv1\pmod8\) forces \(e=0\), so \(A^2B=X^4\)
+with \(\gcd(A,B)=1\) and \(B=L^4\). The positive coprime integers
+\((L^2\pm u)/2\) multiply to \(v^2\) and have opposite parity.
+From \eqref{eq:45-5isog-int}, \(v_2(v)=pv_2(Z)-6\ge p-6\ge5\), so
+one factor is \(D^{2p}\) (odd) and the other is \(2^\alpha C^{2p}\)
+with \(\alpha=2pv_2(Z)-12\ge10\) even. Their sum \(L^2\) satisfies
+\(D^{2p}+2^\alpha C^{2p}=L^2\), contradicting
+\cite[Theorem 1.2]{BennettSkinner} (with exponent \(p\), inputs
+\(D^2,C^2\), and coefficient \(1\)) except possibly when \(C=D=1\);
+in that case \(2^\alpha+1=(2^{\alpha/2})^2+1\) lies strictly between
+consecutive squares.
+
+\emph{Case 3: \(Z\) is even, \(v\) is odd, and \(W\) is even.}
+Here \(u\) is odd (\(\delta=0\)), \(v=V^p\) is positive odd, and
+\(B=u^2+4v^2\equiv5\pmod8\) forces \(e=1\). Write \(W=5D\); then
+\(v_2(D)=k=(pv_2(Z)-6)/5\ge1\) is an integer, so \(p\mid(6+5k)\), and
+since \(\gcd(D,v)=1\) and \(|Z|^p=64v|D|^5\), the odd part of \(|D|\)
+is a \(p\)-th power. Also
+\[
+ B=5(5D^2-2Dv+v^2)=5\bigl((D-v)^2+4D^2\bigr),\qquad
+ A=25(D^2+4Dv-v^2).
+\]
+Away from \(5\), \(\gcd(A,B)=1\) and \(A^2B=5^5X^4\) show that every
+prime dividing \(B\) has valuation divisible by \(4\), while \(v_5(B)\)
+is odd. Since \(v_5((D-v)^2+4D^2)\le2\) (if \(5\mid D\), it is \(0\);
+otherwise \(5\nmid D\) and \(5\mid(5D^2-2Dv+v^2)\) requires
+\(v\equiv2D\pmod5\), where \(v_5\) is at most \(2\)), we obtain
+\[
+ (D-v)^2+4D^2=\frac{B}{5}=c^2L^4,\qquad c\in\{1,5\},
+\]
+with \(L>0\) odd. The positive integers \((cL^2\pm(D-v))/2\) have
+product \(D^2\), are coprime (any common prime divides \(D\) and \(v\)),
+and have opposite parity. Hence there exist odd coprime integers
+\(a_0,b_0\) such that
+\[
+ b_0^{2p}+2^{2k}a_0^{2p}=cL^2.
+\]
+If \(c=1\), this contradicts \cite[Theorem 1.2]{BennettSkinner} at
+exponent \(p\) (with \(|a_0b_0|=1\) again impossible because
+\(1+4^k\) lies strictly between consecutive squares).
+If \(c=5\) and \(k\ge2\), reducing modulo \(8\) gives \(1\equiv5\pmod8\),
+impossible. Therefore \(c=5\), \(k=1\), and \(p\mid(6+5)=11\), so
+\(p=11\).
+
+With \(c=5,k=1,p=11\), set \(r_0=a_0^{11}\) and \(s_0=b_0^{11}\)
+with signs chosen so that
+\[
+ D=2r_0s_0,\qquad v=D\pm(s_0^2-4r_0^2)=V^{11},\qquad
+ u=5D-v=U^5,\qquad s_0^2+4r_0^2=5L^2,
+\]
+where \(a_0,b_0,L\) are odd and \(5\nmid a_0b_0\) by primitivity.
+An exact finite check over \(\mathbb Z/121\mathbb Z\) (reproduced in
+Section~\ref{sec:computation}) shows that the only solutions to
+\(r_0,s_0,v\in(\mathbb Z/121\mathbb Z)^{11}\),
+\(u\in(\mathbb Z/121\mathbb Z)^5\),
+\(s_0^2+4r_0^2\in 5(\mathbb Z/121\mathbb Z)^2\) with
+\(11\nmid\gcd(r_0,s_0)\) satisfy
+\[
+ (r_0,s_0,D,v,u)\equiv(0,\pm1,0,\pm1,\mp1)\pmod{121}
+\]
+(four choices with independent signs on \(s_0\) and \(v\)).
+In particular, \(11\mid a_0\), so \(|a_0b_0|>1\).
+
+Apply \cite[\S\S2--3, Lemmas 2.1, 3.2, and 3.3]{BennettSkinner} to
+\(b_0^{22}+4a_0^{22}=5L^2\), with coefficients \((1,4,5)\), unknowns
+\((b_0^2,a_0^2,L)\), exponent \(11\), and sign of \(L\) chosen so
+that \(L\equiv-1\pmod4\) (their case~(iii), where the parameter
+\(b=a_0^2\equiv1\pmod4\) matches \(BC/4\equiv1\pmod4\)). Primitivity
+is automatic: \(5\nmid a_0b_0\), and any prime dividing \(L\) and one
+of \(a_0,b_0\) divides both. The associated Frey elliptic curve
+\[
+ \mathcal E:\quad y^2=x^3+5Lx^2+5a_0^{22}x
+\]
+has discriminant \(\Delta(\mathcal E)=2^4\cdot5^3\cdot a_0^{44}b_0^{22}\)
+and a rational \(2\)-torsion point \((0,0)\). Its residual
+representation \(\mathcal E[11]\) is irreducible: otherwise
+\(\mathcal E\) would have a rational cyclic \(22\)-isogeny, which does
+not exist by Mazur's classification. At \(11\), \(\mathcal E\) has
+multiplicative reduction with \(v_{11}(\Delta(\mathcal E))=44v_{11}(a_0)\)
+divisible by \(11\), so \(11\) does not divide the lowered level.
+The cited lemmas therefore yield a weight-two newform
+\(f\in S_2^{\mathrm{new}}(\Gamma_0(200))\) with \(\bar\rho_{f,11}\cong\mathcal E[11]\).
+
+To eliminate every such \(f\) without relying on table completeness,
+note that the genus formula gives
+\(\dim S_2(\Gamma_0(N))=1,3,2,7,19\) for \(N=20,40,50,100,200\) and
+\(0\) for all other divisors of \(200\). By the standard oldform
+multiplicities \(\sigma_0(N/M)\), the new dimensions are
+\(1,1,2,1,5\), so \(\dim S_2^{\mathrm{new}}(\Gamma_0(200))=5\).
+Five distinct rational newforms of level \(200\) are exhibited by the
+following elliptic curves \(y^2=x^3+A_0x^2+B_0x+C_0\) (taken from
+\cite{Cremona}):
+\[
+\begin{array}{l|c|c|c}
+\text{Label}&(A_0,B_0,C_0)&(v_2(\Delta),v_5(\Delta))&(a_3,a_{11})\\ \hline
+\texttt{200a1}&(0,125,-1250)&(11,8)&(-3,1)\\
+\texttt{200b1}&(1,-3,-2)&(4,3)&(-2,-4)\\
+\texttt{200c1}&(0,-50,125)&(4,7)&(0,4)\\
+\texttt{200d1}&(-1,-83,-88)&(4,9)&(2,-4)\\
+\texttt{200e1}&(0,5,-10)&(11,2)&(3,1).
+\end{array}
+\]
+Every entry is verified directly: each discriminant is supported solely
+on \(\{2,5\}\) with both valuations below \(12\), so the models are
+minimal; at \(5\) each \(c_4\) is divisible by \(5\), giving additive
+reduction of conductor exponent \(2\); at \(2\), shifting
+\((x,y)\mapsto(x+1,y+1)\) for \texttt{200b1},\texttt{200d1} and
+\(y\mapsto y+1\) for \texttt{200c1} yields \(4\mid a_6\) and
+\(v_2(b_8)=2\) (Kodaira type \(\mathrm{III}\)), while shifting
+\((x,y)\mapsto(x+3,y+x+4)\) for \texttt{200a1} and
+\((x,y)\mapsto(x+3,y+x+8)\) for \texttt{200e1} yields the models
+\((a_1,a_2,a_3,a_4,a_6)=(2,8,8,144,-864)\) and \((2,8,16,16,-32)\)
+(Kodaira type \(\mathrm{II}^*\)), so Ogg's formula gives conductor
+exponent \(3\) at \(2\) in all five cases. Their \((a_3,a_{11})\)
+pairs are pairwise distinct, so these five elliptic curves exhaust
+\(S_2^{\mathrm{new}}(\Gamma_0(200))\).
+
+At \(3\), neither \(a_0\) nor \(b_0\) can be divisible by \(3\):
+otherwise \(b_0^{22}+4a_0^{22}=5L^2\) reduces to \(1\equiv-L^2\pmod3\),
+impossible. Hence \(\mathcal E\) has good reduction at \(3\), and its
+rational \(2\)-torsion forces \(a_3(\mathcal E)\) to be even with
+\(|a_3(\mathcal E)|\le3\) by Hasse's bound. This rules out
+\texttt{200a1} and \texttt{200e1} (\(a_3=\pm3\)).
+At \(11\), the three remaining curves \texttt{200b1}, \texttt{200c1},
+\texttt{200d1} have good ordinary reduction with \(a_{11}=\pm4\), so
+the unique unramified one-dimensional constituent of their
+\(11\)-torsion at \(G_{\mathbb Q_{11}}\) has Frobenius eigenvalue
+\(a_{11}\equiv\pm4\pmod{11}\) (the other constituent being ramified by
+the cyclotomic determinant). By Tate uniformization, the unique
+unramified one-dimensional constituent of the multiplicative curve
+\(\mathcal E[11]|_{G_{\mathbb Q_{11}}}\) has Frobenius eigenvalue
+\(\pm1\pmod{11}\). Since \(\pm1\not\equiv\pm4\pmod{11}\), no curve
+survives. This contradiction completes the proof.
+\end{proof}
+
+\begin{theorem}[Modularity of the quartic--quintic Frey system]
+\label{thm:45-modularity}
+Assume Hypothesis~\ref{hyp:45}. For every primitive nonzero integer
+solution of \(X^4+Y^5=Z^p\) with \(p\ge11\) prime, the compatible
+rank-two system of \(J\) over \(K=\mathbb Q(\sqrt5)\) is automorphic
+of parallel weight two. In particular, for any prime \(\mathfrak p\mid p\)
+of \(K\), the residual representation \(\bar\rho=J[\mathfrak p]\) is
+modular.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:45-no-5-isog}, \(E[5]\) is irreducible over
+\(\mathbb Q\), hence absolutely irreducible by oddness. From
+\(\Delta(E)=-64Y^5d^2\) and \(c_4(E)=16(4a^2-3d)\), the curve \(E\) is
+semistable at \(5\): if \(5\nmid Yd\) then \(5\nmid\Delta(E)\), while
+if \(5\mid Y\) or \(5\mid d\) then \(5\nmid a\) and \(5\nmid c_4(E)\).
+Its tame inertia eigenvalues at \(5\) therefore have ratio of order
+\(4\) (good ordinary or multiplicative) or \(6\) (good supersingular,
+niveau-two ratio \(\omega_2^{5-1}=\omega_2^4\) of order \(24/4=6\)).
+In neither case is the ratio \(-1\). By the same Clifford exchange
+argument as Lemma~\ref{lem:no-exchange}, \(E[5]\) remains absolutely
+irreducible upon restriction to \(G_{\mathbb Q(\zeta_5)}=G_{K(\zeta_5)}\).
+
+By modularity of rational elliptic curves, cyclic quadratic base change
+to \(K\), and Hypothesis~\ref{hyp:45} (\cite[Theorem 4.1]{CKVT}), the
+residual \(\mathfrak r\)-component \(\bar\rho_{J,\mathfrak r}\) of
+\(J\) is isomorphic up to a quadratic twist over \(K\) to
+\(E[5]|_{G_K}\), hence is absolutely irreducible over \(K(\zeta_5)\)
+and arises from a cuspidal parallel-weight-two Hilbert modular form
+over \(K\). The characteristic-zero \(\mathfrak r\)-adic lift
+\(\rho_{J,\mathfrak r}\) is unramified outside \(10Z\) and de Rham
+of Hodge--Tate weights \(\{0,1\}\) at every embedding above \(5\).
+Applying \cite[Theorem 1.1]{KhareThorne} at \(\ell=5\) proves that
+\(\rho_{J,\mathfrak r}\) is automorphic. Compatibility of the
+rank-two system transfers automorphy to \(\rho_{J,\mathfrak p}\) and
+hence modularity to \(\bar\rho=J[\mathfrak p]\).
+\end{proof}
+
 \subsection{Weight two and the containing Hilbert level}
 
-Hypothesis~\ref{hyp:modularity} now gives residual modularity.
+Theorem~\ref{thm:45-modularity} supplies residual modularity of
+\(\bar\rho=J[\mathfrak p]\).
 To obtain the required weight and level, apply
 \cite[Th\'eor\`eme 3.2.2]{BreuilDiamond} with
 \[
@@ -2119,7 +2383,7 @@ Its residual traces agree with \(\bar\rho\) at every
 become unramified. Crystalline local types at \(p\) contribute
 no factor to the automorphic level. This conclusion uses
 the prescribed local lifts and the unramified-outside-\(S\)
-conclusion, not weak modularity alone.
+conclusion, not the characteristic-five modularity switch alone.
 
 \subsection{The complete local trace and power-residue table}
 
@@ -2146,7 +2410,7 @@ action. For \(u\ne0\),
 \[
  (a,b)\longmapsto(u^{10}a,u^4b)
 \]
-is induced by scaling \(U,V\) by \(u^4,u^{10}\).
+is induced by scaling \(U,V\) by \(u^2,u^5\).
 It preserves the trace packet and multiplies \(d\) by \(u^{20}\).
 For \(ab\ne0\), use
 \[
@@ -2356,7 +2620,7 @@ Raw counts include repetitions across packets.
 \begin{proof}[Coverage and exact verification procedure]
 The independent reducible-character routine excludes the
 reducible branch. Proposition~\ref{prop:45-conductor},
-the cyclotomic restriction argument, assumed weak modularity,
+the cyclotomic restriction argument, Theorem~\ref{thm:45-modularity},
 and the prescribed-lift theorem place every remaining
 representation in the full Hilbert module just constructed.
 The local parameter enumeration includes every square value
@@ -2415,9 +2679,11 @@ irreducibility and modularity arguments, and the coverage of its
 possible automorphic components.  The exact packet and height
 calculations are specified in Appendix~\ref{app:computation}.  Their
 reported outputs are computational inputs to the final exclusion.
-The exposition here does not assert that all of the archived Hecke
-matrices or all of the rational height certificates were independently
-regenerated in preparing this manuscript.
+In version~2.0, the full Hecke packet regeneration
+(\texttt{rebuild-packets.sh}), irreducibility check, small-cube check,
+and terminal CRT scans were freshly replayed and matched the archived
+outputs byte-for-byte, while the rational LP height step importing
+\cite{ZhouCode} was audited statically rather than executed offline.
 
 \subsection{Fields, heights, and the logical order}
 
@@ -3228,7 +3494,7 @@ Tate component with the corresponding component of
 the same modular compatible system.
 
 For the asserted smaller level in characteristic
-\(p\), apply \cite[Theoreme~3.2.2]{BreuilDiamond}.
+\(p\), apply \cite[Th\'eor\`eme~3.2.2]{BreuilDiamond}.
 Its inputs here are the modular residual representation,
 its irreducibility over \(K(\mu_p)\), the fixed
 cyclotomic determinant, and specified local weight-two
@@ -3471,7 +3737,13 @@ Thus the correct right-character argument is
 Using \(b/a\) in the preceding semidirect multiplication
 law without changing that law would be inconsistent.
 Formula \eqref{eq:cs-right-coset} is the convention
-used for the transition phases.
+used for the transition phases. Equivalently, setting
+\(\tilde z(g)=b/a\) gives \(\tilde z(gg')=\tilde z(g')+(\bar a'/a')\tilde z(g)\),
+and the right-coset cocycle \(w_g(r)=\tilde z(g)\bar r/r\) satisfies
+\(w_{gg'}(r)=w_{g'}(r)+w_g([a'r])\); this matches the corrected
+companion note, the array \texttt{S7} in \texttt{d7.py}, and the
+expression \((b/\bar a)\overline{ar}/(ar)=w_g(r)\) assembled by
+\texttt{stem} and \texttt{wex} in \texttt{d3-blocks.py}.
 
 \begin{lemma}[The split-place model]\label{lem:cs-split-model}
 At a split place with uniformizer \(\pi\) and residue
@@ -4466,9 +4738,15 @@ height certificates.
 
 \subsection{Versions and the verification contract}
 
-The source is the \texttt{BealConjecture} directory of
+The original arithmetic snapshot is the \texttt{BealConjecture} directory of
 \url{https://github.com/jshunia/autoresearch} at commit
-\begin{center}\texttt{d70d80f8402e966ac58eac040d22942a934b0244}.\end{center}
+\begin{center}\texttt{d70d80f8402e966ac58eac040d22942a934b0244},\end{center}
+updated in version~2.0 at commit
+\begin{center}\texttt{1bb6de3f0f05406e5ed0d104b9b51dbe6c705c12}\end{center}
+with \texttt{ASSUMPTIONS.md},
+\texttt{quartic-quintic-modularity-supplement.md},
+\texttt{beal-quartic-quintic-exact-replay-v2.zip}, and the corrected
+cubic--seventh note (the replay code and data themselves are unchanged).
 The rational-bound routines are taken from
 \url{https://github.com/zpzhou-io/iut-diophantine-2} at commit
 \begin{center}\texttt{d4f422356153eb9dd71490399a6a878908d0b1e5}.\end{center}
@@ -4878,8 +5156,11 @@ categories. Its only modular survivors are
  (p,z,\varepsilon,Y)=(41,3,1,30686540015),\quad
  (41,3,1,29181969423),\quad(31,2,1,218558235275).
 \]
-All fail the exact cube test. These are supplied outcomes, not further
-searches freshly run in this preparation.
+All three fail the exact cube test; in version~2.0, the C++ CRT scan
+and \texttt{audit-additional.py} were freshly replayed on the supplied
+input file and reproduced the archived output byte-for-byte (while
+generating \texttt{seventh.in} from \texttt{beal-seventh-more-verify.py}
+requires the external checkout \cite{ZhouCode}).
 
 In \texttt{cubic-seventh-23}:
 \begin{verbatim}
@@ -4889,13 +5170,15 @@ g++ -std=c++17 -O3 seventh_adaptive.cpp -o sieve
 python3 audit-additional.py checked.in checked.out
 \end{verbatim}
 The expected certificate gives $z<1335$ and then $221$ positive height
-inputs with both signs. The supplied scan has the sole modular survivor
-$(Z,Y)=(71,715822)$, for which $|71^{23}-715822^7|$ is not a cube.
+inputs with both signs. The scan has the sole modular survivor
+$(Z,Y)=(71,715822)$, for which $71^{23}-715822^7=(17\cdot 71^7)^3$
+is an exact cube with $\gcd(X,Y,Z)=71>1$, eliminated by the
+primitivity test in \texttt{audit-additional.py}.
 Do not use the diagnostic \texttt{--prefix} option for a complete replay;
 the default checks that no applicable certificate is missing.
 
 \paragraph{Residual quartic--quintic primes.}
-In \texttt{quartic-quintic}:
+In \texttt{quartic-quintic} (from \texttt{beal-quartic-quintic-exact-replay-v2.zip}):
 \begin{verbatim}
 python3 t45.py > i45
 python3 t45extend.py > i45x
@@ -4908,8 +5191,12 @@ python3 validate45_all.py o45 o45b o45_full_ext
 The reported terminal-packet counts for $p=11,13,17,19,23,29,31$ are
 $27,13,11,11,11,11,13$. Signed height and trace tests leave, with packet
 multiplicity, $12,12,8,0,0,0,0$ bases, all rejected by valuation caps. The
-validator also checks the reducible-character obstruction. Coverage of the
-needed representations by these Hecke spaces is a mathematical prerequisite.
+validator also checks the reducible-character obstruction. In addition,
+the exact finite verification modulo $121$ in Proposition~\ref{prop:45-no-5-isog}
+(and the minimal-model, conductor, and $(a_3,a_{11})$ checks on the five
+level-$200$ curves) is a self-contained finite check requiring no external
+data. Coverage of the needed representations by these Hecke spaces is a
+mathematical prerequisite.
 
 \paragraph{Final cubic--seventh primes.}
 In \texttt{cubic-seventh-low}, the short replay is
@@ -4937,31 +5224,27 @@ Starting with a final restricted block list does not replace the full run.
 \subsection{Validation status}
 
 The table records the independent arithmetic checks made in preparing this
-manuscript on 14 December 2026. A supplied outcome has executable source and
-original output or assertions, but was not necessarily freshly replayed.
+version~2.0 manuscript on 14 December 2026. All self-contained C++ and Python
+stages were freshly compiled and executed with assertions enabled; stages that
+import Zhou's external repository \cite{ZhouCode} remain unexecuted in the
+offline check and are marked explicitly.
 \begin{center}\small
 \begin{tabular}{p{0.43\linewidth}|p{0.46\linewidth}}
-Check & Status in this preparation\\ \hline
-\texttt{r37.py} trace/product tests & Freshly run; all listed rows passed.\\
-\texttt{check-small-cubes.py} & Freshly run; $160$ signed coprime cases
-per exponent, zero hits.\\
-Four final cubic--seventh CRT searches & Freshly compiled and run;
-four summaries reproduced exactly.\\
-Final sign/base and integer audit & Freshly run; four categories,
-zero residual candidates.\\
-Complete final rational height replay & Not independently completed;
-one run stopped after a $15$-second budget.\\
-Full cubic--seventh Hecke regeneration & Not independently replayed.\\
-Earlier-family complete replays & Supplied outcomes;
-not independently replayed in this preparation.\\
-External Diophantine and automorphy inputs & Mathematical dependencies;
-not certified by the arithmetic programs.
+Check & Status in version~2.0\\ \hline
+Cubic--quartic (\texttt{beal-quartic-certificate.py}) & Freshly run; zero survivors for all primes $13\le p\le83$.\\
+Cubic--quintic (\texttt{frey35} full replay) & Freshly compiled and run; $520$ zero-radical Gram rows, $364$ \texttt{CLEAR} lines, direct point-count checks passed.\\
+Quartic--quintic ($11\le p\le31$ full replay) & Freshly compiled and run; \texttt{o45}, \texttt{o45\_full\_ext}, and \texttt{validate45\_final.log} reproduced byte-for-byte.\\
+Quartic--quintic $5$-isogeny checks (mod~$121$ \& level~$200$) & Freshly run; exact mod-$121$ image, discriminants, Tate models, and $(a_3,a_{11})$ verified.\\
+Cubic--seventh $p=23$ and $29\le p\le41$ CRT scans & Freshly compiled and run; archived outputs reproduced and \texttt{audit-additional.py} passed (including primitivity rejection of $(71,715822)$).\\
+Cubic--seventh ($11,13,17,19$) Hecke rebuild & Freshly compiled and run (\texttt{rebuild-packets.sh}); all seven \texttt{o37-*} files reproduced byte-for-byte; \texttt{r37.py}, \texttt{check-small-cubes.py}, \texttt{post37.sift}, and \texttt{p13-last.in} CRT scan passed.\\
+Rational LP height verifiers importing \cite{ZhouCode} & Static code/JSON audit completed (all weights nonnegative, branches complete); live execution requires external checkout of \cite{ZhouCode}.\\
+External IUT, classification and lifting inputs & Mathematical dependencies (see \texttt{ASSUMPTIONS.md}); not certified by the arithmetic programs.
 \end{tabular}
 \end{center}
 The manifest authenticates the delivered files, not their mathematical
-correctness. A complete independent computational verification would add
-fresh generator, packet, certificate and search transcripts for the
-unreplayed stages without changing the imported mathematical hypotheses.
+correctness. A complete end-to-end replay additionally runs the six
+rational-height Python scripts against the pinned checkout of \cite{ZhouCode}
+without changing the imported mathematical hypotheses.
 
 % END sections/computation.tex
 
@@ -4985,22 +5268,20 @@ results over the rational numbers. II},
 arXiv:2510.05448v2, 9 December 2026.
 \url{https://arxiv.org/html/2510.05448v2}.
 
-\bibitem{Serre}
-L. Demb\'el\'e, L. V. Dieulefait, N. Freitas, and A. Pacetti,
-\emph{Serre modularity over real quadratic fields},
-Hexagon 2611.00071v3 (2026).
-The PDF identifies itself as 16 November 2026---Version 10.
-The \(d=5\) use is Theorem 1.1, with the inputs of \S2 and
-Theorem 6.4.
-\url{https://hexagonmath.org/pdf/2611.00071v3}.
+\bibitem{BennettSkinner}
+M. A. Bennett and C. M. Skinner,
+\emph{Ternary Diophantine equations via Galois representations and
+modular forms},
+Canad. J. Math. \textbf{56} (2004), no.~1, 23--54.
+DOI: \href{https://doi.org/10.4153/CJM-2004-002-2}
+{10.4153/CJM-2004-002-2}.
 
-\bibitem{Mixed}
-L. V. Dieulefait and X. Zhang,
-\emph{Mixed patching and the Fontaine--Mazur conjecture in the
-residually reducible mixed case},
-in preparation, as cited in \cite[reference 31]{Serre}.
-Theorem A is reproduced as Theorem 6.4 of \cite{Serre}.
-No independent published proof is supplied by that citation.
+\bibitem{Cremona}
+J. E. Cremona,
+\emph{Elliptic Curve Data} (\texttt{allcurves.00000-09999}, lines 739--748),
+used only to supply explicit minimal models for the five level-\(200\)
+elliptic curves, whose conductors and traces are verified directly.
+\url{https://github.com/JohnCremona/ecdata}.
 
 \bibitem{Jaswal35}
 M. Jaswal,
@@ -5158,11 +5439,12 @@ J. Reine Angew. Math. \textbf{572} (2004), 167--195.
 
 \bibitem{Replay}
 J. M. Shunia,
-\emph{BealConjecture source and replay package},
+\emph{BealConjecture source and replay package (version~2.0)},
 repository snapshot
-\texttt{d70d80f8402e966ac58eac040d22942a934b0244},
-reviewed 14 December 2026.
-\url{https://github.com/jshunia/autoresearch/tree/d70d80f8402e966ac58eac040d22942a934b0244/BealConjecture}.
+\texttt{1bb6de3f0f05406e5ed0d104b9b51dbe6c705c12}
+(updating \texttt{d70d80f8402e966ac58eac040d22942a934b0244}),
+14 December 2026.
+\url{https://github.com/jshunia/autoresearch/tree/1bb6de3f0f05406e5ed0d104b9b51dbe6c705c12/BealConjecture}.
 
 \bibitem{ZhouCode}
 Z.-P. Zhou,
