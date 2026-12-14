@@ -128,8 +128,18 @@ Use the global Jacquet–Langlands correspondence at every real place and at the
 For residue size R at the division place, write an element mod \(\mathfrak P_D^2\) as \(a+b\Pi\), with \(a,b\in\mathbf F_{R^2},\ \Pi a=\bar a\Pi,\ \Pi^2=0\), using bar for the Rth power. Modulo central units this gives
 \[
  \mathbf F_{R^2}^{+}\rtimes(\mathbf F_{R^2}^{\times}/\mathbf F_R^{\times}),
- \quad z=b/a,\qquad z(gg')=z(g)+(a/\bar a)z(g').
+ \quad z(g)=b/a,\qquad z(gg')=z(g')+(\bar a'/a')z(g).
 \]
+For a residue-unit coset \(r\) let \(j_g(r)=[ar]\) and
+\(w_g(r)=z(g)\bar r/r\), which is independent of the scalar representative.
+Then
+\[
+ w_{gg'}(r)=w_{g'}(r)+w_g\bigl(j_{g'}(r)\bigr).
+\]
+Indeed, the coefficient of \(\Pi\) in \(gg'\) is \(ab'+b\bar a'\).
+The array `S7` in `d7.py` computes \(w_g(r)\) directly. The field
+term assembled by `stem` and `wex` in `d3-blocks.py` equals
+\((b/\bar a)\overline{ar}/(ar)=w_g(r)\).
 Every representation has some character of the additive subgroup. Conjugation by residue units moves its parameter \(\lambda\) under the norm-one group. Therefore one need only test the zero character and one per nonzero norm, using **all** \(R+1\) residual multiplicative cosets for each. In particular the zero-character block is not a Steinberg-only test.
 
 At the split place 3 of the ramified-7 algebra take \(\pi=3,\ k_3=\mathbf F_{27}\). For conductor ≤2 use the usual projective line at \(3^2\), of size 756. For exact conductor 3 take a \(K_0(\pi^3)\)-fixed vector (trivial central character) and translate by \(\mathrm{diag}(\pi,1)\); it is fixed by the subgroup with upper-right entry divisible by \(\pi\), lower-left by \(\pi^2\). Let \(I^+\) be the subgroup with lower-left divisible by \(\pi\) and diagonals equal modulo \(\pi\). On it the map
@@ -193,29 +203,25 @@ These are starting lists, not claims that six primes alone clear all cases. Furt
 
 ### Terminal outcomes (corrected signed replay)
 
-The first three-place computation retains 10 unsigned base/parity pairs
-for 11, 192 for 13, and none for 17 and 19. The seven-place computation
-at 17 and 19 leaves only 27. At 11 it leaves the absolute bases
-27, 81, 729, 279671081, and at 13 it leaves 27, 243, 729, 702985.
-The rational terminal certificates in this folder leave only the cases
-(p=13, |Z|=7655, |Y|<2^{32}) and (p=13, |Z|=243, |Y|<2^{28})
-for a direct CRT search (see the replay commands). A fresh scan and
-integer audit leave no candidate in either sign of (Z) in either case.
-No restriction at 13 is used against a residual representation in
-characteristic 13.
+The ramified-3 computation retains 10 unsigned base/parity pairs for 11,
+192 for 13, and none for 17 and 19. The ramified-7 computation at 17 and
+19 leaves only 27. At 11 it leaves the absolute bases 27, 81, 729,
+279671081, and at 13 it leaves 27, 243, 729, 702985. The rational terminal
+certificates leave only \(p=13, |Z|=7655, |Y|<2^{32}\) and
+\(p=13, |Z|=243, |Y|<2^{28}\) for a direct CRT search. A fresh scan and
+integer audit leave no candidate for either sign of \(Z\) in either case.
+No restriction at 13 is used in characteristic 13.
 
-Square bases are covered by Poonen–Schaefer–Stoll's classification of
-(X^2+Y^3=Z^7) (Duke Math. J. 137, 2007, 103–158, Theorem 1.1):
-none of the possible absolute square-term bases there is itself an exact
-(p)-th power for (p=11,13,17,19). In the leftover cube-base case
-(|Z|=27) there is also an elementary independent check. Simultaneously
-negate all three variables if necessary and put (A=3^p). The two
-factors of (Y^7=(A-X)(A^2+AX+X^2)) are coprime, since (3
-mid X).
-Thus (A-X=d^7) and (e^7=d^{14}-3Ad^7+3A^2) for integers (d,e).
-For (|d|ge121), we have (|d|^7>A) and (|d|^5>6A); the difference
-of (e^7) from ((d^2)^7) is nonzero and smaller in magnitude than
-(|d|^{12}), already less than the adjacent seventh-power gaps. The
-remaining (|d|le120) with (3
-mid d) are checked exactly by
+Square bases are excluded by Poonen–Schaefer–Stoll's classification of
+\(X^2+Y^3=Z^7\) (Duke Math. J. 137, 2007, 103–158, Theorem 1.1):
+none of the possible absolute square-term bases there is itself a
+\(p\)-th power for \(p=11,13,17,19\). The only leftover cube not already
+square is \(|Z|=27\). Negate all three variables if necessary and put
+\(A=3^p\). The factors of \(Y^7=(A-X)(A^2+AX+X^2)\) are coprime,
+since \(3\nmid X\) and \(\gcd(A,X)=1\). Thus \(A-X=d^7\) and
+\(e^7=d^{14}-3Ad^7+3A^2\) for integers \(d,e\). For \(|d|\ge121\)
+we have \(|d|^7>A\) and \(|d|^5>6A\); the difference of \(e^7\) from
+\((d^2)^7\) is nonzero and smaller in magnitude than \(|d|^{12}\),
+already less than either neighboring seventh-power gap. The remaining
+\(|d|\le120\) with \(3\nmid d\) are checked exactly by
 `check-small-cubes.py`. The base 729 is already square.

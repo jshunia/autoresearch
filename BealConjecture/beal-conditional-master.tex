@@ -8,8 +8,8 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \title{A conditional completion of the generalized Fermat reduction for Beal's conjecture}
-\author{Research draft}
-\date{December 14, 2026}
+\author{Joseph M. Shunia}
+\date{December 14, 2026 (corrected companion version)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -79,9 +79,12 @@ finite icosian computation over $\Q(\sqrt5)$.
 For $(4,5,p)$ the high primes are eliminated by fixed-base heights
 and a short genus-two classification; the remaining primes
 $11,13,17,19,23,29,31$ use the signed quartic--quintic
-Frey family. The latter uses \cite[Theorem 1.1, $d=5$]{Serre}
-including its stated compatible-system and lifting inputs, as well as
-the separate weight and level argument in the proof file.
+Frey family. The characteristic-five twist comparison
+of \cite[Theorem 4.1]{CKVT} and the all-height rational 5-isogeny
+exclusion in the supplement give modularity via cyclic base change
+and \cite[Theorem 1.1]{KT}. This replaces the earlier weak
+Serre-modularity input over the real quadratic field. The height,
+weight, and local level requirements are unchanged.
 For $(3,7,p)$, exact height/CRT calculations settle every applicable
 $p\ge23$.
 
@@ -130,16 +133,16 @@ excludes both signs in each search.
 The computational exclusions must be read under the displayed
 number-theoretic hypotheses. In particular, Zhou's estimates here
 are particular IUT-based height and valuation statements, not just
-the qualitative finiteness predicted by \emph{abc}, and the
-quartic--quintic argument has an explicit recent Serre-modularity
-dependency. All cited special-case classifications are external inputs.
+the qualitative finiteness predicted by \emph{abc}. The separate assumption table identifies the exact imported height,
+classification, and modularity inputs for each family. All cited special-case classifications are external inputs.
 The package is a reproducible research draft, not a substitute
 for independent checking of those papers.
 
 \begin{thebibliography}{99}
 \bibitem{ZhouI} Z.-P. Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers. I}, \href{https://arxiv.org/abs/2503.14510}{arXiv:2503.14510}.
 \bibitem{ZhouII} Z.-P. Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers. II}, \href{https://arxiv.org/html/2510.05448v2}{arXiv:2510.05448v2}.
-\bibitem{Serre} L. Demb\'el\'e, L. Dieulefait, N. Freitas, A. Pacetti, \emph{Serre modularity over real quadratic fields}, \href{https://hexagonmath.org/2611.00071v3}{Hexagon Math 2611.00071v3}.
+\bibitem{CKVT} A. Cazorla Garc\'ia, A. Koutsianas, and L. Villagra Torcomian, \emph{The generalized Fermat equation $Ax^2+By^r=Cz^p$ and applications}, \href{https://arxiv.org/abs/2605.02632}{arXiv:2605.02632}.
+\bibitem{KT} C. B. Khare and J. A. Thorne, \emph{Automorphy of some residually $S_5$ Galois representations}, \href{https://arxiv.org/abs/1503.03796}{arXiv:1503.03796}.
 \bibitem{Chocian} P. Chocian, \emph{The primitive generalized Fermat equation $x^3+y^5=z^7$: a computer-assisted proof}, \href{https://arxiv.org/abs/2609.26996}{arXiv:2609.26996}.
 \bibitem{JaswalPutz} M. Jaswal, (using a classification of Putz), \emph{The generalized Fermat equation $x^2+y^5=z^7$}, \href{https://manvirjaswal.github.io/papers/x2-y5-z7/}{author's preprint page}.
 \bibitem{GP} F. Golfieri and A. Pacetti, \emph{Hypergeometric motives and the generalized Fermat equation}, \href{https://arxiv.org/abs/2412.08804}{arXiv:2412.08804}.
