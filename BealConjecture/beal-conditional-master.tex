@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\title{A conditional completion of the generalized Fermat reduction for Beal's conjecture}
+\author{Research draft}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted completion of a recent explicit
+reduction of Beal's conjecture. The reduction and the height bounds
+come from Zhong-Peng Zhou's two papers and are used as inputs. The
+terminal work uses signed Frey sieves, rational height certificates,
+and two low-level quaternionic Hecke calculations over the real cubic
+field of discriminant 49. The scope is conditional on the cited
+results and their stated hypotheses. No result is inferred merely
+from a general effective \emph{abc} bound.
+\end{abstract}
+
+\begin{theorem}[conditional]
+Assume the generalized Fermat reduction and explicit height and
+valuation bounds of \cite{ZhouI,ZhouII}, the cited low-exponent
+classifications, and the modularity and lifting inputs specified below
+and in the companion proof. If $a,b,c\ge1$ and $x,y,z>2$ are integers
+with $a^x+b^y=c^z$, then $a,b,c$ have a common prime divisor.
+\end{theorem}
+
+\section{Scope and imported reduction}
+Use the signed convention: the absolute values of the three bases
+are at least two and the bases are pairwise coprime. A positive
+counterexample to Beal gives a primitive signed relation in this
+convention, since divisibility of two bases by a
+prime forces divisibility of the third. A base of one is excluded by
+Mih{\u a}ilescu's theorem on consecutive perfect powers (the larger of the
+only possible pair is $9$, not a power of exponent above two).
+Replacing an exponent by one
+of its divisors and taking the corresponding power of its base
+preserves primitivity. If a sign is attached to an even power, put
+that even power on the positive side and absorb the other signs
+into the odd bases.
+
+We take \cite[Theorem 1.2 and \S8.3]{ZhouII}, together with
+the inputs in \cite{ZhouI}, as the reduction theorem. The four
+families that can persist beyond the small exponents are
+\[
+(3,4,n),\quad(3,5,n),\quad(3,7,n),\quad(4,5,n),
+\qquad n\le 87,\,264,\,184,\,73,\quad\text{respectively}.
+\]
+An exponent without a prime divisor at least 11 reduces to
+one of $3,4,5,7$. The repetitions and placements are handled by
+the cited reduction and the classical small cases; in particular
+we import the $(3,5,7)$ classification (e.g. \cite{Chocian}) and
+the $(2,5,7)$ classification in \cite{JaswalPutz} to exclude
+$(4,5,7)$. The remaining problem is to exclude the four displayed
+families for the applicable prime exponents, not to find a
+numerical multiplier in an \emph{abc} conjecture.
+
+\section{Height certificates and low-level Hecke sieves}
+The supplied notes and code record the arithmetic verifier for each
+step. A height certificate is a nonnegative linear combination
+of Zhou's local inequalities. After the signed power base is
+fixed, finite-prime deficits are bounded above with outward rational
+logarithm enclosures and the deficit for the entire prime tail
+is proved nonpositive. The floating-point optimizer is used only to
+suggest weights; never to certify a cutoff. Congruence filters applied
+afterwards are necessary conditions and are followed by an exact
+power and primitivity test where appropriate.
+
+For $(3,4,p)$ we use the elliptic Frey family for $(2,3,p)$ with
+square base, its known local levels, and exact Frobenius comparisons.
+For $(3,5,p)$ the genus-two Frey family and level input give a
+finite icosian computation over $\Q(\sqrt5)$.
+For $(4,5,p)$ the high primes are eliminated by fixed-base heights
+and a short genus-two classification; the remaining primes
+$11,13,17,19,23,29,31$ use the signed quartic--quintic
+Frey family. The latter uses \cite[Theorem 1.1, $d=5$]{Serre}
+including its stated compatible-system and lifting inputs, as well as
+the separate weight and level argument in the proof file.
+For $(3,7,p)$, exact height/CRT calculations settle every applicable
+$p\ge23$.
+
+\section{Cubic--seventh modular calculation}
+The last four exponents are $p=11,13,17,19$. The full proof note
+constructs a rank-two Tate representation over
+$K=\Q(\zeta_7)^+$ directly from a primitive part of the Euler
+Jacobian. Its mod-seven comparison with a rational elliptic curve
+with a 3-torsion point supplies modularity. The residual mod-$p$
+representation is finite at $p$ and its prime-to-$p$ conductor
+divides $(3)^3\mathrm q_7^3$. The separate ray character
+and exact hypergeometric trace calculation rules out reducibility.
+Here $\mathrm q_7$ is the prime of $K$ over seven.
+
+When the local automorphic component is discrete at seven, the
+class-one definite quaternion algebra ramified at seven is used.
+When it is discrete at three and the conductor at seven is even,
+a definite algebra ramified at three with two ideal classes suffices.
+At the ramified primes we use exact character projections of the
+finite division-algebra quotient. At split primes the low-level
+projective-line model, or an Iwahori character projection for
+conductor exponent three, gives a finite Hecke space.
+If neither local component is discrete, its conductor is even.
+The possible tame principal-series character at three is at most
+quadratic by the Euler descent and rationality of semisimple inertia
+traces. Twist it off globally; this reduces to level
+$\mathrm q_7^2$. The corresponding Hurwitz Shimura curve has genus
+one, and a discrete local form at seven exhausts its one-dimensional
+weight-two space. That case is therefore already in the first
+calculation. See the proof note for the normalization and coverage,
+which are needed in addition to the calculations.
+
+At split rational sieve primes the computation uses the elementary
+symmetric functions of the squared traces at the three primes of
+$K$, so it does not choose an ordering of those local roots.
+The subsequent tests retain the possible signed residue classes of
+$Z$ itself. The sieve skips an auxiliary prime if it equals the
+residual characteristic; a sentinel in that column gives no
+constraint whatsoever. This is essential for $p=13$.
+The exact code, terminal packets, and rational final certificates
+are part of the accompanying archive. The corrected sieve leaves only
+two bounded terminal searches, both at $p=13$; their integer CRT replay
+excludes both signs in each search.
+
+\section{What is and is not asserted}
+The computational exclusions must be read under the displayed
+number-theoretic hypotheses. In particular, Zhou's estimates here
+are particular IUT-based height and valuation statements, not just
+the qualitative finiteness predicted by \emph{abc}, and the
+quartic--quintic argument has an explicit recent Serre-modularity
+dependency. All cited special-case classifications are external inputs.
+The package is a reproducible research draft, not a substitute
+for independent checking of those papers.
+
+\begin{thebibliography}{99}
+\bibitem{ZhouI} Z.-P. Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers. I}, \href{https://arxiv.org/abs/2503.14510}{arXiv:2503.14510}.
+\bibitem{ZhouII} Z.-P. Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers. II}, \href{https://arxiv.org/html/2510.05448v2}{arXiv:2510.05448v2}.
+\bibitem{Serre} L. Demb\'el\'e, L. Dieulefait, N. Freitas, A. Pacetti, \emph{Serre modularity over real quadratic fields}, \href{https://hexagonmath.org/2611.00071v3}{Hexagon Math 2611.00071v3}.
+\bibitem{Chocian} P. Chocian, \emph{The primitive generalized Fermat equation $x^3+y^5=z^7$: a computer-assisted proof}, \href{https://arxiv.org/abs/2609.26996}{arXiv:2609.26996}.
+\bibitem{JaswalPutz} M. Jaswal, (using a classification of Putz), \emph{The generalized Fermat equation $x^2+y^5=z^7$}, \href{https://manvirjaswal.github.io/papers/x2-y5-z7/}{author's preprint page}.
+\bibitem{GP} F. Golfieri and A. Pacetti, \emph{Hypergeometric motives and the generalized Fermat equation}, \href{https://arxiv.org/abs/2412.08804}{arXiv:2412.08804}.
+\bibitem{GPRV} F. Golfieri, A. Pacetti, F. Rodr\'iguez Villegas, \emph{On rank 2 hypergeometric motives}, \href{https://arxiv.org/abs/2603.17978}{arXiv:2603.17978}.
+\end{thebibliography}
+\end{document}
+

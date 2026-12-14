@@ -1,0 +1,112 @@
+field 11^6 ready
+11 block 0 size 504: 5 13/5 29/3 41/3 43/3 127/3 211/3 337/3 379/3 421/3
+11 block 1 size 480: 3 13/2 29/2 41/2 43/2 127/2 211/2 337/2 379/2 421/2
+11 block 2 size 484: 4 13/0
+11 block 3 size 482: 3 13/0
+11 block 4 size 484: 4 13/0
+11 block 5 size 490: 3 13/0
+11 block 6 size 484: 2 13/0
+11 block 7 size 482: 3 13/0
+11 block 8 size 480: 2 13/0
+11 block 9 size 486: 5 13/0
+11 block 10 size 484: 4 13/0
+11 block 11 size 490: 3 13/0
+11 block 12 size 480: 2 13/0
+11 block 13 size 490: 3 13/0
+11 block 14 size 492: 3 13/0
+11 block 15 size 488: 3 13/0
+11 block 16 size 484: 2 13/0
+11 block 17 size 488: 3 13/0
+11 block 18 size 488: 3 13/0
+11 block 19 size 482: 3 13/0
+11 block 20 size 484: 2 13/0
+11 block 21 size 486: 5 13/0
+11 block 22 size 480: 2 13/0
+11 block 23 size 488: 3 13/0
+11 block 24 size 488: 3 13/0
+11 block 25 size 486: 5 13/0
+11 block 26 size 488: 3 13/0
+field 13^2 ready
+13 block 0 size 504: 5 13/5 29/7 41/3 43/4 127/3 211/3 337/3 379/3 421/3
+13 block 1 size 480: 3 13/3 29/3 41/1 43/3 127/2 211/2 337/2 379/2 421/2
+13 block 2 size 484: 0
+13 block 3 size 482: 3 13/3 29/2 41/2 43/3 127/5 211/7 337/6 379/6 421/6
+13 block 4 size 484: 0
+13 block 5 size 490: 3 13/3 29/3 41/1 43/5 127/5 211/5 337/5 379/5 421/5
+13 block 6 size 484: 0
+13 block 7 size 482: 3 13/3 29/2 41/2 43/3 127/5 211/7 337/6 379/6 421/6
+13 block 8 size 480: 2 13/2 29/0
+13 block 9 size 486: 3 13/3 29/1 41/1 43/4 127/5 211/5 337/5 379/5 421/5
+13 block 10 size 484: 0
+13 block 11 size 490: 3 13/3 29/3 41/1 43/5 127/5 211/5 337/5 379/5 421/5
+13 block 12 size 480: 2 13/2 29/0
+13 block 13 size 490: 3 13/3 29/3 41/1 43/5 127/5 211/5 337/5 379/5 421/5
+13 block 14 size 492: 3 13/3 29/4 41/0
+13 block 15 size 488: 1 13/1 29/1 41/1 43/4 127/4 211/5 337/5 379/5 421/5
+13 block 16 size 484: 0
+13 block 17 size 488: 1 13/1 29/1 41/1 43/4 127/4 211/5 337/5 379/5 421/5
+13 block 18 size 488: 0
+13 block 19 size 482: 3 13/3 29/2 41/2 43/3 127/5 211/7 337/6 379/6 421/6
+13 block 20 size 484: 0
+13 block 21 size 486: 3 13/3 29/1 41/1 43/4 127/5 211/5 337/5 379/5 421/5
+13 block 22 size 480: 2 13/2 29/0
+13 block 23 size 488: 1 13/1 29/1 41/1 43/4 127/4 211/5 337/5 379/5 421/5
+13 block 24 size 488: 0
+13 block 25 size 486: 3 13/3 29/1 41/1 43/4 127/5 211/5 337/5 379/5 421/5
+13 block 26 size 488: 0
+field 17^6 ready
+17 block 0 size 504: 5 13/3 29/3 41/3 43/3 127/3 211/3 337/3 379/3 421/3
+17 block 1 size 480: 5 13/2 29/2 41/2 43/2 127/2 211/2 337/2 379/2 421/2
+17 block 2 size 484: 0
+17 block 3 size 482: 3 13/0
+17 block 4 size 484: 0
+17 block 5 size 490: 3 13/0
+17 block 6 size 484: 2 13/0
+17 block 7 size 482: 3 13/0
+17 block 8 size 480: 2 13/0
+17 block 9 size 486: 1 13/0
+17 block 10 size 484: 0
+17 block 11 size 490: 3 13/0
+17 block 12 size 480: 2 13/0
+17 block 13 size 490: 3 13/0
+17 block 14 size 492: 1 13/0
+17 block 15 size 488: 3 13/0
+17 block 16 size 484: 2 13/0
+17 block 17 size 488: 3 13/0
+17 block 18 size 488: 0
+17 block 19 size 482: 3 13/0
+17 block 20 size 484: 2 13/0
+17 block 21 size 486: 1 13/0
+17 block 22 size 480: 2 13/0
+17 block 23 size 488: 3 13/0
+17 block 24 size 488: 0
+17 block 25 size 486: 1 13/0
+17 block 26 size 488: 0
+field 19^6 ready
+19 block 0 size 504: 5 13/3 29/3 41/3 43/3 127/3 211/3 337/3 379/3 421/3
+19 block 1 size 480: 3 13/3 29/3 41/3 43/2 127/2 211/2 337/2 379/2 421/2
+19 block 2 size 484: 2 13/0
+19 block 3 size 482: 1 13/0
+19 block 4 size 484: 2 13/0
+19 block 5 size 490: 1 13/0
+19 block 6 size 484: 2 13/0
+19 block 7 size 482: 1 13/0
+19 block 8 size 480: 2 13/0
+19 block 9 size 486: 3 13/0
+19 block 10 size 484: 2 13/0
+19 block 11 size 490: 1 13/0
+19 block 12 size 480: 2 13/0
+19 block 13 size 490: 1 13/0
+19 block 14 size 492: 1 13/0
+19 block 15 size 488: 1 13/0
+19 block 16 size 484: 2 13/0
+19 block 17 size 488: 1 13/0
+19 block 18 size 488: 0
+19 block 19 size 482: 1 13/0
+19 block 20 size 484: 2 13/0
+19 block 21 size 486: 3 13/0
+19 block 22 size 480: 2 13/0
+19 block 23 size 488: 1 13/0
+19 block 24 size 488: 0
+19 block 25 size 486: 3 13/0
+19 block 26 size 488: 0

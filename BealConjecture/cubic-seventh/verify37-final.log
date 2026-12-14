@@ -1,0 +1,5 @@
+d3-p11-lp.json 10 base/parity pairs; 30 rational certificates; CRT input []
+fixed13-d3-early.jsonl 192 base/parity pairs; 576 rational certificates; CRT input [(13, 7655, 32)]
+d7-p11-last.json 5 base/parity pairs; 3 rational certificates; CRT input []
+fixed13-d7-final.jsonl 4 base/parity pairs; 6 rational certificates; CRT input [(13, 243, 28)]
+Replay CRT and final exact tests on the two listed absolute bases, both signs.
