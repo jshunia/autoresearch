@@ -1,0 +1,1460 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
+ pdftitle={Two-coordinate Witt interpolation and height-free Beal exclusions},
+ pdfauthor={Research continuation prepared for Joseph M. Shunia}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{inputthm}[theorem]{External input}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\hhat}{\widehat h}
+\newcommand{\Aut}{\operatorname{Aut}}
+\setlength{\parskip}{3pt}
+\allowdisplaybreaks[2]
+
+\title{Two-coordinate Witt interpolation\\
+and height-free Beal exclusions}
+\author{Research continuation prepared for Joseph M. Shunia}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every hyperbolic exponent signature, we construct length-two Witt
+contact polynomials of weighted degree $4\ell$ whose coefficient
+determinant is an explicit monomial supported on the three boundary
+lines. Here $\ell$ is an auxiliary characteristic. An elementary
+factorial Hankel determinant proves nonvanishing for $(3,7,13)$;
+an independent rational-residue obstruction and polynomial row
+reduction give the general result. The construction retains a positive
+formal degree margin after jet losses. For Beal signatures other than
+$(3,3,3)$, a uniform formal package has degree at most $288\ell$ and
+surplus at least $(7/80)\ell\log c$.
+
+Separately, Bennett--Skinner eliminates primitive relations
+$A^{2m}+(3v^2)^q=w^p$ at every height when the odd part of $A^m$ is a
+$p$th power, for prime $p\ge7$, odd $q\ge3$, and $m\ge2$.
+A further published result removes that support condition when $m$ is
+even and $p>17$. We give exact obstructions to descent through the
+natural cubic isogeny, its untwisting trace, and fixed cycles of
+power-preserving maps. The arithmetic transport and comparison needed
+to turn the new contact sections into a Beal contradiction remain
+unproved. This note does not establish the unrestricted conjecture.
+\end{abstract}
+
+\section{Two exclusions that require no height bound}
+\label{sec:exclusions}
+
+A primitive Beal relation has the form
+\begin{equation}\label{eq:beal}
+ A^p+B^q=C^r,\qquad A,B,C>0,\quad p,q,r\ge3,\quad \gcd(A,B)=1.
+\end{equation}
+Its three terms are pairwise coprime. Throughout this note a cube
+means the actual value of an integer term is a cube; a displayed
+exponent alone does not decide this property. The results of this
+section are applications of established modular theorems, not new
+proofs of those classical theorems.
+
+\begin{inputthm}[The relevant Bennett--Skinner cases]
+\label{input:BS}
+The following two specializations of \cite[Theorems 1.1 and 1.2]{BS}
+hold.
+\begin{enumerate}
+\item For an integer \(n\ge4\), the equation
+\(x^n+y^n=3z^2\) has no solution in nonzero pairwise coprime integers
+with \(x>y\).
+\item For a prime \(n\ge7\) and an integer \(\alpha\ge2\), the equation
+\(x^n+2^\alpha y^n=3z^2\) has no solution in nonzero pairwise
+coprime integers with \(xy\ne\pm1\).
+\end{enumerate}
+The second specialization uses the listed pair
+\((C,\alpha_0)=(3,2)\). Neither of that theorem's exceptional cases
+applies: \(n\le C\) is impossible, and the exceptional triple with
+\(C=11\) is irrelevant.
+\end{inputthm}
+
+\begin{corollary}[A support-controlled norm subfamily]
+\label{cor:BS}
+Let \(p\ge7\) be prime, \(q\ge3\) odd, and \(m\ge2\). There are no
+nonzero integers \(A,v,w\) satisfying
+\begin{equation}\label{eq:norm-family}
+ A^{2m}+(3v^2)^q=w^p,\qquad \gcd(A,3v)=1,
+\end{equation}
+and
+\begin{equation}\label{eq:support}
+ p\mid m\,v_\ell(A)\qquad
+ \text{for every odd prime }\ell\mid A.
+\end{equation}
+Equivalently, the odd part of \(|A|^m\) is a \(p\)-th power. There
+is no condition on \(v_2(A)\).
+\end{corollary}
+
+\begin{proof}
+Condition \eqref{eq:support} lets us write
+\[
+ |A|^m=2^k u^p,\qquad k\ge0,\quad u\ge1\text{ odd}.
+\]
+Put \(Q=3^{(q-1)/2}v^q\). Because \(p\) is odd,
+\eqref{eq:norm-family} becomes
+\begin{equation}\label{eq:BS-substitution}
+ w^p+2^{2k}(-u^2)^p=3Q^2.
+\end{equation}
+The bases \(w,-u^2,Q\) are nonzero and pairwise coprime.
+Indeed \(\gcd(2^ku,Q)=1\) and \(3\nmid u\) follow from
+\(\gcd(A,3v)=1\). Reducing the original equation modulo a prime
+dividing \(Q\), or modulo a prime dividing \(u\), gives
+\(\gcd(w,Q)=\gcd(w,u)=1\). Also \(3\nmid w\). When \(k\ge1\),
+both \(Q\) and \(w\) are odd. Thus the stronger coefficient-weighted
+primitivity convention used in \cite{BS} is satisfied as well:
+\(w,2^{2k}(-u^2),3Q\) are pairwise coprime.
+
+Both terms in \(2^{2k}u^{2p}+3Q^2\) are positive, so \(w>1\).
+Consequently \(|w(-u^2)|>1\), even when \(u=1\), and
+\(w>-u^2\). If \(k=0\), apply part~(1) of
+Input~\ref{input:BS} with \(n=p,x=w,y=-u^2,z=Q\).
+If \(k\ge1\), use part~(2) with \(\alpha=2k\ge2\).
+Both cases are impossible.
+\end{proof}
+
+This excludes the previously isolated case \(m=2\),
+\(A=2\cdot5^h u^p\), \(u\) odd, whenever \(p\mid h\).
+In the two-cube construction
+\[
+ P=A^2,\qquad X=P+Q,\qquad Y=P-Q,
+\]
+one has \(X^3+Y^3=2P w^p\), and its dyadic valuation is \(3\).
+No separate local analysis of that valuation is needed for this
+exclusion. More generally, \eqref{eq:support} is automatic if
+\(p\mid m\). It is not automatic for an arbitrary Beal relation.
+
+\begin{inputthm}[Pacetti--Villagra Torcomian, \S7.0.1]
+\label{input:PVT}
+For every prime \(p>17\), the equation
+\(x^4+3y^2=z^p\) has no nontrivial primitive integer solution.
+Here nontrivial means that none of \(x,y,z\) is zero. This is the
+\(d=3\) conclusion recorded in \cite[\S7.0.1]{PVT}, improving the
+earlier bound \(p>131\).
+\end{inputthm}
+
+\begin{corollary}[Even \(m\), without a support condition]
+\label{cor:PVT}
+For a prime \(p>17\), odd \(q\ge3\), and integer \(t\ge1\), there
+is no nonzero solution
+\[
+ A^{4t}+(3v^2)^q=w^p,\qquad \gcd(A,3v)=1.
+\]
+\end{corollary}
+
+\begin{proof}
+Take \(x=A^t\), \(y=3^{(q-1)/2}v^q\), and \(z=w\).
+Then \(x^4+3y^2=z^p\). The coprimality assumption gives
+\(\gcd(x,3y)=1\); the equation gives the remaining coprimalities.
+All three coordinates are nonzero. Input~\ref{input:PVT} applies.
+\end{proof}
+
+Thus for even \(m\), the support condition is unnecessary once
+\(p\ge19\). Corollary~\ref{cor:BS} additionally treats
+\(p\in\{7,11,13,17\}\) under \eqref{eq:support}, and treats odd
+\(m\) under the same condition. These statements still concern the
+specific norm subfamily \eqref{eq:norm-family}.
+
+\section{Two-slot Witt contact polynomials for a fixed signature}
+\label{sec:two-slot-contacts}
+This section constructs the contact sections and their formal degree budgets.
+Sections~\ref{sec:contact-nonvanishing} and~\ref{sec:general-nonvanishing}
+prove nonvanishing. An arithmetic comparison is a separate requirement.
+Throughout these three sections, $p$ or $\ell$ denotes the auxiliary
+characteristic, not an exponent of the original Diophantine equation.
+Let $p$ be an odd prime, $k$ a field of characteristic $p$, and assign weights $1,p$
+to the two coordinates of a length-two Witt vector. Put
+\[
+ C_p(U,V)=((U+V)^p-U^p-V^p)/p\pmod p,
+ \qquad\Delta=Y_0^pX_1-X_0^pY_1.
+\]
+The ghost formulas give
+\[
+ (X+Y)_1=X_1+Y_1-C_p(X_0,Y_0),\qquad
+ (G^e)_1=eG_0^{p(e-1)}G_1,
+\]
+with $(G^e)_0=G_0^e$. We require $p\nmid e$.
+For $T=X+Y$ and $W=Y_0^pT_1-T_0^pY_1$,
+\begin{equation}\label{ct:carry}
+ \Delta=W+Y_0^pC_p(T_0-Y_0,Y_0).
+\end{equation}
+A contact of order $b_i$ means polynomial divisibility by
+$G_0^{\lceil b_i\rceil}$ after, respectively, substituting
+$X=G^{e_1}$, $Y=G^{e_2}$, or $X=G^{e_3}-Y$.
+
+\begin{proposition}\label{prop:two-slot-construction}
+Let $e_i\ge2$, $\gamma=1-\sum_i1/e_i>0$, and $\mu_i=1-1/e_i$.
+Choose $\gamma/4<t<\gamma/3$ with $\mu_i-2t>0$, and put
+$\lambda_i=\mu_i-t$. For every odd $p\nmid e_1e_2e_3$ satisfying
+$(12t-3\gamma)p>3$, there is a nonzero weighted homogeneous polynomial
+$F$ of degree $4p$ with contact orders $b_i=2e_i\lambda_ip$.
+Every monomial has $X$-block degree at least $2\lambda_1p$ and
+$Y$-block degree at least $2\lambda_2p$.
+\end{proposition}
+\begin{proof}
+Put $r_{i,0}=\lceil2\lambda_ip\rceil$ and
+$r_{i,1}=\lceil(\mu_i-2t)p\rceil$. Seek
+\[
+ F=Q_0(X_0,Y_0)+Q_1(X_0,Y_0)\Delta+q_2\Delta^2,
+\]
+where $\deg Q_0=4p$, $\deg Q_1=2p$, $q_2\in k$, and
+$X_0^{r_{1,j}}Y_0^{r_{2,j}}\mid Q_j$ for $j=0,1$.
+The coefficient counts are
+$4p-r_{1,0}-r_{2,0}+1$, $2p-r_{1,1}-r_{2,1}+1$, and $1$.
+Both first counts are positive: each exceeds $4tp-1>0$, using
+$\mu_i<1$ and $(12t-3\gamma)p>3$.
+The first two contacts hold automatically. For instance the three orders at
+$X=G^{e_1}$ are at least
+$e_1r_{1,0}$, $e_1r_{1,1}+p(e_1-1)$, $2p(e_1-1)$,
+all at least $2e_1\lambda_1p$.
+Write $C=Y_0^pC_p(X_0,Y_0)$. By \eqref{ct:carry}, the third contact follows
+if
+\[
+ (X_0+Y_0)^{r_{3,0}}\mid Q_0+CQ_1+C^2q_2,\qquad
+ (X_0+Y_0)^{r_{3,1}}\mid Q_1+2Cq_2.
+\]
+These impose at most $r_{3,0}+r_{3,1}$ linear equations, by dehomogenizing
+at $Y_0=1$ and extracting Taylor coefficients at $X_0=-1$.
+The coefficient of $W^2$ requires no condition. The excess of unknowns over
+equations is at least
+\[
+ 6p+3-\sum_i(r_{i,0}+r_{i,1})
+ \ge(6-3\sum_i\mu_i+12t)p-3=(12t-3\gamma)p-3>0.
+\]
+A nonzero coefficient tuple therefore exists and yields a nonzero $F$, since
+$\Delta$ is transcendental over $k(X_0,Y_0)$.
+The minimum $X$-block degrees of its three summands are
+$r_{1,0}$, $r_{1,1}+p$, and $2p$. Each is at least $2\lambda_1p$;
+for the middle term use $1+\mu_1-2t-(2\mu_1-2t)=1-\mu_1>0$.
+The $Y$-block argument is the same.
+\end{proof}
+
+\begin{corollary}\label{cor:hyperbolic-contact}
+For every hyperbolic signature one may take $t=3\gamma/10$. The construction
+then applies for $p>5/\gamma$, $p\nmid2e_1e_2e_3$, and has surplus
+$\sum_i\lambda_i-2=\gamma/10$.
+\end{corollary}
+\begin{proof}
+One has $\gamma<\mu_i$, because the other two $\mu$'s are less than one.
+Hence $\mu_i-2t>0$, and $12t-3\gamma=3\gamma/5$.
+\end{proof}
+
+\begin{corollary}\label{cor:3713-contact}
+For $(e_1,e_2,e_3)=(3,7,13)$ take $t=3/25$. Then
+\[
+ (\lambda_1,\lambda_2,\lambda_3)
+ =\left(\frac{41}{75},\frac{129}{175},\frac{261}{325}\right),\qquad
+ \sum_i\lambda_i-2=\frac{593}{6825}.
+\]
+For every prime $p\ge31$, a nonzero polynomial as above has contact orders
+at least $\lceil82p/25\rceil$, $\lceil258p/25\rceil$, $\lceil522p/25\rceil$.
+\end{corollary}
+\begin{proof}
+Here $\gamma=122/273$ and $12t-3\gamma=226/2275$;
+$226\cdot31/2275-3=181/2275>0$.
+\end{proof}
+
+For nonnegative $u,v$, define the cost of a monomial
+$X_0^iX_1^jY_0^kY_1^l$ as $u(i+pj)+v(k+pl)$, and the cost of a polynomial
+as the largest cost among its nonzero monomials. This measures degrees, not
+sizes of characteristic-zero lifts of its coefficients.
+\begin{proposition}\label{prop:contact-height-budget}
+If $a+b=c$ are positive and $a=x^{e_1}$, $b=y^{e_2}$, $c=z^{e_3}$, put
+$u=\log a$, $v=\log b$, $H=\log c$. The polynomial constructed above satisfies
+\[
+ 2p(e_1\lambda_1\log x+e_2\lambda_2\log y+e_3\lambda_3\log z)
+ -\operatorname{cost}_{u,v}(F)\ge2p\delta H,
+ \qquad \delta=\sum_i\lambda_i-2>0.
+\]
+\end{proposition}
+\begin{proof}
+For $u\le v$, the minimum $X$-block degree and total degree $4p$ give
+$\operatorname{cost}_{u,v}(F)\le2p(\lambda_1u+(2-\lambda_1)v)$.
+The difference divided by $2p$ is at least
+\[
+ (\lambda_1+\lambda_2-2)v+\lambda_3H
+ =\delta H+(2-\lambda_1-\lambda_2)(H-v)\ge\delta H.
+\]
+Use $v\le H$ and $\lambda_i<1$. If $v\le u$, exchange the two blocks.
+\end{proof}
+The usual auxiliary requirement placing both block degrees near half of the
+total degree is unnecessary for this formal inequality.
+
+\subsection{The nonvanishing requirement}
+Polynomial existence alone does not ensure nonvanishing at a prescribed
+point. The evaluation map to the coefficient triple
+$(Q_0(x_0,y_0),Q_1(x_0,y_0),q_2)$ must have enough rank away from
+$x_0y_0(x_0+y_0)=0$. Theorem~\ref{thm:contact-interior-rank} proves full
+rank for $(3,7,13)$ and every auxiliary prime at least $61$;
+Theorem~\ref{thm:general-boundary-determinant} proves the corresponding
+statement for every hyperbolic signature. These are symbolic proofs,
+independent of the exploratory checks that first suggested the result.
+
+\subsection{An obstruction at weighted degree \texorpdfstring{$2p$}{2p}}
+\begin{proposition}\label{prop:two-slot-low-degree}
+Suppose $0<b_i\le p(e_i-1)$ and write $r_i=\lceil b_i/e_i\rceil$.
+If $r_1+r_2+r_3>2p+1$, no nonzero polynomial of weighted degree at most
+$2p$ has the three contacts defined above.
+\end{proposition}
+\begin{proof}
+The conditions hold separately on weighted homogeneous components: power
+substitution maps distinct monomials to distinct monomials, and Witt
+coordinate change preserves weighted degree. Multiplying a nonzero component
+by a power of $X_0$ raises its degree to $2p$ without destroying contacts.
+Thus assume degree exactly $2p$.
+The first two contacts exclude $X_1^2,Y_1^2$, so
+\[
+ F=F_0(X_0,Y_0)+A(X_0,Y_0)X_1+B(X_0,Y_0)Y_1+cX_1Y_1,
+\]
+where the coefficient degrees are $2p,p,p$. They give
+$X_0^{r_1}Y_0^{r_2}\mid F_0$, $Y_0^{r_2}\mid A$, $X_0^{r_1}\mid B$.
+At $T_0=T_1=0$ in the third coordinate system, $X_0=-Y_0$ and $X_1=-Y_1$,
+since $p$ is odd. The coefficient of $Y_1^2$ forces $c=0$.
+Dehomogenize at $Y_0=1$, writing $x=X_0$. The third contact at $T_1=0$ gives
+\begin{equation}\label{ct:two-relations}
+ (x+1)^{r_3}\mid B-A,\qquad
+ (x+1)^{r_3}\mid F_0+AC_p(x,1).
+\end{equation}
+Moreover $\deg A\le p-r_2$, $\deg B\le p$, $\deg F_0\le2p-r_2$, and
+$x^{r_1}$ divides $B,F_0$.
+The Wronskian $A'B-AB'$ is divisible by
+$x^{r_1-1}(x+1)^{r_3-1}$ and has degree at most $2p-r_2-1$. The strict
+hypothesis therefore gives $A'B-AB'=0$.
+If one of $A,B$ vanishes, the degree bounds and
+\eqref{ct:two-relations} force both to vanish. Otherwise cancel their gcd.
+The resulting coprime polynomials have derivative zero, hence belong to
+$k[x^p]$. Since $\deg A<p$ and $\deg B\le p$, either $B/A$ is constant or
+the common factor is constant, $A$ is constant, and $B$ is linear in $x^p$.
+The former contradicts $x^{r_1}\mid B$ and $p-r_2<r_1$. In the latter,
+vanishing at $0$ and the first relation in \eqref{ct:two-relations} imply
+$A=-d$, $B=dx^p$ for some $d\in k$.
+Now
+\[
+ \frac{d}{dx}C_p(x,1)=(x+1)^{p-1}-x^{p-1}.
+\]
+Differentiate the second relation in \eqref{ct:two-relations}, using
+$r_3\le p$, to obtain
+$(x+1)^{r_3-1}\mid F_0'+dx^{p-1}$.
+Removing $x^{r_1-1}$ leaves degree at most $2p-r_1-r_2<r_3-1$, so the
+polynomial is zero. A derivative in characteristic $p$ has zero coefficient
+at $x^{p-1}$, so $d=0$ and $F_0'=0$. Since $\deg F_0<2p$ and
+$x^{r_1}\mid F_0$, one has $F_0=ex^p$, and its vanishing at $-1$ gives $e=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:3713-low-degree}
+For $(e_1,e_2,e_3)=(3,7,13)$, $p>13$, and
+$b_i=(e_i-1-3e_i/200)p$, no nonzero contact polynomial of weighted degree
+at most $2p$ exists.
+\end{corollary}
+\begin{proof}
+The sum of the $r_i$ is at least
+$p(2+122/273-9/200)>2p+1$.
+\end{proof}
+This obstruction is specific to the stated degree and contacts. It does not
+rule out larger degree, longer Witt vectors, or a different comparison.
+
+\subsection{A fixed jet allowance and integer contact exponents}
+The following is the length-two specialization of Lemma~3.3, ``Translation of a power'', in OpenAI, \emph{The abc conjecture} \cite{OpenAIabc}; the argument is included.
+\begin{lemma}\label{lem:two-slot-translation}
+Suppose $G_0^B\mid F(G^e,Y)$ and $p\nmid e$. In
+$F(G^eZ'+U,Y)$ the coefficient of every monomial of weighted degree $r$ in
+the Witt increment $U$ has $G_0$-order at least $B-(e+1)r$.
+Translation of the complementary variable does not change this assertion.
+\end{lemma}
+\begin{proof}
+Write $G=[G_0]+N$, where the ideal of base-zero vectors in $W_2$ has square
+zero. Then $[G_0]^{e+1}=G^eV$ for a polynomial Witt vector $V$, by expanding
+$(G-N)^{e+1}$. In a finite jet quotient the increment is nilpotent, so
+$1+VU$ has an $e$th root, constructed by successive division by the unit $e$.
+Consequently $G^e+[G_0]^{e+1}U$ is again an $e$th power. Substitution preserves
+$G_0^B$ divisibility. Multiplication of the increment by $[G_0]^{e+1}$
+multiplies a coefficient of weighted increment degree $r$ by
+$G_0^{(e+1)r}$, proving the loss bound. First take $Z'$ a Witt unit, absorb
+an $e$th root of it after extension to an algebraic closure, and then use
+density of the unit locus to obtain the polynomial identity for arbitrary
+$Z'$. The complementary translation uses independent variables.
+\end{proof}
+
+\begin{proposition}\label{prop:3713-jets}
+Let $F$ be furnished by Corollary~\ref{cor:3713-contact}. Then $F^5$ has
+weighted degree $20p$. For all jets of weighted order at most $p/20$, its
+three translated contacts retain respective orders at least
+$16p$, $51p$, and $103p$.
+For $a=x^3$, $b=y^7$, $c=z^{13}=a+b$, its formal cost obeys
+\[
+ p(16\log x+51\log y+103\log z)
+ -\operatorname{cost}_{\log a,\log b}(F^5)
+ \ge\frac{148}{273}p\log c.
+\]
+\end{proposition}
+\begin{proof}
+The raw fifth-power orders, divided by $p$, are at least
+$82/5$, $258/5$, $522/5$. Subtracting respectively
+$4/20$, $8/20$, $14/20$ leaves $16.2$, $51.2$, $103.7$.
+Lemma~\ref{lem:two-slot-translation} gives the stated integer bounds.
+The block-degree minima of $F^5$ are at least $10\lambda_1p$ and
+$10\lambda_2p$, and
+\[
+ 10\lambda_1=82/15>16/3,\qquad
+ 10\lambda_2=258/35>51/7.
+\]
+Thus its cost is at most
+\[
+ p\left(\frac{16}{3}\log a+\frac{51}{7}\log b
+       +\left(20-\frac{16}{3}-\frac{51}{7}\right)\log c\right).
+\]
+Subtracting this expression from the contact budget gives
+$\bigl(16/3+51/7+103/13-20\bigr)p\log c=(148/273)p\log c$.
+\end{proof}
+
+\subsection{Why literal characteristic-zero lifting is insufficient}
+\label{sec:charzero-obstruction}
+Small coefficient lifts alone do not preserve these divisibilities. Over
+$\mathbb Q$ the second coordinate of $G^e$ is
+\[
+ \frac{(G_0^p+pG_1)^e-G_0^{ep}}p,
+\]
+which has nonzero value $p^{e-1}G_1^e$ at $G_0=0$. At its generic point the
+map in the second coordinate is dominant and separable. Consequently the
+$G_0$-order after this substitution equals $e$ times the $X_0$-order of a
+nonzero polynomial before substitution. Thus exact characteristic-zero
+versions of the three contacts $16p,51p,103p$ would force factors
+\[
+ X_0^{\lceil16p/3\rceil},\quad
+ Y_0^{\lceil51p/7\rceil},\quad
+ (X_0+Y_0)^{\lceil103p/13\rceil}.
+\]
+Their total weighted degree exceeds $20p$, so no nonzero lift of weighted
+degree $20p$ can preserve all three exact divisibilities. This is not an
+obstruction to the adelic comparison method, which explicitly does not
+require such a lift.
+
+\subsection{Relation to the arithmetic comparison}
+The nonzero-target branch of the two-representative construction in
+OpenAI's Vojta companion \cite[Lemma 7.2 and Proposition 7.3]{OpenAIVojta}
+is the relevant subsequent interface. In the fixed-signature case, the
+contact exponents select the divisor $x^{16}y^{51}z^{103}$.
+The boundary determinant removes the need to obtain a nonzero derivative
+by generic elimination. It does not verify the remaining digit encodings,
+helper-label identities, transport bounds, or the one-target comparison
+with sufficiently strong constants.
+
+Coefficient representatives by themselves can be small. There are
+$20p+15$ monomials of weighted degree $4p$ in weights $(1,1,p,p)$:
+sum $(j+1)((4-j)p+1)$ over $0\le j\le4$. Choosing integer coefficients
+of absolute value at most $p$ therefore gives
+\[
+ \|\widetilde F\|_1\le p(20p+15),\qquad
+ \log\|\widetilde F^5\|_1\le5\log\bigl(p(20p+15)\bigr).
+\]
+The difficulty is preserving the arithmetic implications. As proved above,
+these lifts cannot retain the three exact characteristic-zero contacts at
+the same degree. An adelic comparison is still needed.
+
+
+\section{Nonvanishing of the length-two contact system}
+\label{sec:contact-nonvanishing}
+
+This section proves a statement entirely in positive characteristic.
+The prime \(\ell\) below is an auxiliary characteristic; it is not a
+Diophantine exponent.  The fixed triple \((3,7,13)\) determines the
+contact orders used in the specialization.  No arithmetic comparison
+or coefficient-height estimate is assumed or proved here.
+
+\subsection{A degree-box approximation theorem}
+
+For a prime \(\ell\), put
+\[
+ \Lambda_\ell(z)=-\sum_{j=1}^{\ell-1}\frac{z^j}{j}
+ \in\mathbf F_\ell[z].
+\]
+Its coefficients agree with those of \(\log(1-z)\) through degree
+\(\ell-1\), where this comparison is made over \(\mathbf Q\) before
+reducing coefficients modulo \(\ell\).
+
+\begin{lemma}[A Hankel determinant]
+\label{lem:contact-hankel}
+Let \(\kappa,s,r\) be integers with \(\kappa\ge0\), \(s\ge\kappa\),
+and \(r\ge1\).  Over \(\mathbf Q\),
+\begin{equation}
+\label{eq:contact-hankel-product}
+ \det\left(
+ \frac{\kappa!(s+i+j-\kappa)!}{(s+i+j+1)!}
+ \right)_{0\le i,j<r}
+ =\prod_{j=0}^{r-1}
+ \frac{j!\,(s-\kappa+j)!\,(\kappa+j)!}{(s+r+j)!}.
+\end{equation}
+In characteristic \(\ell\), this determinant is nonzero whenever
+\(s+2r-1<\ell\).  The determinant for \(r=0\) is understood to be one.
+\end{lemma}
+
+\begin{proof}
+Set \(x_i=s-\kappa+1+i\) and \(\beta=\kappa+1\).  Write
+\((x)_j=x(x+1)\cdots(x+j-1)\), with \((x)_0=1\).
+Factoring
+\[
+ \frac{\kappa!(x_i-1)!}{(x_i+\kappa+r-1)!}
+\]
+from row \(i\) leaves the evaluations at \(x_i\) of the polynomials
+\[
+ P_j(x)=(x)_j(x+\beta+j)_{r-1-j},\qquad 0\le j<r.
+\]
+Their coefficient determinant is \(\prod_{j=0}^{r-1}(\beta)_j\).
+Indeed, evaluate them at \(0,-1,\ldots,-(r-1)\).  The evaluation
+matrix is triangular, with diagonal entries
+\((-1)^j j!(\beta)_{r-1-j}\); division by the Vandermonde
+determinant at these points gives the assertion.  The Vandermonde
+determinant at the consecutive points \(x_i\) is
+\(\prod_{j=0}^{r-1}j!\).  Restoring the row factors proves
+\eqref{eq:contact-hankel-product}.  Under the stated characteristic
+bound, every factorial occurring in the product has index between
+zero and \(\ell-1\), so every factor is invertible.
+\end{proof}
+
+\begin{theorem}[Approximation in a degree box]
+\label{thm:contact-degree-box}
+Let \(k\) be a field of characteristic \(\ell\), and let
+\(\epsilon\in k^\times\).  Suppose that integers
+\(\kappa,N,M,L\) satisfy
+\begin{equation}
+\label{eq:contact-box-hypotheses}
+ 1\le\kappa,\qquad L\ge1,\qquad
+ N<\ell,\qquad N-2L\ge\kappa,\qquad M+L\ge N.
+\end{equation}
+Let \(f\in k[[z]]\) satisfy
+\[
+ f\equiv\epsilon(1-z)^\kappa\frac{\Lambda_\ell(z)}z
+ \pmod{z^N}.
+\]
+Then there exist two pairs \((P_i,Q_i)\), \(i=1,2\), such that
+\[
+ \deg P_i\le M,\quad \deg Q_i\le L,\quad
+ Q_i(0)=1,\quad P_i+fQ_i\equiv0\pmod{z^N},
+\]
+and
+\begin{equation}
+\label{eq:contact-pade-determinant}
+ P_1Q_2-P_2Q_1=\gamma z^N
+ \quad\text{for some }\gamma\in k^\times.
+\end{equation}
+Furthermore the linear map
+\begin{equation}
+\label{eq:contact-pade-surjection}
+ \{P:\deg P\le M\}\oplus\{Q:\deg Q\le L\}
+ \longrightarrow k[z]/(z^N),\qquad (P,Q)\longmapsto P+fQ,
+\end{equation}
+is surjective.
+\end{theorem}
+
+\begin{proof}
+Write \(f_n\) for the coefficient of \(z^n\) in \(f\).  For
+\(\kappa\le n<N\), the elementary coefficient identity
+\[
+ [z^{n+1}](1-z)^\kappa\log(1-z)
+ =(-1)^{\kappa+1}\frac{\kappa!(n-\kappa)!}{(n+1)!}
+\]
+gives
+\begin{equation}
+\label{eq:contact-beta-coefficients}
+ f_n=\epsilon(-1)^{\kappa+1}
+       \frac{\kappa!(n-\kappa)!}{(n+1)!}.
+\end{equation}
+The coefficient identity follows, for example, by differentiating
+\((-1)^{n+1}\binom{t}{n+1}\) at the integer \(t=\kappa\)
+over \(\mathbf Q\).  Its denominators are invertible modulo
+\(\ell\), since \(n+1\le N<\ell\).
+
+Put \(l=L\) and \(m=N-1-L\).  First seek a pair of degrees at
+most \((m,l)\), with \(Q(0)=1\).  Its \(l\) equations in degrees
+\(m+1,\ldots,m+l\), for the coefficients \(q_1,\ldots,q_l\),
+have matrix
+\[
+ (f_{m+i-j})_{1\le i,j\le l}.
+\]
+Reversing columns identifies its determinant, up to a nonzero
+scalar, with the determinant in Lemma~\ref{lem:contact-hankel}
+for \(r=l\), \(s=m-l+1=N-2L\).  Here \(s\ge\kappa\), and
+the largest factorial index in the product is \(N-1<\ell\).
+The matrix is therefore invertible.  After solving for \(Q\),
+the coefficients through degree \(m\) uniquely determine \(P\).
+This constructs \((P_1,Q_1)\).
+
+The adjacent type \((m+1,l-1)\) is likewise solvable and unique
+with denominator constant coefficient one: its determinant uses
+\(r=l-1\), \(s=m-l+3\), and again has largest factorial index
+\(N-1\).  When \(l=1\), this simply means \(Q_2=1\), with
+\(P_2\) obtained by truncation.  Both pairs fit the box \((M,L)\),
+because \(m+1=N-L\le M\).
+
+There is no nonzero order-\(N\) approximant in the smaller box
+\((m,l-1)\).  Indeed its \(l\) homogeneous equations for
+\(q_0,\ldots,q_{l-1}\) have determinant given by
+\(r=l\), \(s=m-l+2\).  The largest factorial index is now
+\(N<\ell\), so the determinant remains nonzero.  This forces
+\(Q=0\), and then \(P=0\), since \(m<N\).
+
+Consequently the two constructed pairs are independent over
+\(k(z)\).  Otherwise a common reduced numerator and denominator
+would have degrees at most \((m,l-1)\).  Cancelling their polynomial
+multipliers preserves approximation order \(N\), since
+\(Q_1(0)=Q_2(0)=1\).  This would give the excluded nonzero
+approximant in the smaller box.  Their determinant is therefore
+nonzero.  It is divisible by \(z^N\), and has degree at most
+\(m+l+1=N\), proving \eqref{eq:contact-pade-determinant}.
+
+Finally, to prescribe an arbitrary value of \(P+fQ\) modulo
+\(z^N\), fix \(q_0=0\).  If \(M<N-1\), the equations in
+degrees \(M+1,\ldots,N-1\) form a subset of the independent
+rows of the invertible \(l\)-by-\(l\) matrix above, since
+\(M\ge m+1\).  They can therefore be solved for any right-hand
+side using \(q_1,\ldots,q_l\).  The polynomial \(P\) then supplies
+the remaining coefficients.  If \(M\ge N-1\), surjectivity follows
+already by taking \(Q=0\).  This proves
+\eqref{eq:contact-pade-surjection}.
+\end{proof}
+
+\subsection{The contact orders for the fixed exponent triple}
+
+Let \(\ell\ge61\) be prime, set \(S=X+Y\), and define the
+homogeneous polynomial of degree \(2\ell\)
+\[
+ \mathcal C(X,Y)=Y^\ell
+ \left(\frac{(X+Y)^\ell-X^\ell-Y^\ell}{\ell}\bmod\ell\right).
+\]
+The indicated integer polynomial is formed before reducing its
+coefficients.  The contact orders corresponding to
+\(t=3/25\) and \((\mu_1,\mu_2,\mu_3)=(2/3,6/7,12/13)\) are
+\begin{equation}
+\label{eq:contact-orders-fixed}
+\begin{aligned}
+ A&=\lceil82\ell/75\rceil,&
+ B&=\lceil258\ell/175\rceil,&
+ C_0&=\lceil522\ell/325\rceil,\\
+ a&=\lceil32\ell/75\rceil,&
+ b&=\lceil108\ell/175\rceil,&
+ c&=\lceil222\ell/325\rceil.
+\end{aligned}
+\end{equation}
+Let \(V_\ell\) consist of triples \((Q_0,Q_1,q_2)\), with
+\(Q_0,Q_1\) homogeneous of degrees \(4\ell,2\ell\) and
+\(q_2\in k\), satisfying
+\begin{equation}
+\label{eq:contact-divisibilities}
+\begin{gathered}
+ X^AY^B\mid Q_0,\qquad X^aY^b\mid Q_1,\\
+ S^{C_0}\mid Q_0+\mathcal C Q_1+\mathcal C^2q_2,
+ \qquad S^c\mid Q_1+2\mathcal C q_2.
+\end{gathered}
+\end{equation}
+
+\begin{theorem}[Interior nonvanishing, with full coefficient rank]
+\label{thm:contact-interior-rank}
+For every prime \(\ell\ge61\), evaluation of \(V_\ell\) at any
+geometric point with \(XY(X+Y)\ne0\) has rank three in the three
+coefficient coordinates.  More precisely, put
+\[
+ \delta=6\ell-A-B-C_0-a-b-c.
+\]
+There are three triples in \(V_\ell\), the first two with
+\(q_2=0\) and the third with \(q_2=1\), whose coefficient
+evaluation determinant is
+\begin{equation}
+\label{eq:contact-homogeneous-determinant}
+ \gamma X^{A+a}S^{C_0+c}Y^{B+b+\delta},
+ \qquad \gamma\in k^\times.
+\end{equation}
+Also \(\dim_k V_\ell=\delta+3\).  In particular, for any scalar
+\(\Delta\), the polynomials \(Q_0+Q_1\Delta+q_2\Delta^2\)
+do not all vanish at any such point.
+\end{theorem}
+
+\begin{proof}
+Dehomogenize at \(Y=1\), and put \(z=X+1\).  The chosen carry
+has the expansion
+\[
+ C(z):=\mathcal C(z-1,1)
+ =\sum_{j=1}^{\ell-1}(-1)^j
+       \frac{\binom\ell j}{\ell}z^j
+ =-\sum_{j=1}^{\ell-1}\frac{z^j}{j}
+ =\Lambda_\ell(z).
+\]
+It has order exactly one at zero.  First take \(q_2=0\).
+The contact conditions are then equivalent to writing
+\begin{equation}
+\label{eq:contact-pair-factorization}
+ Q_0=(z-1)^Az^{c+1}P,\qquad
+ Q_1=(z-1)^az^cQ,
+\end{equation}
+with
+\[
+ \deg P\le M:=4\ell-A-B-c-1,\qquad
+ \deg Q\le L:=2\ell-a-b-c,
+\]
+and
+\[
+ P+fQ\equiv0\pmod{z^N},\qquad
+ f=(z-1)^{a-A}\frac{C(z)}z,
+ \quad N:=C_0-c-1.
+\]
+Put \(h=A-a\) and \(\kappa=\ell-h\).  Since
+\((1-z)^\ell=1-z^\ell\),
+\[
+ f\equiv(-1)^h(1-z)^\kappa\frac{\Lambda_\ell(z)}z
+ \pmod{z^N},
+\]
+provided \(N<\ell\).
+
+All degree-box hypotheses hold.  The ceiling differences give
+\[
+ \lfloor\ell/3\rfloor\le\kappa\le\lceil\ell/3\rceil<\ell,
+ \qquad N\le\lceil12\ell/13\rceil-1<\ell.
+\]
+Further,
+\[
+ L>\frac{1864}{6825}\ell-3\ge1\quad(\ell\ge61),
+\]
+and
+\begin{equation}
+\label{eq:contact-slack-positive}
+ \delta=M+L-N>
+ \frac{226}{2275}\ell-6>0\quad(\ell\ge61).
+\end{equation}
+Finally the exact identity
+\[
+ N-2L-\kappa=A+a+2b+C_0+c-5\ell-1
+\]
+implies
+\[
+ N-2L-\kappa\ge\frac{99}{2275}\ell-1>0
+ \quad(\ell\ge23).
+\]
+These verify \eqref{eq:contact-box-hypotheses}.
+
+Apply Theorem~\ref{thm:contact-degree-box} to obtain two pairs
+\((P_i,R_i)\) with determinant \(\gamma z^N\).  Homogenize them
+to degrees \(M,L\), respectively:
+\[
+ \widehat P_i(S,Y)=Y^M P_i(S/Y),\qquad
+ \widehat R_i(S,Y)=Y^L R_i(S/Y).
+\]
+Define
+\[
+ Q_{0,i}=X^AS^{c+1}Y^B\widehat P_i(S,Y),\qquad
+ Q_{1,i}=X^aS^cY^b\widehat R_i(S,Y).
+\]
+These are homogeneous of degrees \(4\ell,2\ell\), satisfy
+\eqref{eq:contact-divisibilities} with \(q_2=0\), and obey
+\[
+\begin{aligned}
+ Q_{0,1}Q_{1,2}-Q_{0,2}Q_{1,1}
+ &=\gamma X^{A+a}S^{N+2c+1}Y^{B+b+M+L-N}\\
+ &=\gamma X^{A+a}S^{C_0+c}Y^{B+b+\delta}.
+\end{aligned}
+\]
+This already gives rank two in the first two coefficient
+coordinates at every geometric interior point.
+
+For completeness, a third section with \(q_2=1\) follows from
+the surjectivity in \eqref{eq:contact-pade-surjection}.  Choose
+\[
+ Q_1^0=(z-1)^aR_1^0,\qquad \deg R_1^0<c,
+\]
+so that \(Q_1^0+2C\equiv0\pmod{z^c}\).  Then choose
+\[
+ Q_0^0=(z-1)^AR_0^0,\qquad \deg R_0^0\le c,
+\]
+so that
+\(Q_0^0+CQ_1^0+C^2\equiv0\pmod{z^{c+1}}\).
+Both choices are possible because \(z-1\) is a unit at zero,
+and they fit the required degree bounds.  Adding corrections
+\[
+ Q_0=Q_0^0+(z-1)^Az^{c+1}P,\qquad
+ Q_1=Q_1^0+(z-1)^az^cQ
+\]
+reduces the remaining contact condition to an arbitrary
+inhomogeneous congruence \(P+fQ=R\pmod{z^N}\) in the same
+degree box.  Theorem~\ref{thm:contact-degree-box} solves it.
+Homogenization gives the desired triple with \(q_2=1\).
+Its evaluation together with the two preceding triples has
+determinant \eqref{eq:contact-homogeneous-determinant}.
+
+Finally, for \(q_2=0\), the degree-box map is surjective, so
+its kernel has dimension \(M+L+2-N=\delta+2\).  The constructed
+triple with \(q_2=1\) makes the projection \(V_\ell\to k\) onto
+the last coordinate surjective.  Hence
+\(\dim V_\ell=\delta+3\), as asserted.
+\end{proof}
+
+\begin{remark}[What this theorem does not imply]
+\label{rem:contact-arithmetic-limit}
+The determinant proves nonvanishing over the algebraic closure,
+without enumerating points of the prime field.  It is a statement
+about the specified characteristic-\(\ell\) contact system.
+Establishing the required arithmetic consequences through residue
+comparisons and transport bounds is a separate obligation. Literal
+coefficient lifting does not preserve these contacts, as
+Section~\ref{sec:charzero-obstruction} shows. Neither an arithmetic
+comparison theorem nor a proof of Beal's conjecture follows from the
+present nonvanishing result alone.
+\end{remark}
+
+\section{Uniform nonvanishing for every hyperbolic signature}
+\label{sec:general-nonvanishing}
+An independent residue argument proves a more general degree-box theorem.
+It extends the preceding nonvanishing result to every hyperbolic signature.
+All assertions here concern characteristic-$p$ polynomials and formal costs.
+
+\begin{lemma}[The approximation module]
+\label{lem:general-approximation}
+Let $k$ have characteristic $p$ and
+$\Lambda_p(z)=-\sum_{j=1}^{p-1}z^j/j$.
+Suppose $\epsilon\in k^\times$ and
+\[
+ \kappa\ge1,\quad L\ge0,\quad 0\le M<N\le p-1,\quad
+ \delta=M+L-N\ge0,\quad M+1\ge\kappa+L.
+\]
+If $f\equiv\epsilon(1-z)^\kappa\Lambda_p(z)/z\pmod{z^N}$,
+there are two pairs $(P_i,Q_i)$ of degrees at most $(M,L)$ satisfying
+$P_i+fQ_i\equiv0\pmod{z^N}$ and
+\[
+ P_1Q_2-P_2Q_1=\eta z^N,\qquad \eta\in k^\times.
+\]
+The degree-box map $(P,Q)\mapsto P+fQ\pmod{z^N}$ is surjective.
+\end{lemma}
+\begin{proof}
+The module of all approximants has basis $(z^N,0),(-f_{<N},1)$,
+where $f_{<N}$ is the truncation, and determinant $z^N$.
+Give $(P,Q)$ shifted degree $d(P,Q)=\max(\deg P-M,\deg Q-L)$.
+Polynomial row operations give a basis with different leading columns:
+if the leading columns coincide, subtract a suitable monomial multiple
+of the row with smaller leading degree from the other. With a fixed
+column order to break ties, the leading monomial strictly decreases,
+so this process terminates. Different leading columns prevent
+cancellation of the leading determinant term. Thus the row degrees
+$d_1\le d_2$ satisfy
+\begin{equation}\label{eq:general-degree-sum}
+ d_1+d_2=N-M-L=-\delta.
+\end{equation}
+In particular $d_1\le0$. Its row has $Q\ne0$, since otherwise
+$z^N\mid P$ would give $d_1\ge N-M>0$.
+
+For a row with $Q\ne0$, put $D=(1-z)^\kappa Q$ and
+$R=zP+\epsilon D\Lambda_p$. Then $\operatorname{ord}_0R\ge N+1$.
+Using $\Lambda_p'=-(1-z^{p-1})/(1-z)$ in $R'D-RD'$ shows that
+\[
+ S_0=(1-z)Q(P+zP')-zP((1-z)Q'-\kappa Q)
+       -\epsilon(1-z)^\kappa Q^2
+\]
+has order at least $N$ at zero. The omitted term is divisible by
+$z^{p-1}$ and $N\le p-1$. Also $S_0\ne0$: otherwise
+\[
+ \left(\frac{zP}{(1-z)^\kappa Q}\right)'=
+ \frac{\epsilon}{1-z},
+\]
+impossible because a rational derivative has zero residue at $z=1$,
+whereas the right side has residue $-\epsilon$. Hence
+\[
+ N\le\deg S_0\le\max(\deg P+\deg Q+1,\kappa+2\deg Q).
+\]
+For the first basis row, $M+1\ge\kappa+L$ gives
+$d_1\ge\lceil(-\delta-1)/2\rceil$. Equation
+\eqref{eq:general-degree-sum} then gives
+$d_2\le\lfloor(1-\delta)/2\rfloor\le0$. Both rows fit the box.
+Their determinant remains a nonzero constant times $z^N$.
+
+Different leading columns also imply that the shifted degree of a
+polynomial combination is the maximum of the coefficient degrees plus
+the respective row degrees. Thus the approximants inside the box
+have dimension $(-d_1+1)+(-d_2+1)=\delta+2$. The box has dimension
+$M+L+2$, so its image modulo $z^N$ has dimension $N$.
+\end{proof}
+
+\begin{theorem}[General boundary determinant]
+\label{thm:general-boundary-determinant}
+Let $e_i\ge2$, $\gamma=1-\sum_i1/e_i>0$, $\mu_i=1-1/e_i$,
+$t=3\gamma/10$, and $\lambda_i=\mu_i-t$. Let $p$ be prime with
+\[
+ p>\max(e_1,e_2,e_3,10/\gamma).
+\]
+Write $A,B,C_0$ for $\lceil2\lambda_i p\rceil$, and $a,b,c$ for
+$\lceil(\mu_i-2t)p\rceil$, respectively. Set
+\[
+ S=X+Y,\qquad\mathcal C=Y^pC_p(X,Y),\qquad
+ \delta=6p-A-B-C_0-a-b-c.
+\]
+The space of triples $(Q_0,Q_1,q_2)$ of degrees $(4p,2p,0)$ with
+\[
+ X^AY^B\mid Q_0,\quad X^aY^b\mid Q_1,\quad
+ S^{C_0}\mid Q_0+\mathcal C Q_1+\mathcal C^2q_2,\quad
+ S^c\mid Q_1+2\mathcal Cq_2
+\]
+has dimension $\delta+3$. It contains three triples, the first two
+with $q_2=0$ and the third with $q_2=1$, whose coefficient determinant is
+\[
+ \eta X^{A+a}S^{C_0+c}Y^{B+b+\delta},\qquad\eta\in k^\times.
+\]
+Thus the coefficient rank is three at every geometric point with
+$XY(X+Y)\ne0$. The contact polynomials have no common zero at any
+interior Witt point.
+\end{theorem}
+\begin{proof}
+Since $\mu_i>\gamma$, the contact parameters satisfy
+$\mu_i-2t>2\gamma/5>0$.
+Use \eqref{eq:contact-pair-factorization} and set
+\[
+ M=4p-A-B-c-1,\quad L=2p-a-b-c,\quad
+ N=C_0-c-1,\quad\kappa=p-(A-a).
+\]
+The series to approximate is
+$(-1)^{A-a}(1-z)^\kappa\Lambda_p(z)/z$ modulo $z^N$.
+Since $\sum_i\mu_i=2+\gamma$,
+\[
+ \delta>\frac{3\gamma}{5}p-6>0,
+ \qquad L>\frac{4\gamma}{5}p-3>5.
+\]
+Each difference $r_{i,0}-r_{i,1}$ differs from $\mu_i p$ by less
+than one. The bound $p>e_i$ therefore gives
+$1\le A-a<p$, $1\le B-b<p$, and $1\le C_0-c<p$.
+Hence $\kappa\ge1$ and $N\le p-2$. Also
+\[
+ N-M=A+B+C_0-4p\ge\frac{\gamma}{5}p>0,
+ \qquad M+1-\kappa-L=p-(B-b)\ge1.
+\]
+The latter and $L>5$ imply $M\ge0$ and $N>0$.
+Lemma~\ref{lem:general-approximation} applies. Homogenize its two
+basis rows exactly as in Theorem~\ref{thm:contact-interior-rank} to
+obtain the displayed boundary determinant. Surjectivity supplies the
+third section by the same inhomogeneous correction, and gives
+dimension $\delta+3$ by the same kernel calculation.
+\end{proof}
+
+\subsection{A uniform formal jet margin}
+\begin{corollary}\label{cor:general-jet-margin}
+With the parameters above, put
+\[
+ n=\lceil6/\gamma\rceil,\qquad
+ b_i=\left\lfloor2n e_i\lambda_i-\frac{e_i+1}{20}\right\rfloor.
+\]
+At every prescribed interior point a contact polynomial $F$ can be
+chosen nonzero there such that $F^n$ has degree $4np$ and retains
+contacts $b_i p$ through jet weight $p/20$. For positive
+$a=x^{e_1}$, $b=y^{e_2}$, $c=z^{e_3}=a+b$, its formal degree budget
+has surplus at least $(21\gamma/20)p\log c$.
+For $e_i\ge3$ not all equal to $3$,
+\[
+ n\le72,\qquad\deg F^n\le288p,\qquad
+ \text{formal surplus}\ge\frac7{80}p\log c.
+\]
+\end{corollary}
+\begin{proof}
+Nonvanishing follows from the boundary determinant. The raw $i$th
+contact of $F^n$ is at least $2n e_i\lambda_i p$; Lemma
+\ref{lem:two-slot-translation} bounds the jet loss by $(e_i+1)p/20$.
+Its block-degree minima $2n\lambda_1p$ and $2n\lambda_2p$ are at
+least $(b_1/e_1)p$ and $(b_2/e_2)p$. Writing $\beta_i=b_i/e_i$,
+$u=\log a$, $v=\log b$, and $H=\log c$, it follows that
+\[
+ \operatorname{cost}_{u,v}(F^n)
+ \le p\bigl[\beta_1u+\beta_2v+(4n-\beta_1-\beta_2)H\bigr].
+\]
+Subtracting this from the retained contact budget gives surplus
+at least $(\sum_i b_i/e_i-4n)p\log c$. Since
+$\sum_i\lambda_i=2+\gamma/10$ and $n\gamma\ge6$,
+\[
+ \sum_i\frac{b_i}{e_i}-4n
+ \ge\frac{n\gamma}{5}-\frac3{20}
+       -\frac{21}{20}(1-\gamma)
+ \ge\frac{21\gamma}{20}.
+\]
+Finally $\gamma\ge1/12$ for the stated Beal exponent triples.
+\end{proof}
+
+These bounds concern the formal contact problem. Degrees after arithmetic
+substitutions, helper labels, transport matrices and the one-target adelic
+comparison still need their own estimates. This corollary is not a uniform
+arithmetic comparison theorem and does not exclude an individual Beal
+counterexample.
+
+\begin{remark}[An exact diagnostic for the arithmetic step]
+The primitive equality $2^5+7^2=3^4$ has hyperbolic signature
+$(5,2,4)$ and $\gamma=1/20$. The general contact construction,
+nonvanishing theorem and positive formal margin all apply to this
+signature. They therefore cannot, by themselves, imply nonexistence
+for every hyperbolic signature. An arithmetic comparison must retain
+additional hypotheses or quantitative restrictions. This example has
+an exponent $2$ and hence is not a Beal counterexample; it identifies
+why the remaining comparison is a substantive mathematical step.
+\end{remark}
+
+\section{The cubic isogeny and its exact descent map}
+\label{sec:descent-map}
+
+Let \(a,b,c\) be positive pairwise coprime integers with
+\(a+b=c\), and set \(D=abc\). Consider
+\begin{align*}
+ E_+&:\ v^2=u^3+16D^2,\qquad
+ E_-:\ y^2=x^3-432D^2,\\
+ P&=(-4ab,\,4ab(a-b))\in E_+(\Q),\qquad
+ T=(0,4D)\in E_+(\Q).
+\end{align*}
+The equation for \(P\) follows from
+\((a-b)^2=(a+b)^2-4ab\). The point \(T\) has order \(3\).
+Write \(O\) for the identity of either elliptic curve. The two maps
+\begin{align}
+ \phi(u,v)&=
+ \left(\frac{u^3+64D^2}{u^2},
+       \frac{v(u^3-128D^2)}{u^3}\right),\label{eq:phi}\\
+ \psi(x,y)&=
+ \left(\frac{x^3-1728D^2}{9x^2},
+       \frac{y(x^3+3456D^2)}{27x^3}\right)\label{eq:psi}
+\end{align}
+extend to degree-\(3\) isogenies \(E_+\to E_-\) and
+\(E_-\to E_+\). Substitution verifies the equations of their target
+curves, and their poles map to \(O\). For the invariant differentials
+\(du/(2v)\) and \(dx/(2y)\), direct differentiation gives
+\(\phi^*\omega_-=\omega_+\) and
+\(\psi^*\omega_+=3\omega_-\). A homomorphism of elliptic curves
+in characteristic zero is determined by its differential; hence
+\begin{equation}\label{eq:dual}
+ \psi\phi=[3].
+\end{equation}
+
+\begin{lemma}[Explicit descent homomorphism and kernel]
+\label{lem:alpha}
+Define
+\(\alpha:E_+(\Q)\to\Q^\times/\Q^{\times3}\) by
+\[
+ \alpha(u,v)=[v-4D]\quad(u\ne0),\qquad
+ \alpha(O)=1,\quad
+ \alpha(T)=[(8D)^{-1}],\quad
+ \alpha(-T)=[-8D].
+\]
+Then \(\alpha\) is a homomorphism and
+\begin{equation}\label{eq:kernel}
+ \ker\alpha=\psi(E_-(\Q)).
+\end{equation}
+Moreover \(\ker(\psi:E_-(\Q)\to E_+(\Q))=\{O\}\).
+\end{lemma}
+
+\begin{proof}
+First consider a nonvertical line \(v=\lambda u+\nu\) meeting
+\(E_+\) in \(R_i=(u_i,v_i)\), counting multiplicities. The
+\(u_i\) are the roots of
+\[
+ F(u)=u^3-\lambda^2u^2-2\lambda\nu u+16D^2-\nu^2.
+\]
+If \(\lambda\ne0\), evaluate \(F\) at
+\((4D-\nu)/\lambda\). Since the value of the line there is \(4D\),
+\(F((4D-\nu)/\lambda)=((4D-\nu)/\lambda)^3\). Consequently
+\begin{equation}\label{eq:chord}
+ \prod_{i=1}^3(v_i-4D)=(\nu-4D)^3.
+\end{equation}
+For \(\lambda=0\) the same identity is immediate. Since
+\(R_1+R_2+R_3=O\), and since
+\[
+ (v-4D)(-v-4D)=-u^3,
+\]
+the chord identity proves homomorphy when no special point occurs.
+It also includes tangent lines, by intersection multiplicity.
+
+Here is the extension at the special points. At \(T\), use
+\(v-4D=u^3/(v+4D)\); after cancelling the local cube, the remaining
+value is \([(8D)^{-1}]\). At \(-T\) the value is \([-8D]\).
+At \(O\), the local parameter \(\tau=-u/v\) gives
+\(v-4D=-\tau^{-3}(1+O(\tau))\), whose leading coefficient is a
+cube. These are exactly the values in the statement. Cancelling
+the zero and pole cubes in \eqref{eq:chord}, or taking its leading
+coefficients in these local parameters, extends the same identity
+to intersections containing a special point. A change of local
+parameter changes these coefficients by cubes. This proves
+homomorphy everywhere.
+
+For the kernel, the exact identity
+\begin{equation}\label{eq:kernel-cube}
+ \psi_y(x,y)-4D=
+ \left(\frac{y-36D}{3x}\right)^3
+\end{equation}
+follows by expansion and \(y^2=x^3-432D^2\). There is no rational
+finite point of \(E_-\) with \(x=0\), since \(-432D^2<0\).
+Thus ordinary images lie in \(\ker\alpha\).
+
+Conversely, suppose \((u,v)\in E_+(\Q)\), \(u\ne0\), and
+\(v-4D=t^3\) for \(t\in\Q\). Then \(t\ne0\). Set \(s=u/t\);
+the curve equation implies
+\[
+ s^3=v+4D,\qquad s^3-t^3=8D.
+\]
+In particular \(s-t\ne0\). The rational numbers
+\begin{equation}\label{eq:inverse}
+ x=\frac{24D}{s-t},\qquad y=\frac{36D(s+t)}{s-t}
+\end{equation}
+satisfy \(y^2=x^3-432D^2\). Indeed, use
+\(s^2+st+t^2=8D/(s-t)\) and expand. Substitution in
+\eqref{eq:psi} then gives the explicit identity
+\[
+ \psi(x,y)=\left(st,\frac{s^3+t^3}{2}\right)=(u,v).
+\]
+
+It remains to check \(\pm T\). A preimage of \(T\) must have
+\(y=36D\) by \eqref{eq:kernel-cube}, and hence
+\(x^3=1728D^2=27(8D)^2\). This is a rational cube exactly when
+\(8D\) is a rational cube. If \(8D=h^3\), the points
+\((3h^2,36D)\) and \((3h^2,-36D)\) map to \(T\) and \(-T\).
+This is also exactly the condition \(\alpha(\pm T)=1\).
+Finally \(O\) lifts to \(O\). This proves \eqref{eq:kernel}.
+The two nonidentity geometric kernel points of \(\psi\) have
+\(x=0\), \(y=\pm12D\sqrt{-3}\); neither is rational. The last
+assertion follows.
+\end{proof}
+
+\section{All rational lifts in the constructed subgroup}
+\label{sec:subgroup}
+
+The hypothesis in the following proposition is independent of
+Beal's conjecture. We do not assert that every hypothetical Beal
+counterexample satisfies it, and we do not import an all-exponent
+two-cube exclusion to justify it.
+
+\begin{proposition}[Exact subgroup lifting criterion]
+\label{prop:subgroup}
+Retain the preceding notation, and suppose that at most one of
+\(a,b,c\) is an integer cube. For \(m,k\in\Z\), the point
+\(mP+kT\) has a rational \(\psi\)-preimage if and only if
+\begin{equation}\label{eq:congruences}
+ m\equiv k\equiv0\pmod3.
+\end{equation}
+If \(m=3j\) and \(3\mid k\), the unique rational preimage is
+\(\phi(jP)\). The point \(P\) is nontorsion. Every nonidentity
+such preimage satisfies
+\begin{equation}\label{eq:height-growth}
+ \hhat_{E_-}(\phi(jP))=3j^2\hhat_{E_+}(P)
+ \ge3\hhat_{E_+}(P)>\hhat_{E_+}(P).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The special value and the value at \(P\) are
+\[
+ \alpha(T)=[D^2],\qquad
+ \alpha(P)=[-8ab^2]=[ab^2].
+\]
+Therefore Lemma~\ref{lem:alpha} gives
+\begin{equation}\label{eq:subgroup-alpha}
+ \alpha(mP+kT)=
+ [a^{m+2k}b^{2m+2k}c^{2k}].
+\end{equation}
+Every noncube term has a prime valuation not divisible by \(3\).
+The prime supports of \(a,b,c\) are disjoint. Thus each noncube
+term imposes its corresponding congruence from
+\[
+ m+2k=0,\qquad 2m+2k=0,\qquad 2k=0\quad\text{in }\F_3.
+\]
+At least two of these apply. Any two are independent linear
+equations in \((m,k)\), so \eqref{eq:congruences} is necessary.
+Conversely, if \(m=3j\) and \(3\mid k\), then
+\(mP+kT=[3]jP=\psi\phi(jP)\). Rational uniqueness follows from
+the last assertion of Lemma~\ref{lem:alpha}.
+
+For completeness, nontorsion does not have to be an extra
+assumption. Pairwise coprimality and the cube hypothesis imply
+that \(D\) is not a cube; otherwise every valuation in each of
+\(a,b,c\) would be divisible by \(3\). Hence
+\(\alpha(T)=[D^2]\ne1\). The \(3\)-division polynomial of
+\(E_+\) is \(3u(u^3+64D^2)\). A root of its second factor would
+give \(v^2=-48D^2\), impossible over \(\Q\). Therefore
+\(E_+(\Q)[3]=\{O,T,-T\}\). There is no rational point of order
+\(9\): its triple would be \(T\) or \(-T\), but homomorphy gives
+\(\alpha([3]R)=1\), whereas \(\alpha(\pm T)\ne1\).
+Every torsion point of order prime to \(3\) maps trivially under
+\(\alpha\), whose target has exponent \(3\). Consequently the
+\(\alpha\)-image of rational torsion is generated by
+\(\alpha(T)\). The independent congruences just proved show that
+\(\alpha(P)\) is not in that subgroup. Thus \(P\) is nontorsion.
+
+Canonical-height functoriality for a degree-\(3\) isogeny gives
+\(\hhat_{E_-}(\phi(R))=3\hhat_{E_+}(R)\), and
+\(\hhat([j]P)=j^2\hhat(P)\). Positivity for a nontorsion point
+proves \eqref{eq:height-growth} when \(j\ne0\). For \(j=0\), the
+unique rational lift is \(O\).
+\end{proof}
+
+In particular the three commonly used points have
+\[
+ \alpha(P)=[ab^2],\qquad
+ \alpha(P+T)=[bc^2],\qquad
+ \alpha(P-T)=[a^2c].
+\]
+Proposition~\ref{prop:subgroup} controls every integer combination
+of \(P,T\), beyond these three points. Multiplication by \(3\)
+does force a rational inverse to exist, but that inverse increases
+canonical height. This is an obstruction to this specific proposed
+descent. It makes no statement about independent Mordell--Weil
+generators or about all possible reconstructions of new integer
+tuples: canonical height on these curves is not automatically an
+ordering of the original powered terms.
+
+\section{Untwisting and taking trace}
+\label{sec:trace}
+
+\begin{proposition}\label{prop:trace}
+Suppose \(D\) is not a rational cube. Let
+\(F=\Q(\zeta_3)\), choose \(\gamma^3=D\), and put
+\(K=F(\gamma)\). For \(R\in E_+(\Q)\), map \(R\) to
+\(Q_R\) on the fixed curve \(E_1:y^2=x^3+16\) using
+\[
+ \iota:E_+\longrightarrow E_1,\qquad
+ (u,v)\longmapsto(u/\gamma^2,v/D).
+\]
+Then \(\operatorname{Tr}_{K/F}(Q_R)=O\). If \(R\) is
+nontorsion, the only \(F\)-rational point in the subgroup
+generated by the three conjugates of \(Q_R\) is \(O\).
+\end{proposition}
+
+\begin{proof}
+The extension \(K/F\) is cyclic of degree \(3\). Indeed a root of
+the irreducible rational cubic \(X^3-D\) cannot belong to the
+quadratic field \(F\). Choose its generator \(\sigma\) by
+\(\sigma(\gamma)=\zeta_3\gamma\). On \(E_1\) let
+\([\zeta_3](x,y)=(\zeta_3x,y)\). Since \(R\) is rational,
+\[
+ \sigma Q_R=[\zeta_3]Q_R,\qquad
+ \operatorname{Tr}_{K/F}(Q_R)
+ =[1+\zeta_3+\zeta_3^2]Q_R=O.
+\]
+An integer combination of the conjugates is \(\kappa Q_R\),
+with \(\kappa\in\Z[\zeta_3]\). If it is \(F\)-rational, then
+\((\zeta_3-1)\kappa Q_R=O\). For \(\kappa\ne0\), this is a
+nonzero endomorphism, hence an isogeny with finite kernel; it
+cannot kill a nontorsion point. Thus \(\kappa=0\) and the
+combination is \(O\).
+\end{proof}
+
+Passing to a cubic extension removes the twist from the equation.
+Taking the group trace back removes the entire twisted eigenspace
+as well. Coordinate norms are different operations and do not
+preserve the original two-term additive identity.
+
+\section{A restriction on fixed power-preserving cycles}
+\label{sec:orbifold}
+
+Let \(X\) be a smooth projective curve in characteristic zero,
+with positive integer multiplicities \(m_X(x)\) equal to \(1\)
+away from finitely many geometric points. Define
+\[
+ \mu(X)=2g(X)-2+\sum_x\left(1-\frac1{m_X(x)}\right).
+\]
+For the projective line marked with multiplicities \(p,q,r\) at
+\(0,1,\infty\), this is \(1-1/p-1/q-1/r\). Call the marked
+curve hyperbolic when \(\mu(X)>0\).
+
+\begin{proposition}[No amplifying cycle of fixed exact maps]
+\label{prop:orbifold}
+Let \(f:X\to Y\) be a nonconstant morphism of degree \(d\), and
+suppose the exact symbolic power-preservation condition
+\begin{equation}\label{eq:orbifold-condition}
+ m_Y(f(x))\mid e_f(x)m_X(x)
+\end{equation}
+holds at every geometric point. Then
+\(\mu(X)\ge d\mu(Y)\). A cycle of such maps between hyperbolic
+marked curves has degree \(1\) at every step; its maps are marked
+curve isomorphisms, and iteration of a fixed cycle has finite
+orbits.
+\end{proposition}
+
+\begin{proof}
+By Riemann--Hurwitz, the coefficient at \(x\) of the difference
+between the orbifold canonical divisor on \(X\) and its pullback
+from \(Y\) is
+\[
+ (e_f(x)-1)+\left(1-\frac1{m_X(x)}\right)
+ -e_f(x)\left(1-\frac1{m_Y(f(x))}\right)
+ =\frac{e_f(x)}{m_Y(f(x))}-\frac1{m_X(x)}\ge0.
+\]
+The inequality follows from \eqref{eq:orbifold-condition}.
+Taking degrees proves the assertion. Around a cycle beginning at
+\(X_0\), it gives
+\[
+ \mu(X_0)\ge\left(\prod_i\deg f_i\right)\mu(X_0).
+\]
+Since \(\mu(X_0)>0\), all the degrees are \(1\). Equality holds
+at each step; the effective differences above have degree zero,
+so the multiplicities are preserved exactly. Finally the
+automorphism group of a hyperbolic marked curve is finite. In
+genus zero it preserves at least three marked points; in genus
+one it preserves a nonempty finite marked set; in higher genus
+the curve itself has finite automorphism group. The composite
+around the cycle has finite order.
+\end{proof}
+
+The same argument rules out an unbounded amplifier assembled from
+a finite directed graph of fixed hyperbolic marked curves and
+fixed maps satisfying \eqref{eq:orbifold-condition}. Any map of
+degree greater than \(1\) lies outside every cycle; after the
+finite acyclic part, only finitely many isomorphisms between the
+fixed marked curves occur. The hypothesis is substantive. A
+point-dependent construction using accidental perfect powers,
+or a correspondence requiring a new rational lifting theorem,
+need not satisfy \eqref{eq:orbifold-condition}. This proposition
+does not rule out such arithmetic constructions.
+
+\section{What effective \texorpdfstring{\(abc\)}{abc} supplies, and the remaining gap}
+\label{sec:global-gap}
+
+The exclusions in Section~\ref{sec:exclusions} do not cover an
+arbitrary primitive relation \eqref{eq:beal}. The second term
+need not have base \(3v^2\); even inside that subfamily,
+\eqref{eq:support} need not hold and \(m\) need not be even.
+Likewise the at-most-one-cube hypothesis of
+Proposition~\ref{prop:subgroup} was a standalone assumption, not
+a conclusion about all possible Beal counterexamples.
+
+There is a second global issue in attempting to replace the
+inputs of the earlier Beal draft \cite{BealDraft}. Its initial
+restriction to a short list of signature families was itself
+imported from Zhou's IUT-dependent argument \cite{ZhouI,ZhouII}, before the later
+numerical height and local valuation bounds were used. Replacing
+only those numerical bounds therefore does not establish the
+initial family reduction. An IUT-free completion must cover the
+signatures outside that restricted list as well.
+
+For precision, suppose an effective rational \(abc\) inequality
+is available in the form
+\begin{equation}\label{eq:abc}
+ c<K_\varepsilon\rad(abc)^{1+\varepsilon}
+ \quad(a+b=c,\quad a,b>0,\quad \gcd(a,b)=1).
+\end{equation}
+Here \(K_\varepsilon>1\) is explicit. The recent OpenAI manuscript
+\cite[Theorem A]{OpenAIabc} is an external source for such an
+inequality; this addendum does not independently reprove its
+argument. The next deduction uses only the displayed inequality.
+
+\begin{proposition}[The direct height consequence]
+\label{prop:abc-height}
+For a primitive relation \eqref{eq:beal}, put
+\(H=\log(C^r)\) and \(\theta=1/p+1/q+1/r\). If
+\((1+\varepsilon)\theta<1\), then \eqref{eq:abc} implies
+\begin{equation}\label{eq:height-bound}
+ H<\frac{\log K_\varepsilon}{1-(1+\varepsilon)\theta}.
+\end{equation}
+After excluding \((p,q,r)=(3,3,3)\) by Fermat's theorem, the
+uniform choice \(\varepsilon=1/12\) gives
+\begin{equation}\label{eq:uniform-height}
+ H<144\log K_{1/12}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With \(a=A^p,b=B^q,c=C^r\), one has
+\[
+ \rad(abc)=\rad(ABC)\le ABC\le c^\theta.
+\]
+Taking logarithms in \eqref{eq:abc} and moving the resulting
+multiple of \(H\) to the left gives \eqref{eq:height-bound}.
+For integer \(p,q,r\ge3\) not all equal to \(3\), at least one
+is \(4\) or larger, so
+\(\theta\le1/3+1/3+1/4=11/12\). Therefore
+\[
+ 1-(1+1/12)\theta\ge1-\frac{13}{12}\frac{11}{12}
+ =\frac1{144},
+\]
+which proves \eqref{eq:uniform-height}.
+\end{proof}
+
+This is a bounded-height conclusion. It supplies neither a
+smaller hypothetical solution nor a contradiction for every
+solution below the bound. The more recent analysis of Yao
+\cite[Theorem 1.1]{Yao}, using the OpenAI argument together with
+additional deductions, states the improved bound
+\(c<T_4(995)\), where \(T_0(t)=t\) and
+\(T_{j+1}(t)=2^{T_j(t)}\). Even accepting that stronger bound
+leaves a nonexistence problem. Its fixed-curve approaches also
+require control of the relevant exceptional sets; a height
+estimate alone does not identify them as empty.
+
+Theorems~\ref{thm:contact-interior-rank} and~\ref{thm:general-boundary-determinant}
+prove the geometric nonvanishing needed for the new contact sections, and
+Corollary~\ref{cor:general-jet-margin} gives their uniform formal margin.
+Corollaries~\ref{cor:BS} and~\ref{cor:PVT} remove specified
+infinite subfamilies at every height. The isogeny, trace, and
+orbifold propositions identify precise reasons why several
+proposed descent mechanisms do not supply the missing global
+step. A completion still requires an arithmetic lifting or
+modular exclusion theorem covering the remaining signatures,
+or a different construction that both preserves the three
+separate perfect-power conditions and yields a strict descent.
+
+\begin{thebibliography}{9}
+\small\raggedright
+
+\bibitem{BS}
+M.~A.~Bennett and C.~M.~Skinner,
+\emph{Ternary Diophantine equations via Galois representations and
+modular forms}, Canadian Journal of Mathematics \textbf{56}
+(2004), 23--54. Theorems 1.1 and 1.2, printed p.~24.
+\url{https://personal.math.ubc.ca/~bennett/BS.pdf}.
+\href{https://doi.org/10.4153/CJM-2004-002-2}{doi:10.4153/CJM-2004-002-2}.
+
+\bibitem{PVT}
+A.~Pacetti and L.~Villagra Torcomian,
+\emph{Q-curves, Hecke characters and some Diophantine equations},
+arXiv:2007.11486v3, 16 February 2022, \S7.0.1.
+\url{https://arxiv.org/abs/2007.11486v3}.
+
+\bibitem{OpenAIabc}
+OpenAI, \emph{The abc conjecture}, OpenAI Math Release,
+11 December 2026. Theorem A. Repository snapshot
+\texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}.
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026}{Pinned source}.
+Release information and verification notes:
+\url{https://math.mit.edu/~drew/abc/}.
+
+\bibitem{OpenAIVojta}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+OpenAI Math Release, 11 December 2026, same pinned repository revision.
+Lemma 7.2 and Proposition 7.3.
+\url{https://github.com/openai/math}.
+
+\bibitem{Yao}
+Y.~Yao, \emph{Routes to effective height bounds for the Beal
+conjecture}, Hexagon 2612.01748v1, 14 December 2026.
+Theorem 1.1, \S\S8--10, 14--16, 19 and 21.
+\url{https://hexagonmath.org/2612.01748v1}.
+
+\bibitem{BealDraft}
+\texttt{jshunia/autoresearch}, \emph{BealConjecture research
+directory}, reviewed snapshot
+\texttt{d70d80f8402e966ac58eac040d22942a934b0244}.
+\href{https://github.com/jshunia/autoresearch/tree/d70d80f8402e966ac58eac040d22942a934b0244/BealConjecture}{Reviewed source}.
+
+\bibitem{ZhouI}
+Z.-P.~Zhou, \emph{Inter-universal Teichm\"uller theory and explicit
+Diophantine results over the rational numbers. I},
+arXiv:2503.14510v2, 2026.
+\url{https://arxiv.org/abs/2503.14510v2}.
+
+\bibitem{ZhouII}
+Z.-P.~Zhou, \emph{Inter-universal Teichm\"uller theory and explicit
+Diophantine results over the rational numbers. II},
+arXiv:2510.05448v2, 9 December 2026.
+\url{https://arxiv.org/abs/2510.05448v2}.
+
+\end{thebibliography}
+\end{document}

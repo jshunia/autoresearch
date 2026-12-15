@@ -1,32 +1,33 @@
-# Beal's conjecture: conditional computer-assisted proof
-December 14, 2026, corrected companion version. Research draft and arithmetic replay.
+# A proof of Beal's conjecture via inter-universal Teichmüller theory
 
-Start with **beal-conditional-master.pdf** (LaTeX source included).
-The theorem assumes the reduction and explicit IUT-based height and valuation
-inequalities in Zhou I and II, the cited low-exponent classifications
-(including the (2,5,7) classification's stated dependency), and the specified
-modularity, local representation, and lifting results. This is not a proof
-from effective abc alone and is not an independent check of those inputs.
+Joseph M. Shunia · 14 December 2026
 
-## Which file proves which case?
+[Read the preprint](output/pdf/beal.pdf) · [LaTeX source](beal_conditional_preprint.tex) · [Submission details](output/pdf/submission.md)
 
-- **(3,4,p), (3,5,p):** `earlier-cases/beal-frontier-exact-replay.zip`.
-  The archive contains the proof and arithmetic replay for these two entire
-  families, and the upper tails of (3,7,p) and (4,5,p). Its frontier table
-  records an earlier status, now superseded by this table.
-- **(4,5,p), p>=11:** that same archive for p>=37; then
-  `earlier-cases/beal-quartic-quintic-exact-replay-v2.zip` for 11 through 31.
-- **(3,7,p), p>=23:** the frontier archive for p>=43, the seventh 29–41
-  archive for those four primes, and the seventh 23 archive for 23.
-- **(3,7,p), p=11,13,17,19:** `cubic-seventh/cubic-seventh-full-proof.md`
-  and both stages of `cubic-seventh/README.md`. This is the final corrected
-  replay. In particular the q=p entry at p=13 is skipped, not tested.
-- As in the master note, the reduction and cited low-exponent
-  classifications handle composite exponents and the residual signatures
-  involving only 3, 4, 5 and 7.
+The paper deduces Beal's conjecture using Zhou's bounds. The abstract and Section 1 identify the dependence on Mochizuki's inter-universal Teichmüller theory, including the disputed log-volume comparison in Corollary 3.12 of IUT III. Section 2 specifies the mathematical results used.
 
-The code reproduces exact arithmetic exclusions under the bounds and
-structural theorems in the proof. A successful run does not validate those
-imported inputs. Do not disable assertions.
- 
-See ASSUMPTIONS.md for the dependency table and quartic-quintic-modularity-supplement.md for the replacement of weak Serre modularity. The cubic–seventh proof now states the correct local multiplication rule and the correctly typeset cube check. Neither correction changes the exact arithmetic replay.
+## Upload packages
+
+- [arXiv source and electronic appendix](output/pdf/beal-arxiv.zip) includes the complete programs, weights and data for the computations in the paper.
+- [Hexagon source](output/pdf/beal-hexagon.zip) includes the two short Python checks in the manuscript. Section A.1 gives the source locations for the larger calculations.
+
+## Reproducing the computations
+
+Extract the arXiv archive and change into `anc/`. With Python 3.11 or later, NumPy, g++ with C++17 support and 2 GiB of working space, run the following commands. Choose a fresh working directory and keep assertions enabled.
+
+```sh
+python3 check.py
+sh run.sh ../beal-work
+```
+
+The calculations run offline. The file `anc/README.txt` explains how to run each stage separately. For the four final searches alone, run `python3 cubic-seventh-low/terminal.py` from `anc/`. The counts appear in Proposition A.4.
+
+## Earlier materials
+
+The master PDFs, standalone family notes, older archives and `ASSUMPTIONS.md` document earlier versions. Use the preprint above and its electronic appendix for the current statements, prime lists and reference outputs.
+
+| Family | Earlier files |
+| --- | --- |
+| Cubic–quartic and cubic–quintic | `earlier-cases/beal-frontier-exact-replay.zip` |
+| Quartic–quintic | The frontier archive for primes from 37 onward and `earlier-cases/beal-quartic-quintic-exact-replay-v2.zip` for primes 11 through 31 |
+| Cubic–seventh | The frontier archive from 43 onward, the two seventh-power archives in `earlier-cases/` for primes 23 through 41, and `cubic-seventh/` for primes 11 through 19 |
