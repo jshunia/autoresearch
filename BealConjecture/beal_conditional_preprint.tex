@@ -41,13 +41,13 @@
 \theoremstyle{definition}
 \newtheorem{inputthm}[theorem]{Input}
 \hypersetup{
- pdftitle={A proof of Beal's conjecture via inter-universal Teichm\"uller theory},
+ pdftitle={A proof of the Beal conjecture via inter-universal Teichm\"uller theory},
  pdfauthor={Joseph M. Shunia},
  pdfsubject={Generalized Fermat equations, explicit heights and the modular method},
  pdfkeywords={Beal conjecture, generalized Fermat equations, real multiplication, Hilbert modular forms, exact computation},
  pdfdisplaydoctitle=true
 }
-\title{A proof of Beal's conjecture\\via inter-universal Teichm\"uller theory}
+\title{A proof of the Beal conjecture\\via inter-universal Teichm\"uller theory}
 \author{Joseph M. Shunia\thanks{Independent researcher, Ann Arbor, Michigan, United States.
   Email: \href{mailto:jshunia@gmail.com}{\texttt{jshunia@gmail.com}}.}}
 \date{14 December 2026}
@@ -58,24 +58,9 @@
 
 \vspace{-1em}
 \begin{abstract}
-We deduce Beal's conjecture from Zhou's explicit reduction and height
-inequalities for generalized Fermat equations. The reduction leaves four
-families of signatures, \((3,4,p)\), \((3,5,p)\), \((3,7,p)\) and \((4,5,p)\).
-We combine local trace comparisons with bounds on the odd part of the
-\(p\)th-power base. For three of the families we compute Hecke operators
-over the maximal real subfields of the fifth and seventh cyclotomic
-fields. In the quartic--quintic case we exclude a rational
-\(5\)-isogeny on a comparison elliptic curve to establish modularity.
-In the cubic--seventh case we use two quaternion algebras to cover the
-possible local types. Once one base is fixed, rational combinations
-of the height inequalities bound a second base. The remaining searches
-use exact integer arithmetic.
+We deduce Beal's conjecture from Zhou's explicit reduction and height inequalities for generalized Fermat equations. The reduction leaves four families of signatures, $(3,4,p)$, $(3,5,p)$, $(3,7,p)$ and $(4,5,p)$. We combine local trace comparisons with bounds on the odd part of the $p$th-power base. For three of the families we compute Hecke operators over the maximal real subfields of the fifth and seventh cyclotomic fields. In the quartic--quintic case we exclude a rational $5$-isogeny on a comparison elliptic curve to establish modularity. In the cubic--seventh case we use two quaternion algebras to cover the possible local types. Once one base is fixed, rational combinations of the height inequalities bound a second base. The remaining searches use exact integer arithmetic.
 
-Zhou's estimates rely on Mochizuki's inter-universal Teichm\"uller
-theory (IUT), including the disputed log-volume comparison in
-Corollary~3.12 of IUT~III. We take no position on the validity of
-this comparison. Our concern here is with the Diophantine consequences
-of Zhou's estimates.
+Zhou's estimates rely on Mochizuki's inter-universal Teichm\"uller theory (IUT), including the disputed log-volume comparison in Corollary~3.12 of IUT~III. We take no position on the validity of this comparison. Our concern here is with the Diophantine consequences of Zhou's estimates.
 \end{abstract}
 
 \noindent\small\textit{2020 Mathematics Subject Classification.}
@@ -4077,10 +4062,12 @@ in Section~\ref{sec:inputs}.
 
 \subsection{Running the calculations}
 
-The source distribution includes the complete electronic appendix
-in the directory \texttt{anc}. The required modules and data from
-Zhou's software \cite{ZhouCode} are included with their license.
-No network access is needed during verification.
+Download the
+\href{https://raw.githubusercontent.com/jshunia/autoresearch/bd9fbe821ccf54d1a2221923f735e2b29056b77f/BealConjecture/output/pdf/beal-arxiv.zip}{source archive (\texttt{beal-arxiv.zip})}
+from \href{https://github.com/jshunia/autoresearch/blob/bd9fbe821ccf54d1a2221923f735e2b29056b77f/BealConjecture/output/pdf/beal-arxiv.zip}{GitHub} (commit \texttt{bd9fbe821ccf})
+and extract the \texttt{anc/} directory. It includes the required
+modules and data from Zhou's software \cite{ZhouCode} with their
+license. Verification runs offline.
 
 Use a 64-bit Unix-like system with Python 3.11 or later, NumPy,
 a C++17 compiler (\texttt{g++}) and 2~GiB of working space.

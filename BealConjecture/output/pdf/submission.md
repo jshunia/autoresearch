@@ -5,19 +5,19 @@
 | Destination | Source archive | What readers receive |
 | --- | --- | --- |
 | [arXiv](https://info.arxiv.org/help/ancillary_files.html) | `beal-arxiv.zip` | A single pdfLaTeX source and the electronic appendix under `anc/`. The programs, weights, input data, reference outputs, license and checksums are included. |
-| [Hexagon](https://hexagonmath.org/about) | `beal-hexagon.zip` | A single pdfLaTeX source with both Python listings in the paper. Section A.1 links to the original programs and weights because the site excludes separate code files. |
+| [Hexagon](https://hexagonmath.org/about) | `beal-hexagon.zip` | A single pdfLaTeX source with both Python listings in the paper. Appendix A.1 links to the complete electronic appendix on GitHub. |
 
-Each archive has `beal.tex` at its root. Choose pdfLaTeX if prompted. Use the PDF for review. Both builds have 61 pages and differ only in the access instructions on page 53. The link in the Hexagon version points to the original family files. The consolidated runner and updated checks are in the arXiv package.
+Each archive has `beal.tex` at its root. Choose pdfLaTeX if prompted. Use the PDF for review. Both packages use the same 61-page manuscript. Appendix A.1 on page 53 links to the [GitHub archive](https://github.com/jshunia/autoresearch/blob/bd9fbe821ccf54d1a2221923f735e2b29056b77f/BealConjecture/output/pdf/beal-arxiv.zip) at commit `bd9fbe821ccf`. The computational files in its `anc/` directory match those in the arXiv package. The archive on GitHub also contains an earlier version of the manuscript. For the Hexagon revision, upload the local `beal-hexagon.zip` listed above.
 
 ## Copy-ready fields
 
 **Title for Hexagon**
 
-A proof of Beal's conjecture via inter-universal Teichmüller theory
+A proof of the Beal conjecture via inter-universal Teichmüller theory
 
 **Title for arXiv (TeX)**
 
-`A proof of Beal's conjecture via inter-universal Teichm\"uller theory`
+`A proof of the Beal conjecture via inter-universal Teichm\"uller theory`
 
 **Author**
 
@@ -43,17 +43,32 @@ math.NT — Number Theory
 
 Beal's conjecture, generalized Fermat equations, Frey curves, Hilbert modular forms, explicit height bounds
 
+**Abstract**
+
+We deduce Beal's conjecture from Zhou's explicit reduction and height inequalities for generalized Fermat equations. The reduction leaves four families of signatures, $(3,4,p)$, $(3,5,p)$, $(3,7,p)$ and $(4,5,p)$. We combine local trace comparisons with bounds on the odd part of the $p$th-power base. For three of the families we compute Hecke operators over the maximal real subfields of the fifth and seventh cyclotomic fields. In the quartic–quintic case we exclude a rational $5$-isogeny on a comparison elliptic curve to establish modularity. In the cubic–seventh case we use two quaternion algebras to cover the possible local types. Once one base is fixed, rational combinations of the height inequalities bound a second base. The remaining searches use exact integer arithmetic.
+
+Zhou's estimates rely on Mochizuki's inter-universal Teichmüller theory (IUT), including the disputed log-volume comparison in Corollary 3.12 of IUT III. We take no position on the validity of this comparison. Our concern here is with the Diophantine consequences of Zhou's estimates.
+
+<details>
+<summary>Copy the MathJax source for arXiv or Hexagon</summary>
+
 **Abstract for arXiv**
 
 ```text
-We deduce Beal's conjecture from Zhou's explicit reduction and height inequalities for generalized Fermat equations. The reduction leaves four families of signatures, $(3,4,p)$, $(3,5,p)$, $(3,7,p)$ and $(4,5,p)$. We combine local trace comparisons with bounds on the odd part of the $p$th-power base. For three of the families we compute Hecke operators over the maximal real subfields of the fifth and seventh cyclotomic fields. In the quartic-quintic case we exclude a rational $5$-isogeny on a comparison elliptic curve to establish modularity. In the cubic-seventh case we use two quaternion algebras to cover the possible local types. Once one base is fixed, rational combinations of the height inequalities bound a second base. The remaining searches use exact integer arithmetic. Zhou's estimates rely on Mochizuki's inter-universal Teichm\"uller theory (IUT), including the disputed log-volume comparison in Corollary 3.12 of IUT III. We take no position on the validity of this comparison. Our concern here is with the Diophantine consequences of Zhou's estimates.
+We deduce Beal's conjecture from Zhou's explicit reduction and height inequalities for generalized Fermat equations. The reduction leaves four families of signatures, $(3,4,p)$, $(3,5,p)$, $(3,7,p)$ and $(4,5,p)$. We combine local trace comparisons with bounds on the odd part of the $p$th-power base. For three of the families we compute Hecke operators over the maximal real subfields of the fifth and seventh cyclotomic fields. In the quartic-quintic case we exclude a rational $5$-isogeny on a comparison elliptic curve to establish modularity. In the cubic-seventh case we use two quaternion algebras to cover the possible local types. Once one base is fixed, rational combinations of the height inequalities bound a second base. The remaining searches use exact integer arithmetic.
+
+Zhou's estimates rely on Mochizuki's inter-universal Teichm\"uller theory (IUT), including the disputed log-volume comparison in Corollary 3.12 of IUT III. We take no position on the validity of this comparison. Our concern here is with the Diophantine consequences of Zhou's estimates.
 ```
 
 **Abstract for Hexagon**
 
 ```text
-We deduce Beal's conjecture from Zhou's explicit reduction and height inequalities for generalized Fermat equations. The reduction leaves four families of signatures, $(3,4,p)$, $(3,5,p)$, $(3,7,p)$ and $(4,5,p)$. We combine local trace comparisons with bounds on the odd part of the $p$th-power base. For three of the families we compute Hecke operators over the maximal real subfields of the fifth and seventh cyclotomic fields. In the quartic-quintic case we exclude a rational $5$-isogeny on a comparison elliptic curve to establish modularity. In the cubic-seventh case we use two quaternion algebras to cover the possible local types. Once one base is fixed, rational combinations of the height inequalities bound a second base. The remaining searches use exact integer arithmetic. Zhou's estimates rely on Mochizuki's inter-universal Teichmüller theory (IUT), including the disputed log-volume comparison in Corollary 3.12 of IUT III. We take no position on the validity of this comparison. Our concern here is with the Diophantine consequences of Zhou's estimates.
+We deduce Beal's conjecture from Zhou's explicit reduction and height inequalities for generalized Fermat equations. The reduction leaves four families of signatures, $(3,4,p)$, $(3,5,p)$, $(3,7,p)$ and $(4,5,p)$. We combine local trace comparisons with bounds on the odd part of the $p$th-power base. For three of the families we compute Hecke operators over the maximal real subfields of the fifth and seventh cyclotomic fields. In the quartic-quintic case we exclude a rational $5$-isogeny on a comparison elliptic curve to establish modularity. In the cubic-seventh case we use two quaternion algebras to cover the possible local types. Once one base is fixed, rational combinations of the height inequalities bound a second base. The remaining searches use exact integer arithmetic.
+
+Zhou's estimates rely on Mochizuki's inter-universal Teichmüller theory (IUT), including the disputed log-volume comparison in Corollary 3.12 of IUT III. We take no position on the validity of this comparison. Our concern here is with the Diophantine consequences of Zhou's estimates.
 ```
+
+</details>
 
 **arXiv comments**
 
@@ -61,7 +76,7 @@ We deduce Beal's conjecture from Zhou's explicit reduction and height inequaliti
 
 **Hexagon comments**
 
-61 pages. Appendix A gives the local height formulas, algorithms and two executable Python checks. Section A.1 links to the underlying programs and weights.
+This revision adds a link in Appendix A.1 to the complete source archive on GitHub, including the programs, input data and reference outputs needed to reproduce the computations. The mathematical content is unchanged.
 
 **AI provenance for author review**
 

@@ -1,4 +1,4 @@
-# A proof of Beal's conjecture via inter-universal Teichmüller theory
+# A proof of the Beal conjecture via inter-universal Teichmüller theory
 
 Joseph M. Shunia · 14 December 2026
 
@@ -9,7 +9,7 @@ The paper deduces Beal's conjecture using Zhou's bounds. The abstract and Sectio
 ## Upload packages
 
 - [arXiv source and electronic appendix](output/pdf/beal-arxiv.zip) includes the complete programs, weights and data for the computations in the paper.
-- [Hexagon source](output/pdf/beal-hexagon.zip) includes the two short Python checks in the manuscript. Section A.1 gives the source locations for the larger calculations.
+- [Hexagon source](output/pdf/beal-hexagon.zip) includes the two short Python checks in the manuscript. Appendix A.1 links to the [complete computational archive](https://github.com/jshunia/autoresearch/blob/bd9fbe821ccf54d1a2221923f735e2b29056b77f/BealConjecture/output/pdf/beal-arxiv.zip).
 
 ## Reproducing the computations
 
