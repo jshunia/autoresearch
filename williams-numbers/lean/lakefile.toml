@@ -1,0 +1,25 @@
+name = "williams_numbers"
+defaultTargets = ["AstraWilliams", "AstraWilliamsCorrection", "AstraWilliamsSieve", "AstraWilliamsFourier", "AstraWilliamsSwitch", "AstraNeighborCoupling"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[lean_lib]]
+name = "AstraWilliams"
+
+[[lean_lib]]
+name = "AstraWilliamsCorrection"
+
+[[lean_lib]]
+name = "AstraWilliamsSieve"
+
+[[lean_lib]]
+name = "AstraWilliamsFourier"
+
+[[lean_lib]]
+name = "AstraWilliamsSwitch"
+
+[[lean_lib]]
+name = "AstraNeighborCoupling"
