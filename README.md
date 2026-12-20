@@ -2,6 +2,17 @@
 
 Mathematical preprints by Joseph M. Shunia, with LaTeX sources and accompanying Lean proofs where available.
 
+## Infinitely many Williams numbers
+
+In 1977 H. C. Williams asked whether a Carmichael number could also satisfy a universal Lucas congruence.
+Theorem 1.1 gives at least $T^c$ examples up to every sufficiently large $T$ for an absolute $c>0$.
+Every prime factor $p$ of each constructed $n$ satisfies $p^2-1\mid n-p$, so both $p-1\mid n-1$
+and $p+1\mid n+1$ hold. The proof gives an asymptotic count without exhibiting an individual example.
+Lean verifies 44 supporting results, including the final assembly under its stated hypotheses.
+The full formalization is forthcoming.
+
+[Paper (PDF)](williams-numbers/williams-numbers.pdf) · [LaTeX source](williams-numbers/williams-numbers.tex) · [arXiv source bundle](williams-numbers/williams-numbers-arxiv.tar.gz) · [Lean proofs and build instructions](williams-numbers/lean/README.md) · [Computational checks](williams-numbers/checks/README.md)
+
 ## ProofAtlas 413
 
 ### A number-field counterexample to the Ghioca–Tucker formulation of dynamical Manin–Mumford
