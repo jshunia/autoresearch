@@ -1,18 +1,19 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=6.42in,height=8.85in,hcentering,headsep=18pt]{geometry}
+\usepackage{amssymb,booktabs}
 \usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,
-            urlcolor=blue!40!black]{hyperref}
+\definecolor{ink}{RGB}{22,54,87}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
 
 \newcommand{\manuscripttitle}{Infinitely many Williams numbers}
-\newcommand{\manuscriptkeywords}{Williams numbers, Carmichael numbers, Baillie--PSW pseudoprimes, Agrawal's conjecture, polynomial congruences, shifted primes, smooth numbers, character sums}
+\newcommand{\manuscriptkeywords}{Williams numbers, Carmichael numbers, Frobenius pseudoprimes, Baillie--PSW pseudoprimes, Fibonacci pseudoprimes, Agrawal's conjecture, shifted primes, smooth numbers, character sums}
 \hypersetup{
   pdftitle={\manuscripttitle},
   pdfauthor={Joseph M. Shunia},
-  pdfsubject={Williams numbers, strong and enhanced Baillie-PSW pseudoprimes, and counterexamples to the logarithmic variant of Agrawal's conjecture},
+  pdfsubject={A power lower bound for Williams numbers and counterexamples to Agrawal's conjecture},
   pdfkeywords={\manuscriptkeywords}
 }
 \newtheorem{theorem}{Theorem}[section]
@@ -21,36 +22,39 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{1.5em}
-\addtolength{\skip\footins}{6pt}
-\setlength{\parindent}{15pt}
-\widowpenalty=10000
-\clubpenalty=10000
 \raggedbottom
 
-\title{\vspace{-1.5\baselineskip}\manuscripttitle}
-\author{Joseph M. Shunia\thanks{Independent researcher, Ann Arbor, Michigan, United States.
-  Email: \href{mailto:jshunia@gmail.com}{\texttt{jshunia@gmail.com}}.}}
-\date{December 20, 2026\\[-1pt]{\small Revised: December 22, 2026}}
+\title{Infinitely many Williams numbers}
+\author{Joseph M. Shunia}
+\address{Independent researcher, Ann Arbor, Michigan, United States}
+\email{jshunia@gmail.com}
+\newcommand{\originaldate}{December 20, 2026}
+\newcommand{\revisiondate}{December 23, 2026}
+% Use the centered line below the authors in amsart for the date history.
+\dedicatory{\normalfont\small \originaldate\\[-1pt]{\footnotesize Revised: \revisiondate}}
+\subjclass[2020]{Primary 11N25. Secondary 11A51, 11N13, 11N36, 11Y11}
+\keywords{\manuscriptkeywords}
 
 \begin{document}
-\maketitle
-\vspace{-\baselineskip}
 
 \begin{abstract}
-We prove that for some absolute $c>0$ and every sufficiently large $T$, at least $T^c$ squarefree composites $n\le T$ have an odd number of prime factors and satisfy $p^2-1\mid n-p$ for every prime $p\mid n$. In particular $p-1\mid n-1$ and $p+1\mid n+1$ simultaneously. This answers a question of H.~C. Williams and gives infinitely many Carmichael numbers of order two. We can require all these integers to pass the strong and enhanced Baillie--PSW tests and to refute Agrawal's conjecture simultaneously for any fixed finite set of primes $r\equiv1\pmod4$. We also refute the variant proposed by Agrawal, Kayal and Saxena with $r>\log_2 n$. For each fixed $A\ge1$ we obtain infinitely many pairs of a Williams number $n$ and a prime $r$ with $r>(\log_2 n)^A$, $n^2\equiv-1\pmod r$ and $(X-1)^n\equiv X^n-1\pmod{n,X^r-1}$. We select $r$ as a common divisor of $p^2+1$ for many candidate factors $p$ and use interchangeable products to prescribe residues modulo several divisors of a single $p+1$. The analytic inputs include Hughes's comparison theorem for one shifted prime and OpenAI's extended Riemann hypothesis theorem. For Popovych's additional congruence we give an exact order criterion and a conditional construction.
-\\[2mm]
-{\bf 2020 Mathematics Subject Classification:} 11N25 (primary), 11A51, 11N13, 11N36, 11Y11 (secondary).
-\\[2mm]
-{\bf Keywords:} \manuscriptkeywords.
+We prove that for some absolute $c>0$ and all sufficiently large $T$, at least $T^c$ odd squarefree composites $n\le T$ satisfy $p-1\mid n-1$ and $p+1\mid n+1$ for every prime $p\mid n$. Such integers are called Williams numbers. A heuristic of Pomerance predicts infinitely many, but the existence of even one had remained open. Each $n$ we construct has an odd number of prime factors and satisfies a universal Lucas congruence with discriminant $-4$, answering Williams's 1977 question. In fact, $p\equiv11\pmod{24}$ and $p^2-1\mid n-p$ at every prime factor, so $n$ is a Carmichael number of order two.
+
+These integers pass the quadratic Frobenius tests of Underwood and Khashin, disproving Khashin's conjecture. We may further require that they pass the strong and enhanced Baillie--PSW tests. The resulting integers end in $3$ or $7$, divide the Fibonacci number $F_{n+1}$ and pass the base-$2$ Miller--Rabin test, refuting a conjecture recorded by Wagstaff.
+
+We disprove Agrawal's conjecture and the logarithmic variant suggested by Agrawal, Kayal and Saxena. For any fixed finite set of primes $r\equiv1\pmod4$, we may impose $n^2\equiv-1\pmod r$ and $(X-1)^n\equiv X^n-1\pmod{n,X^r-1}$ simultaneously without changing $c$. For each fixed $A\ge1$ we obtain infinitely many such pairs $(n,r)$ with $r/(\log_2 n)^A\to1$ from above.
 \end{abstract}
+
+\maketitle
+\vspace{-0.5\baselineskip}
 
 \section{The question of Williams}\label{sec:intro}
 
-In 1977 Williams \cite[pp.~133, 142--143]{Williams} asked whether a Carmichael number could satisfy a universal Lucas congruence for some discriminant of Jacobi symbol $-1$. He showed that such a number $n$ must have an odd number of distinct prime factors and that
+A Carmichael number is a composite integer $n$ for which $a^n\equiv a\pmod n$ for every integer $a$. In 1977 Williams \cite[pp.~133, 142--143]{Williams} asked whether such an $n$ could also satisfy a universal Lucas congruence for a discriminant of Jacobi symbol $-1$. He showed that $n$ would have to be a product of an odd number of distinct primes and satisfy
 \begin{equation}\label{eq:both}
  p-1\mid n-1,\qquad p+1\mid n+1\qquad(p\mid n,\ p\text{ prime}).
 \end{equation}
-We call an odd squarefree composite satisfying \eqref{eq:both} a \emph{Williams number}, following the $1$-Williams terminology of Echi \cite{Echi}. We obtain the original parity requirement as well.
+We call an odd squarefree composite satisfying \eqref{eq:both} a \emph{Williams number}, following Echi's terminology for $1$-Williams numbers \cite{Echi}. We count Williams numbers with the required parity and a stronger congruence at each prime factor.
 
 \begin{theorem}\label{thm:main}
 There is an absolute $c>0$ such that for every sufficiently large real $T$ there are at least $T^c$ squarefree composites $n\le T$ with
@@ -61,7 +65,9 @@ There is an absolute $c>0$ such that for every sufficiently large real $T$ there
 Each such $n$ is $11$ modulo $24$, is a Williams number, and has an odd number of prime factors.
 \end{theorem}
 
-Indeed $24\mid p^2-1$, and $11$ has order two modulo $24$. Reducing $n\equiv p$ modulo $p-1$ and $p+1$ gives \eqref{eq:both}. In general those two reductions recover only $(p^2-1)/2\mid n-p$. Appendix~\ref{sec:local} describes exactly when the extra factor of two is present. The parameters in \eqref{eq:parameters} give $c=4^{-2\cdot10^{15}}$. The proof gives no numerical bound for the least example.
+To see the last assertion, observe that $24\mid p^2-1$, so $n\equiv p\equiv11\pmod{24}$. Since $11$ has order two modulo $24$, the number of factors is odd. Reduction modulo $p-1$ and $p+1$ gives \eqref{eq:both}. Conversely, \eqref{eq:both} gives only $(p^2-1)/2\mid n-p$ in general. Appendix~\ref{sec:local} characterizes the extra factor of two.
+
+The parameters in \eqref{eq:parameters} give $c=4^{-2\cdot10^{15}}$. The argument gives no numerical upper bound for the least example.
 
 \subsection{Consequences}
 
@@ -70,7 +76,7 @@ The integers in Theorem~\ref{thm:main} answer Williams's question with the fixed
 \end{corollary}
 
 \begin{proof}
-For every $p\mid n$, Fermat's theorem and $p-1\mid n-1$ give $a^n\equiv a\bmod p$ for every integer $a$. Squarefreeness gives the same congruence modulo $n$. Also $(\Delta/p)=-1$ at every factor and $(\Delta/n)=-1$ by parity. Let $P,Q$ be coprime integers with $P^2-4Q=\Delta$ and $\gcd(n,Q\Delta)=1$. Modulo $p$ the roots $\alpha,\beta$ of $X^2-PX+Q$ are distinct and conjugate in $\mathbb F_{p^2}$. Their $(p+1)$st powers are equal, both being their common norm. Since $p+1\mid n+1$,
+For every $p\mid n$, Fermat's theorem and $p-1\mid n-1$ give $a^n\equiv a\bmod p$ for every integer $a$. Squarefreeness gives the same congruence modulo $n$. Also $(\Delta/p)=-1$ at every factor and $(\Delta/n)=-1$ by parity. Let $P,Q$ be coprime integers with $P^2-4Q=\Delta$ and $\gcd(n,Q\Delta)=1$. Modulo $p$ the roots $\alpha,\beta$ of $X^2-PX+Q$ are distinct and conjugate in $\mathbb F_{p^2}$. Both roots have norm $\alpha^{p+1}=\beta^{p+1}=Q$. Since $p+1\mid n+1$,
 \[
  U_{n+1}(P,Q)=\frac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta}=0
  \quad\text{in }\mathbb F_p .
@@ -79,7 +85,7 @@ Thus the integer Lucas term $U_{n+1}(P,Q)$ is divisible by $n$. This is property
 \end{proof}
 
 \begin{corollary}\label{cor:howe}
-There are at least $T^c$ Carmichael numbers of order two up to $T$ for every sufficiently large $T$, in the sense of Howe \cite[Theorem 1]{Howe}. On each prime component of every commutative unital $\mathbb Z/n\mathbb Z$-algebra generated by at most two elements as a module, raising to $n$ acts as Frobenius.
+There are at least $T^c$ Carmichael numbers of order two up to $T$ for every sufficiently large $T$, in the sense of Howe \cite[Theorem 1]{Howe}. For each such $n$, the map $x\mapsto x^n$ acts as Frobenius on each prime component of every commutative unital $\mathbb Z/n\mathbb Z$-algebra generated by at most two elements as a module.
 \end{corollary}
 
 \begin{proof}
@@ -102,23 +108,23 @@ The first congruence follows from the Carmichael property. We have $n\equiv2\bmo
 by \eqref{eq:full}. The remainder vanishes modulo each $p$ and hence modulo $n$.
 \end{proof}
 
-The separate algorithm of \cite[Theorem 1.1]{Shunia} uses a different congruence and a different algebra. Corollary~\ref{cor:test} concerns the conjecture in Section~8 of that paper.
+The sufficient condition used in Corollary~\ref{cor:test} appears in \cite[Section~8.3]{Shunia}. The algorithm in \cite[Theorem~1.1]{Shunia} uses a different congruence in a different algebra.
 
 \subsection{Baillie--PSW pseudoprimes and Agrawal's conjecture}\label{sec:primality}
 
-Pomerance \cite{Pomerance} gave a heuristic for the existence of many strong base-$2$ pseudoprimes that also satisfy a Lucas congruence with discriminant $5$. Baillie, Fiori and Wagstaff \cite[Section~8]{BFW} explain how the same idea applies to their enhanced test. A related set of congruences occurs in the work of Lenstra and Pomerance \cite{LP} on Agrawal's conjecture. We obtain a power lower bound for a single family satisfying both sets of conditions.
+Pomerance \cite{Pomerance} gave a heuristic predicting many Williams numbers that are strong base-$2$ pseudoprimes and satisfy a Lucas congruence with discriminant $5$. Baillie, Fiori and Wagstaff \cite[Section~8]{BFW} explain how the heuristic extends to their enhanced test. Congruences closely related to \eqref{eq:both} also occur in the work of Lenstra and Pomerance \cite{LP} on Agrawal's conjecture. By prescribing the residue classes of the prime factors we can meet both sets of conditions at once.
 
 \begin{theorem}\label{thm:simultaneous}
-Fix a finite set $\mathcal R$ of primes $r\equiv1\pmod4$. With the same absolute $c$ as in Theorem~\ref{thm:main}, for all sufficiently large $T$ there are at least $T^c$ squarefree composites $n\le T$ satisfying \eqref{eq:full} with every prime factor congruent to $83$ modulo $240$. Each $n$ passes the strong Baillie--PSW test with both Method~A and Method~A$^*$, as well as the enhanced test of Baillie, Fiori and Wagstaff \cite[Sections~3 and~6]{BFW}. For every $r\in\mathcal R\cup\{5\}$ it also satisfies
+Fix a finite set $\mathcal R$ of primes $r\equiv1\pmod4$. With the same absolute $c$ as in Theorem~\ref{thm:main}, for all sufficiently large $T$ there are at least $T^c$ squarefree composites $n\le T$ satisfying \eqref{eq:full} with every prime factor congruent to $83$ modulo $240$. Each $n$ passes the strong Baillie--PSW test with both Selfridge's Method~A and Method~A$^*$ and the enhanced test of Baillie, Fiori and Wagstaff \cite[Sections~3 and~6]{BFW}. For every $r\in\mathcal R\cup\{5\}$ it also satisfies
 \begin{equation}\label{eq:agrawal}
  (X-1)^n\equiv X^n-1\pmod{n,X^r-1},\qquad n^2\equiv-1\pmod r .
 \end{equation}
 The threshold for $T$ may depend on $\mathcal R$.
 \end{theorem}
 
-Agrawal's conjecture \cite[Conjecture~6.1]{AKS} asserts that for a prime $r\nmid n$ the polynomial congruence in \eqref{eq:agrawal} implies that $n$ is prime or $n^2\equiv1\pmod r$. Already $r=5$ gives a contradiction. In this case the prime factors are $3$ modulo $80$, as in Lenstra's criterion \cite{LP}. See also Popovych \cite[Proposition~3.2]{Popovych}. The proof in Sections~\ref{sec:prescribe}--\ref{sec:polynomial} prescribes the classes of the prime factors, which \eqref{eq:full} alone does not determine modulo $5$.
+Agrawal's conjecture, stated in \emph{PRIMES is in P} \cite[Conjecture~6.1]{AKS}, asserts that for a prime $r\nmid n$ the polynomial congruence in \eqref{eq:agrawal} implies that $n$ is prime or $n^2\equiv1\pmod r$. The case $r=5$ already contradicts the conjecture. Here every prime factor is $3$ modulo $80$, as in Lenstra's criterion \cite{LP}. See also Popovych \cite[Proposition~3.2]{Popovych}.
 
-Agrawal, Kayal and Saxena \cite[Sections~3 and~6]{AKS} suggest requiring $r>\log_2 n$. The threshold in Theorem~\ref{thm:simultaneous} depends on the prescribed primes. Even a very large fixed $r$ need not give this inequality. We can instead choose $r$ together with $n$.
+Agrawal, Kayal and Saxena \cite[p.~791]{AKS} suggested adding the condition $r>\log_2 n$. Theorem~\ref{thm:simultaneous} alone does not settle this variant, since the threshold for $T$ depends on $\mathcal R$. We choose $r$ and $n$ together.
 
 \begin{theorem}\label{thm:growing}
 For every fixed real $A\ge1$ there are infinitely many pairs $(n,r)$ with $n$ a squarefree composite satisfying \eqref{eq:full}, $r$ prime, and
@@ -126,38 +132,93 @@ For every fixed real $A\ge1$ there are infinitely many pairs $(n,r)$ with $n$ a 
  r>(\log_2 n)^A,\qquad n^2\equiv-1\pmod r,\qquad
  (X-1)^n\equiv X^n-1\pmod{n,X^r-1}.
 \end{equation}
-All prime factors of $n$ are $83$ modulo $240$ and have the same residue modulo $r$. These integers pass the tests in Theorem~\ref{thm:simultaneous}. For any fixed $0<\theta\le1$ we may require $\log_2 n/r^{1/A}$ to tend to $\theta$ from below.
+All prime factors of $n$ are $83$ modulo $240$ and lie in a single residue class modulo $r$. Each $n$ passes the strong and enhanced tests in Theorem~\ref{thm:simultaneous}. For any fixed $0<\theta\le1$ we may choose the pairs so that $r\to\infty$ and $(\log_2 n)/r^{1/A}$ tends to $\theta$ from below.
 \end{theorem}
 
-In particular $r/\log_2 n$ can tend to one from above. In both theorems the order of $n$ modulo $r$ is four. Step~2 of the AKS algorithm \cite[Section~4]{AKS} requires an order greater than $(\log_2 n)^2$.
+Taking $A=\theta=1$, we obtain $r/\log_2 n\to1$ from above. In both theorems $n$ has order four modulo $r$. These moduli therefore fail the separate requirement in Step~2 of the AKS algorithm \cite[Section~4]{AKS} that the order exceed $(\log_2 n)^2$.
 
-Popovych \cite[Section~5]{Popovych} requires in addition that $(X+2)^n\equiv X^n+2\pmod{n,X^r-1}$. In our family this amounts to an extra divisibility at each prime factor $p$. We identify its modulus and show that it is at least $(r+3)/32$ when $p>r^2$. We give a sufficient condition on the least common multiple of these moduli for both congruences to hold with $r>(\log_2 n)^A$. Popovych's conjecture remains open.
+Popovych \cite[Section~5]{Popovych} proposed adding the congruence $(X+2)^n\equiv X^n+2\pmod{n,X^r-1}$. Proposition~\ref{prop:extra} expresses this condition as a divisibility at each prime factor $p$. We show that the extra modulus is at least $(r+3)/32$ when $p>r^2$. A bound on the least common multiple of these moduli would suffice to obtain both congruences with $r>(\log_2 n)^A$ (Theorem~\ref{thm:popovych}). The required bound remains open.
 
-After completing the original version of this work, we became aware of a nearly simultaneous and independent proof by Mikhail Ivanov~\cite{Ivanov} of the existence of infinitely many Williams numbers passing both the strong and enhanced Baillie--PSW tests. Our results additionally give a power lower bound for the counting function and refute Agrawal's conjecture.
+Let $F_j$ denote the Fibonacci numbers, with $F_0=0$ and $F_1=1$. Wagstaff \cite[p.~6 of the author's version]{Wagstaff} attributes to Baillie, Pomerance, Selfridge and himself the conjecture that an integer $n$ ending in $3$ or $7$ is prime if it divides $F_{n+1}$ and passes the base-$2$ Miller--Rabin test.
+
+\begin{corollary}\label{cor:fibonacci}
+Every $n$ furnished by either Theorem~\ref{thm:simultaneous} or Theorem~\ref{thm:growing} is a counterexample to this conjecture. In particular, for all sufficiently large $T$ there are at least $T^c$ such Williams numbers up to $T$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, $n$ has an odd number of prime factors. Each is $83$ modulo $240$, hence $3$ modulo $10$. Since $3^2\equiv-1\pmod{10}$, we have $n\equiv\pm3\pmod{10}$. The proof of Lemma~\ref{lem:bpsw} gives
+\[
+ 2^{(n-1)/2}\equiv-1\pmod n,\qquad F_{n+1}=U_{n+1}(1,-1)\equiv0\pmod n.
+\]
+Since $n\equiv11\pmod{24}$, the exponent $(n-1)/2$ is odd, so the first congruence gives the Miller--Rabin condition. The count follows from Theorem~\ref{thm:simultaneous} with $\mathcal R=\varnothing$.
+\end{proof}
+
+\subsection{Two quadratic Frobenius tests}
+Under the hypotheses of Theorem~\ref{thm:main}, two different rules for choosing the parameters of a Frobenius test lead to the same Gaussian integer $2+i$.
+
+\begin{corollary}\label{cor:frobenius}
+Every $n$ in Theorem~\ref{thm:main} passes Underwood's quadratic Frobenius test \cite[Section~4]{Underwood} and Khashin's Frobenius test \cite[Definitions~1.1 and~2.1]{Khashin}. For all sufficiently large $T$, at least $T^c$ Williams numbers up to $T$ pass both tests. This disproves Khashin's hypothesis \cite[Section~2.1]{Khashin} that his test has no pseudoprimes.
+\end{corollary}
+
+\begin{proof}
+Every prime $p\mid n$ is $3$ modulo $4$, so $\mathbb Z[i]/p\mathbb Z[i]$ is a field of order $p^2$ in which Frobenius acts by conjugation. Since $p^2-1\mid n-p$, we have $z^n\equiv z^p\equiv\overline z\pmod p$ for every $z\in\mathbb Z[i]$. Squarefreeness gives $z^n\equiv\overline z\pmod n$. Taking $z=2+i$ and using $z\overline z=5$, we obtain
+\[
+ (2+i)^n\equiv2-i,\qquad (2+i)^{n+1}\equiv5\pmod{n\mathbb Z[i]}.
+\]
+
+Since $n\equiv3\pmod4$, it is an odd nonsquare and $(-1/n)=-1$. Khashin takes the first $d$ in $-1,2,3,\ldots$ for which the Jacobi symbol $(d/n)$ differs from $1$. Here $d=-1$, so he tests $z^n\equiv\overline z\pmod n$ with $z=2+\sqrt d=2+i$. This is the first congruence.
+
+Underwood takes the least $a\ge0$ with $\bigl(\frac{a^2-4}{n}\bigr)=-1$. Here $a=0$ since $(-4/n)=-1$, and $\gcd((a+4)(2a+5),n)=\gcd(20,n)=1$ by \eqref{eq:full}. His test asks whether
+\[
+ (X+2)^{n+1}\equiv 2a+5\pmod{n,X^2-aX+1}.
+\]
+At $a=0$ the substitution $X=i$ identifies this with the second congruence. Since $n$ is a Carmichael number coprime to $5$, it also satisfies $5^{n-1}\equiv1\pmod n$, the Fermat congruence that Underwood checks first in his numerical search.
+\end{proof}
+
+Underwood \cite[Section~5]{Underwood} asks how close the least parameter giving a pseudoprime can come to the least admissible parameter. Here the two coincide at $a=0$.
+
+Khashin's earlier rule \cite[Definition~1.1]{KhashinEarly} takes the least odd prime $d$ with $(d/n)=-1$ and tests $(1+\sqrt d)^n\equiv1-\sqrt d\pmod n$. For the integers in Theorems~\ref{thm:simultaneous} and~\ref{thm:growing}, every prime factor $p$ is $83$ modulo $240$, so $(3/p)=1$ and $(5/p)=-1$. Since the number of factors is odd, $(3/n)=1$ and $(5/n)=-1$. Hence $d=5$. Modulo every $p\mid n$, Frobenius sends $\sqrt5$ to $-\sqrt5$, so the same argument gives $(1+\sqrt5)^n\equiv1-\sqrt5\pmod n$ in $\mathbb Z[\sqrt5]$.
+
+\subsection{Related work}
+Mikhail Ivanov \cite[Theorem~1 and Corollary~1]{Ivanov} and the author independently proved that infinitely many Williams numbers pass both the strong and the enhanced Baillie--PSW tests.\footnote{%
+We first learned of Ivanov's work and his \href{https://doi.org/10.5281/zenodo.25456332}{Lean formalization} through his \href{https://hexagonmath.org/2612.04939v1}{preprint}, which appeared on Hexagon on December~21, 2026.
+Our preprint \cite{Hexagon} appeared there on December~20, 2026 (\href{https://hexagonmath.org/2612.04961v1}{v1} and \href{https://hexagonmath.org/2612.04961v2}{v2}).}
+Our construction also gives a power lower bound for the number of such integers and disproves Agrawal's conjecture and its logarithmic variant.
+
+Interestingly, the two proofs are quite different. Ivanov uses an auxiliary prime and character estimates to select a product satisfying all the congruences at once. We use pairs of interchangeable products to correct one residue at a time while preserving all earlier congruences.
 
 \subsection{The obstruction and the construction}
 
-The proof of Alford, Granville and Pomerance \cite{AGP} of the infinitude of Carmichael numbers exploits primes whose predecessors divide a common integer. For \eqref{eq:both}, a prime on the predecessor side requires residue $1$, and a prime on the successor side requires residue $-1$. For example, $11-1$ and $59+1$ are both divisible by $5$, so $11$ and $59$ can never occur together. Chen and Greene \cite[p.~338]{CG} studied simultaneous smoothness with prescribed sets of prime factors. McIntosh and Dipra \cite[Sections 1--2]{MD} discuss Pomerance's heuristic and prove finiteness when all but the largest three factors are fixed. Zhang \cite{Zhang} studied counts from prescribed sets of possible factors.
+Alford, Granville and Pomerance \cite{AGP} proved the infinitude of Carmichael numbers by using primes whose predecessors divide a common integer. Kohlmeyer, Kruer, W.~Howe and Huffman \cite{KKHH}, and subsequently Granville with Claude \cite{Granville}, obtained a count of $T^{1-o(1)}$. A related second moment for large character sums appears in \cite[Section~2]{Granville}.
 
-For ordinary Carmichael numbers, Kohlmeyer, Kruer, W.~Howe and Huffman \cite{KKHH} and subsequently Granville with Claude \cite{Granville} obtained a count of $T^{1-o(1)}$. A related second moment for large character sums appears in \cite[Section 2]{Granville}. The additional congruences in \eqref{eq:both} create a difficulty even after all conflicts of signs have been excluded. The modulus for selecting a product can itself depend on which prime factors are selected.
+For Williams numbers, each odd prime dividing a predecessor $p-1$ forces the residue $1$ for $n$, while one dividing a successor $p+1$ forces $-1$. For instance, $11$ and $59$ cannot occur together since $5$ divides both $11-1$ and $59+1$. Chen and Greene \cite[p.~338]{CG} studied simultaneous smoothness with prescribed sets of prime factors. McIntosh and Dipra \cite[Sections~1--2]{MD} discuss Pomerance's heuristic and prove finiteness when all but the largest three factors are fixed. Zhang \cite{Zhang} studied counts from prescribed sets of possible factors.
+
+Even when the signs agree, the primes we select determine the modulus for the product. We separate the choice of primes from the correction of the product.
 
 To prove Theorems~\ref{thm:main} and~\ref{thm:simultaneous} we begin with two sets of primes. The larger primes supply many choices of factors and many pairs of interchangeable products. The smaller primes correct the product modulo a common modulus $M$. We arrange that for each correction prime $p$, all of $p^2-1$ divides $M$ except possibly one prime $q_p\mid p+1$. The missing condition is simply $n\equiv-1\bmod q_p$. Putting all possible $q_p$ into $M$ would make the character estimate used for the correction too costly.
 
-The order of selection resolves this problem. Before drawing the next correction prime, form many pairs of products $U,V$ which agree modulo $M$ and every previously drawn $q_p$. For almost every possible new prime modulus, subset products of the ratios $U/V$ represent every nonzero residue. The exceptional set can depend on the pairs. The pairs are already fixed when the new modulus is drawn. After drawing the whole list we meet the condition modulo $M$, and then replace factors $V$ by factors $U$ in order. No earlier condition changes. We impose the extra conditions for the entire drawn list, even though we eventually include only a subset of its primes.
+Before choosing each correction prime, we form many pairs of products $U,V$ that agree modulo $M$ and modulo every $q_p$ already chosen. For almost every possible new prime modulus, subset products of the ratios $U/V$ represent every nonzero residue. The order of these choices matters because the exceptional set depends on the pairs. Once the list is complete, we first meet the congruence modulo $M$ and then replace selected products $V$ by their partners $U$ in order. Each replacement preserves every earlier congruence. We impose the extra conditions for the entire list, even though the final product uses only a subset of its primes.
 
-For Theorem~\ref{thm:growing} we first find a prime divisor $r$ of $p^2+1$ shared by many candidates $p$. We must keep $\log_2 n$ below $r^{1/A}$. We shorten the lists of interchangeable products by counting collisions of products of several ratios. A single correction prime may now introduce several new moduli. We estimate the probability of their joint occurrence before making the draw.
+For Theorem~\ref{thm:growing} we first find a prime $r$ dividing $p^2+1$ for many candidates $p$. The restriction $\log_2 n<r^{1/A}$ leaves room for fewer factors. Counting collisions between products of several ratios lets us shorten the lists of pairs. A single correction prime may now introduce several moduli. The key estimate \eqref{eq:prefix} bounds the probability of a prescribed initial segment of these moduli before we reveal any part of the draw.
 
 \subsection{Inputs and organization}
 
-The two recent inputs are Hughes's comparison theorem for one shifted prime \cite[Theorem 3]{Hughes} and the extended Riemann hypothesis for Dedekind zeta functions and its Dirichlet consequence in OpenAI \cite[Theorem 1.1 and Corollary 1.2]{ERH}. We use these as theorems from the cited releases. Sutherland \cite{Sutherland} reports independent checks of the formal statements for number fields and primitive Dirichlet characters. We specify the analytic estimates used below. The main argument requires neither an Elliott--Halberstam estimate nor a joint distribution hypothesis for the factorizations of $p-1$ and $p+1$.
+Two recent results enter the proof. Hughes's comparison theorem for a single shift of a prime \cite[Theorem~3]{Hughes} supplies \eqref{eq:hughes}. The extended Riemann hypothesis for Dedekind zeta functions and its Dirichlet consequence, as stated in \cite[Theorem~1.1 and Corollary~1.2]{ERH}, enter through the character bounds in Lemma~\ref{lem:char} and the prime ideal estimate \eqref{eq:PIT}. Sutherland \cite{Sutherland} reports independent checks of the formal statements and proofs for number fields and primitive Dirichlet characters. The main argument requires neither an Elliott--Halberstam estimate nor a hypothesis on the joint factorizations of $p-1$ and $p+1$.
 
-Sections~\ref{sec:inputs}--\ref{sec:residue} give the prime supply, the common product congruence and the estimate for a new modulus. Section~\ref{sec:construction} proves Theorems~\ref{thm:main} and~\ref{thm:simultaneous}. Sections~\ref{sec:choose-r} and~\ref{sec:build-r} prove Theorem~\ref{thm:growing}. Section~\ref{sec:popovych} treats the extra congruence of Popovych. Section~\ref{sec:near} gives a larger exponent in a related count allowing a small number of exceptions. Sections~\ref{sec:marks}--\ref{sec:transfer} study a separate route through simultaneous smoothness. The appendices give a character-sum alternative, local criteria in degrees three and four, a limitation on joint factor statistics and a finite search.
+Sections~\ref{sec:inputs}--\ref{sec:residue} establish the supply of primes, coverage in the common modulus and the estimate for a new prime modulus. Section~\ref{sec:construction} proves Theorems~\ref{thm:main} and~\ref{thm:simultaneous}. Sections~\ref{sec:choose-r} and~\ref{sec:build-r} prove Theorem~\ref{thm:growing}. Section~\ref{sec:popovych} treats Popovych's second congruence.
 
-The accompanying Lean development \cite{Lean} verifies finite parts of the proof. These include the sieve inequality, the character criterion with deletions and the final assembly from its stated hypotheses. A full formalization is forthcoming in the author's \href{https://github.com/jshunia/autoresearch/tree/main/williams-numbers/lean}{autoresearch repository}. The analytic estimates and the construction of inputs to the finite lemmas are proved here on paper.
+Section~\ref{sec:near} gives a larger exponent when a small number of prime factors may be exceptional. Sections~\ref{sec:marks}--\ref{sec:transfer} study a separate approach through simultaneous smoothness. The appendices give a character-sum alternative, local criteria in degrees three and four, a limitation on joint factor statistics and a finite search.
+
+\subsection{Formal verification}\label{sec:lean}
+The Prove2Me project led by \textsf{vincentmele} \cite{Prove2Me} records two Lean proofs based on our Hexagon preprint \cite{Hexagon}. Its first goal is Theorem~\ref{thm:main} with an existential exponent $c$, as in both versions. Its second goal, based on version~2, gives the count in Theorem~\ref{thm:simultaneous}, the residue class $83$ modulo $240$ and both congruences in \eqref{eq:agrawal} for every $r\in\mathcal R\cup\{5\}$. The test in that goal combines the strong base-$2$ condition with the ordinary Lucas test using Method~A.
+
+The accompanying Lean files \cite{Lean} prove Lemma~\ref{lem:bpsw} from the prime-factor hypotheses. From the first count they deduce Corollary~\ref{cor:frobenius}. They also verify Khashin's earlier test under the additional residue condition modulo $240$. From the second count they deduce the strong and enhanced tests in Theorem~\ref{thm:simultaneous} and the bound in Corollary~\ref{cor:fibonacci} with the same exponent. They also prove the local criterion in Proposition~\ref{prop:extra} and the order bound in Theorem~\ref{thm:order} independently of either count.
+
+For the growing modulus, the files verify the selection of a residue class at the end of Proposition~\ref{prop:windows}, Lemma~\ref{lem:condition}, the finite moment and coverage arguments in Lemma~\ref{lem:short}, and the count and summation over initial segments in \eqref{eq:prefix}. They derive Theorems~\ref{thm:growing} and~\ref{thm:popovych} from the corresponding arithmetic and size conclusions of Proposition~\ref{prop:assembly-r}, including both smoothness criteria in Theorem~\ref{thm:popovych}. The analytic construction of the sequences in Sections~\ref{sec:choose-r}--\ref{sec:build-r} remains outside these proofs.
 
 \section{Estimates for one shifted prime}\label{sec:inputs}
 
-Unsubscripted logarithms are natural, and $\log_2$ denotes the logarithm to base two. Letters $\ell,p,q$ in prime sums or prime products denote primes. Write $\varphi$ for Euler's function, $\omega(m)$ for the number of distinct prime factors of $m$, and $P^+(m)$ for the largest prime factor, with $P^+(1)=1$. An integer is $y$-smooth if $P^+(m)\le y$. Constants in estimates may depend on fixed exponents and smooth functions. We write $X^{o(1)}$ for a positive quantity whose logarithm is $o(\log X)$. All such estimates used in making successive choices will be uniform over the previous choices.
+Unsubscripted logarithms are natural, and $\log_2$ denotes the logarithm to base two. Letters $\ell,p,q$ in prime sums or prime products denote primes. Write $\varphi$ for Euler's function, $\omega(m)$ for the number of distinct prime factors of $m$, and $P^+(m)$ for the largest prime factor, with $P^+(1)=1$. A positive integer $m$ is $y$-smooth if $P^+(m)\le y$. Constants in estimates may depend on fixed exponents and smooth functions. We write $X^{o(1)}$ for a positive quantity whose logarithm is $o(\log X)$. In arguments involving successive choices, these estimates are uniform in all previous choices.
 
 We use the prime number theorem for fixed reduced progressions, for instance \cite[Theorem 11.5]{Kedlaya}, and the elementary estimates
 \begin{equation}\label{eq:mertens}
@@ -168,7 +229,7 @@ Indeed, summing $\log n=\sum_{d\mid n}\Lambda(d)$ up to $z$, where $\Lambda$ is 
 
 \subsection{Dependence on the modulus}
 
-The modulus below may be exponential in a power of the prime scale. We need only one power of its logarithm.
+The moduli $m$ we use can be as large as $\exp(x^\delta)$ for a fixed $\delta>0$. It is therefore important that the bounds below contain only one factor of $\log(mx)$.
 
 \begin{lemma}\label{lem:char}
 Let $u$ be smooth with compact support in $(0,\infty)$. For every nonprincipal Dirichlet character $\chi\bmod m$, including imprimitive characters, and $x\ge 10$,
@@ -181,7 +242,7 @@ Let $u$ be smooth with compact support in $(0,\infty)$. For every nonprincipal D
 \end{lemma}
 
 \begin{proof}
-The Dirichlet result of \cite{ERH} gives nonvanishing of $L(s,\chi)$ in $\Re s>1/2$, using also classical nonvanishing on the line $1$. Omitted Euler factors have zeros only on $\Re s=0$. Partial summation using $|\sum_{n\le v}\chi(n)|\le m$ gives $|L(s,\chi)|\le m|s|/\Re s$ in the right half-plane.
+The Dirichlet case of \cite{ERH}, together with classical nonvanishing on $\Re s=1$, gives $L(s,\chi)\ne0$ for $\Re s>1/2$. For imprimitive characters the omitted Euler factors have zeros only on $\Re s=0$. Partial summation using $|\sum_{n\le v}\chi(n)|\le m$ gives $|L(s,\chi)|\le m|s|/\Re s$ in the right half-plane.
 
 In the open disc of radius $3/2$ about $z_0=2+it$ choose the analytic logarithm given at $z_0$ by the absolutely convergent Euler product. Its value there is $O(1)$. The function $f(z)=\log L(z,\chi)-\log L(z_0,\chi)$ satisfies $\Re f<A=C_0\log(m(3+|t|))$ there for an absolute $C_0$. Applying Schwarz's lemma to $f/(2A-f)$ gives $|f|\ll A/\eta$ within distance $3/2-\eta$ of $z_0$. With $\eta=1/(2\log x)$, Cauchy's estimate on circles of radius $\eta$ gives
 \[
@@ -202,7 +263,7 @@ For the sharp cutoff, average $\mathbf 1_{v\le1+h}$ over $0\le h\le\delta=x^{-1/
  \frac{(1+\delta)^{s+1}-1}{\delta s(s+1)}
  \ll\min\big((1+|t|)^{-1},\delta^{-1}(1+|t|)^{-2}\big).
 \]
-The same contour shift is valid, and integration up to and beyond $|t|=\delta^{-1}$ costs at most one further factor $\log x$. The boundary interval costs $O(\sqrt x\log x)$ trivially. Removing powers and using partial summation gives \eqref{eq:sharpchar}.
+We shift the contour as before and split the integral at $|t|=\delta^{-1}$. This costs at most one further factor of $\log x$. The interval $(x,x(1+\delta)]$ contributes $O(\sqrt x\log x)$ by the trivial bound. Removing higher prime powers and applying partial summation gives \eqref{eq:sharpchar}.
 \end{proof}
 
 \begin{corollary}\label{cor:aux}
@@ -210,12 +271,12 @@ Given $L\ge2$, a unit $g\bmod L$ and sufficiently large $Z$, there is a prime $p
 \end{corollary}
 
 \begin{proof}
-Apply character inversion with a fixed nonzero smooth weight $u\ge0$ supported in $(1/2,1)$ at height $x=(LZ)^6$. All primes in its support exceed $L$. The principal contribution to the weighted prime sum is $(\int u+o(1))x/\varphi(L)$ by the prime number theorem. By \eqref{eq:estimate} the total error from all other characters is $O(\sqrt x\log^3 x)$. The first term dominates since $\varphi(L)\le L$.
+Apply character inversion with a fixed nonzero smooth weight $u\ge0$ supported in $(1/2,1)$ at height $x=(LZ)^6$. All primes in its support exceed both $L$ and $Z$. The principal contribution to the weighted prime sum is $(\int u+o(1))x/\varphi(L)$ by the prime number theorem. By \eqref{eq:estimate} the total error from all other characters is $O(\sqrt x\log^3 x)$. The first term dominates since $\varphi(L)\le L$.
 \end{proof}
 
 \subsection{Smooth integers in reduced progressions}
 
-Fix $0<a<1$, and a smooth function $W$ of compact support in $(1/2,1)$ with $0\le W\le1$ and $\int W>0$. Let
+Fix $0<a<1$ and a smooth function $W$ of compact support in $(1/2,1)$ with $0\le W\le1$ and $\int W>0$. Let
 \[
  U(n)=W(2n/Z)\mathbf 1_{P^+(n)\le Z^a},\qquad
  H=\tfrac12\rho(1/a)\int W(t)\,dt ,
@@ -235,13 +296,13 @@ Uniformly for $m\le Z^{1/10}$ and $(h,m)=1$,
 \end{lemma}
 
 \begin{proof}
-For completeness, apply inclusion-exclusion to primes exceeding $Z^a$ in $n/e$. The fixed $e$ is eventually smooth. At most $\lfloor1/a\rfloor$ distinct primes enter. For their product $d\le Z/(2e)$ the sum of $W(2edj/Z)$ over positive integers $j$ is $(Z/(2ed))\int W+O_W(1)$. For each fixed nonzero tuple length the total number of such tuples is $O_a(Z/\log Z)$. Indeed fix all but the last prime, apply $\pi(v)\ll v/\log v$ with $v\ge Z^a$ to the last, and use $\sum_{Z^a<p\le Z}1/p=O_a(1)$ for the others. By \eqref{eq:mertens}, on writing $t_i=\log p_i/\log(Z^a)$, the limiting factor multiplying $(Z/(2e))\int W$ is
+For large $Z$ the fixed integer $e$ is $Z^a$-smooth. Apply inclusion-exclusion to the primes exceeding $Z^a$ that divide $n/e$. At most $\lfloor1/a\rfloor$ such primes can occur when $W(2n/Z)\ne0$. For their product $d\le Z/(2e)$ the sum of $W(2edj/Z)$ over positive integers $j$ is $(Z/(2ed))\int W+O_W(1)$. For each fixed $j\ge1$ there are $O_a(Z/\log Z)$ such $j$-tuples. To see this, fix all but the last prime, apply $\pi(v)\ll v/\log v$ with $v\ge Z^a$ to the last, and use $\sum_{Z^a<p\le Z}1/p=O_a(1)$ for the others. By \eqref{eq:mertens}, on writing $t_i=\log p_i/\log(Z^a)$, the limiting factor multiplying $(Z/(2e))\int W$ is
 \[
  R(u)=\sum_{j\ge0}\frac{(-1)^j}{j!}
    \int_{\substack{t_i\ge1\\ t_1+\cdots+t_j\le u}}\prod_{i=1}^j\frac{dt_i}{t_i},
  \qquad u=1/a .
 \]
-The empty integral is one. Here the boundary has measure zero, and repeated primes contribute $o(1)$ by the sum of their reciprocal squares. Differentiating with respect to $u$ and using $u=\sum t_i$ on the boundary gives $uR'(u)=-R(u-1)$ for $u>1$, by symmetry among the $j$ terms. Thus $R=\rho$. The identity $u\rho(u)=\int_{u-1}^u\rho(v)\,dv$ for $u\ge1$ follows by differentiating. It excludes a first zero. This proves \eqref{eq:fixedmultiple}.
+The empty integral is one. Here the boundary has measure zero, and repeated primes contribute $o(1)$ by the sum of their reciprocal squares. Differentiating with respect to $u$ and using $u=\sum t_i$ on the boundary gives $uR'(u)=-R(u-1)$ for $u>1$, by symmetry among the $j$ terms. Thus $R=\rho$. Differentiation and the value at $u=1$ give $u\rho(u)=\int_{u-1}^u\rho(v)\,dv$ for $u\ge1$. At a first zero the right side would be positive. This proves \eqref{eq:fixedmultiple}.
 
 For \eqref{eq:smoothap} take a nonprincipal character $\chi\bmod m$. By the same inclusion-exclusion and Mellin inversion on $\Re s=2/3$, the sum $\sum_n U(n)\chi(n)$ is the integral, with measure $ds/(2\pi i)$, of
 \[
@@ -250,7 +311,7 @@ For \eqref{eq:smoothap} take a nonprincipal character $\chi\bmod m$. By the same
  \sum_{j=0}^{\lfloor1/a\rfloor}(-1)^j
  \sum_{Z^a<p_1<\cdots<p_j\le Z}\prod_{i=1}^j\chi(p_i)p_i^{-s}.
 \]
-The empty product is one. Each term whose total argument is outside the support integrates to zero, so the separate upper bounds $Z$ cause no error. The first Dirichlet polynomial is $O(m(1+|s|))$ by periodicity. By \eqref{eq:sharpchar} and partial summation,
+The empty product is one. Terms with $2up_1\cdots p_j/Z$ outside the support of $W$ integrate to zero, so the separate upper bounds $Z$ cause no error. The first Dirichlet polynomial is $O(m(1+|s|))$ by periodicity. By \eqref{eq:sharpchar} and partial summation,
 \[
  \left|\sum_{Z^a<p\le Z}\chi(p)p^{-s}\right|
  \ll (1+|s|)Z^{-a/6}(\log Z)^4 .
@@ -269,7 +330,7 @@ We use the following special case of Hughes \cite[Theorem 3]{Hughes}. For $\nu=1
  \sum_{p\le x}(\log p)f(p+\nu)
  =\sum_{m\le x}\Lambda_w(m)f(m+\nu)+O(x(\log x)^{-1/4}).
 \end{equation}
-Nonpositive arguments are omitted. We use the uniformity in $f$, which can depend on the large parameter. We always take $w=(\log Z)^{B_1}$ for a fixed $B_1>B_0+1$ throughout a dyadic interval at scale $Z$. This lies in the allowed range at both endpoints and at all intermediate heights, including heights between $Z$ and $Z+1$.
+Nonpositive arguments are omitted. Uniformity in $f$ allows us to choose $f$ as a function of $Z$. We keep $w=(\log Z)^{B_1}$ fixed throughout each dyadic interval, with $B_1>B_0+1$. This choice is admissible for every $Z/2\le x\le Z+1$ when $Z$ is large.
 
 A fixed progression restriction on the variable $m$ is allowed in \eqref{eq:hughes}. To see this, put $t=m+\nu$. For a prime power $\ell^v$ in the modulus, a zero residue for $t$ requires $v_\ell(t)\ge v$. For any other residue, prescribe the exact valuation $j<v$ and detect the unit part modulo $\ell^{v-j}$ by characters of $t/\ell^{v_\ell(t)}$. This unit-part map is completely multiplicative. An indicator prescribing a set of valuations containing zero is multiplicative, and any other valuation indicator is one minus such a function. Multiplying the expansions gives a fixed linear combination of admissible weights. Smooth cutoffs of bounded variation on the interval follow by partial summation.
 
@@ -294,9 +355,9 @@ For all sufficiently large $Z$, at least $c_a Z/(\varphi(D)\log Z)$ primes $Z/2<
 Here $c_a>0$ is independent of the fixed $B$. The threshold for $Z$ may depend on $B,a,k$.
 \end{proposition}
 
-Only the first restriction on the prime factors needs a lower bound at primes. For the other we bound the loss by sieving a sequence of smooth integers. A feature of this sequence is that a residue which is a unit at $\ell$ cannot occur when $\ell\mid n$. We keep this dependence in the sieve.
+We first count primes $p$ with $p-1$ smooth. We then bound the loss from those $p$ for which $p+1$ has too few prime divisors in $(Z^a,Z^b]$. For this upper bound we sieve the smooth integers $n=(p-1)/2$. All forbidden residues modulo $\ell$ are units, so none can occur when $\ell\mid n$. We retain this dependence in the sieve.
 
-\subsection{A lower bound on the first side}
+\subsection{Counting primes with a smooth predecessor}
 
 Take $U,W,H$ from Lemma~\ref{lem:smooth}, with $W$ fixed once and for all. By \eqref{eq:hughes},
 \begin{equation}\label{eq:firstside}
@@ -312,7 +373,7 @@ Primes dividing $D$ are already excluded from $2n+1$. Expand the remaining exclu
  \prod_{\ell\le w}\frac{\ell}{\ell-1}
  \prod_{\substack{\ell\le w\\\ell\nmid Dn}}\left(1-\frac1{\ell-1}\right)+o(Z).
 \end{equation}
-In fact the condition $(n,e)=1$ in the main term of \eqref{eq:smoothap} removes precisely the factors at primes dividing $n$. For each $n$ the tail is bounded by the exponential series tail starting at $\lfloor(\log\log Z)^2\rfloor$ with parameter $\sum_{5\le\ell\le w}1/(\ell-1)=O(\log\log w)$. This is negligible even after multiplication by $\prod_{\ell\le w}\ell/(\ell-1)\ll\log w$.
+The restriction $(n,e)=1$ in the main term of \eqref{eq:smoothap} removes precisely the factors at primes dividing $n$. For each $n$ the truncation error is bounded by the tail of the exponential series starting at $\lfloor(\log\log Z)^2\rfloor$ with parameter $\sum_{5\le\ell\le w}1/(\ell-1)=O(\log\log w)$. This is negligible even after multiplication by $\prod_{\ell\le w}\ell/(\ell-1)\ll\log w$.
 
 By \eqref{eq:fixedmultiple} and inclusion-exclusion at $D$, the mass of $U$ on $(n,D)=1$ is $(1+o(1))HZ\varphi(D)/D$. The factors at $\ell\mid D$ in \eqref{eq:presieve} give $D/\varphi(D)$. The rest contribute at least $\prod_{j\ge4}(1-1/j^2)=3/4$. Thus
 \begin{equation}\label{eq:presievedlower}
@@ -340,12 +401,12 @@ Then $P(0)=1$. For independent Bernoulli variables $I_\ell$ of means $g_\ell$, d
 \end{equation}
 For the inequality, $G\prod(1-g_\ell)$ is the probability that $\prod_{I_\ell=1}\ell\le R$. The expected logarithm of this product is at most $2\log z+O(1)$ by \eqref{eq:mertens}, less than $(\log R)/2$ for large $Z$. Apply Markov's inequality.
 
-In the sum of $U(n)P(I(n))^2$ over $n\equiv h\bmod D$, reduce $I_\ell^2$ to $I_\ell$ and apply \eqref{eq:smoothap} to each monomial. A monomial on $\ell\mid e$, with $e$ squarefree, specifies $\prod_{\ell\mid e}((\ell-1)g_\ell)$ reduced classes modulo $De$. Its main term is
+In the sum of $U(n)P(I(n))^2$ over $n\equiv h\bmod D$, reduce $I_\ell^2$ to $I_\ell$ and apply \eqref{eq:smoothap} to each monomial. A monomial $\prod_{\ell\mid e} I_\ell(n)$, with $e$ squarefree, specifies $\prod_{\ell\mid e}((\ell-1)g_\ell)$ reduced classes modulo $De$. Its main term is
 \[
  \frac1{\varphi(D)}
  \sum_{(n,D)=1}U(n)\prod_{\ell\mid e}\big(g_\ell\mathbf 1_{\ell\nmid n}\big).
 \]
-These are the moments of the independent model with the coordinates dividing $n$ forced to zero. It follows that the sum of squares has main term
+For each $n$, the product in this expression is the corresponding moment of the independent model with $I_\ell$ set to zero whenever $\ell\mid n$. It follows that the sum of squares has main term
 \begin{equation}\label{eq:mixture}
  \frac1{\varphi(D)}\sum_{(n,D)=1} U(n)
  \mathbb E\big[P(I)^2\mid I_\ell=0\text{ for every }\ell\in\mathcal L\text{ dividing }n\big].
@@ -382,7 +443,7 @@ For the first product replace $1/(\ell-1)$ by $1/\ell$ and use
 $\prod_{\ell\le z}(1-1/\ell)^{-1}\ge\sum_{m\le z}1/m\ge\log z$.
 For the second use \eqref{eq:mertens} after taking logarithms.
 
-For a prime counted in \eqref{eq:presievedlower} with fewer than $k$ band divisors of $p+1$, the probability of no forbidden residue is at least $2^{1-k}$. The square equals one on this event and is always nonnegative. Thus the total log-weight of such primes is at most $2^{k-1}\log Z$ times the flag average of the sum of $U(n)P(I(n))^2$ over $n\equiv h\bmod D$. By \eqref{eq:selberg}--\eqref{eq:flags} the loss is at most
+Suppose $p$ contributes to \eqref{eq:presievedlower} and $p+1$ has fewer than $k$ prime divisors in $(Z^a,Z^b]$. With probability at least $2^{1-k}$ none of these divisors is flagged. On this event $n=(p-1)/2$ avoids all forbidden residues, so $P(I(n))^2=1$. Thus the total log-weight of such primes is at most $2^{k-1}\log Z$ times the flag average of the sum of $U(n)P(I(n))^2$ over $n\equiv h\bmod D$. By \eqref{eq:selberg}--\eqref{eq:flags} the loss is at most
 \[
  \left(4000\cdot 2^{k-1}\sqrt{a/b}+o(1)\right)HZ/\varphi(D).
 \]
@@ -391,7 +452,7 @@ The factor $4000$ comes from $2$ in \eqref{eq:selberg}, $2$ in \eqref{eq:cost} a
 
 \section{Products in the common modulus}\label{sec:product}
 
-Let $D$ be a finite abelian group, written multiplicatively, and $\widehat D$ its group of complex characters. For a character value $z=e^{2\pi i t}$ write $\|t\|$ for distance to the nearest integer. We use
+Let $D$ be a finite abelian group, written multiplicatively, and $\widehat D$ its group of complex characters. For a character value $z=e^{2\pi i t}$ write $\|t\|$ for the distance from $t$ to the nearest integer. We use
 \begin{equation}\label{eq:chord}
  \left|\frac{1+z}{2}\right|
  =\sqrt{1-|1-z|^2/4}\le e^{-|1-z|^2/8}
@@ -403,10 +464,10 @@ The last inequality follows from $|1-z|=2|\sin(\pi t)|\ge4\|t\|$. Given labels $
  \sum_{1\ne\psi\in\widehat D}\overline{\psi(g)}
              \prod_i\frac{1+\psi(a_i)}2 .
 \end{equation}
-In particular, if the sum of the absolute values of the nonidentity terms is below one, all elements are represented. The labels need not have distinct residues. We will distinguish between taking subsets of labels and drawing a short list of labels first.
+In particular, if the sum of the absolute values of the nonidentity terms is below one, all elements are represented. The same group element may label several positions. We apply this criterion both to the full list and to a short random sample from it.
 
 \begin{proposition}\label{prop:sample}
-Let $A\mid M$be positive integers, $M>1$, and let $b$ satisfy $b^4\equiv1\pmod A$. Let $\mathcal P$ consist of $N\ge X^{1-o(1)}/A$ distinct primes in $(X/2,X]$ coprime to $M$ and congruent to $b\bmod A$. Suppose for some fixed $\eta>0$ that
+Let $A$ and $M$ be positive integers with $A\mid M$ and $M>1$. Let $b$ satisfy $b^4\equiv1\pmod A$. Let $\mathcal P$ consist of $N\ge X^{1-o(1)}/A$ distinct primes in $(X/2,X]$ coprime to $M$ and congruent to $b\bmod A$. Suppose for some fixed $\eta>0$ that
 \begin{equation}\label{eq:samplehyp}
  \sqrt X\log(MX)\le X^{1-\eta}/A.
 \end{equation}
@@ -421,13 +482,13 @@ For any fixed $\epsilon>0$ and any integer $s\ge X^\epsilon\log(2M)$, take $s$ i
 \end{proposition}
 
 \begin{proof}
-Let $H_0=\{u\in G:u\equiv1\bmod A\}$. A character of $H$ extends to $G$. Indeed, adjoining one generator at a time, if its least positive power in the previous group is its $j$th power, assign to it any $j$th root of the corresponding character value. This gives a well-defined extension. For prime sums we give characters value zero at primes dividing $M$.
+Let $H_0=\{u\in G:u\equiv1\bmod A\}$. Since $H/H_0$ embeds into the group generated by $b$ modulo $A$, we have $[H:H_0]\le4$. To extend a character $\chi$ of $H$ to $G$, adjoin one generator $g$ at a time. If $j$ is the least positive integer for which $g^j$ lies in the current subgroup, any $j$th root of $\chi(g^j)$ defines a consistent value at $g$. For prime sums we give characters value zero at primes dividing $M$.
 
-Fix a nonnegative smooth $u$ supported in $(1/3,2)$ and at least one on $[1/2,1]$. If a character of $H$ is nontrivial on $H_0$, extend it and restrict the prime sum in \eqref{eq:estimate} to $p\equiv b\bmod A$. Character inversion modulo $A$ gives twists of total absolute coefficient one. All are nonprincipal modulo $M$, as the twisting characters are trivial on $H_0$. Hence the same error
+Fix a nonnegative smooth $u$ supported in $(1/3,2)$ and at least one on $[1/2,1]$. If a character of $H$ is nontrivial on $H_0$, extend it and restrict the prime sum in \eqref{eq:estimate} to $p\equiv b\bmod A$. Character inversion modulo $A$ gives a linear combination of twists whose coefficients have absolute values summing to one. Every twist is nonprincipal modulo $M$, since the twisting characters are trivial on $H_0$. Hence the same error
 \[
  E=\sqrt X(\log X)^2\log(MX)
 \]
-bounds the restricted sum up to a constant. For an arbitrary character, positivity bounds the sum in absolute value by $O(X/\varphi(A)+E)=O(X/\varphi(A))$. This follows from the same inversion for the progression alone. Its principal sum is at most $O(X)$before division by $\varphi(A)$. We use here and below $E=o(N)$by \eqref{eq:samplehyp}.
+bounds the restricted sum up to a constant. For an arbitrary character, positivity bounds the absolute value by the weighted prime sum over the progression. The same inversion gives $O(X/\varphi(A)+E)=O(X/\varphi(A))$, since the principal sum is $O(X)$ before division by $\varphi(A)$. We use here and below $E=o(N)$ by \eqref{eq:samplehyp}.
 
 For $T\subseteq\mathcal P$ with $|T|\ge N/2$ put $D_T=\langle T\rangle$ and define
 \[
@@ -448,13 +509,13 @@ for a sufficiently large absolute $C_1$. Indeed, take either all characters of $
  &\ll j X/\varphi(A)+j^2 E .
  \end{aligned}
 \end{equation}
-For each $\chi$ at most four quotients $\chi\overline{\chi'}$ are trivial on $H_0$, since $[H:H_0]\le4$. This proves \eqref{eq:indexbound}, using $A/\varphi(A)=X^{o(1)}$by \eqref{eq:mertens} and $A\le\sqrt X$.
+For each $\chi\in\mathcal C$ at most four quotients $\chi\overline{\chi'}$ are trivial on $H_0$, since $[H:H_0]\le4$. This proves \eqref{eq:indexbound}, using $A/\varphi(A)=X^{o(1)}$ by \eqref{eq:mertens} and $A\le\sqrt X$.
 
-Start with $T=\mathcal P$. While $U_T(r_0)$ contains a nontrivial subgroup, remove the primes at which any member of that subgroup is nontrivial. At each removed prime, a uniform member of the subgroup has values uniform on the roots of unity of some order $l\ge2$. Their mean distance in turns from one is $\lfloor l^2/4\rfloor/l^2\ge2/9$. Thus at most $5r_0|T|$ primes are lost. The new generated group has index at least two in $D_T$. Recompute the neighborhood after each step. Even $\lfloor\log_2 K\rfloor+1$ steps would retain half the primes for large $X$ and would contradict \eqref{eq:indexbound}.
+Start with $T=\mathcal P$. While $U_T(r_0)$ contains a nontrivial subgroup, remove the primes at which any member of that subgroup is nontrivial. At each removed prime $p$ the value of a uniformly chosen member $\psi$ of this subgroup is uniform on the $\ell$th roots of unity for some $\ell\ge2$. Thus the mean of $\|t_{\psi,p}\|$ is $\lfloor\ell^2/4\rfloor/\ell^2\ge2/9$. Averaging $d_T(\psi)\le r_0$ over the subgroup shows that at most $5r_0|T|$ primes are lost. The remaining primes generate a subgroup of index at least two in $D_T$. Recompute $U_T(r_0)$ after each step. Even $\lfloor\log_2 K\rfloor+1$ steps would retain half the primes for large $X$ and would contradict \eqref{eq:indexbound}.
 
-At termination put $S=T$, $D=D_T$. Every nonidentity $\psi$ satisfies $d_S(\psi)>r_0/K$. Otherwise the identity and the first $K$ powers of $\psi$belong to $U_S(r_0)$by subadditivity. A repetition places the entire nontrivial cyclic subgroup in this set, and without a repetition the size bound fails. This proves \eqref{eq:separated}.
+At termination put $S=T$, $D=D_T$. Every nonidentity $\psi$ satisfies $d_S(\psi)>r_0/K$. Otherwise the identity and the first $K$ powers of $\psi$ belong to $U_S(r_0)$ by subadditivity. A repetition places the entire nontrivial cyclic subgroup in this set, and without a repetition the size bound fails. This proves \eqref{eq:separated}.
 
-Put $\gamma=r_0/K$. For the full set $S$, \eqref{eq:chord} and Cauchy--Schwarz give a bound $\exp(-2|S|\gamma^2)$ for each nonidentity term of \eqref{eq:fourier}. Since $|S|\gamma^2\gg X^{1-o(1)}/A$ dominates $\log M$by \eqref{eq:samplehyp}, the sum of their absolute values is $o(1)$.
+Put $\gamma=r_0/K$. For the full set $S$, \eqref{eq:chord} and Cauchy--Schwarz give a bound $\exp(-2|S|\gamma^2)$ for each nonidentity term of \eqref{eq:fourier}. Since $|S|\gamma^2\gg X^{1-o(1)}/A$ dominates $\log M$ by \eqref{eq:samplehyp}, the sum of their absolute values is $o(1)$.
 
 For a uniform draw $p$ from $S$, $\mathbb E\|t_{\psi,p}\|^2\ge\gamma^2$. Also $e^{-2v}\le1-v$ for $0\le v\le1/4$. For $s$ independent draws the expected sum of the absolute values in question is therefore at most
 \[
@@ -475,7 +536,7 @@ The labels in Lemma~\ref{lem:delete} can themselves stand for products. We shall
 
 \section{Products modulo a new prime}\label{sec:residue}
 
-We call the set of primes with nonzero valuation in a positive rational number its \emph{support}. We use the following estimate for a list fixed before the modulus is chosen.
+The \emph{support} of a positive rational number $w$ is the set of primes $p$ for which $v_p(w)\ne0$. We now fix a list of ratios before choosing the prime modulus. The estimate below allows us to discard some ratios after choosing the modulus.
 
 \begin{proposition}\label{prop:residue}
 Fix $C>2$. Let $X^{0.49}\le Q\le X$, $R=\lceil X^2\rceil$ and $L=\lceil X^{0.02}\rceil$. Suppose $w_1,\ldots,w_R$ are positive rationals different from one. Their supports are pairwise disjoint, each consists of at most $L$ primes in $(X^C/2,X^C]$, and every nonzero valuation is $1$ or $-1$.
@@ -487,7 +548,7 @@ Except for $O_C(QX^{-0.04})$ primes $Q<q\le2Q$, every nonidentity character $\xi
 At each of these good primes every nonzero residue is a subset product of the $w_i$, even after any deletion of at most $X^{0.6}$ entries.
 \end{proposition}
 
-The count of exceptions is uniform in the list. We first rule out characters of large order by comparing integers. Small orders require a different argument, since a prescribed low-order character could conceivably be one on many distinct residues.
+The count of exceptions is uniform in the list. We first rule out characters of large order by comparing integers. For small orders, many distinct residues can lie in the kernel of a single character. We control this possibility by counting primes that split completely in certain number fields.
 
 \subsection{Large orders and collisions}
 
@@ -526,12 +587,12 @@ Uniformly for these indices and primes $d$,
 \end{lemma}
 
 \begin{proof}
-The fields are Galois since they contain the roots of unity. We first justify
+Each $K_S$ is a splitting field over $\mathbb Q$ for $X^d-1$ and the binomials $X^d-w_i$ with $i\in S$, hence is Galois. We first show
 \begin{equation}\label{eq:disc}
  n_S=[K_S:\mathbb Q]=(d-1)d^{|S|},\qquad
  \frac{\log|\Delta_{K_S}|}{n_S}\ll_C L\log X .
 \end{equation}
-The cyclotomic field has degree $d-1$, is unramified outside $d$, and its log root discriminant is at most $\log d$, by the discriminant of the cyclotomic polynomial. This includes $d=2$.
+The cyclotomic field has degree $d-1$ and is unramified outside $d$. The discriminant of the cyclotomic polynomial bounds the logarithm of its root discriminant by $\log d$. This includes $d=2$.
 
 At each step of adjoining a radical choose a prime from the support of its radicand $w_i$. It is unramified in the field already constructed. Indeed the earlier adjunctions can ramify only at $d$ and at primes in the earlier supports, by the discriminant bound below. The valuation of $w_i$ at a prime above the chosen prime is $1$ or $-1$. If the relative ramification index after adjunction is $e$, the valuation of the new root is $\pm e/d$. It is integral, so $d\mid e$ and the degree of this step is exactly $d$.
 
@@ -561,7 +622,7 @@ Write $A_d(q)=R^{-1}\sum_i I_i(q)$. For fixed $d$, expanding the square gives
        +O_C(\sqrt Q\,L\log^2 X).
  \end{aligned}
 \end{equation}
-Indeed after extracting $Q/(d-1)$ the diagonal and the other pairs in $A_d^2$ give $1/(Rd)$ and $(1-1/R)/d^2$. The cross term gives $-2/d^2$ since $I_iB_d=I_i$, and the last term gives $1/d^2$. The total absolute coefficient of the individual errors in \eqref{eq:split} is at most $1+2/d+1/d^2$.
+Indeed, after factoring out $Q/(d-1)$ in \eqref{eq:split}, the diagonal and off-diagonal terms in $A_d^2$ contribute $1/(Rd)$ and $(1-1/R)/d^2$. The cross term gives $-2/d^2$ since $I_iB_d=I_i$, and the last term gives $1/d^2$. The total absolute coefficient of the individual errors in \eqref{eq:split} is at most $1+2/d+1/d^2$.
 
 If \eqref{eq:energy} fails for a character of order $2\le m\le J$, choose a prime $d\mid m$. For a nonidentity $m$th root of unity $z$,
 \[
@@ -576,22 +637,22 @@ primes. In the second term the relative exponent before logarithms is at most $0
 Deleting at most $X^{0.6}$ labels reduces each sum in \eqref{eq:energy} by at most $4X^{0.6}$. By \eqref{eq:chord} the absolute value of each nonidentity product in \eqref{eq:fourier} is then less than $e^{-X/9}$ for large $X$. Their sum is less than one since $q\le2X$. This proves coverage for every allowed deletion.
 \end{proof}
 
-The use of splitting only for sets of size at most two is important. Both the height estimate in \eqref{eq:disc} and the number of errors to be averaged in \eqref{eq:variance} are independent of any field containing radicals of the entire list.
+The second moment requires only fields obtained by adjoining at most two radicals. Thus the bound in \eqref{eq:disc} is uniform in the length of the list, and the normalization in \eqref{eq:variance} keeps the sum of the error coefficients bounded.
 
 \section{Construction and count}\label{sec:construction}
 
-First we arrange the signs on the odd prime powers. The following version will also be useful for a second count in Section~\ref{sec:near}.
+The construction begins with two lists of primes. We first make the congruences at odd prime powers compatible across both lists. Section~\ref{sec:near} will use the same lemma for a different count.
 
 \begin{lemma}\label{lem:color}
 Let $U_1\le U_2$ tend to infinity, with $\log U_2\ll\log U_1$. For each fixed $B$ suppose that two lists of primes in $(U_i/2,U_i]$ satisfy \eqref{eq:class} and have sizes at least $c_i U_i/(\varphi(D)\log U_i)$ for all sufficiently large $U_1$, with $c_i>0$ independent of $B$. One can fix $B$ and retain $U_i^{1-o(1)}$ primes on each list so that no odd prime divides a predecessor and a successor anywhere on the two lists.
 \end{lemma}
 
 \begin{proof}
-Call a pair, one prime from each list, conflicting if an odd prime divides the predecessor of one and the successor of the other. This prime $\ell$ must exceed $B$ and be at most $U_1+1$. In fact $3$ occurs only on the successor side, and primes from $5$ through $B$ divide neither side. For $\ell\le\sqrt{U_1}$ the Brun--Titchmarsh inequality \cite[Theorem 2.7]{Ford} for modulus $2D\ell$ bounds the number in either class $\pm1\bmod\ell$ at scale $U_i$ by
+Call a pair of primes, one from each list, \emph{conflicting} if some odd prime $\ell$ divides the predecessor of one and the successor of the other. Necessarily $B<\ell\le U_1+1$. In fact $3$ occurs only on the successor side, and primes from $5$ through $B$ divide neither side. For $\ell\le\sqrt{U_1}$ the Brun--Titchmarsh inequality \cite[Theorem 2.7]{Ford} for modulus $2D\ell$ bounds the number in either class $\pm1\bmod\ell$ at scale $U_i$ by
 \[
  \ll \frac{U_i}{\varphi(D)(\ell-1)\log U_i}
 \]
-with an absolute constant once $U_1$ is sufficiently large in terms of $B$. For larger $\ell$ use $O(U_i/\ell)$ by counting integers. The conflicting fraction is therefore
+with an absolute constant once $U_1$ is sufficiently large in terms of $B$. For larger $\ell$ use $O(U_i/\ell)$ by counting integers. The proportion of conflicting pairs is therefore
 \[
  O_{c_1,c_2}\left(\sum_{\ell>B}\frac1{(\ell-1)^2}\right)
  +O_{B,c_1,c_2}\left(\frac{\log U_1\log U_2}{\sqrt{U_1}}\right).
@@ -601,11 +662,11 @@ Choose $B$ and then $U_1$ so that this is less than $1/2$.
 Assign independent fair signs to odd primes up to $U_2+1$. Keep a prime from either list when all odd prime factors of its predecessor have sign $+$ and all those of its successor have sign $-$. A single prime never makes inconsistent demands. Every nonconflicting pair survives with probability at least $U_1^{-o(1)}$. Indeed the product of its four neighbors is at most $(U_2+1)^4$, and an integer with $j$ distinct prime divisors is at least $j!$. Thus $j=O(\log U_1/\log\log U_1)$. The expected product of the two retained counts is at least $U_1U_2 U_1^{-o(1)}$. Fix a coloring attaining at least this expectation and use the upper bound $U_i$ for either count separately.
 \end{proof}
 
-Suppose $u$ runs over primes retained by this coloring. For each $u$, let $q_u$ be either one or a prime greater than $3$ dividing $u+1$ exactly once. Write
+Let $u$ range over the primes retained by this coloring. For each $u$, let $q_u$ be either one or a prime greater than $3$ dividing $u+1$ exactly once. Write
 \begin{equation}\label{eq:common}
  d_u=(u^2-1)/q_u,\qquad L_*=\operatorname{lcm}_u d_u .
 \end{equation}
-One has $v_2(u-1)=1$, $v_2(u+1)=2$ and $3\mid u+1$. Take the class $g$ equal to $3\bmod8$ and equal to the assigned sign modulo every odd prime power exactly dividing $L_*$. The Chinese remainder theorem gives a unit modulo $L_*$ satisfying
+Since $u\equiv11\pmod{24}$, we have $v_2(u-1)=1$, $v_2(u+1)=2$ and $3\mid u+1$. Prescribe $g\equiv3\bmod8$ and, modulo each odd prime power exactly dividing $L_*$, prescribe the sign assigned to its prime. The Chinese remainder theorem gives a unit $g$ modulo $L_*$ satisfying
 \begin{equation}\label{eq:compatible}
  g\equiv11\pmod{24},\qquad g^2\equiv1\pmod{L_*},
  \qquad g\equiv u\pmod{d_u}\quad\text{for every }u .
@@ -623,12 +684,12 @@ These choices give $aK/2=10$. The left sides of \eqref{eq:bandcondition} are $0.
  y=X^{a/2},\qquad Z=X^C .
 \]
 
-Use Proposition~\ref{prop:band} and Lemma~\ref{lem:color} at the following two scales. We obtain two lists, with a single compatible assignment of signs.
+Proposition~\ref{prop:band} at the scales $X$ and $Z$, followed by Lemma~\ref{lem:color}, gives two lists with a common assignment of signs.
 \begin{itemize}
 \item There are $X^{1-o(1)}$ correction primes $X/2<p\le X$ with $P^+(p-1)\le X^a$ and at least two distinct prime divisors of $p+1$ in $(X^a,X^b]$.
 \item There are $Z^{1-o(1)}$ larger primes $Z/2<f\le Z$ with $P^+(f-1)\le y$ and at least $K$ distinct prime divisors of $f+1$ in $(y,Z^b]$.
 \end{itemize}
-All primes satisfy \eqref{eq:class}. The large value of $C$ permits many choices on the second list even when we restrict the possible prime divisors of its successors.
+All primes satisfy \eqref{eq:class}. The large value of $C$ lets us retain many primes on the second list while keeping the least common multiple of their neighbors small.
 
 \begin{lemma}\label{lem:compress}
 One can retain a set $F$ of at least $X^7$ of the larger primes with
@@ -638,7 +699,7 @@ One can retain a set $F$ of at least $X^7$ of the larger primes with
 \end{lemma}
 
 \begin{proof}
-For each $f$ choose $K$ of the indicated divisors of $f+1$ in increasing order. Fix dyadic intervals $(R_i,2R_i]$ for them, losing a factor of at most $O((1+\log Z)^K)=X^{o(1)}$ by pigeonholing. Write
+For each $f$ choose $K$ of the indicated divisors of $f+1$ in increasing order. There are $O((1+\log Z)^K)=X^{o(1)}$ possible tuples of dyadic intervals for these divisors. Choose a tuple $(R_i,2R_i]$ that occurs most often. Write
 \[
  f+1=E_f r_1\cdots r_K,\qquad R_i<r_i\le2R_i .
 \]
@@ -651,13 +712,13 @@ Only primes up to $y$ occur in the predecessors, with prime powers at most $Z$. 
 
 \subsection{Separating one possible extra divisor}
 
-Put $V=\sqrt X\,X^{-a/2}$. If at least half the correction primes have $P^+(p+1)\le V$, retain these as $\mathcal P$ and put $A=1$ and $q_p=1$. Call this Case I.
+Put $V=\sqrt X\,X^{-a/2}$. If at least half the correction primes have $P^+(p+1)\le V$, retain these as $\mathcal P$ and put $A=1$ and $q_p=1$. Call this Case~I.
 
-In Case II keep the correction primes with $q_p=P^+(p+1)>V$. Discard those with $q_p^2\mid p+1$. This costs $O(X/V+\sqrt X)$ primes by summing $(X+1)/q^2+1$ for $V<q\le\sqrt{X+1}$. We still have $X^{1-o(1)}$ primes. Since $V>X^b$ we can write
+In Case~II keep the correction primes with $q_p=P^+(p+1)>V$. Discard those with $q_p^2\mid p+1$. This costs $O(X/V+\sqrt X)$ primes by summing $(X+1)/q^2+1$ for $V<q\le\sqrt{X+1}$. We still have $X^{1-o(1)}$ primes. Since $V>X^b$ we can write
 \[
  p+1=A_p q_p r_1r_2
 \]
-with $r_1,r_2$ the two distinct selected band primes. Fix dyadic intervals for $q_p,r_1,r_2,A_p$ at a loss of at most $O((1+\log X)^4)$. Write $(Q,2Q]$ for the first interval and $Y$ for the greater of the two upper endpoints for $r_1,r_2$. Finally fix a common value $A_p=A$ by pigeonholing within its interval, of length at most $A$. For the resulting list $\mathcal P$,
+with $r_1,r_2$ the two distinct selected band primes. Fix dyadic intervals for $q_p,r_1,r_2,A_p$ at a loss of at most $O((1+\log X)^4)$. Write $(Q,2Q]$ for the first interval and $Y$ for the greater of the two upper endpoints for $r_1,r_2$. Finally choose the most frequent value $A_p=A$ in its dyadic interval. This costs a factor of at most $A$. For the resulting list $\mathcal P$,
 \begin{equation}\label{eq:scale}
  |\mathcal P|\ge X^{1-o(1)}/A,\qquad X^a<Y\le2X^b,\qquad
  X/A\gg QYX^a\gg\sqrt X\,Y X^{a/2}.
@@ -678,9 +739,9 @@ Use \eqref{eq:common} for $F\cup\mathcal P$ with $q_f=1$ for $f\in F$. We have $
  Y &\text{in Case II}.
  \end{cases}
 \end{equation}
-In Case I all prime bases from the correction list are at most $V$, and $\pi(V)\log X\ll V$. In Case II the predecessors are $X^a$-smooth and every $(p+1)/q_p$ is $A$ times a product of two primes at most $Y$. This costs $O(\log A+\pi(Y)\log X)=O_a(Y)$. Use \eqref{eq:largelcm} for $F$ in both cases.
+In Case~I every prime dividing some $p^2-1$ on the correction list is at most $V$, and $\pi(V)\log X\ll V$. In Case~II the predecessors are $X^a$-smooth and every $(p+1)/q_p$ is $A$ times a product of two primes at most $Y$. This costs $O(\log A+\pi(Y)\log X)=O_a(Y)$. Use \eqref{eq:largelcm} for $F$ in both cases.
 
-Choose $p_0>Z$ by Corollary~\ref{cor:aux} in the class \eqref{eq:compatible}. Put $M=p_0^2-1$. Then $L_*\mid M$ and $\log M\ll\log(L_*Z)$, so \eqref{eq:costL} holds for $M$ as well. Remove from $F$ and $\mathcal P$ the primes dividing $M$, at most $O(\log M)$ in all. In Case II also discard every $p$ with $q_p\mid M$. By \eqref{eq:fiber} this removes $O((\log M)X/(AQ))$ primes. Since $Y/Q\ll X^{b-0.49}$, the bounds left are
+Choose $p_0>Z$ by Corollary~\ref{cor:aux} in the class \eqref{eq:compatible}. Put $M=p_0^2-1$. Then $L_*\mid M$ and $\log M\ll\log(L_*Z)$, so \eqref{eq:costL} holds for $M$ as well. Remove from $F$ and $\mathcal P$ the primes dividing $M$, at most $O(\log M)$ in all. In Case~II also discard every $p$ with $q_p\mid M$. By \eqref{eq:fiber} this removes $O((\log M)X/(AQ))$ primes. Since $Y/Q\ll X^{b-0.49}$, the bounds left are
 \[
  |F|\ge X^7/2,\qquad |\mathcal P|\ge X^{1-o(1)}/A.
 \]
@@ -692,7 +753,7 @@ In either case $\sqrt X\log(MX)\ll X^{1-a/2}/A$, by the definition of $V$ or by 
 \end{equation}
 since reduction modulo $A$ has kernel contained in $H$, and $A\ll\sqrt X$.
 
-In Case I take the entire list $S$ once. Its subset products cover $D_0$ and there are no extra conditions. In Case II take $s=\lceil X^{0.01}\rceil$ independent uniform draws $p_j$ from $S$, and write $q_j=q_{p_j}$. Since $\log M\ll X^{0.0001}$, the last assertion of Proposition~\ref{prop:sample} applies, for example with $\epsilon=0.005$. The list covers $D_0$ by subset products with probability $1-o(1)$. Moreover \eqref{eq:fiber} and $|S|\ge|\mathcal P|/2$ give
+In Case~I take the entire list $S$ once. Its subset products cover $D_0$ and there are no extra conditions. In Case~II take $s=\lceil X^{0.01}\rceil$ independent uniform draws $p_j$ from $S$, and write $q_j=q_{p_j}$. Since $\log M\ll X^{0.0001}$, the last assertion of Proposition~\ref{prop:sample} applies, for example with $\epsilon=0.005$. The list covers $D_0$ by subset products with probability $1-o(1)$. Moreover \eqref{eq:fiber} and $|S|\ge|\mathcal P|/2$ give
 \begin{equation}\label{eq:pointmass}
  \max_q\Pr(q_j=q)\le X^{o(1)}/Q .
 \end{equation}
@@ -700,18 +761,22 @@ The probability of a repeated modulus is at most $s^2X^{o(1)}/Q=o(1)$. Distinct 
 
 \subsection{Pairs chosen before their new modulus}
 
-Here is a small example of the order of the replacements. Keep the product fixed modulo $24$ and aim for $-1$ first modulo $5$ and then modulo $7$.
-\[
- \begin{array}{r|rrr}
- \text{Product}&\bmod 24&\bmod 5&\bmod 7\\ \hline
+Table~\ref{tab:switch} illustrates the order of the replacements. We keep the product fixed modulo $24$ and prescribe $-1$ first modulo $5$ and then modulo $7$.
+
+\begin{table}[htbp]
+\caption{Successive replacements preserving the earlier residues}\label{tab:switch}
+\centering
+$\displaystyle \begin{array}{rrrr}\toprule
+ \text{Product}&\text{Mod }24&\text{Mod }5&\text{Mod }7\\ \midrule
  83\cdot347=28\,801&1&1&3\\
  107\cdot347=37\,129&1&-1&1\\
  107\cdot227=24\,289&1&-1&-1
- \end{array}
-\]
-The first replacement preserves the residue modulo $24$ since $107-83=24$. The second preserves both earlier residues since $347-227=24\cdot5$. This illustrates only the congruence calculation. In the construction we need enough pairs to reach every nonzero residue, even after some pairs are discarded.
+ \\\bottomrule\end{array}$
+\end{table}
 
-We are still in Case II. Set $R=\lceil X^2\rceil$ and $L=\lceil X^{0.02}\rceil$ as in Proposition~\ref{prop:residue}. Reserve $R$ blocks of $L$ primes from $F$ for each $j\le s$, all blocks disjoint. This requires $O(X^{2.03})$ primes. Fix the blocks before making any draws.
+The first replacement preserves the residue modulo $24$ since $107-83=24$. The second preserves both earlier residues since $347-227=24\cdot5$. The table illustrates a single target at each step. In the construction the available pairs must reach every nonzero residue, even after some pairs are discarded.
+
+In Case~II set $R=\lceil X^2\rceil$ and $L=\lceil X^{0.02}\rceil$ as in Proposition~\ref{prop:residue}. Reserve $R$ blocks of $L$ primes from $F$ for each $j\le s$, all blocks disjoint. This requires $O(X^{2.03})$ primes. Fix the blocks before making any draws.
 
 Just before drawing $p_j$, put
 \[
@@ -723,30 +788,30 @@ We have $\log M_j\ll Y+s\log X=o(L)$. All primes in the blocks are units modulo 
 \]
 The inequality follows from unique factorization. Fix a rule for these choices using only earlier draws. The ratios at step $j$ now meet all hypotheses of Proposition~\ref{prop:residue}.
 
-Condition on any history through step $j-1$. The fixed ratios exclude at most $O_C(QX^{-0.04})$ values of the new prime modulus. By \eqref{eq:pointmass} and independence of the next draw, the conditional probability of failure is at most $X^{-0.04+o(1)}$. Summing over $s$ steps gives $o(1)$. A union bound with the two preceding probability estimates allows us to fix a list with all of the following properties.
+Condition on any history through step $j-1$. The fixed ratios exclude at most $O_C(QX^{-0.04})$ values of the new prime modulus. By \eqref{eq:pointmass} and independence of the next draw, the conditional probability of failure is at most $X^{-0.04+o(1)}$. Summing over $s$ steps gives $o(1)$. Combining this bound with those for repeated moduli and failure to cover $D_0$, we can fix a list with the following properties.
 \begin{itemize}
 \item The $q_j$ are distinct and the products of subsets of the $p_j$ cover $D_0$.
 \item For every $j$, the products of subsets of the $w_{ji}$ cover $\mathbb F_{q_j}^\times$ after arbitrary deletion of at most $X^{0.6}$ of the pairs for that $j$.
 \item Each replacement $V_{ji}\mapsto U_{ji}$ preserves the residue modulo $M$ and every $q_k$ with $k<j$.
 \end{itemize}
-In particular the argument has not conditioned the next draw on successful coverage of $D_0$.
+In particular, each conditional estimate uses only the earlier draws. We impose coverage of $D_0$ at the end.
 
 \subsection{Assembly}
 
-Fix a pool of $\lfloor X^6\rfloor$ unused primes in $F$. Choose any $h=\lfloor X^3\rfloor$ of them. Use as labels these $h$ primes and, in Case II, all the products $V_{ji}$. They are units modulo $M$. By Lemma~\ref{lem:delete} and \eqref{eq:index} we may discard fewer than $X^{0.6}$ labels so that the retained product $v$ belongs to $D_0$ modulo $M$. A discarded $V_{ji}$ removes its entire pair. Each step still has the stated coverage.
+Reserve a pool of $\lfloor X^6\rfloor$ unused primes from $F$ for the count. Choose any $h=\lfloor X^3\rfloor$ of these \emph{free primes}. Use as labels these $h$ primes and, in Case~II, all the products $V_{ji}$. They are units modulo $M$. By Lemma~\ref{lem:delete} and \eqref{eq:index} we may discard fewer than $X^{0.6}$ labels so that the retained product $v$ belongs to $D_0$ modulo $M$. A discarded $V_{ji}$ removes its entire pair. Each step still has the stated coverage.
 
 Choose a subset of the correction list with product $m\equiv v^{-1}\bmod M$. Start with
 \[
  n=p_0vm\equiv p_0\pmod M .
 \]
-In Case II visit $j=1,\ldots,s$ in order. Every prime currently in $n$ exceeds $X/2>q_j$. Thus the current residue is invertible modulo $q_j$. Choose a subset of the available ratios in row $j$ with product $-n^{-1}\bmod q_j$. Replace the corresponding $V_{ji}$ by $U_{ji}$. These denominators are factors of the current product since all blocks are disjoint. The new integer is $-1\bmod q_j$ and retains all earlier congruences. This works even for a $j$ whose correction prime was omitted from $m$.
+In Case~II visit $j=1,\ldots,s$ in order. Every prime currently in $n$ exceeds $X/2>q_j$. Thus the current residue is invertible modulo $q_j$. Choose a subset of the available ratios in row $j$ with product $-n^{-1}\bmod q_j$. Replace the corresponding $V_{ji}$ by $U_{ji}$. These denominators are factors of the current product since all blocks are disjoint. The new integer is $-1\bmod q_j$ and retains all earlier congruences. This works even for a $j$ whose correction prime was omitted from $m$.
 
 All included primes are distinct. At least $h-X^{0.6}$ free primes remain, so the final product is composite. It matches $p_0$ modulo $p_0^2-1$ and hence matches each included $f$ modulo $f^2-1$, by \eqref{eq:compatible}. At a correction prime $p$ it matches $p$ modulo $d_p=(p^2-1)/q_p$. If $q_p>1$, the product also matches $p\equiv-1\bmod q_p$. By construction $q_p$ occurs exactly once in $p^2-1$, so $(q_p,d_p)=1$. This proves \eqref{eq:full} at every factor. The deterministic assembly from these hypotheses is formalized in the switch module of \cite{Lean}.
 
 \subsection{Counting distinct integers}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
-Keep the prime sets, auxiliary prime, correction list, pairs and free pool fixed. Each choice of $h$ free primes gives at least one output. From prime factorization an output identifies the retained part of the choice, since no other prime in the construction belongs to the pool. Thus at most
+Keep the prime sets, auxiliary prime, correction list, pairs and free pool fixed. Each choice of $h$ free primes gives at least one output. The prime factorization of the output determines which of the chosen primes survived, since no other step uses primes from the pool. Thus at most
 \[
  (1+\lfloor X^{0.6}\rfloor)(X^6)^{X^{0.6}}
 \]
@@ -754,7 +819,7 @@ initial choices can yield the same integer. Using $\binom{N}{h}\ge(N/h)^h$, the 
 \[
  \log\binom{\lfloor X^6\rfloor}{h}-o(X^3\log X)\ge(3-o(1))X^3\log X .
 \]
-The pairs use at most $O(X^{2.03})$ primes and the correction list at most $X$. Also $\log p_0\ll\sqrt X+\log Z$. Since all factors except $p_0$ are at most $Z$,
+The pairs use $O(X^{2.03})$ primes and the correction list at most $X$. Also $\log p_0\ll\sqrt X+\log Z$. Since all factors except $p_0$ are at most $Z$,
 \[
  \log n\le(C+o(1))X^3\log X .
 \]
@@ -791,7 +856,7 @@ The prime divisors of $D'$ are exactly those of $D$. Thus the local products in 
 \[
  \frac{\varphi(D')}{\varphi(D)}=2\prod_{\ell\mid m}\ell^{v_\ell(m)-1},
 \]
-which depends only on $m$. In particular \eqref{eq:bandcondition} is unchanged and the lower bound is $c_a Z/(\varphi(D')\log Z)$ with $c_a$ independent of $B$.
+which depends only on $m$. Thus \eqref{eq:bandcondition} is unchanged and the lower bound is $c_a Z/(\varphi(D')\log Z)$ with $c_a$ independent of $B$.
 
 As before, $3$ divides only the successor, and no prime from $5$ through $B$ divides either neighbor. For $\ell>B$ in the Brun--Titchmarsh estimate of Lemma~\ref{lem:color}, the modulus is now $2D'\ell$. The factors $\varphi(D')$ cancel against those in the two list sizes. We may therefore fix $B$ sufficiently large in terms of the two prime supply constants and $m$, and obtain the same bounds after coloring. The compression in Lemma~\ref{lem:compress} and the two cases for the correction primes proceed as before.
 
@@ -806,14 +871,14 @@ The class $g$ of \eqref{eq:compatible} is $11$ modulo $24$, as is $35$. Thus
 \]
 specify a unit class modulo $2mL_*$. Corollary~\ref{cor:aux} gives $p_0>Z$ in this class with $\log p_0\ll\log(2mL_*Z)\ll_m\log(L_*Z)$.
 
-We still use $M=p_0^2-1$. We have $L_*\mid M$, and the bounds in \eqref{eq:costL} still hold for $\log M$. In particular the sampling hypothesis \eqref{eq:samplehyp} and the estimate $\log M_j=o(L)$ in Case~II are unchanged. All factors in the final product come from the two lists or are equal to $p_0$. Thus every replacement preserves \eqref{eq:prescribe}. The free pool, the bound on multiplicities and the upper bound on $\log n$ are unchanged, giving the same exponent $c=1/C$.
+The modulus $M=p_0^2-1$ is still divisible by $L_*$ and satisfies the bounds in \eqref{eq:costL}. In particular the sampling hypothesis \eqref{eq:samplehyp} and the estimate $\log M_j=o(L)$ in Case~II are unchanged. All factors in the final product come from the two lists or are equal to $p_0$. Thus every replacement preserves \eqref{eq:prescribe}. The free pool, the bound on multiplicities and the upper bound on $\log n$ are unchanged, giving the same exponent $c=1/C$.
 \end{proof}
 
 \subsection{The strong and enhanced Baillie--PSW tests}\label{sec:bpsw}
 
 We recall the conventions of \cite[Sections~2, 3 and~6]{BFW}. Selfridge's Method~A takes the first $D$ in $5,-7,9,-11,13,\ldots$ with Jacobi symbol $(D/n)=-1$ and sets $P=1$, $Q=(1-D)/4$. Method~A$^*$ replaces $(1,-1)$ by $(5,5)$ when $D=5$. For $D=5$ the two parameter pairs $(1,-1)$ and $(5,5)$ have the same discriminant $P^2-4Q=5$. The Lucas sequences $U_j=U_j(P,Q)$ and $V_j=V_j(P,Q)$ have initial pairs $(0,1)$ and $(2,P)$, respectively, and both satisfy $W_{j+2}=P W_{j+1}-Q W_j$.
 
-For $n+1=2^s d$ with $d$ odd, the strong Lucas condition is $U_d\equiv0\pmod n$ or $V_{2^j d}\equiv0\pmod n$ for some $0\le j<s$. The strong Baillie--PSW test combines this condition with the strong probable prime test to base $2$. The enhanced test uses Method~A$^*$ and further requires
+For $n+1=2^s d$ with $d$ odd, the strong Lucas condition is $U_d\equiv0\pmod n$ or $V_{2^j d}\equiv0\pmod n$ for some $0\le j<s$. The strong Baillie--PSW test combines this condition with the base-$2$ Miller--Rabin test. The enhanced test uses Method~A$^*$ and further requires
 \begin{equation}\label{eq:enhanced}
  V_{n+1}\equiv2Q\pmod n,\qquad
  Q^{(n+1)/2}\equiv Q\left(\frac Qn\right)\pmod n .
@@ -870,7 +935,7 @@ More generally, if $f(\zeta)\ne0$ then
 \[
  f(\zeta)^{p^2-1}=\frac{f(\zeta^{-1})}{f(\zeta)}=\pm\zeta^{-e}.
 \]
-The right hand side is a $2m$th root of unity. Thus \eqref{eq:liftedexponent} gives
+The right-hand side is a $2m$th root of unity. Thus \eqref{eq:liftedexponent} gives
 \[
  f(\zeta)^n=f(\zeta)^{p^k}=f(\zeta^{p^k})=f(\zeta^n).
 \]
@@ -883,7 +948,7 @@ Take $m=\prod_{r\in\mathcal R\cup\{5\}}r$. Each of these primes admits a square 
 
 \section{Choosing the prime modulus}\label{sec:choose-r}
 
-We need many primes $p$ for which a single large prime $r$ divides $p^2+1$. The fixed progression argument of Section~\ref{sec:prescribe} gives no uniform lower bound for this purpose. Instead we first detect a divisor of $p^2+1$ in a suitable interval. At the same time we require many small factors of $p+1$ followed by a gap. The small factors let us vary $p$ while fixing the rest of $p+1$. The gap makes the remaining prime divisors large enough for the splitting estimate.
+We need many primes $p$ for which a single large prime $r$ divides $p^2+1$. The fixed progression argument of Section~\ref{sec:prescribe} gives no uniform lower bound for this purpose. We therefore search for a prime divisor of $p^2+1$ in a suitable interval while requiring many small prime factors of $p+1$ followed by a gap. The small factors let us vary $p$ while keeping the remaining cofactor of $p+1$ fixed. The gap makes the remaining prime divisors large enough for the splitting estimate.
 
 \begin{proposition}\label{prop:windows}
 Fix an integer $d\ge40$ and put $K=10d$, $H=4d$. There exist $a>0$ and a nonempty finite set $\Gamma$ of positive exponents with
@@ -906,7 +971,7 @@ The counts are of distinct primes. For some prime $r$ and some residue $t$ with
 the number of these primes $p$ congruent to $t$ modulo $r$ is $\gg_d x/(r\log x)$.
 \end{proposition}
 
-The three divisor conditions in \eqref{eq:windows} can be very rare at any one scale. We shall choose a fixed number of disjoint intervals of scales and bound the weight of primes missing the conditions in every interval. This only requires an upper bound sieve after the lower bound for $p-1$.
+The three divisor conditions in \eqref{eq:windows} may rarely hold together at a given scale. We try a fixed number of scales with disjoint prime ranges. In a comparison model the counts converge jointly to independent Poisson variables. We use a polynomial in these counts to bound the weight of primes for which every scale fails. Once we have a lower bound for primes with a smooth predecessor, an upper-bound sieve suffices for the rest of the argument.
 
 \subsection{The effect of prescribing divisors}
 
@@ -947,7 +1012,7 @@ Let $\mathcal E$ prescribe one such possible event at each prime of a set $J\sub
 \end{lemma}
 
 \begin{proof}
-For the distribution of $P$ this conditioning simply sets $I_\ell=0$ on $J$. Nonnegativity gives the upper bound. For the lower bound expand $GP$ after this substitution in the orthogonal centered products on $\mathcal L\setminus J$. Every term originally indexed by a set disjoint from $J$ still has coefficient at least one, since each substituted factor is $b_\ell\ge0$. Consequently
+The conditional law of $P$ is obtained by setting $I_\ell=0$ on $J$ and leaving the other coordinates unchanged. For the upper bound, use nonnegativity and divide $\mathbb E P^2$ by the probability $\prod_{\ell\in J}(1-g_\ell)$ that all these coordinates vanish. For the lower bound expand $GP$ after this substitution in the orthogonal centered products on $\mathcal L\setminus J$. Every term originally indexed by a set disjoint from $J$ still has coefficient at least one, since each substituted factor is $b_\ell\ge0$. Consequently
 \[
  G^2\mathbb E(P^2\mid\mathcal E)\ge
  G_0:=\sum_{\substack{B\in\mathcal B\\ B\cap J=\varnothing}}\prod_{\ell\in B}b_\ell.
@@ -957,19 +1022,19 @@ Deleting primes preserves membership in $\mathcal B$, so splitting each $B$ into
 
 \subsection{Finding all three conditions at one scale}
 
-For fixed $N$ take disjoint intervals $(x^{\gamma_i/2},x^{H\gamma_i}]$ below $z$, $1\le i\le N$, with positive fixed $\gamma_i$. For an arbitrary $u$ let $A_i,B_i,C_i$ be the three counts in \eqref{eq:windows} in their displayed order, with $p=2u+1$ and $\gamma=\gamma_i$.
+For a fixed $N$ take disjoint intervals $(x^{\gamma_i/2},x^{H\gamma_i}]$ below $z$, $1\le i\le N$, with positive fixed $\gamma_i$. For an arbitrary $u$ let $A_i,B_i,C_i$ be the three counts in \eqref{eq:windows} in their displayed order, with $p=2u+1$ and $\gamma=\gamma_i$.
 
 Under the probability measure with density $GP^2$ relative to the comparison model, the joint moments of every fixed degree of these counts converge to those of independent Poisson variables with respective means
 \[
  \lambda_A=\log 2,\qquad \lambda_B=\log H,\qquad \lambda_C=\log 2 .
 \]
-Indeed, expand a mixed factorial moment in ordered lists of distinct primes for each count. The two kinds of divisibility cannot hold at the same prime. This handles the overlap between the prime ranges for $B_i$ and $C_i$. For globally distinct primes Lemma~\ref{lem:condition} gives a ratio $1+o(1)$ between the weighted and unweighted probabilities, uniformly since the number of primes is fixed and the smallest tends to infinity. The individual probabilities are $1/(\ell-1)$ for the first two counts and $2/(\ell-1)$ for the third when $\ell\equiv1\bmod4$ and zero otherwise. The sums over the indicated intervals tend to the three means by \eqref{eq:mertens} and partial summation in the prime number theorem modulo four. In multiplying these sums the terms with a repeated prime cost $o(1)$ since the sums of squared probabilities tend to zero. This proves the factorial moment assertion and hence the assertion for polynomials.
+Indeed, expand a mixed factorial moment in ordered lists of distinct primes for each count. The two kinds of divisibility cannot hold at the same prime. Thus a repeated prime in the overlapping ranges for $B_i$ and $C_i$ contributes zero to the mixed factorial moment. For globally distinct primes Lemma~\ref{lem:condition} gives a ratio $1+o(1)$ between the weighted and unweighted probabilities, uniformly since the number of primes is fixed and the smallest tends to infinity. The individual probabilities are $1/(\ell-1)$ for the first two counts and $2/(\ell-1)$ for the third when $\ell\equiv1\bmod4$ and zero otherwise. The sums over the indicated intervals tend to the three means by \eqref{eq:mertens} and partial summation in the prime number theorem modulo four. In multiplying these sums the terms with a repeated prime cost $o(1)$ since the sums of squared probabilities tend to zero. This proves the factorial moment assertion and hence the assertion for polynomials.
 
 Choose an odd $j$ so large that $\sum_{v=0}^j(-\lambda_B)^v/v!>0$, which is possible by convergence to $e^{-\lambda_B}$. Put
 \[
  Y_i=\binom{A_i}{K}C_i\sum_{v=0}^j(-1)^v\binom{B_i}{v}.
 \]
-When $B_i>0$ the sum is $-\binom{B_i-1}{j}\le0$. When $B_i=0$ it is one. Thus $Y_i>0$ requires all three conditions. In the Poisson model $Y_i$ has finite variance $\sigma^2$ and mean
+When $B_i>0$ the sum is $-\binom{B_i-1}{j}\le0$. When $B_i=0$ it is one. Thus $Y_i>0$ exactly when $A_i\ge K$, $B_i=0$ and $C_i\ge1$. In the Poisson model $Y_i$ has finite variance $\sigma^2$ and mean
 \[
  \mu=\frac{\lambda_A^K}{K!}\lambda_C
          \sum_{v=0}^j\frac{(-\lambda_B)^v}{v!}>0.
@@ -998,7 +1063,7 @@ in the sum over $u\equiv41\bmod D$. We verify the range and total error. The sum
  O_{d,W}\big(x^{2/3} D R^6 x^{2\delta b_0}\big)=o(x/\log x).
 \]
 
-For each $u$ the main terms give the comparison model with the tested indicators at primes dividing $u$ set to zero. On the support of $U$ none of the primes counted in $F$ divides $u$, by the choice of $a$. We are therefore only conditioning on $I_\ell=0$ for $\ell\in\mathcal L$ dividing $u$. By nonnegativity this increases the expectation of $P^2F$ by a factor of at most $C_D(u)$ from \eqref{eq:cost}.
+For each $u$ the main terms reproduce the comparison model with all indicators of nonzero residues set to zero at primes dividing $u$. On the support of $U$, every prime dividing $u$ is at most $x^a$, whereas every prime occurring in $F$ exceeds $x^a$. The only change to the model is therefore to condition on $I_\ell=0$ for $\ell\in\mathcal L$ dividing $u$. By nonnegativity this increases the expectation of $P^2F$ by a factor of at most $C_D(u)$ from \eqref{eq:cost}.
 
 At every prime $2u+1$ in the support, $P=1$. For the primes missed by all intervals, $F\ge1$ as well. Their contribution to \eqref{eq:fixedlower} is thus at most
 \[
@@ -1028,7 +1093,7 @@ Discard the $p$ for which $Q_p$ is not squarefree. This costs at most
 \]
 Write $\mathcal P_0$ for the remaining primes satisfying \eqref{eq:windows} and $p\equiv t\bmod r$. We have $|\mathcal P_0|\gg_d x/(r\log x)$.
 
-We use primes from this one interval for both roles in Section~\ref{sec:construction}. A small part of the list will supply the interchangeable products. A prime sampled from the rest may introduce several new moduli, the factors of $Q_p$. Inequality \eqref{eq:qbudget} will let us control them together.
+The single list $\mathcal P_0$ now serves both purposes of the two lists in Section~\ref{sec:construction}. We reserve a small part for the interchangeable products and draw the correction primes from the rest. Each draw may introduce several new moduli, one for each prime divisor of $Q_p$. Inequality \eqref{eq:qbudget} lets us estimate their joint distribution.
 
 \subsection{Short lists of interchangeable products}
 
@@ -1057,14 +1122,14 @@ Orthogonality counts pairs of ordered $b$-tuples with equal products modulo $q$,
 \]
 If a character of order greater than $J$ violates \eqref{eq:shortenergy}, its first $J$ powers are distinct. By $|1-z^j|\le j|1-z|$ for $|z|=1$, each has real mean at least $1-J^2x^\gamma/(2R)=1-o(1)$. Since $b$ is fixed, $T_b(q)\ge J/2$. This excludes $O_\gamma(QL/J)=O_\gamma(Qx^{-4\gamma})$ primes.
 
-For a violation of order $2\le m\le J$, choose a prime $e\mid m$. As in the proof of Proposition~\ref{prop:residue}, $q\equiv1\bmod e$ and all but at most $J^2x^\gamma$ entries are $e$th powers. Indeed $|1-\xi(w_i)|\ge1/m$ whenever $\xi(w_i)\ne1$, and the kernel of $\xi$ consists of the $m$th powers. In the notation of \eqref{eq:variance}, with $e$ in place of $d$, we have
+If a character of order $2\le m\le J$ violates \eqref{eq:shortenergy}, choose a prime $e\mid m$. As in the proof of Proposition~\ref{prop:residue}, $q\equiv1\bmod e$ and all but at most $J^2x^\gamma$ entries are $e$th powers. Indeed $|1-\xi(w_i)|\ge1/m$ whenever $\xi(w_i)\ne1$, and the kernel of $\xi$ consists of the $m$th powers. In the notation of \eqref{eq:variance}, with $e$ in place of $d$, we have
 \begin{equation}\label{eq:shortvariance}
  \sum_{Q<q\le2Q}(\log q)\big(A_e(q)-B_e(q)/e\big)^2
  \ll Q/R+\sqrt Q\,L\log^2 x .
 \end{equation}
-To check uniformity, $e<Q$ and all support primes exceed $2Q$. For a set $S$ of at most two indices the proof of Lemma~\ref{lem:split} gives degree $(e-1)e^{|S|}$ using a fresh unramified support prime at each adjunction. The numerator times the denominator of each $w_i$ is at most $x^L$. Thus \eqref{eq:disc} gives log root discriminant $O(L\log x)$, and \eqref{eq:PIT} divided by the degree gives error $O(\sqrt Q L\log^2 x)$ in each splitting count. The expansion in \eqref{eq:variance} now gives \eqref{eq:shortvariance} with the stated $R$.
+For uniformity in $e$, observe that $e<Q$ and all support primes exceed $2Q$. For a set $S$ of at most two indices the proof of Lemma~\ref{lem:split} gives degree $(e-1)e^{|S|}$ using a fresh unramified support prime at each adjunction. The numerator times the denominator of each $w_i$ is at most $x^L$. Thus \eqref{eq:disc} gives log root discriminant $O(L\log x)$, and \eqref{eq:PIT} divided by the degree gives error $O(\sqrt Q L\log^2 x)$ in each splitting count. The expansion in \eqref{eq:variance} now gives \eqref{eq:shortvariance} with the stated $R$.
 
-A violation gives $B_e(q)=1$ and $A_e(q)\ge1-J^2x^\gamma/R\ge5/6$. Its squared deviation is at least $1/9$. Summing \eqref{eq:shortvariance} over primes $e\le J$ excludes at most
+A violation of \eqref{eq:shortenergy} by a character whose order is divisible by $e$ and at most $J$ gives $B_e(q)=1$ and $A_e(q)\ge1-J^2x^\gamma/R\ge5/6$. Its squared deviation is at least $1/9$. Summing \eqref{eq:shortvariance} over primes $e\le J$ excludes at most
 \[
  O\big(JQ/R+J\sqrt Q\,L\log^2 x\big)=O_\gamma(Qx^{-4\gamma})
 \]
@@ -1073,7 +1138,7 @@ primes, since $Q\ge x^{H\gamma}$ and $H>160$. Finally each deletion costs at mos
 
 \subsection{Choosing the common modulus}
 
-We give the construction with room for an extra local factor $c_p$. For Theorem~\ref{thm:growing} we take $c_p=1$ throughout. The other case will allow us to state precisely what would suffice for the second polynomial.
+We allow an additional factor $c_p$ in the modulus at each prime $p$. For Theorem~\ref{thm:growing} we take $c_p=1$ throughout. Section~\ref{sec:popovych} will use the general form to give a sufficient condition for Popovych's second congruence.
 
 \begin{proposition}\label{prop:assembly-r}
 For unbounded $x$ with the data above, suppose $\mathcal P\subseteq\mathcal P_0$ and $\nu\in\{2,4\}$. For each $p\in\mathcal P$ let $c_p$ be a positive integer, and suppose
@@ -1093,16 +1158,16 @@ For every fixed $0<\theta\le1$ there are squarefree composites $n$ with one prim
 \end{proposition}
 
 \begin{proof}
-We first make the congruences $n\equiv p\bmod B_p$ compatible. For each odd prime $\ell$ in the $B_p$, choose independently a uniform $\nu$th root of unity modulo the largest occurring power of $\ell$. There are at most $\nu$ choices, and a root at a lower power lifts uniquely since the derivative $\nu X^{\nu-1}$ is a unit at the root. At two use $3$ modulo $2^{v_2(B_p)}$ for each $p$. These choices agree since $p\equiv3\pmod{16}$ and $v_2(p^\nu-1)\le4$. Retain $p$ when the chosen residues agree with $p$ at every prime power in $B_p$. Each $p$ survives with probability at least $4^{-\omega(p^\nu-1)}=x^{-o(1)}$ by the factorial bound in Lemma~\ref{lem:color}. Fix a choice retaining at least $x^{1-o(1)}/r$ primes.
+We first make the congruences $n\equiv p\bmod B_p$ compatible. For each odd prime $\ell$ in the $B_p$, choose independently a uniform $\nu$th root of unity modulo the largest occurring power of $\ell$. There are at most $\nu$ choices, and a root at a lower power lifts uniquely since the derivative $\nu X^{\nu-1}$ is a unit at the root. At the prime $2$ use $3$ modulo $2^{v_2(B_p)}$ for each $p$. These choices agree since $p\equiv3\pmod{16}$ and $v_2(p^\nu-1)\le4$. Retain $p$ when the chosen residues agree with $p$ at every prime power in $B_p$. Each $p$ survives with probability at least $4^{-\omega(p^\nu-1)}=x^{-o(1)}$ by the factorial bound in Lemma~\ref{lem:color}. Fix a choice retaining at least $x^{1-o(1)}/r$ primes.
 
 For each survivor divide $p+1$ by a product of $K$ distinct prime factors in $(x^{\gamma/2},x^\gamma]$. The remaining cofactor is at most $2x^{1-5d\gamma}$. Some single cofactor $E$ occurs at least $x^{5d\gamma-o(1)}/r\ge x^{3d\gamma-o(1)}$ times. Reserve $\lfloor x^{(3d-1)\gamma}\rfloor$ such primes as $F$ and put all other survivors in $P$. This removes a negligible fraction of the full list.
 
-Each $Q_p$ is coprime to $B_p/Q_p$. Indeed its primes occur simply in $p+1$, are odd and cannot divide $p-1$ or $p^2+1$, while $c_p\mid p^2+1$. Set
+We have $(Q_p,B_p/Q_p)=1$. Indeed, each prime dividing $Q_p$ occurs exactly once in $p+1$, is odd and divides neither $p-1$ nor $p^2+1$. Also $c_p\mid p^2+1$ by \eqref{eq:extra-cost}. Set
 \[
  L_*=\operatorname{lcm}\big(\{B_f:f\in F\}\cup
                                 \{B_p/Q_p:p\in P\}\big).
 \]
-For the contributions from $p^2-1$ the powers of primes up to $x^\gamma$ have total logarithmic cost at most $2\pi(x^\gamma)\log x$. By the gap in \eqref{eq:windows} all larger contributions come from $Q_f$ for $f\in F$ and divide $E$. Allowing also the last term of \eqref{eq:extra-cost} gives $\log L_*\ll x^\gamma$.
+In the part of $L_*$ coming from the integers $p^2-1$, prime powers with base at most $x^\gamma$ contribute at most $2\pi(x^\gamma)\log x$ to $\log L_*$. By the gap in \eqref{eq:windows} all larger contributions come from $Q_f$ for $f\in F$ and divide $E$. Allowing also the last term of \eqref{eq:extra-cost} gives $\log L_*\ll x^\gamma$.
 
 The chosen roots specify a unit $g$ modulo $L_*$ with $g^\nu\equiv1\bmod L_*$, agreeing with every prime modulo its contribution. The conditions
 \[
@@ -1120,8 +1185,7 @@ Remove the $O(x^\gamma)$ primes dividing $M$ from both lists. From $P$ also remo
  |F|\ge\tfrac12 x^{(3d-1)\gamma},\qquad |P|\ge x^{1-o(1)}/r .
 \end{equation}
 
-\medskip
-\noindent\emph{Sampling the correction primes.}
+\par\smallskip\noindent\emph{Sampling the correction primes.}
 In $G=(\mathbb Z/M\mathbb Z)^\times$ let $H_t$ be the inverse image of $\langle t\rangle$ modulo $r$. All primes in the two lists belong to $H_t$. Apply Proposition~\ref{prop:sample} to $P$ with progression modulus $r$ and residue $t$. Its hypothesis \eqref{eq:samplehyp} holds with $\eta=1/4$ since $r\sqrt x\log(Mx)\ll x^{1/2+(2d+1)\gamma}$. It gives $S\subseteq P$, $|S|\ge |P|/2$, generating a subgroup $D_0$ with
 \[
  [H_t:D_0]=x^{o(1)} .
@@ -1130,28 +1194,33 @@ We use the index in $H_t$ because the index in $G$ may contain a factor of order
 
 Each $Q_{p_i}$ has at most $B_*=\lceil2/(H\gamma)\rceil$ distinct prime factors. The probability of drawing any particular $p$ is at most $rx^{-1+o(1)}$. By the same two congruences used in the deletion step, a given $q$ occurs in a draw with probability at most $x^{o(1)}/q$. After fixing one draw, a second therefore repeats one of its primes $q$ with probability at most $B_*x^{-H\gamma+o(1)}$. The union bound over pairs of draws shows that with probability $1-o(1)$ there is no repeated $p$ or $q$.
 
-\medskip
-\noindent\emph{Several moduli from one prime.}
+\par\smallskip\noindent\emph{Several moduli from one prime.}
 Before the draws, reserve $sB_*$ rows of primes from $F$, one for each possible position of a prime factor in a draw. Each row consists of $R$ blocks of $L$ primes with $R,L$ from Lemma~\ref{lem:short}. All blocks are disjoint. This uses $O_\gamma(x^{21\gamma})$ primes, available by \eqref{eq:two-lists}. Process the draws in order and the prime factors within each draw in increasing order. Ignore the unused rows.
 
-For a prime $q$ to be processed take $M'=M\prod_{q'}q'$, where $q'$ runs over all earlier positions, including earlier ones in the same draw. We may stop at the first repetition. We have
+When processing $q$, put $M'=M\prod_{q'}q'$, where $q'$ runs over the primes at all earlier positions, including those in the same draw. We may stop at the first repetition. We have
 \[
  \log M'\ll_\gamma x^\gamma+s\log x=o(L).
 \]
 In each block two of the $2^L$ subset products agree modulo $M'$. All factors are units since every $q'<x/2$ for large $x$. Cancel common entries to obtain two unequal products of integers $U,V$, possibly with one empty, satisfying $U\equiv V\bmod M'$. Fix a deterministic choice using only the block and the earlier primes. Thus the $R$ ratios $U/V$ in this row meet the support conditions of Lemma~\ref{lem:short} before $q$ is used.
 
-The factors within a draw may be dependent. Fix the preceding draws and a position $j$ in the next draw. For any feasible initial list $q_1<\dots<q_j$ of prime factors of its $Q_p$, the probability of this entire initial list is at most
+The prime divisors of $Q_p$ in a single draw need not be independent. We therefore bound the probability of an entire initial segment, including the first prime at which coverage might fail. Fix the preceding draws and a position $j$ in the next draw. For any feasible initial list $q_1<\dots<q_j$ of prime factors of its $Q_p$, the probability of this entire initial list is at most
 \begin{equation}\label{eq:prefix}
  \frac{x^{o(1)}}{q_1\cdots q_j}.
 \end{equation}
 In fact $p\equiv t\bmod r$ and $p\equiv-1\bmod q_1\cdots q_j$. The combined modulus is less than $x$ by \eqref{eq:qbudget}. Divide the resulting count $O(x/(rq_1\cdots q_j))$ by $|S|$. This estimate is taken before revealing any part of the current draw.
 
-For fixed $q_1,\ldots,q_{j-1}$ the ratios in the row are determined. Partition the range of $q_j$ into dyadic intervals starting at $x^{H\gamma}$. In each interval $(Q,2Q]$ Lemma~\ref{lem:short} excludes $O_\gamma(Qx^{-4\gamma})$ final primes. Their reciprocal sum is $O_\gamma(x^{-4\gamma})$. Summing \eqref{eq:prefix} first over these final primes and then over all preceding entries costs only $x^{o(1)}$ in addition to $x^{-4\gamma}$, since $j\le B_*$ is bounded and $\sum_{q\le x}1/q=O(\log\log x)$. This argument uses a bound on the joint probability even though the exceptional set can depend on every earlier entry. The failure probability summed over all positions is $O_\gamma(sB_*x^{-4\gamma+o(1)})=o(1)$.
+For fixed $q_1,\ldots,q_{j-1}$ the ratios in the row are determined. Partition the range of $q_j$ into dyadic intervals starting at $x^{H\gamma}$. In each interval $(Q,2Q]$ Lemma~\ref{lem:short} excludes $O_\gamma(Qx^{-4\gamma})$ final primes. Their reciprocal sum is $O_\gamma(x^{-4\gamma})$. Let $\mathcal E(\mathbf q)$ denote the exceptional final primes over all these intervals for $\mathbf q=(q_1,\ldots,q_{j-1})$. There are $O(\log x)$ intervals. Summing \eqref{eq:prefix} first over the final prime bounds the failure probability at this position by
+\[
+ x^{o(1)}\sum_{\mathbf q}\frac1{q_1\cdots q_{j-1}}
+        \sum_{q\in\mathcal E(\mathbf q)}\frac1q
+ \le x^{-4\gamma+o(1)}\left(\sum_{q\le x}\frac1q\right)^{j-1}
+ =x^{-4\gamma+o(1)} .
+\]
+The last equality uses $j\le B_*$ and \eqref{eq:mertens}. This order of summation allows the exceptional set for $q_j$ to depend on all of $q_1,\ldots,q_{j-1}$. Summing over positions gives $O_\gamma(sB_*x^{-4\gamma+o(1)})=o(1)$.
 
 We can therefore fix a sample with coverage of $D_0$, no repetitions and the conclusion of Lemma~\ref{lem:short} in every used row.
 
-\medskip
-\noindent\emph{Assembly and size.}
+\par\smallskip\noindent\emph{Assembly and size.}
 Put $\epsilon_x=(\log x)^{-1/2}$ and select
 \[
  h=\left\lfloor(\theta-\epsilon_x)\frac{r^{1/A}}{\log_2 x}\right\rfloor
@@ -1160,7 +1229,7 @@ unused primes of $F$. This is possible since $r^{1/A}\le x^{2d\gamma}$ and $3d-1
 
 Take these $h$ primes and all products $V$ from used rows as labels in $H_t$. By Lemma~\ref{lem:delete}, discard fewer than $[H_t:D_0]=x^{o(1)}$ labels to make the remaining product $v$ belong to $D_0$. For each discarded $V$ discard its whole pair. This costs fewer than $x^{\gamma/2}$ pairs in any row. Choose a subset of the sampled primes with product $u\equiv v^{-1}\bmod M$ and start with $n=p_0vu$.
 
-In row order choose replacements of $V$ by $U$ whose ratios have product $-n^{-1}\bmod q$, using Lemma~\ref{lem:short}. The inverse exists since all prime factors of $n$ exceed $q$. This sets $n\equiv-1\bmod q$ and preserves the congruence modulo $M$ and all earlier conditions. As in Section~\ref{sec:construction} we do this even for conditions from sampled primes omitted from $u$.
+Process the rows in order. In the row for $q$, use Lemma~\ref{lem:short} to choose replacements of $V$ by $U$ whose ratios have product $-n^{-1}\bmod q$. The inverse exists since all prime factors of $n$ exceed $q$. This sets $n\equiv-1\bmod q$ and preserves the congruence modulo $M$ and all earlier conditions. As in Section~\ref{sec:construction} we do this even for conditions from sampled primes omitted from $u$.
 
 All prime factors are distinct. The congruence $n\equiv p_0\bmod M$ gives the asserted conditions at $p_0$ and at every included $f\in F$. For an included $p\in S$ it gives $n\equiv p\bmod B_p/Q_p$. The replacements give $n\equiv-1\equiv p\bmod Q_p$ by squarefreeness of $Q_p$, and the two moduli are coprime. This proves all the divisibilities in \eqref{eq:assembly-r}.
 
@@ -1169,11 +1238,15 @@ At least $h-x^{o(1)}$ free primes remain, so $n$ is composite. Counting those pr
  (h-x^{o(1)})\log_2(x/2)\le\log_2 n
  \le h\log_2 x+O_\gamma(x^{21\gamma}\log x+x^\gamma).
 \]
-The error on the right is $o(\epsilon_x r^{1/A})$ by $d/A>40$. The subtraction of $\epsilon_x$ in the choice of $h$ therefore gives the strict upper bound in \eqref{eq:assembly-r}. The two bounds give the stated limit.
+The error on the right is $o(\epsilon_x r^{1/A})$ by $d/A>40$. The subtraction of $\epsilon_x$ in the choice of $h$ therefore gives the strict upper bound in \eqref{eq:assembly-r}. For the lower bound, $x^{o(1)}=o(h)$ and $\log_2(x/2)/\log_2 x\to1$. After division by $r^{1/A}$ the two bounds tend to $\theta$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:growing}]
-Use Proposition~\ref{prop:assembly-r} with $\mathcal P=\mathcal P_0$, $\nu=2$ and $c_p=1$. The hypotheses \eqref{eq:extra-cost} follow from Proposition~\ref{prop:windows} and the squarefree restriction above. We have \eqref{eq:full}, since $83\equiv11\bmod24$, and $n^2\equiv t^2\equiv-1\bmod r$. All factors agree modulo $48r$ and are $35$ modulo $48$. The algebraic Proposition~\ref{prop:reciprocal} applies with $m=r$ for each pair separately. Taking $f(X)=X-1$ gives the congruence in \eqref{eq:growing}. Lemma~\ref{lem:bpsw} gives the asserted tests. Finally $r>x^{d\gamma}$ tends to infinity and \eqref{eq:assembly-r} gives the required size for each $\theta$.
+Use Proposition~\ref{prop:assembly-r} with $\mathcal P=\mathcal P_0$, $\nu=2$ and $c_p=1$. The hypotheses \eqref{eq:extra-cost} follow from Proposition~\ref{prop:windows} and the squarefree restriction above. We have \eqref{eq:full}, since $83\equiv11\bmod24$, and $n^2\equiv t^2\equiv-1\bmod r$. All factors agree modulo $48r$ and are $35$ modulo $48$. Proposition~\ref{prop:reciprocal} applies with $m=r$ for each pair separately. Taking $f(X)=X-1$ gives the congruence in \eqref{eq:growing}. Lemma~\ref{lem:bpsw} gives the asserted tests. Finally $r>x^{d\gamma}$ tends to infinity, and \eqref{eq:assembly-r} gives
+\[
+ (\log_2 n)^A<\theta^A r\le r,\qquad
+ \frac{\log_2 n}{r^{1/A}}\longrightarrow\theta>0,\qquad n\longrightarrow\infty .\qedhere
+\]
 \end{proof}
 
 \section{The second congruence of Popovych}\label{sec:popovych}
@@ -1183,7 +1256,7 @@ Popovych \cite[Section~5]{Popovych} conjectures that if $r$ is prime, $r\nmid n$
  (X-1)^n\equiv X^n-1,\qquad (X+2)^n\equiv X^n+2
  \pmod{n,X^r-1},
 \end{equation}
-then $n$ is prime or $n^2\equiv1\pmod r$. We examine the second congruence for the numbers used in Theorem~\ref{thm:growing}. The calculation for $X-1$ in Proposition~\ref{prop:reciprocal} gives a root of unity of order dividing $2r$ after raising to $p^2-1$. For $X+2$ the corresponding quotient lies in a group of order $p^2+1$. We first determine exactly how much of this order is needed.
+then $n$ is prime or $n^2\equiv1\pmod r$. We examine the second congruence for the numbers used in Theorem~\ref{thm:growing}. At a nontrivial $r$th root $\zeta$, Proposition~\ref{prop:reciprocal} shows that $(\zeta-1)^{p^2-1}$ has order dividing $2r$. In contrast, $(\zeta+2)^{p^2-1}$ lies in a group of order $p^2+1$. We determine the additional divisibility condition that the second congruence imposes at each $p\mid n$.
 
 \subsection{A local criterion}
 
@@ -1217,31 +1290,35 @@ A sufficient condition for both congruences is
 \end{proposition}
 
 \begin{proof}
-Apply Proposition~\ref{prop:reciprocal} with $m=r$. Its proof gives $2r(p^2-1)\mid n-p^k$. At any nontrivial $r$th root in characteristic $p$, $\zeta^n+2=(\zeta+2)^{p^k}$ since $n\equiv p^k\bmod r$. Hence
+Apply Proposition~\ref{prop:reciprocal} with $m=r$. Its proof gives $2r(p^2-1)\mid n-p^k$. At any nontrivial $r$th root $\zeta$ in characteristic $p$, we have $\zeta^n+2=(\zeta+2)^{p^k}$ since $n\equiv p^k\bmod r$. Hence
 \[
  \frac{(\zeta+2)^n}{\zeta^n+2}
    =\left(\rho_p(\zeta)^{2r}\right)^{(n-p^k)/(2r(p^2-1))}.
 \]
-All bases are units, so the formula also holds for negative exponents. At $\zeta=1$ the required equality is $3^n=3$ in $\mathbb F_p$, which follows from $p-1\mid n-1$. Taking all roots and all $p\mid n$ proves the equivalence by separability and squarefreeness. Under \eqref{eq:extra-suffices} compare directly with the first Frobenius power. By \eqref{eq:tau} the modulus there is divisible both by $r$ and by the order of $\zeta+2$. Thus $(\zeta+2)^n=(\zeta+2)^p=\zeta^n+2$ for $\zeta\ne1$.
+All bases are units, so the formula also holds for negative exponents. At $\zeta=1$ the required equality is $3^n=3$ in $\mathbb F_p$, which follows from $p-1\mid n-1$. Taking all roots and all $p\mid n$ proves the equivalence by separability and squarefreeness. Under \eqref{eq:extra-suffices} we can compare the exponents $n$ and $p$ directly. By \eqref{eq:tau}, the modulus in \eqref{eq:extra-suffices} is divisible both by $r$ and by the order of $\zeta+2$. Thus $(\zeta+2)^n=(\zeta+2)^p=\zeta^n+2$ for $\zeta\ne1$.
 \end{proof}
 
-Popovych \cite[Proposition~4.3]{Popovych} already showed that the order bound for $X-1$ can fail for $X+2$ when $r=5$. For example, $\tau_{83,5}=689=13\cdot53$, the full quotient in \eqref{eq:tau-upper}. To check this, put $e_j=83+10j(83^2-1)$. The rows below give the coefficients of $(X+2)^{e_j}$ modulo $(83,X^5-1)$.
-\[
- \begin{array}{c|rrrrr}
- j&1&X&X^2&X^3&X^4\\ \hline
+Popovych \cite[Proposition~4.3]{Popovych} already showed that the order bound for $X-1$ can fail for $X+2$ when $r=5$. For example, $\tau_{83,5}=689=13\cdot53$, the full quotient in \eqref{eq:tau-upper}. To check this, put $e_j=83+10j(83^2-1)$. Table~\ref{tab:orders} gives the coefficients of $(X+2)^{e_j}$ modulo $(83,X^5-1)$.
+
+\begin{table}[htbp]
+\caption{Coefficients of $(X+2)^{e_j}$ modulo $(83,X^5-1)$}\label{tab:orders}
+\centering
+$\displaystyle \begin{array}{crrrrr}\toprule
+ j&1&X&X^2&X^3&X^4\\ \midrule
  13&44&81&74&42&11\\
  53&28&12&8&9&29\\
  83&9&16&33&66&45\\
  689&2&0&0&1&0
- \end{array}
-\]
-They follow by repeated squaring with multiplication
+ \\\bottomrule\end{array}$
+\end{table}
+
+The entries follow by repeated squaring with multiplication
 $(a*b)_i=\sum_{h=0}^4a_hb_{(i-h)\bmod5}\bmod83$.
-Since $e_j\equiv3\bmod5$, comparison with exponent $83$ shows that the target is $X^3+2$ precisely when $\tau_{83,5}\mid j$. The first two rows exclude every proper divisor of $689$. In particular $e_{83}=5\,717\,123$ is divisible by $83$ and gives $(X-1)^{e_{83}}\equiv X^3-1$, yet the third row differs from $X^3+2$. This calculation concerns a single prime divisor only.
+Since $e_j\equiv3\bmod5$, the calculation in Proposition~\ref{prop:extra} shows that $(X+2)^{e_j}\equiv X^3+2$ precisely when $\tau_{83,5}\mid j$. The rows $j=13,53$ rule out every proper divisor of $689=13\cdot53$. In particular $e_{83}=5\,717\,123$ is divisible by $83$ and gives $(X-1)^{e_{83}}\equiv X^3-1$, yet the third row differs from $X^3+2$. All these comparisons are modulo $83$, one prime divisor of $e_{83}$.
 
 \subsection{A lower bound for the extra order}
 
-The obstruction persists as $r$ grows. We use Stepanov's method of imposing high multiplicities on an auxiliary polynomial. For an application to additive shifts of multiplicative subgroups see Shkredov and Vyugin \cite[Sections~3--4]{SV}. Here the map is fractional linear.
+The obstruction persists as $r$ grows. We use Stepanov's method of imposing high multiplicities on an auxiliary polynomial. For an application to additive shifts of multiplicative subgroups see Vyugin and Shkredov \cite[Sections~3--4]{SV}. Here the map is fractional linear.
 
 \begin{theorem}\label{thm:order}
 For primes $r\ge5$ and $p>r^2$ with $p^2\equiv-1\bmod r$, the order defined by \eqref{eq:tau} satisfies
@@ -1292,7 +1369,7 @@ a nonzero solution exists. By independence it gives a nonzero rational function 
 and has $r$ distinct zeros of multiplicity at least $D$. This is impossible.
 \end{proof}
 
-In Theorem~\ref{thm:growing} all prime factors exceed $x/2$ whereas $r^2\le x^{4d\gamma}<x^{1/2}$. Thus \eqref{eq:tau-lower} applies at every prime factor for large $x$. It rules out a bounded multiplier of the exponent $2r(p^2-1)$ that would work for $X+2$ uniformly in these local fields. It leaves open whether the divisibilities \eqref{eq:extra-test} can be met simultaneously.
+In the construction of Theorem~\ref{thm:growing} all prime factors exceed $x/2$, while $r^2\le x^{4d\gamma}<x^{1/2}$. Thus \eqref{eq:tau-lower} applies at every prime factor for large $x$. It rules out a bounded multiplier of the exponent $2r(p^2-1)$ that would work for $X+2$ uniformly in these local fields. It leaves open whether the divisibilities \eqref{eq:extra-test} can be met simultaneously.
 
 \subsection{A sufficient condition for both congruences}
 
@@ -1308,14 +1385,14 @@ Then the conclusions of Theorem~\ref{thm:growing} hold with both congruences in 
 \begin{proof}
 Take $\nu=4$ and $c_p=2r\tau_{p,r}$ in Proposition~\ref{prop:assembly-r}. The divisibility in \eqref{eq:extra-cost} follows from \eqref{eq:tau-upper}. The common factor $2r$ adds only $\log(2r)$ to the logarithm in \eqref{eq:pop-hyp}. Thus the proposition gives \eqref{eq:extra-suffices} at all included primes from $\mathcal P$. The same condition holds at $p_0$ since $p_0^4-1\mid n-p_0$. Proposition~\ref{prop:extra} gives both congruences.
 
-The logarithm of the least common multiple of any collection of $x^\gamma$-smooth integers at most $x^2+1$ is bounded by $\pi(x^\gamma)\log(x^2+1)\ll_\gamma x^\gamma$. This proves the first smoothness assertion. For the second, replace $\tau_{p,r}$ by $(p^2+1)/(2r)$ in the choice of $c_p$, giving $B_p=p^4-1$. Every prime factor is $3$ modulo $5$, so Proposition~\ref{prop:extra} and \eqref{eq:tau-upper} apply also at $r=5$.
+The logarithm of the least common multiple of any finite collection of $x^\gamma$-smooth integers at most $x^2+1$ is bounded by $\pi(x^\gamma)\log(x^2+1)\ll_\gamma x^\gamma$. This proves the first smoothness assertion. For the second, replace $\tau_{p,r}$ by $(p^2+1)/(2r)$ in the choice of $c_p$, giving $B_p=p^4-1$. Every prime factor is $3$ modulo $5$, so Proposition~\ref{prop:extra} and \eqref{eq:tau-upper} apply also at $r=5$.
 \end{proof}
 
-Proposition~\ref{prop:windows} finds one suitable divisor $r$ of $p^2+1$ for many $p$. It gives no comparable control of the orders contributed by the remaining factors of $p^2+1$. The extra hypothesis \eqref{eq:pop-hyp} is unproved.
+Proposition~\ref{prop:windows} finds one suitable divisor $r$ of $p^2+1$ for many $p$. It gives no comparable control of the orders contributed by the remaining factors of $p^2+1$. Thus \eqref{eq:pop-hyp} remains unproved, and Popovych's conjecture remains open.
 
 \section{A larger count with few exceptional prime factors}\label{sec:near}
 
-There is a different use of two scales which gives a substantially larger exponent if one allows a vanishing proportion of failures. Throughout this section parameters denoted by $a,b$ are local to the argument.
+If we allow $p^2-1\mid n-p$ to fail at a vanishing proportion of the prime factors, we can obtain a substantially larger exponent. We keep the Carmichael condition at every prime factor and describe the exact loss at each exception. The parameters $a,b$ in this section are independent of those in Section~\ref{sec:construction}.
 
 \begin{theorem}\label{thm:near}
 Fix $e^{-1/2}<\theta<1$, $\epsilon>0$ and $0<\kappa<1-e^{-1/2}/\theta$. For every sufficiently large $T$ there are at least $T^\kappa$ squarefree Carmichael numbers $n\le T$ with an odd number $k$ of prime factors, all $11\bmod24$, for which $p^2-1\mid n-p$ at all but at most $k^\theta$ prime factors. At each exception
@@ -1328,7 +1405,7 @@ where $q$ is prime and $q^2\nmid p+1$.
 \end{theorem}
 
 \begin{lemma}\label{lem:one}
-Fix a reduced progression $r\bmod B$, $\nu\in\{-1,1\}$ and $0<d<1$. For a uniform prime $Z/2<p\le Z$ in the progression,
+Fix a reduced progression $r\bmod B$, $\nu\in\{-1,1\}$ and $0<d<1$. For a prime $p$ chosen uniformly among the primes in this progression with $Z/2<p\le Z$,
 \begin{equation}\label{eq:one}
  \mathbb E\,\#\{\ell>Z^d:\ell\text{ prime},\ \ell\mid p+\nu\}
  =\log(1/d)+o(1).
@@ -1340,7 +1417,7 @@ Write $J(m)$ for the number of distinct prime divisors of $m$ greater than $Z^d$
 \[
  \sum_{\substack{Z/2<m\le Z\\m\equiv r\bmod B}}\Lambda_w(m)J(m+\nu)+o(Z).
 \]
-To evaluate this put $H_0=\log\log Z$ and $V_0=Z\exp(-H_0^4)$. The contribution of $\ell>V_0$ is $o(Z)$ since $\Lambda_w\ll H_0$ and, by \eqref{eq:mertens},
+To evaluate this sum, put $H_0=\log\log Z$ and $V_0=Z\exp(-H_0^4)$. The contribution of $\ell>V_0$ is $o(Z)$ since $\Lambda_w\ll H_0$ and, by \eqref{eq:mertens},
 \[
  \sum_{V_0<\ell\le Z+1}(Z/\ell+1)\ll Z H_0^4/\log Z .
 \]
@@ -1359,13 +1436,13 @@ Choose $2/e<b<\min(1,2/e+\epsilon)$. Take $a<1/2$ sufficiently close to $1/2$ an
 \[
  \log(1/a)+\log(1/b)+\log(d'/a)<1 .
 \]
-The limiting left side is $\log(2/b)<1$. Put $X=Y^{1/a}$. Keep primes $X/2<p\le X$ in the same class with $P^+(p-1)\le Y$, $P^+(p+1)\le X^b$ and no prime divisor of $p+1$ in $(Y,X^{d'}]$. By Lemma~\ref{lem:one}, subtracting two expectations for the band, a positive proportion remain. There is at most one prime factor of $p+1$ above $Y$, counted with multiplicity, since $X^{2d'}>X+1$ eventually. Denote it by $q_p$ if present, otherwise put $q_p=1$. When present,
+The limiting left side is $\log(2/b)<1$. Put $X=Y^{1/a}$. Keep primes $X/2<p\le X$ in the same class with $P^+(p-1)\le Y$, $P^+(p+1)\le X^b$ and no prime divisor of $p+1$ in $(Y,X^{d'}]$. Lemma~\ref{lem:one} bounds the proportion excluded by the sum of the three logarithms above, up to $o(1)$. The last logarithm comes from subtracting the expectations at $a$ and $d'$. Thus a positive proportion remain. There is at most one prime factor of $p+1$ above $Y$, counted with multiplicity, since $X^{2d'}>X+1$ eventually. Denote it by $q_p$ if present, otherwise put $q_p=1$. When present,
 \[
  \sqrt{p+1}<X^{d'}<q_p\le X^b<p^{2/e+\epsilon}
 \]
 for large $X$.
 
-The lower proportions are bounded below independently of the fixed progression. Apply Lemma~\ref{lem:color} in \eqref{eq:class}, with the larger scale now the correction scale $X$. Set $q_f=1$ for $f\in F$. In \eqref{eq:common} all prime bases are at most $Y$, giving $\log L_*\ll\pi(Y)\log X\ll Y$. Choose $p_0>X$ by Corollary~\ref{cor:aux} in \eqref{eq:compatible}, and let $M=p_0^2-1$. Then $\log M\ll Y$. Deleting the primes dividing $M$ costs $O(Y)$, leaving $Z^{1-o(1)}$ primes in $F$ and $X^{1-o(1)}$ correction primes.
+Both lower bounds for the proportions are independent of the fixed progression. Apply Lemma~\ref{lem:color} in \eqref{eq:class}, with the larger scale now the correction scale $X$. Set $q_f=1$ for $f\in F$. In \eqref{eq:common} all prime bases are at most $Y$, giving $\log L_*\ll\pi(Y)\log X\ll Y$. Choose $p_0>X$ by Corollary~\ref{cor:aux} in \eqref{eq:compatible}, and let $M=p_0^2-1$. Then $\log M\ll Y$. Deleting the primes dividing $M$ costs $O(Y)$, leaving $Z^{1-o(1)}$ primes in $F$ and $X^{1-o(1)}$ correction primes.
 
 Apply Proposition~\ref{prop:sample} to the correction primes with $A=1$ since $\sqrt X\log(MX)\ll X^{1/2+a}$. It gives a subgroup $D_0$ of index $Y^{o(1)}$. Fix $\eta>0$ with $1+\eta<v\theta$ and $2+2\eta<1/a$. A list of $\lceil Y^{1+\eta}\rceil$ draws from the retained set covers $D_0$ by subset products with probability $1-o(1)$, taking $\epsilon$ in that proposition smaller than $a\eta$. A repetition has probability $O(Y^{2+2\eta}/X^{1-o(1)})=o(1)$. Fix a list with coverage and no repetition.
 
@@ -1376,10 +1453,9 @@ For fixed lists and choices of auxiliary data, the output determines the retaine
 
 \section{Restricted correlations of divisors}\label{sec:marks}
 
+Theorem~\ref{thm:main} does not settle whether a positive proportion of primes have both neighbors smooth just below the square-root threshold. We give a sufficient condition in terms of correlations of at most six prime divisors. Section~\ref{sec:tail} derives a lower bound from the upper tail of a sum over these divisors. Section~\ref{sec:mean} shows why a bound on the weighted mean alone falls short.
 
-Theorem~\ref{thm:main} does not settle whether a positive proportion of primes have both neighbors smooth just below the square-root threshold. We now give a separate sufficient condition for that assertion. It uses correlations of at most six prime divisors. We also explain why a simpler attempt to raise a weighted mean runs into a sharp bound.
-
-For primes in arithmetic progressions let $\pi(x;d,a)$ count the primes at most $x$ congruent to $a\bmod d$. For this section consider the following hypothesis at a fixed level of the Elliott--Halberstam conjecture \cite{EH}. For every $A>0$,
+Let $\pi(x;d,a)$ count the primes at most $x$ congruent to $a\bmod d$. Consider the following fixed level of the Elliott--Halberstam conjecture \cite{EH}. For every $A>0$,
 \begin{equation}\label{eq:eh}
  \sum_{d\le x^{0.96}}\max_{(a,d)=1}
  \left|\pi(x;d,a)-\frac{\operatorname{Li}(x)}{\varphi(d)}\right|
@@ -1401,7 +1477,7 @@ We use the following restricted moment hypothesis. For $1\le k\le6$ assume
  \mathbb E\sum_{t_1,\ldots,t_k\in\mathcal T}^{*} f(t_1,\ldots,t_k)
  \ \longrightarrow\ \int f(t_1,\ldots,t_k)\prod_{i=1}^k d\nu(t_i).
 \end{equation}
-The star counts ordered tuples of distinct marks. The tests are bounded and piecewise continuous, with discontinuities of measure zero. Their supports lie away from the coordinate planes, with $\sum_i t_i\le2B=0.9599$ and every $t_i\le g$, except that $k=1$ allows $t_1\le g+H$.
+The star counts ordered tuples of distinct marks. We take $f$ bounded and piecewise continuous, with a set of discontinuities of measure zero. Its support lies away from the coordinate planes, with $\sum_i t_i\le2B=0.9599$ and every $t_i\le g$, except that $k=1$ allows $t_1\le g+H$.
 
 \begin{theorem}\label{thm:supply}
 The estimate \eqref{eq:eh} implies \eqref{eq:moments}. Under \eqref{eq:moments} alone,
@@ -1428,7 +1504,7 @@ Fix $0<\epsilon<g$ and write
  T=\sum_{\substack{t\in\mathcal T\\ \epsilon\le t\le g}}t,\qquad
  D=2-g-T,\qquad \sigma_x=\Pr(P^+(p^2-1)\le x^g).
 \]
-A mark $t>g$ forces $T\le2-t$ and hence $D\ge t-g$. A large value of $T$ can therefore coexist with failure only when the offending divisor is close to the cutoff. Our aim is to show that those near misses cannot account for the entire upper tail.
+Call $P^+(p^2-1)\le x^g$ a success. On failure, any mark $t>g$ forces $T\le2-t$ and hence $D\ge t-g$. Thus a failure with $T$ close to $2-g$ requires a mark just above $g$. We show that such marks cannot account for the entire upper tail.
 
 \begin{lemma}\label{lem:tail}
 Suppose \eqref{eq:moments} holds. Let $W\ge0$ depend on the marks and on $\epsilon$. Suppose
@@ -1474,7 +1550,7 @@ In the term $w(S)T$, retain the contribution of $S$ itself and that of each addi
 \]
 For example, marks $0.21$ and $0.26$ leave room for a further mark up to $0.4899$. A sum of $0.45$ leaves room up to $g$. The omitted terms are nonnegative. This choice keeps the total at most $2B$ in every retained term, as it is in every term of $W^2$.
 
-For $0<\epsilon<B$, the old marks contribute $s$ and, in the limiting integral, the additional marks contribute $\int_\epsilon^{a(s)}t\,d\nu(t)=2(a(s)-\epsilon)$. Thus the first bound of Lemma~\ref{lem:tail} holds with $J_\epsilon$ obtained by integrating
+For $0<\epsilon<B$ the marks in $S$ contribute $s$ to $T$. In the limiting integral the additional marks contribute $\int_\epsilon^{a(s)}t\,d\nu(t)=2(a(s)-\epsilon)$. Thus the first bound of Lemma~\ref{lem:tail} holds with $J_\epsilon$ obtained by integrating
 \[
  w(S)\big[H-2+g+s+2(a(s)-\epsilon)\big]
 \]
@@ -1503,7 +1579,7 @@ Here $j!$ removes orderings and $(v-s)^{j-1}/(j-1)!$ is the density of the sum o
 \end{equation}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:supply}]
-For reproducibility, the breakpoints in \eqref{eq:J}--\eqref{eq:V}, including the endpoints, are
+The integrals in \eqref{eq:J}--\eqref{eq:V} can be evaluated exactly by splitting at
 \[
  0,\quad 0.414,\quad 0.432,\quad 0.447,\quad 0.46,\quad 0.473,\quad 0.47995 .
 \]
@@ -1534,10 +1610,10 @@ using the first fifteen terms of the alternating series for the logarithm as an 
 
 \section{A sharp bound for direct square weights}\label{sec:mean}
 
-One might instead try to force $T>2-g$ by weighting the mean of $T$ with a square. We give the exact obstruction for a natural support condition.
+The inequality $T>2-g$ would by itself imply success. We now determine how large the weighted mean of $T$ can be when the weight is the square of a sum over subsets of bounded total size.
 
 \begin{proposition}\label{prop:square}
-Let $0<\epsilon<b\le g$ and $c>0$. Suppose a finite simple point process on $[\epsilon,g]$ has the product factorial moments for $d\nu(t)=c\,dt/t$ on tuples of sum at most $2b+g$, through order $2\lfloor b/\epsilon\rfloor+1$. Let $T$ be the sum of the points and let $F=\sum_S f(S)$ over all subsets, including the empty set. The real symmetric kernels are bounded and piecewise continuous, supported on sums $s\le b$. Then, for $\lambda=(1+\sqrt{1+4c})/2$,
+Let $0<\epsilon<b\le g$ and $c>0$. Suppose a finite simple point process on $[\epsilon,g]$ has the product factorial moments for $d\nu(t)=c\,dt/t$ on tuples of sum at most $2b+g$, through order $2\lfloor b/\epsilon\rfloor+1$. Let $T$ be the sum of the points and let $F=\sum_S f(S)$ over all subsets, including the empty set. The real symmetric kernels $f(S)$ are bounded and piecewise continuous, and vanish unless $s=\sum_{t\in S}t\le b$. Then, for $\lambda=(1+\sqrt{1+4c})/2$,
 \[
  \mathbb E[(T-c(g-\epsilon))F^2]\le\lambda b\,\mathbb E F^2.
 \]
@@ -1550,7 +1626,7 @@ Let $d\mu(S)$ integrate configurations of size $k$ against $\prod_i d\nu(t_i)/k!
  \mathbb E[(T-c(g-\epsilon))F^2]
  =\int\int_{\epsilon\le t\le b-s} t(Z^2+2UZ)\,d\nu(t)\,d\mu(S).
 \]
-The two linear terms correspond to membership on just one side. Use
+The two cross terms correspond to the two ways the distinguished point can belong to exactly one subset. Use
 \[
  Z^2+2UZ=\lambda Z^2+\frac{U^2}{\lambda-1}
        -\left(\sqrt{\lambda-1}\,Z-\frac{U}{\sqrt{\lambda-1}}\right)^2.
@@ -1563,11 +1639,11 @@ Summing over choices of the distinguished point integrates $tZ^2$ to $\int s A(S
 Take $A(S)=(\lambda-1)^{-|S|}$ on $s\le b$, zero elsewhere. It is realized by $f(S)=\int(-1)^{|R|}A(S\cup R)\,d\mu(R)$, since in the double integral each nonempty completion of size $j$ has factor $(1-1)^j$. The kernels are bounded at fixed cutoff and piecewise continuous by integration on simplexes. The square vanishes on the domain of integration, $\mathbb E F^2\ge1$, and the bracket is at least $b-\epsilon$ on the support.
 \end{proof}
 
-The proof uses only finitely many moment identities and applies equally to their limits at fixed $\epsilon$. For the two neighbors $c=2$, hence $\lambda=2$. Even with moment information up to total one, imposing $2b+g\le1$ gives weighted mean at most $2(g-\epsilon)+2b\le1+g-2\epsilon<2-g$ for $g<1/2$. The same bound holds for positive mixtures of these squares. Lemma~\ref{lem:tail} uses a positive part and requires no such excess of the mean.
+The proof uses only finitely many moment identities and therefore also applies to limiting moments at fixed $\epsilon$. For the two neighbors $c=2$, hence $\lambda=2$. Even with moment information up to total one, imposing $2b+g\le1$ gives weighted mean at most $2(g-\epsilon)+2b\le1+g-2\epsilon<2-g$ for $g<1/2$. The same bound holds for positive mixtures of these squares. Lemma~\ref{lem:tail} uses a positive part and requires no such excess of the mean.
 
 \section{A construction from simultaneous smoothness}\label{sec:transfer}
 
-Proposition~\ref{prop:sample} treats a set of nearly full exponent in a progression. A thinner set may have too many characters close to one for the last estimate there. We remove their contribution exactly by a separate random choice for each such character.
+Proposition~\ref{prop:sample} assumes that the progression contains at least $X^{1-o(1)}/A$ eligible primes. For a thinner set, too many characters may take values close to one for the final estimate in that proof to apply. We use a separate random choice for each such character to make its contribution vanish.
 
 \begin{proposition}\label{prop:product}
 Let $M>1$, and let $P$ be any set of $N$ distinct primes at most $x$ coprime to $M$. Write
@@ -1593,9 +1669,8 @@ with a sufficiently large absolute $C$. Both $[G:D]$ and $|U(r)|$ are at most $K
 \]
 This proves both bounds by \eqref{eq:thin}. As before, whenever $U(r)$ contains a nontrivial subgroup, remove the primes at which some member is nontrivial. Each step costs at most $5r|T|$ and at least doubles the index. Since $5r(\lfloor\log_2 K\rfloor+1)<1/2$ eventually, the process ends with $|T|\ge N/2$ and no nontrivial subgroup in $U(r)$.
 
-\medskip
-\noindent\emph{Smaller neighborhoods.}
-For $0<t\le r$ put $k=\lfloor r/t\rfloor$. The sets $U(t)^j$ for $1\le j\le k$ contain the identity and lie in $U(r)$. Their stabilizers are trivial, since each stabilizer would be a subgroup contained in the corresponding set. Applying Kneser's addition theorem \cite[p.~1]{Kneser} at each multiplication gives
+\par\smallskip\noindent\emph{Smaller neighborhoods.}
+For $0<t\le r$ put $k=\lfloor r/t\rfloor$. The sets $U(t)^j$ for $1\le j\le k$ contain the identity and lie in $U(r)$. Their stabilizers are trivial, since each stabilizer would be a subgroup contained in the corresponding set. Applying Kneser's addition theorem \cite{Kneser} at each multiplication gives
 \[
  1+k(|U(t)|-1)\le |U(t)^k|\le K .
 \]
@@ -1605,18 +1680,16 @@ Thus $|U(t)|-1\le 2Kt/r$. The $j$th smallest nonzero distance in $U(r)$ is at le
  \le \frac{2K}{r}(1+\log K).
 \end{equation}
 
-\medskip
-\noindent\emph{Exact cancellation on disjoint sets.}
+\par\smallskip\noindent\emph{Exact cancellation on disjoint sets.}
 Assign each $p\in T$ independently to at most one label $\psi\in U(r)\setminus\{1\}$, giving each label probability
 \[
  w_\psi=\frac{20\log x}{|T|d(\psi)}
 \]
 and leaving the remaining probability for no assignment. By \eqref{eq:recip}, $\sum_\psi w_\psi\ll x\log^3 x/N^2=o(r)$. Hence with probability tending to one the total assigned is at most $r|T|/2$, by Markov's inequality. For fixed $\psi$, the sum $Y$ of the absolute angles assigned to it has expectation $20\log x$. For independent summands in $[0,1]$ with total mean $\mu$, convexity gives $\mathbb E\,2^{-Y}\le e^{-\mu/2}$. Thus $\Pr(Y\le\mu/2)\le e^{-\mu/8}$. A union bound over at most $K$ labels shows that we can fix disjoint blocks with the stated size bound and $Y\ge1$ in every block.
 
-Represent angles in $[-1/2,1/2]$. Within one block choose the sign whose absolute angles sum to at least $1/2$. Starting from zero, take prefix sums of angles of this sign until first reaching absolute value $1/2$ or more. The last magnitude is at most one, each step is at most $1/2$, and the gap back to zero is at most $1/2$. The corresponding points on the circle, including the empty prefix, cannot lie in an open semicircle. Their convex hull contains zero by separation. Use convex coefficients for zero as probabilities on the prefix subsets. For this block the expected value of its designated character on the product is exactly zero.
+Represent angles in $[-1/2,1/2]$. Within one block choose the sign whose absolute angles sum to at least $1/2$. Starting from zero, take prefix sums of angles of this sign until first reaching absolute value $1/2$ or more. The final sum has absolute value at most one. Both the individual steps and the closing gap on the circle are at most $1/2$. The corresponding points on the circle, including the empty prefix, cannot lie in an open semicircle. Their convex hull contains zero by separation. Use convex coefficients for zero as probabilities on the prefix subsets. For this block the expected value of its designated character on the product is exactly zero.
 
-\medskip
-\noindent\emph{The remaining characters.}
+\par\smallskip\noindent\emph{The remaining characters.}
 Choose independently across blocks and select each free prime independently with probability $1/2$. Let $Z$ be the product modulo $M$. Every nonidentity character in $U(r)$ has zero mean on $Z$. For $\psi\notin U(r)$, the free absolute angles sum to at least $r|T|/2$. Since $|\cos(\pi v)|\le\exp(-2\|v\|^2)$ by the chord bound for sine, Cauchy--Schwarz gives
 \[
  |\mathbb E\psi(Z)|\le
@@ -1650,7 +1723,7 @@ Taking $\delta=0.4999$ and $\beta=0.99995$ shows how Theorem~\ref{thm:supply} yi
 \appendix
 \section{A character-sum alternative for a fixed prime list}\label{sec:obstruction}
 
-Failure of a particular list to give a nonempty product equal to one forces a family of large character sums. This statement concerns the list, so it retains content even though Theorem~\ref{thm:main} settles the existence problem by a different method.
+Theorem~\ref{thm:main} allows us to choose the prime list. Here we fix the list in advance and show that if no nonempty subset has product one modulo $M$, then many powers of a single character have large sums.
 
 \begin{proposition}\label{prop:obstruct}
 Fix $1/2<d_0<d<1$, $1<B_0<B$ and $0<h<(1-d)/2$. Let $M>1$ have $\log M\ll x^{d_0}$, and let $P$ consist of $N\ge x/(\log x)^{B_0}$ primes in $(x/2,x]$ coprime to $M$. Put
@@ -1673,13 +1746,13 @@ In $G=(\mathbb Z/M\mathbb Z)^\times$ choose a subgroup $D$ maximizing
 \]
 where membership is by residue and the primes are labels. Put $S=P\cap D$. Comparing with $G$ gives $|S|\ge N/2$, and comparing with any $K\le D$ gives $|S\setminus K|\ge\alpha\log[D:K]$. In particular $S$ generates $D$.
 
-There are $k=\lceil J^2\log^2 x\rceil$ disjoint blocks of $S$ each generating $D$. To prove this take a random ordering of $S$ and the first $k$ successive blocks of length
+We claim that $S$ contains $k=\lceil J^2\log^2 x\rceil$ disjoint blocks, each generating $D$. Order $S$ uniformly at random and take the first $k$ successive blocks of length
 \[
  b=\left\lceil\frac{10N\log x}{\alpha\log 2}\right\rceil .
 \]
-They fit since $kb\ll x^{1-d+d_0}\log^3 x=o(N)$. In any one block, considered by itself, if the entries exposed in it generate $K$, the next enlarges $K$ with probability at least $\alpha\log[D:K]/N$, since all exposed entries lie in $K$. An enlargement reduces the log index by at least $\log 2$. The expected final log index is at most
+They fit since $kb\ll x^{1-d+d_0}\log^3 x=o(N)$. Expose one block in isolation. If the entries revealed so far generate $K$, then all members of $S\setminus K$ are still available. The next entry therefore enlarges $K$ with probability at least $\alpha\log[D:K]/N$. Each enlargement reduces $\log[D:K]$ by at least $\log 2$. The expected logarithm of the final index is at most
 $(\log M)\exp(-b\alpha\log 2/N)\le(\log M)x^{-10}$.
-A positive log index is at least $\log2$. A union bound proves the assertion.
+A proper subgroup has index at least two, so a union bound proves the claim.
 
 Write $w_\psi(p)=|(1+\psi(p))/2|$. On a generating block $A$, the values of a character determine it. A character of order at most $J$ has at most $J^2$ possible nonidentity values at each place, each at distance at least $1/J$ in turns from one. Thus by \eqref{eq:chord},
 \[
@@ -1703,20 +1776,20 @@ Finally, for $|z|=1$ use the nonnegative kernel
  \frac1J\left|\sum_{j=0}^{J-1}z^j\right|^2
  =1+2\sum_{j=1}^{J-1}(1-j/J)\Re z^j .
 \]
-Apply it to $\chi(p)$ over all primes $p\le x$ coprime to $Q$. Each concentrated prime contributes $(1-o(1))J$, and there are at least $N/2-o(N)$ of them. The total constant term is at most $\pi(x)=o(JN)$. The weighted sum of the real prime sums is therefore $\gg JN$. The only positive integers up to $x$ coprime to $Q$ are $1$ and the unit primes. Thus the same lower bound holds for the weighted real integer sums. Terms below $x/(\log x)^B$ contribute at most $o(JN)$, and each other term contributes at most $x$. Their number is $\gg JN/x\ge x^h$ eventually.
+Apply it to $\chi(p)$ over all primes $p\le x$ coprime to $Q$. At least $N/2-o(N)$ primes satisfy the first assertion, and each contributes $(1-o(1))J$. The total constant term is at most $\pi(x)=o(JN)$. The weighted sum of the real prime sums is therefore $\gg JN$. Since $Q$ contains every prime up to $\sqrt x$, the only positive integers up to $x$ coprime to $Q$ are $1$ and primes. The same lower bound therefore holds when the inner sums run over integers. Terms below $x/(\log x)^B$ contribute at most $o(JN)$, and each other term contributes at most $x$. Their number is $\gg JN/x\ge x^h$ eventually.
 \end{proof}
 
 \subsection{Application to a simultaneous smoothness cutoff above one half}
 
 For any $e^{-1/2}<d<1$ and $B>1+2\log2$, choose $e^{-1/2}<d_0<d$ and $1+2\log2<B_0<B$. By Lemma~\ref{lem:one} a positive proportion of primes in $\mathcal P_x$ have both neighbors $x^{d_0}$-smooth. We show that a compatible list of size at least $x/(\log x)^{B_0}$ is available.
 
-For either sign and any $\delta>0$, all but $o(x/\log x)$ primes in $(x/2,x]$ satisfy $\omega(p\pm1)\le(1+\delta)\log\log x$. For the proof count first the prime divisors $\ell\le x^{1/10}$. The mean of this count over the primes in the interval is $\sum_{\ell\le x^{1/10}}1/(\ell-1)+o(1)=\log\log x+O(1)$. The second factorial moment has the corresponding products $1/((\ell-1)(\ell'-1))$ over distinct primes with total error $o(1)$. Indeed \eqref{eq:sharpchar} and orthogonality give an error $O(\sqrt x\log^4 x)$ before normalization for each of $O(x^{1/5})$ congruences, and primes dividing the moduli are outside the interval. Thus the variance is $O(\log\log x)$, so Chebyshev's inequality and the bounded number of larger divisors prove the assertion. This conclusion on exceptional sets persists on the fixed progression.
+For either sign and any $\delta>0$, all but $o(x/\log x)$ primes in $(x/2,x]$ satisfy $\omega(p\pm1)\le(1+\delta)\log\log x$. First count only prime divisors $\ell\le x^{1/10}$. The mean of this count over the primes in the interval is $\sum_{\ell\le x^{1/10}}1/(\ell-1)+o(1)=\log\log x+O(1)$. The second factorial moment has the corresponding products $1/((\ell-1)(\ell'-1))$ over distinct primes with total error $o(1)$. Indeed \eqref{eq:sharpchar} and orthogonality give an error $O(\sqrt x\log^4 x)$ before normalization for each of $O(x^{1/5})$ congruences, and primes dividing the moduli are outside the interval. Thus the variance is $O(\log\log x)$, so Chebyshev's inequality and the bounded number of larger divisors prove the assertion. This conclusion on exceptional sets persists on the fixed progression.
 
 Take $\delta$ so small that $1+2(1+\delta)\log2<B_0$. The random signs in Lemma~\ref{lem:color} retain each remaining prime with probability at least $(\log x)^{-2(1+\delta)\log2}$. With $q_p=1$ for all retained primes, \eqref{eq:common} gives $\log L_*\ll x^{d_0}$. Choose $p_0>x$ by Corollary~\ref{cor:aux}, set $M=p_0^2-1$ and remove primes dividing $M$. This leaves the asserted size. Consequently either this list gives a number satisfying \eqref{eq:full} by multiplication by $p_0$, or Proposition~\ref{prop:obstruct} applies for every fixed $0<h<(1-d)/2$.
 
 \subsection{An alternative input through short character sums}
 
-For clarity we give a route independent of the recent results \cite{Hughes} and \cite{ERH}, conditional instead on the following upper-bound consequence of Granville and Soundararajan \cite[Conjecture 1]{GS}. Suppose that for some absolute $A_0>0$, every nonprincipal character modulo $Q$, including induced characters, and $1\le x\le Q$ satisfy uniformly
+The following conditional argument avoids the recent results \cite{Hughes} and \cite{ERH}. Its input is an upper bound implied by a conjecture of Granville and Soundararajan \cite[Conjecture 1]{GS}. Suppose that for some absolute $A_0>0$, every nonprincipal character modulo $Q$, including induced characters, and $1\le x\le Q$ satisfy uniformly
 \begin{equation}\label{eq:GS}
  \left|\sum_{m\le x}\chi(m)\right|\ll
  \#\{m\le x:(m,Q)=1,\ P^+(m)\le y\},\qquad
@@ -1732,11 +1805,11 @@ for each $k$. To check uniformity, apply \cite[Theorem 3.6]{Ford} at level $(x/k
 
 Remove the primes with either $\tau(p-1)$ or $\tau(p+1)$ above $(\log x)^4$. This costs $O(x/\log^3x)$ by summing divisors. Random signs now retain $\gg x/(\log x)^9$ primes, since the survival probability is at least $1/(\tau(p-1)\tau(p+1))$. Use \eqref{eq:common} and \eqref{eq:compatible} with $q_p=1$. Linnik's theorem, for example \cite{Linnik}, gives a prime $p_0\equiv g\bmod L_*$ with $\log p_0\ll\log L_*$. Necessarily $p_0>x$, since otherwise $p_0\equiv p\bmod{p^2-1}$ and $p^2-1>x$ would force $p_0=p$ for every retained prime.
 
-Again take $M=p_0^2-1$ and delete its prime divisors. Apply Proposition~\ref{prop:obstruct} with $B_0=10$, $B=11$ and any fixed $d_0<d<1$. Here $Q>x$ for large $x$ since it contains all primes up to $\sqrt x$. The count on the right of \eqref{eq:GS} is at most $1+\pi(y)\le x^{d+o(1)}$, because every composite up to $x$ has a prime factor at most $\sqrt x$. This contradicts the second alternative of the proposition, applied to the nonprincipal powers. A nonempty product equal to one modulo $M$ therefore exists and completes the conditional construction.
+Again take $M=p_0^2-1$ and delete its prime divisors. Apply Proposition~\ref{prop:obstruct} with $B_0=10$, $B=11$ and any fixed $d_0<d<1$. Here $Q>x$ for large $x$ since it contains all primes up to $\sqrt x$. The count on the right of \eqref{eq:GS} is at most $1+\pi(y)\le x^{d+o(1)}$, because every composite up to $x$ has a prime factor at most $\sqrt x$. Applied to the nonprincipal powers $\chi^j$, this bound contradicts the second conclusion of Proposition~\ref{prop:obstruct}. A nonempty product equal to one modulo $M$ therefore exists and completes the conditional construction.
 
 \section{The last factor of two and the cubic and quartic cases}\label{sec:local}
 
-For an arbitrary Williams number the two divisibilities almost imply \eqref{eq:full} at each factor, apart from the residue restriction there. The following criterion describes the difference and the effect on \eqref{eq:fixed}.
+For a Williams number, \eqref{eq:both} gives $(p^2-1)/2\mid n-p$ at every prime factor. We characterize when the remaining factor of two is present and determine its effect on \eqref{eq:fixed}.
 
 \begin{proposition}\label{prop:local}
 Let $n$ be a Williams number. Choose $s\in\{1,-1\}$ with $n\equiv s\bmod4$. For each prime $p\mid n$ put $k_p=(n-s)/(p-s)$. Then
@@ -1774,23 +1847,23 @@ In degree four, $p\equiv3\bmod4$. At any root,
 By the supplementary law for $2$, this is $-1$ for $p\equiv3\bmod8$ and $1$ for $p\equiv7\bmod8$. In the latter case the square roots of $2$ in $\mathbb F_p$ have opposite square classes since $-1$ is a nonsquare. The square one yields two rational fourth roots. The other, $b$, yields conjugate roots $\alpha,-\alpha$ with $\alpha^2=b$, and the norm of $1+\alpha$ is $1-b$. Checking all roots at all factors is equivalent to the desired polynomial congruence by separability and squarefreeness.
 \end{proof}
 
-For a local example take $p=29$ in $n=12\,209=29\cdot421$. We have $28\mid12\,208$, $30\mid12\,210$, and $k_p=436$ is even. The cube root $a=-3$ gives $1-a+a^2=13\equiv10^2\bmod29$. Thus the cubic congruence holds at $29$ despite $840\nmid12\,180$. This is only a local example since $420\nmid12\,208$. In contrast, at $p=5$ in $65$ the root $a=3$ gives the nonsquare $2\bmod5$.
+For a local example take $p=29$ in $n=12\,209=29\cdot421$. We have $28\mid12\,208$, $30\mid12\,210$, and $k_p=436$ is even. The cube root $a=-3$ gives $1-a+a^2=13\equiv10^2\bmod29$. Thus the cubic congruence holds at $29$ despite $840\nmid12\,180$. The condition at $421$ fails since $420\nmid12\,208$. For an example in which the cubic congruence fails, take $p=5$ in $65$. The root $a=3$ gives the nonsquare $2\bmod5$.
 
 \section{What limited joint statistics can detect}\label{sec:pd}
 
-The Poisson--Dirichlet law with parameter one describes the limiting logarithmic prime factors of $p-1$ in the single-shift theorem of OpenAI \cite[Theorem 1.1]{PD}. Here we ask an abstract question. Even if this full marginal law is given on both sides, how much agreement of the mixed factorial moments with independence forces simultaneous smoothness?
+The Poisson--Dirichlet law with parameter one describes the limiting logarithmic prime factors of $p-1$ in the single-shift theorem of OpenAI \cite[Theorem 1.1]{PD}. Suppose both $p-1$ and $p+1$ have this limiting law individually. Up to what total mass must the mixed factorial moments agree with those of independent partitions to force simultaneous smoothness?
 
 Generate a random partition of one by repeatedly breaking off an independent uniform fraction of the remaining mass and sorting the pieces in decreasing order. This defines the Poisson--Dirichlet law used here. Call a partition smooth if all its parts are at most $1/2$. A test at level $D$ sums a bounded measurable function over ordered tuples of parts on the two sides, with distinct indices within each side. Either tuple may be empty. The function is supported away from zero in every coordinate and on total selected mass at most $D$. Agreement means that the expected sum equals that for independent partitions.
 
-Record the label $x$ if there is a part $1-x>1/2$, and record $*$ otherwise. A density depending only on the two labels means a Radon--Nikodym derivative with respect to the independent partition law measurable with respect to this pair.
+Record the label $x$ if there is a part $1-x>1/2$, and record $*$ otherwise. We say that a coupling has a density depending only on the labels if its Radon--Nikodym derivative with respect to the law of independent partitions is a measurable function of the two labels.
 
 \begin{theorem}\label{thm:couple}
-There is a coupling of two such partitions with a bounded density depending only on the labels, with zero probability of two smooth partitions, agreeing with independence for all tests at level $0.53353$.
+There is a coupling with a bounded density depending only on the labels that agrees with independence for all tests at level $0.53353$ and gives probability zero to simultaneous smoothness.
 
 Conversely, among couplings with density depending only on the labels, agreement at level $0.53355$ implies that both partitions are smooth with probability greater than $10^{-8}$. For this implication it suffices to use one small part on each side.
 \end{theorem}
 
-In particular the supremum of levels allowing zero overlap in this class lies between $0.53353$ and $0.53355$. The construction imposes no arithmetic constraints. Its upper bound on what can be hidden uses the restriction to densities depending only on the labels.
+Thus the supremum of levels consistent with zero probability of simultaneous smoothness in this class lies between $0.53353$ and $0.53355$. The construction imposes no arithmetic constraints. The converse uses the restriction to densities depending only on the labels.
 
 \subsection{Factorial densities}
 
@@ -1830,7 +1903,7 @@ The marginal implies $0\le g\le1/\rho_*$ and $\int g\,d\mu=1-\rho_*\alpha$. Deno
 \[
  dK(x,y)=(g(x)+g(y)-\alpha)\,d\mu(x)d\mu(y)-dH(x,y).
 \]
-Its first marginal is $(g-\alpha)d\mu$, by direct integration. Take $D=0.53355$. For the function $f$ specified below the sufficient condition for a general coupling is
+Its first marginal is $(g-\alpha)d\mu$, by direct integration. Take $D=0.53355$. For the function $f$ specified below, the following inequality suffices to establish the lower bound on simultaneous smoothness for a general coupling.
 \begin{equation}\label{eq:compare}
  R=\int_{x+y<D} f(x)\,dK(x,y)\le10^{-8}.
 \end{equation}
@@ -1853,20 +1926,27 @@ If $\alpha>1/10$ the assertion follows at once. Otherwise $\int g\,d\mu\ge0.9$. 
 \[
  \int ug\,d\mu\ge0.1(0.9-0.16/0.3)>0.03 .
 \]
-Under \eqref{eq:compare}, $\alpha>1.4\cdot10^{-7}$ and $\rho_*^2\alpha>10^{-8}$. This derivation of sufficiency uses only the recorded law. For general couplings we do not deduce \eqref{eq:compare} from agreement alone.
+Under \eqref{eq:compare}, $\alpha>1.4\cdot10^{-7}$ and $\rho_*^2\alpha>10^{-8}$. The argument uses only the joint law of the labels. Whether agreement alone implies \eqref{eq:compare} for arbitrary couplings is left open here.
 
 \subsection{Polynomial certificates}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:couple}]
-For each of the two levels put $a=D-1/2$, $b=1-D$, $B=1/2+b$ and $f(x)=P((x-a)_+)$ with
+For each of the two levels put $a=D-1/2$, $b=1-D$, $B=1/2+b$ and $f(x)=P((x-a)_+)$, where
 \[
- P(u)=u+10^{-6}\sum_{i=2}^6 A_i u^i,\qquad
- \begin{array}{c|rrrrr}
- D&A_2&A_3&A_4&A_5&A_6\\ \hline
+ P(u)=u+10^{-6}\sum_{i=2}^6 A_i u^i
+\]
+with the coefficients in Table~\ref{tab:certificates}.
+
+\begin{table}[htbp]
+\caption{Coefficients for the two polynomial bounds}\label{tab:certificates}
+\centering
+$\displaystyle \begin{array}{crrrrr}\toprule
+ D&A_2&A_3&A_4&A_5&A_6\\ \midrule
  0.53353&-465634&1313650&145228&-1954655&3765604\\
  0.53355&-499376&1546556&-626612&-734777&3022309
- \end{array}
-\]
+ \\\bottomrule\end{array}$
+\end{table}
+
 Both polynomials have $P(u)\ge u/2$ on $[0,b]$ by the coefficient check below. Dropping negative terms and taking $u\le1/2$ gives $P(u)<1$, and substitution gives $P(B)>0$. For $x\le a$ both $f$ and $J_D f$ vanish. For $x=a+u$ write $P(u)=\sum_{i=1}^6p_i u^i$. Integrating in $y-a$ from $b-u$ to $b$ gives
 \[
  \begin{aligned}
@@ -1881,7 +1961,7 @@ With $r=b/B$, the first 24 terms of
 \]
 give a lower bound. For an upper bound add $(u/b)r^{25}/(1-r)$, by $1-(1-u/b)^j\le ju/b$. Substitute the lower bound in $J_D f-f$ at $0.53353$ and the upper bound in $f-J_D f$ at $0.53355$, in each case obtaining a lower polynomial bound for the indicated difference.
 
-Here are reproducible rational arithmetic details. Divide each resulting polynomial by $u$, and use the same test for $P(u)/u$. For a polynomial $\sum_{i=0}^n d_i u^i$ the Bernstein coefficients on $[0,b]$ are
+To verify these bounds using rational arithmetic, divide each resulting polynomial by $u$, and use the same test for $P(u)/u$. For a polynomial $\sum_{i=0}^n d_i u^i$ the Bernstein coefficients on $[0,b]$ are
 \[
  \beta_j=\sum_{i=0}^j d_i b^i\binom ji\big/\binom ni,\qquad 0\le j\le n .
 \]
@@ -1890,7 +1970,7 @@ These give lower and upper bounds by their minimum and maximum, since the Bernst
 
 \section{A finite sieve for the simultaneous construction}\label{sec:finite}
 
-The following calculation illustrates the construction of Theorem~\ref{thm:transfer} without the extra moduli of Section~\ref{sec:construction}. For primes $p\equiv11\bmod24$ whose odd predecessor and successor factors are disjoint across the two lists, put
+The following calculation illustrates the construction of Theorem~\ref{thm:transfer} without the extra moduli of Section~\ref{sec:construction}. Take a set of primes $p\equiv11\bmod24$ such that no odd prime divides both a predecessor and a successor in the set. Put
 \[
  A=\operatorname{lcm}_p((p-1)/2),\qquad
  B=\operatorname{lcm}_p((p+1)/4),\qquad L=8AB.
@@ -1911,7 +1991,7 @@ Here $A=1625$, $B=693$ and $L=9\,009\,000$. The solution $a=4\,410\,251$ of \eqr
 \[
  a-131=257(131^2-1),\qquad a-251=70(251^2-1).
 \]
-This verifies compatibility of the two required residues. Suppose that a product $m$ can be completed to a number satisfying \eqref{eq:full} by a prime $p_0$ in the class \eqref{eq:crt} prescribed by its factors. Then
+Thus the two residues are compatible. To complete a product $m$ to a number $p_0m$ satisfying \eqref{eq:full}, with the auxiliary prime $p_0$ in the class \eqref{eq:crt} prescribed by the factors of $m$, we must also have
 \begin{equation}\label{eq:inner}
  m\equiv1\pmod{\operatorname{lcm}_{p\mid m}(p^2-1)} .
 \end{equation}
@@ -1927,127 +2007,37 @@ For primes in the pool, call a pair $p,q$ compatible when
 \]
 A common odd prime on opposite sides forces inconsistent residues. Conversely, pairwise compatibility separates the odd prime divisors of the two lists, as required by \eqref{eq:crt}. Enumerate sets by adjoining primes in increasing order, intersecting the list of available larger primes with the compatible neighbors of each new prime. This visits each compatible subset exactly once.
 
-Any Williams number made wholly from this pool has an odd number of factors. Indeed each prime is $-1$ modulo $3$, and $p+1\mid m+1$ forces $m\equiv-1\pmod3$. For an odd number of factors test the product $m$ itself against \eqref{eq:full}. This is an exact test in the pool. Indeed $m\equiv11\pmod{24}$, so both $m+1$ and $p+1$ have exactly two factors of two. Thus $8\mid m-p$, and \eqref{eq:both} gives all the odd prime powers of $p^2-1$. For an even number of factors test \eqref{eq:inner}. In each case first use the smallest factor of the set, then check every other factor of a surviving product. Always continue to larger sets even after a failed test.
+Any Williams number made wholly from this pool has an odd number of factors. Indeed each prime is $-1$ modulo $3$, and $p+1\mid m+1$ forces $m\equiv-1\pmod3$. For an odd number of factors we test $m$ itself against \eqref{eq:full}. This detects every Williams number in the pool, since $m\equiv p\equiv11\pmod{24}$ gives $8\mid m-p$, and \eqref{eq:both} supplies all the odd prime powers of $p^2-1$. For an even number of factors we test \eqref{eq:inner}. In both cases we start with the smallest prime factor. If that test succeeds, we check all remaining factors. We continue to larger sets even after a failed test.
 
-The exhaustive counts for sets of size at least two are
-\[
- \begin{array}{lrrr}
+Table~\ref{tab:search} gives the exhaustive counts for sets of size at least two.
+
+\begin{table}[htbp]
+\caption{Compatible selections of at least two primes at $x=131\,072$}\label{tab:search}
+\centering
+$\displaystyle \begin{array}{lrrr}\toprule
  \text{Product tested}&\text{Compatible}&\text{First test passed}&\text{All passed}\\
- \hline
+ \midrule
  \text{Odd number of factors}&63\,330\,902&0&0\\
  \text{Even number of factors}&63\,330\,987&1&0
- \end{array}
-\]
-The sole survivor of the first test on the second line is the product of
+ \\\bottomrule\end{array}$
+\end{table}
+
+The only even selection that passes the first test has prime factors
 \[
  \begin{aligned}
  &66587,\ 67523,\ 82811,\ 84347,\ 89891,\ 90227,\\
  &92003,\ 95891,\ 104651,\ 107243,\ 126851,\ 129083 .
  \end{aligned}
 \]
-Its value minus one is zero modulo $66587^2-1$ but leaves remainder $1\,768\,485\,888$ modulo $67523^2-1$. Thus no nonempty even selection from this pool admits an auxiliary prime in the required class. The conclusion for even sets is specific to the auxiliary residue condition.
+The product minus one is divisible by $66587^2-1$ and leaves remainder $1\,768\,485\,888$ modulo $67523^2-1$. Thus no nonempty even selection from this pool admits an auxiliary prime in the required class. The conclusion for even sets is specific to the auxiliary residue condition.
 
-The three computations in Section~\ref{sec:tail} and Appendices~\ref{sec:pd} and~\ref{sec:finite} can be reproduced with the \href{https://github.com/jshunia/autoresearch/tree/main/williams-numbers/checks}{accompanying Python scripts}. The finite interval search illustrates the distinction between compatible local conditions and a product satisfying them. The existence proof of Theorem~\ref{thm:main} uses none of the numerical searches.
+The numerical calculations in Sections~\ref{sec:construction}, \ref{sec:popovych} and~\ref{sec:tail} and in Appendices~\ref{sec:pd} and~\ref{sec:finite} can be reproduced with the Python scripts in the accompanying \textsf{checks} directory. The finite interval search illustrates the distinction between compatible local conditions and a product satisfying them. The existence proof of Theorem~\ref{thm:main} uses none of the numerical searches.
 
-\section*{AI Assistance Disclosure}
+\section*{AI use declaration}
+The author drew on years of work on his fixed-base primality test to identify congruence conditions under which Williams numbers would refute his conjecture, Agrawal's conjecture and related conjectures. He directed the investigation and supplied extensive notes that formed part of the research database.
 
-OpenAI's GPT 6.3 Astra assisted in writing the manuscript and proofs. The author directed the research and supplied research notes.
+OpenAI's GPT models and Codex contributed to the writing, Lean formalization and proofs throughout the paper, including the applications (Section~\ref{sec:intro}), the construction at two prime scales (Sections~\ref{sec:inputs}--\ref{sec:construction}), the choice of a growing modulus and the order bounds (Sections~\ref{sec:choose-r}--\ref{sec:popovych}), and the counting arguments and local criteria (Sections~\ref{sec:near}--\ref{sec:transfer} and Appendices~\ref{sec:obstruction}--\ref{sec:finite}). The author takes full responsibility for the paper, including its correctness and the accuracy and integrity of its citations.
 
-\begingroup\small
-\begin{thebibliography}{99}
-\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
-\bibitem{Williams}
-H.~C. Williams, \href{https://doi.org/10.4153/CMB-1977-025-9}{On numbers analogous to the Carmichael numbers}, \emph{Canad. Math. Bull.} \textbf{20} (1977), 133--143.
-
-\bibitem{Echi}
-O. Echi, \href{https://mathreports.ca/article/williams-numbers/}{Williams numbers}, \emph{C. R. Math. Rep. Acad. Sci. Canada} \textbf{29} (2007), 41--47.
-
-\bibitem{Howe}
-E.~W. Howe, \href{https://arxiv.org/abs/math/9812089}{Higher-order Carmichael numbers}, \emph{Math. Comp.} \textbf{69} (2000), 1711--1719.
-
-\bibitem{Shunia}
-J.~M. Shunia, \href{https://arxiv.org/abs/2611.02280v2}{Deterministic polynomial-time primality testing with a single binomial congruence}, arXiv:2611.02280v2 (2026).
-
-\bibitem{Pomerance}
-C. Pomerance, \href{https://math.dartmouth.edu/~carlp/dopo.pdf}{Are there counter-examples to the Baillie--PSW primality test?} In \emph{Dopo le parole}, Amsterdam, 1984.
-
-\bibitem{BFW}
-R. Baillie, A. Fiori and S.~S. Wagstaff, Jr., \href{https://doi.org/10.1090/mcom/3616}{Strengthening the Baillie--PSW primality test}, \emph{Math. Comp.} \textbf{90} (2021), 1931--1955. See also \href{https://arxiv.org/abs/2006.14425}{arXiv:2006.14425}.
-
-\bibitem{LP}
-H.~W. Lenstra, Jr. and C. Pomerance, \href{https://www.aimath.org/WWN/primesinp/articles/html/50a/}{Remarks on Agrawal's conjecture}, American Institute of Mathematics workshop notes, March 2003.
-
-\bibitem{AKS}
-M. Agrawal, N. Kayal and N. Saxena, \href{https://doi.org/10.4007/annals.2004.160.781}{PRIMES is in P}, \emph{Ann. of Math.} (2) \textbf{160} (2004), 781--793.
-
-\bibitem{Popovych}
-R. Popovych, \href{https://eprint.iacr.org/2009/008}{A note on Agrawal conjecture}, Cryptology ePrint Archive, Report 2009/008 (2009).
-
-\bibitem{Ivanov}
-M. Ivanov, \href{https://hexagonmath.org/2612.04939v1}{Infinitely many composite numbers pass six Baillie--PSW tests}, Hexagon 2612.04939v1 (2026). \href{https://github.com/ivanovmp/bpsw-refutation-lean/tree/f193661b4c985c00cbdc093cc4373e3e93be8f98}{Lean formalization}, archived at \href{https://doi.org/10.5281/zenodo.25456332}{Zenodo, doi:10.5281/zenodo.25456332}.
-
-\bibitem{AGP}
-W.~R. Alford, A. Granville and C. Pomerance, \href{https://doi.org/10.2307/2118576}{There are infinitely many Carmichael numbers}, \emph{Ann. of Math.} (2) \textbf{139} (1994), 703--722.
-
-\bibitem{CG}
-Z. Chen and J. Greene, \href{https://www.d.umn.edu/~jgreene/papers/Baillie_PSW_Fib.pdf}{Some comments on Baillie--PSW pseudoprimes}, \emph{Fibonacci Quart.} \textbf{41} (2003), 334--344.
-
-\bibitem{MD}
-R.~J. McIntosh and M. Dipra, \href{https://doi.org/10.1016/j.jnt.2014.06.005}{Carmichael numbers with $p+1\mid n+1$}, \emph{J. Number Theory} \textbf{147} (2015), 81--91.
-
-\bibitem{Zhang}
-Z. Zhang, \href{https://doi.org/10.1090/S0025-5718-2014-02837-8}{Estimating the counts of Carmichael and Williams numbers with small multiple seeds}, \emph{Math. Comp.} \textbf{84} (2015), 309--337.
-
-\bibitem{KKHH}
-J. Kohlmeyer, L. Kruer, W. Howe and G. Huffman, \href{https://hexagonmath.org/pdf/2611.00755v1}{Erd\H os 1057 / JSP-000877: mathematical account of the submitted proof}, Hexagon 2611.00755v1 (2026).
-
-\bibitem{Granville}
-A. Granville with Claude, \href{https://arxiv.org/abs/2612.25606v1}{The number of Carmichael numbers up to $x$}, arXiv:2612.25606v1 (2026).
-
-\bibitem{Hughes}
-S.~D. Hughes, \href{https://arxiv.org/abs/2612.15815v1}{Two-point Chowla and multiplicative functions at shifted primes}, arXiv:2612.15815v1 (2026).
-
-\bibitem{ERH}
-OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{The extended Riemann hypothesis for Dedekind zeta functions}, December 11, 2026. Lean proofs for \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L179}{Dirichlet characters} and \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L245}{number fields}, family 384, revision \texttt{0a7d702ba75d}.
-
-\bibitem{Sutherland}
-A.~V. Sutherland, \href{https://math.mit.edu/~drew/erh/}{The extended Riemann hypothesis: verification status}, MIT, December 14, 2026.
-
-\bibitem{Lean}
-J.~M. Shunia, \href{https://github.com/jshunia/autoresearch/tree/c4f129171efb4f72d0139e298718565df1d3a6c3/williams-numbers/lean}{Lean proofs for Infinitely many Williams numbers}, revision \texttt{c4f129171efb} (2026). See the \href{https://github.com/jshunia/autoresearch/blob/c4f129171efb4f72d0139e298718565df1d3a6c3/williams-numbers/lean/AstraWilliamsSieve.lean#L468}{sieve inequality}, \href{https://github.com/jshunia/autoresearch/blob/c4f129171efb4f72d0139e298718565df1d3a6c3/williams-numbers/lean/AstraWilliamsFourier.lean#L257}{cyclic group criterion} and \href{https://github.com/jshunia/autoresearch/blob/c4f129171efb4f72d0139e298718565df1d3a6c3/williams-numbers/lean/AstraWilliamsSwitch.lean#L207}{assembly theorem}. The full formalization is forthcoming.
-
-\bibitem{Kedlaya}
-K.~S. Kedlaya, \href{https://kskedlaya.org/ant/chapter-11.html}{Notes on analytic number theory}, Chapter 11, Theorem 11.5.
-
-\bibitem{GM}
-L. Greni\'e and G. Molteni, \href{https://arxiv.org/abs/1312.4463v4}{Explicit versions of the prime ideal theorem for Dedekind zeta functions under GRH}, arXiv:1312.4463v4 (2015), \href{https://doi.org/10.1090/mcom3031}{published version}.
-
-\bibitem{Ford}
-K. Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf}{Sieve methods}, lecture notes, University of Illinois, Spring 2023.
-
-\bibitem{SV}
-I.~D. Shkredov and I.~V. Vyugin, \href{https://arxiv.org/abs/1102.1172v1}{On additive shifts of multiplicative subgroups}, arXiv:1102.1172v1 (2011).
-
-\bibitem{EH}
-P.~D.~T.~A. Elliott and H. Halberstam, A conjecture in prime number theory, in \emph{Symposia Mathematica}, Vol.~IV, Academic Press, London, 1970, 59--72.
-
-\bibitem{BR}
-A. Bharadwaj and B. Rodgers, \href{https://arxiv.org/abs/2402.11884v4}{Large prime factors of well-distributed sequences}, arXiv:2402.11884v4 (2026).
-
-\bibitem{Kneser}
-M. DeVos, \href{https://arxiv.org/abs/1303.3539}{A short proof of Kneser's addition theorem for abelian groups}, arXiv:1303.3539 (2013).
-
-\bibitem{GS}
-A. Granville and K. Soundararajan, \href{https://arxiv.org/abs/math/9903196}{Large character sums}, \emph{J. Amer. Math. Soc.} \textbf{14} (2001), 365--397.
-
-\bibitem{DZZ}
-Z. Dong, S. Zhao and G.-L. Zhou, \href{https://arxiv.org/abs/2611.11389}{Smooth approximations to character sums and zeta sums}, arXiv:2611.11389 (2026).
-
-\bibitem{Linnik}
-T. Xylouris, \href{https://arxiv.org/abs/0906.2749}{On Linnik's constant}, arXiv:0906.2749 (2009).
-
-\bibitem{PD}
-OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf}{The Poisson--Dirichlet law for prime predecessors}, September 24, 2026.
-\end{thebibliography}
-\endgroup
+\bibliographystyle{amsplain}
+\bibliography{references}
 \end{document}
