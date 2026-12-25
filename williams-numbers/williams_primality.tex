@@ -1,0 +1,615 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.92in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Williams numbers and primality tests},pdfsubject={Research draft. Adaptive binomial degrees, Perrin signatures and simultaneous strong tests}}
+\definecolor{ink}{HTML}{172D42}
+\definecolor{accent}{HTML}{07645F}
+\definecolor{muted}{HTML}{475766}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}NUMBER THEORY\quad /\quad RESEARCH DRAFT}
+\fancyhead[R]{\small\sffamily\color{muted}Williams numbers and primality tests}
+\fancyfoot[L]{\small\sffamily\color{muted}25 December 2026\quad /\quad For mathematical review}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcounter{sectionpage}
+\newcommand{\topic}[2]{\stepcounter{sectionpage}\pdfbookmark[1]{#2}{p\thesectionpage}\par\noindent{\color{accent}\sffamily\bfseries\small #1}\par\vspace{3pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{5pt}}
+\newcommand{\subt}[1]{\par\vspace{4pt}\noindent{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\tagline}[1]{\par\noindent{\color{accent}\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\ph}{\varphi}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\src}[1]{\textup{[#1]}}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\la}{\lambda}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\locals}{\mathcal L}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Fr}{\operatorname{Frob}}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\rootcond}{p^2-1\mid n-p}
+\topic{RESULTS AND ASSUMPTIONS}{Williams numbers and primality tests}
+Let $\WW$ consist of squarefree composite integers $n$ with
+\[
+                  \rootcond\qquad\text{at every prime }p\mid n.       \tag{1}
+\]
+We separate two direct consequences of the proposed progression theorem
+from two new arguments that require additional work.
+
+\subt{What follows directly}
+We use only the diagonal case of \src{P}. For fixed $m\ge2$ and a unit $a$
+modulo $m$, at least $T^{c_0}$ integers $n\in\WW$ up to $T$ satisfy
+\[
+ n\equiv p\equiv a\pmod m\quad(p\mid n),\qquad c_0=4^{-2\cdot10^{15}},     \tag{2}
+\]
+for all sufficiently large $T$. The construction has least factor tending
+to infinity. One can also exclude any fixed primes by enlarging $m$.
+
+Every $n\in\WW$ is odd by (1) at an odd prime. For $p\mid n$,
+(1) gives $s=v_2(n-1)=v_2(p-1)$. As each factor is $1+2^s\bmod 2^{s+1}$,
+multiplying shows that $\omega(n)$ is odd.
+
+\tagline{Theorem 1}
+Every odd prime, and also $4$, can be prescribed as the least positive
+integer failing to divide $n(n-1)$ in Shunia's Conjecture 8.1 \src{F}.
+There are at least $T^{c_0}$ composite exceptions up to $T$ in each case.
+They work for every scalar base and every polynomial at that degree.
+The original $r=3$ refutation already follows from \src{S}.
+
+\tagline{Theorem 2}
+There are at least $T^{c_0}$ Perrin pseudoprimes of type Q up to $T$,
+even requiring the same integers to pass the strong and enhanced
+Baillie--PSW tests and any fixed finite list of Miller--Rabin bases.
+Page 3 gives a criterion for several cubic polynomials simultaneously.
+
+\subt{Two further proposed results}
+\textbf{Theorem 3, pages 4--5.} A growing initial list of missing divisors
+can be prescribed. All the polynomial checks of Theorem 1 pass at all
+of them simultaneously.
+
+\textbf{Theorem 4, pages 6--11.} With a different absolute positive exponent
+one can make all prime factors have the same Frobenius conjugacy class
+in an auxiliary Galois extension. This gives simultaneous strong
+Frobenius, Miller--Rabin and strong Lucas tests with a growing list of
+parameters, including a strong version of the Q example.
+
+\textbf{Status.} Research draft for review. We take the analytic results used
+in \src{S} as stated. Pages 2--3 require only (2). The later arguments use
+the indicated parts of \src{S} directly, and Theorem 4 uses effective
+Chebotarev under the same Dedekind zeta hypothesis. Sources are on page 12.
+
+\newpage
+\topic{THEOREM 1}{An arbitrary prime as the selected degree}
+Write $r(n)=\min\{d\ge1:d\nmid n(n-1)\}$. Conjecture 8.1 of \src{F}
+asks whether an odd $n>3$ is prime if $2^{n-1}=1\bmod n$ and
+$(1+X)^n=1+X^n$ modulo $n,X^{r(n)}-2$. The least missing divisor is
+necessarily a prime power. Every integer with at least two distinct
+prime factors is the lcm of proper divisors.
+
+\subt{A universal identity at a divisor of each successor}
+If $n\in\WW$, $p>d$ and $d\mid p+1$ at every $p\mid n$, then
+\[
+ \boxed{\quad f(X)^n\equiv f(X^n)\pmod{n,\ X^d-b}
+                       \quad(b\in\ZZ,\ f\in\ZZ[X]).\quad}           \tag{3}
+\]
+Indeed $n$ is odd, since (1) at an odd factor forces this.
+For every $p\mid n$ the $n$th power on $\F_{p^2}$ equals the $p$th
+power, including at zero. If $p\nmid b$, every root $z$ of $X^d-b$
+satisfies
+\[
+             z^{p^2-1}=b^{(p-1)(p+1)/d}=1.
+\]
+The roots are simple. At each root $f(z)^n=f(z)^p=f(z^n)$.
+If $p\mid b$, work modulo $X^d$ in characteristic $p$.
+As $p\mid n$ and $p>d$, both sides reduce to $f(0)$. Recombine the
+coefficient congruences by squarefreeness. Also $p-1\mid n-1$, so
+$n$ passes the base-2 Fermat test.
+
+\subt{Forcing the choice made by the algorithm}
+Given an odd prime $r$, let $L=\lcm(1,\dots,r-1)$. Apply (2) with the
+unit specified by
+\[
+             a\equiv1\pmod L,\qquad a\equiv-1\pmod r .
+\]
+Every $d<r$ divides $n-1$, but $n(n-1)\equiv2\bmod r$. Thus $r(n)=r$
+and (3) applies. For $r=4$ take $a=7\bmod12$. Here $3\mid n-1$,
+$4\nmid n(n-1)$ and $4\mid p+1$. Any additional fixed trial-division
+cutoff is harmless.
+
+This also refutes the version choosing the least \emph{odd prime}
+avoiding $n(n-1)$, even with all factors larger than $4r$. For each
+prescribed $r$, Theorem B of \src{P}, if used, permits each sufficiently
+large odd number of factors because the chosen residue squares to one.
+No claim is made here for every nonprime prime power.
+
+\newpage
+\topic{THEOREM 2}{The Q case of the Perrin test}
+For $F(X)=X^3-X-1$ the discriminant is $-23$. The Q case means
+one linear and one irreducible quadratic factor, with negative
+Jacobi symbol. Adams \src{A}, Section 7, discusses the question for
+this specific recurrence. Grantham \src{G}, Theorem 4.10, gives the
+link from the Frobenius test to the full Q-signature.
+
+\subt{The construction}
+Take $a=-1\bmod23$ in (2). At every prime divisor of $n$,
+\[
+             \left(\frac{-23}{p}\right)
+                  =\left(\frac{p}{23}\right)
+                  =\left(\frac{-1}{23}\right)=-1.
+\]
+The sign of Frobenius on the three roots equals this symbol, by
+applying Frobenius to the Vandermonde determinant. Thus Frobenius
+is a transposition, and all roots belong to $\F_{p^2}$. By (1) the
+$n$th power on them is that same transposition.
+
+Locally $\gcd(X^n-X,F)$ therefore gives the linear factor. The remaining
+quadratic divides $X^{n^2}-X$ and is preserved by $X\mapsto X^n$ on its
+roots. The monic gcds exist modulo $n$ by the Chinese remainder theorem,
+since their degrees agree at every prime. Also $(-23/n)=-1$ by (2).
+These verify Grantham's three steps. In fact, combining the fixed roots into $u\bmod n$
+gives $u^3=u+1$ and the six Perrin values at $-n-1,-n,-n+1,n-1,n,n+1$
+are, in order,
+\[
+               (u^{-2}+2u,\ -1,\ u,\ u,\ 0,\ u^2+2u^{-1})\pmod n .
+\]
+This follows by summing the indicated powers of the three roots. The
+two exchanged roots have sum $-u$ and product $u^{-1}$.
+
+\subt{Several tests on the same composites}
+Impose also $a=83\bmod240$, giving $a=2483\bmod5520$. Lemma 6.4
+of \src{S} gives both Baillie--PSW tests. For a fixed finite list of
+nonzero Miller--Rabin bases enlarge the modulus so that every $(b/p)$
+is constant across the factors by reciprocity. As $p,n\equiv3\bmod4$,
+$(n-1)/(p-1)$ is odd and $b^{(n-1)/2}=(b/p)\bmod p$ has a common
+sign. Hence all the strong tests pass.
+
+\textbf{Direct route from \src{S}.} In Section 6.7 take $m=5,t=3$
+and $B\ge23$. In (6.11) change only $p=2\bmod23$ to $p=-1\bmod23$.
+Then $(p-1)/2$ and $p$ are still units there. The sieve factors are
+unchanged. The prime 23 occurs only on the successor side, so all signs
+agree, and $p_0=-1\bmod23$ follows from $23\mid L_*$. The count is
+unchanged. This gives the Q and Baillie--PSW claim without (2).
+
+\subt{An exact simultaneous criterion}
+For fixed monic cubics of nonzero discriminants $\Delta_i$ and nonzero
+constant terms, simultaneous Q-type Frobenius pseudoprimes exist with
+the power count in (2) precisely when no odd subproduct of the $\Delta_i$
+is a rational square. Necessity follows by multiplying the negative
+Jacobi symbols. Conversely the condition defines a linear functional
+sending every discriminant square class to $1$ over $\F_2$. The corresponding
+quadratic characters can all take value $-1$ on one unit class, by
+duality for their common modulus. Apply (2) and the preceding proof.
+For constant term $-1$ this gives the associated Perrin signatures.
+
+\newpage
+\topic{THEOREM 3}{A growing list of adaptive degrees}
+Use natural logarithms. Let $y=\lfloor(\log\log\log T)/10\rfloor$ and
+choose any nonempty subset $\mathcal R$ of the primes in $(y/2,y]$.
+The proposed bound is $T^{c_0}$ composites $n\le T$ with
+\[
+ \{d\le y:d\nmid n(n-1)\}=\mathcal R ,
+\]
+satisfying (3) simultaneously for every divisor $d$ of
+$\prod_{r\in\mathcal R}r$. This includes products far exceeding $y$.
+Taking the whole interval gives $\sim y/(2\log y)$ consecutive
+entries at the beginning of the list of missing divisors.
+
+\subt{The progression}
+Put $C=1/c_0$, $X^3\log X=(\log T)/(2C)$ and use scales $V=X,X^C$.
+At either scale set
+\[
+       g=\frac{\lcm(1,\ldots,y)}{\prod_{r\in\mathcal R}r},
+       \qquad D=\prod_{\ell\le y}\ell
+\]
+with $\ell$ prime in products and sieves. Take $p=gz+1$ with
+$z\equiv h\bmod D$, where $h=1\bmod\ell$ for $\ell\notin\mathcal R$
+dividing $D$, and $gh=-2\bmod r$ for $r\in\mathcal R$.
+Then $h,gh+1$ are units modulo $D$. The prime number theorem gives
+\[
+              gD\le \exp((2+o(1))y)\le(\log V)^{1/5+o(1)}.          \tag{4}
+\]
+If all factors are so prescribed, $n=1\bmod g$ and $n=-1\bmod r$
+for $r\in\mathcal R$ by oddness of the factor count. Every integer up
+to $y$ outside $\mathcal R$ divides $g$. The product of the selected primes
+is $\le D=o(X)$, so (3) applies at every asserted degree.
+
+\subt{Uniformity in the single-shift comparison}
+Use \src{S}, Proposition 3.1, with its two original pairs of smoothness
+exponent $\delta$ and required number of divisors. For $u=p-1$ the
+condition is $g\mid u$ and $u/g=h\bmod D$. It fixes
+$v_\ell(u)=v_\ell(g)$ for $\ell\mid D$. On that support $u/g$ is
+the part of $u$ away from $D$, a completely multiplicative map.
+Expand by characters modulo $D$. Each positive exact valuation
+indicator is a difference of two multiplicative upper-cutoff indicators.
+Zero valuations use one indicator each. The total absolute coefficient
+weight is at most $2^{\omega(D)}=(\log V)^{o(1)}$. Thus \src{S}, (2.6),
+with the smoothness indicator on $u$ and partial summation costs
+$V(\log V)^{-1/4+o(1)}=o(V/(g\ph(D)))$ by (4).
+
+\newpage
+\topic{THEOREM 3, PROOF CONTINUED}{The sieve and final congruences}
+Put $U(z)=W(gz/V)\ind_{P^+(z)\le V^\delta}$ as in \src{S}, Lemma 2.3,
+and $H_g=g^{-1}\rho(1/\delta)\int W$. All prime divisors of $g$ are
+eventually below $V^\delta$. The Mellin proof of (2.5) uses
+$(V/g)^s$ in place of $(V/2)^s$ and gives the same $O(V^{2/3}m)$
+error for reduced classes modulo $m\le V^{1/10}$.
+
+\subt{Mass coprime to the modulus}
+The proof of \src{S}, (2.4), works with the extra condition $(z,D)=1$.
+In the expansion over products of primes above $V^\delta$ each
+product is coprime to $D$. Summing the smooth weight on the remaining
+variable with that coprimality condition multiplies its integral by
+$\ph(D)/D$ with error $O_W(2^{\omega(D)})$ per product. There are
+$O_\delta(V/\log V)$ nonempty products, counting ordered tuples as
+in \src{S}. The total error is $o(H_gV\ph(D)/D)$ by (4).
+The simplex boundary tends to the original one since $\log g=o(\log V)$.
+Thus the coprime mass is $(1+o(1))H_g V\ph(D)/D$.
+
+At sieve primes outside $D$ the two forbidden classes are $-1/g$
+and $-2/g$, distinct units. The nonconstant contribution of the
+factor $C_D(z)$ of \src{S}, (3.8), is at most
+\[
+ \frac Vg\left(\prod_{\ell>y}
+             \left(1+\frac{2}{\ell(\ell-3)}\right)-1\right)
+              \ll \frac{V}{gy}=o(H_g V\ph(D)/D).
+\]
+Here $\delta$ is fixed. The truncations in (3.4) have $V^{o(1)}$
+terms of modulus $V^{o(1)}$ and the error in (3.7) is
+$O(DV^{2/3+8/100})$. Equations (3.5)--(3.9) now give both required
+lists of size $\gg V/(g\ph(D)\log V)$.
+
+\subt{Compatibility and assembly}
+At odd primes up to $y$ the sign is prescribed. Above $y$, the
+Brun--Titchmarsh comparison in \src{S}, Lemma 6.1, uses modulus $gD\ell$,
+with $\ph(gD)=g\ph(D)$. The tail for $\ell>\sqrt X$ is
+$O((g\ph(D))^2\log^2 X/\sqrt X)=o(1)$. The retained sizes are
+$V^{1-o(1)}$. For $s=v_2(g)\ge2$, every $p$ is $1+2^s\bmod2^{s+1}$
+and $v_2(p^2-1)=s+1$. Choose the auxiliary prime also in the progression
+modulo $gD$, compatible with all signs and this full power of two.
+Using $\lcm(gD,p_0^2-1)$ in \src{S}, Sections 6.2--6.6, adds
+$O(\log\log X)$ to the logarithmic cost. The omitted large primes
+exceed $y$. This gives (1) and the original count, as claimed.
+
+\newpage
+\topic{THEOREM 4}{Making the local Frobenius actions agree}
+Here is a separate extension. It will control the square-root checks
+of strong pseudoprime tests, which depend on more than splitting
+degrees. In this section $\log$ is natural.
+
+\tagline{Proposed theorem}
+Fix $m\ge2$ and a unit $a_0\bmod m$. Let $E=E_T$ be a finite Galois
+extension of $\mathbb Q$ with
+\[
+ \log [E:\mathbb Q]+\sum_{\ell\ {\rm ramified\ in}\ E}\log\ell
+                                =o(\log\log T).                       \tag{5}
+\]
+There is an absolute $c_1>0$ such that for all sufficiently large $T$
+there are at least $T^{c_1}$ numbers $n\le T$ in $\WW$ with
+$n\equiv p\equiv a_0\bmod m$ for every $p\mid n$. Moreover all these
+primes are unramified with a common Frobenius conjugacy class in $E$.
+The class is selected in the proof and may depend on $T$.
+
+\subt{Why a single interval matters}
+Picking a frequent class separately in two intervals does not guarantee
+the same class. We use one interval $(x/2,x]$ for both lists as in
+\src{S}, Section 8. A second restriction on $p+1$ will supply enough
+free primes at a \emph{fixed} exponent even though an auxiliary gap
+varies among finitely many scales.
+
+\subt{Parameters in order of choice}
+Take $d=41$, $H=4d$ and $K_0=10d$. Use the odd truncation index $j$
+and number $N$ of intervals in \src{S}, Section 7.2, with $K_0$
+in its Poisson calculation. They depend on $d$ alone. Put
+\[
+ B=4(4H)^{N-1},\quad K=\lceil1000dB\rceil,\quad
+ \gamma_i=4\delta(4H)^{N-i}\quad(1\le i\le N),\qquad
+ \lambda=K\delta .
+\]
+Choose the fixed $\delta>0$ so small that $\lambda<10^{-3}$,
+$H\gamma_1<10^{-4}$, $2H\gamma_1(K_0+1+j)<10^{-3}$ and
+$4000\cdot2^{K-1}\sqrt{\delta/10^{-4}}<1/8$. Finally take
+\[
+              x^{\lambda/4}\log x=\tfrac12\log T.
+\]
+Then $\log\log T\asymp\log x$. Both the degree and the product of the
+ramified primes in (5) are $x^{o(1)}$. All implicit constants below
+may depend on the fixed choices. We will obtain $c_1=\lambda/16$.
+
+\newpage
+\topic{THEOREM 4, PRIME SUPPLY}{Combining the two restrictions on the successor}
+Lift $a_0$ to an integer $b>1$ coprime to $6m$ and put
+\[
+  J=\prod_{\ell\mid6m}\ell^{\max(v_\ell(m),\,1+v_\ell(b^2-1))},
+  \qquad g=\prod_{\ell\mid6m}\ell^{v_\ell(b-1)},\qquad D=J/g .
+\]
+Work with $p\equiv b\bmod J$. This fixes all valuations of $p^2-1$
+at primes of $6m$. For $p=gz+1$, the prescribed $z=(b-1)/g\bmod D$
+is a unit and so is $gz+1$. All quantities here are fixed.
+
+\subt{One common weight}
+With $U(z)=W(gz/x)\ind_{P^+(z)\le x^\delta}$, let
+$V=g^{-1}\rho(1/\delta)(\int W)x/\ph(D)$. The weighted sum over primes
+of $U(z)\log p$ is at least $(3/4+o(1))V$ by \src{S}, (3.5).
+The primes whose successor has fewer than $K$ distinct prime factors
+in $(x^\delta,x^{10^{-4}}]$ cost at most $(1/8+o(1))V$ by (3.6)--(3.9).
+The change from $2z+1$ to $gz+1$ is the fixed version of pages 4--5.
+For fixed $D$, (3.8) follows by the original dominated-convergence
+argument since all external primes are at least five.
+
+Independently apply the bound on failures in \src{S}, (7.3)--(7.5),
+with the same $U,V$ and the above $\gamma_i$. We spell out why the
+change of progression leaves it applicable. At $\ell\nmid D$ the
+predecessor variable ranges over units. Divisibility of $p+1$ imposes
+one unit class, and divisibility of $p^2+1$ imposes two for
+$\ell=1\bmod4$, zero otherwise. They are disjoint and avoid the
+primality exclusion. Lemma 7.2 therefore applies with the same factors.
+The limiting moments, the means and the variance in (7.5) are unchanged.
+Also $\delta=\gamma_N/4$, and the bounds for the degree and the total
+sieve error in Section 7.3 hold by page 6. The loss is at most
+$(4000\cdot10^{-5}+o(1))V$.
+
+Subtract both losses. For one $\gamma\in\{\gamma_i\}$ there are
+$\gg x/\log x$ primes with $P^+(p-1)\le x^\delta$, the $K$ divisors
+above, and all three conditions
+\[
+\begin{aligned}
+ &\#\{\ell\mid p+1:x^{\gamma/2}<\ell\le x^\gamma\}\ge K_0,\\
+ &\#\{\ell\mid p+1:x^\gamma<\ell\le x^{H\gamma}\}=0,\\
+ &\#\{\ell\mid p^2+1:x^{d\gamma}<\ell\le x^{2d\gamma}\}\ge1 .
+\end{aligned}                                                        \tag{6}
+\]
+The counts are of distinct primes. No independence of the two
+restrictions on $p+1$ was assumed.
+
+\newpage
+\topic{THEOREM 4, SELECTION}{Keeping one class and enough free primes}
+As at the end of \src{S}, Section 7.3, choose a prime $r$ in the last
+range of (6) and a root $t^2=-1\bmod r$, retaining
+$\gg x/(r\log x)$ primes with $p=t\bmod r$. This follows by summing
+over the possible pairs, since the sum of reciprocals of those $r$
+is bounded. In particular
+\[
+                  r\le x^{2d\gamma}\le x^{\lambda/500}.               \tag{7}
+\]
+Write $Q_p$ for the product with multiplicity of primes dividing $p+1$
+above $x^{H\gamma}$. By (6), $Q_p\le 2x^{1-5d\gamma}$.
+Repetitions cost $O(x^{1-H\gamma}+\sqrt x)=o(x/(r\log x))$ as in
+\src{S}, (8.1). Remove these primes $p$.
+
+\subt{The common abelian restriction}
+Let $u=[E:\mathbb Q]$ and $f$ be the conductor of the maximal abelian
+subextension of $E$. By Kronecker--Weber and the structure of local
+unit groups,
+\[
+               f\mid 2u\prod_{\ell\ {\rm ramified\ in}\ E}\ell .
+\]
+Indeed any associated Dirichlet character has order dividing $u$.
+At odd $\ell$ conductor exponent $v\ge2$ forces order divisible by
+$\ell^{v-1}$, and at two exponent $v\ge3$ requires $2^{v-2}$.
+Only ramified primes enter. Thus $f=x^{o(1)}$. Retain a single most
+frequent pair consisting of a conjugacy class in $\Gal(E/\mathbb Q)$
+and a residue $b_f\bmod f$. The pool has size $x^{1-o(1)}/r$ or more.
+All its primes are unramified by (5).
+
+Choose consistent signs at odd primes outside $6m$ as in \src{S},
+Section 8.2, for $(p^2-1)/Q_p$. Each entry survives with probability
+at least $2^{-\omega(p^2-1)}=x^{-o(1)}$. Fix a choice retaining the same
+lower bound.
+
+\subt{Compression at a fixed exponent}
+For each survivor select $K$ primes from the first band of page 7
+and let $A_p$ be the cofactor in $p+1$. For some $A$ the number $N_A$
+with $A_p=A$ satisfies $AN_A\ge x^{1-o(1)}/r$, by the harmonic sum.
+Sample each band prime $\ell$ independently with probability
+$x^\delta/\ell$. The expected number with all chosen primes sampled is
+$\ge x^{K\delta-o(1)}/r$. The expected sum of logarithms of sampled
+primes is $O(x^\delta\log x)$, and even conditional on any one success
+it increases by at most $\log(2x)$. Markov's inequality retains at least
+half the expected successes with cost at most $x^{2\delta}$, counting
+outcomes of higher cost as zero. By (7) we may reserve
+$\lfloor x^{\lambda/2}\rfloor$ successes as $F$.
+
+\newpage
+\topic{THEOREM 4, THE AUXILIARY PRIME}{Matching the selected class at the last prime}
+Use all remaining survivors as $P$. On $F$ put $Q_p=1$ from now on.
+In either list the odd primes above $x^{H\gamma}$ dividing $p+1$
+cannot divide any predecessor by smoothness. Thus restoring the
+full successor on $F$ introduces no conflict. Put
+\[
+                 L_*=\lcm_{p\in F\cup P}\left((p^2-1)/Q_p\right) ,
+\]
+where the lcm is taken over the individual quotients. The prime
+powers based at primes up to $x^\gamma$ cost $O(x^\gamma)$ in the
+logarithm, by $\pi(x^\gamma)\ll x^\gamma/\log x$. The additional
+contributions from $F$ divide the fixed cofactor $A$ times the product
+of sampled primes. Hence $\log L_*\ll x^\gamma$.
+
+\subt{Compatibility}
+Prescribe $p_0=b\bmod J$, $p_0=t\bmod r$, $p_0=b_f\bmod f$ and the
+assigned signs on the highest prime powers in $L_*$ outside $6m$.
+For a power shared with $f$, use the prime of the pool attaining
+that power in the lcm. It already has residue $b_f$ modulo $f$.
+This proves agreement on the overlap. The check at $J$ follows
+from the exact valuations. Also $r\nmid L_*$ since $p^2=-1\bmod r$,
+and $r>f$ eventually. Add $p_0=1\bmod l$ at a prime $2x<l<4x$
+to force $p_0>x$. This gives a unit class $b'\bmod L$ with
+$L=\lcm(J,r,f,L_*,l)$ and $\log L\ll x^\gamma$.
+
+\subt{The Chebotarev step}
+In $E\mathbb Q(\zeta_L)$ the cyclotomic action $b'$ and a representative
+of the chosen Frobenius class agree on the intersection. Indeed the
+intersection is abelian over $\mathbb Q$ and lies in $\mathbb Q(\zeta_f)$.
+Both actions there agree with those of a retained prime. The compatible
+pair thus extends to an automorphism of the compositum. Conjugation
+preserves the cyclotomic action and the class on $E$.
+
+With $u'=[E\mathbb Q(\zeta_L):\mathbb Q]\le uL$, the sum of the logarithms
+of ramified primes is at most $\log L+o(\log x)$. Serre's discriminant
+bound \src{D}, Proposition 5, gives
+$\log|\Delta|\le u'(\log L+o(\log x)+\log u')$.
+Bach--Sorenson \src{B}, Theorem 5.1 under ERH, supplies an unramified
+prime in the required conjugacy class with
+\[
+          x<p_0\le (4\log|\Delta|+2.5u'+5)^2,\qquad
+                                  \log p_0\ll x^\gamma .
+\]
+This ensures that the final auxiliary prime shares the conjugacy class.
+
+\newpage
+\topic{THEOREM 4, ASSEMBLY}{The product and the count}
+Set $M=\lcm(J,r,p_0^2-1)$. Then $L_*\mid M$, $\log M\ll x^\gamma$,
+and $p_0$ agrees with each $p$ modulo $(p^2-1)/Q_p$.
+Delete primes dividing $M$ from both lists, and those in $P$ with
+$(Q_p,M)>1$. The losses are $O(x^\gamma)$ and
+$O((x/r)x^{(1-H)\gamma})$, respectively, since $p=t\bmod r$ and
+$p=-1\bmod q$ for $q\mid Q_p$, with $rq\le 2x^{1-3d\gamma}$.
+This leaves $|F|\ge x^{\lambda/2}/2$ and $|P|\ge x^{1-o(1)}/r$.
+
+\subt{Application of the switching argument}
+As in \src{S}, Proposition 8.2, work inside the inverse image of
+$\langle t\rangle$ modulo $r$ in $(\ZZ/M\ZZ)^\times$. Proposition 4.1
+of \src{S} applies since $r\sqrt x\log(Mx)\ll x^{1/2+(2d+1)\gamma}$.
+It gives a subgroup of index $x^{o(1)}$ there and a set of size
+$\ge |P|/2$ whose $\lceil x^{2\gamma}\rceil$ random draws cover that
+subgroup by subset products with probability $1-o(1)$.
+
+For each possible prime divisor of the drawn $Q_p$ reserve one row
+of $\lceil x^{16\gamma}\rceil$ blocks of $\lceil x^{3\gamma}\rceil$
+primes of $F$ before the draws. This uses $O_\gamma(x^{21\gamma})$
+primes as $\omega(Q_p)\le 2/(H\gamma)$. Before each new divisor, use
+equal subset products modulo $M$ times the previously processed
+primes to make switches. The logarithm of that modulus is
+$O_\gamma(x^{2\gamma}\log x)$. The probability of a specified prefix
+$q_1,\ldots,q_j$ in one draw is $\le x^{o(1)}/(q_1\cdots q_j)$ as in
+(8.7), since $rQ_p<x$. Thus Lemma 8.1 and the union bound in
+Section 8.2 give distinct new primes and full coverage after
+$x^{\gamma/2}$ deletions per row. These estimates are unaffected by
+the initial selection of the class.
+
+\subt{Counting}
+Take $h=\lfloor x^{\lambda/4}\rfloor$ unused free primes from a pool of
+$\lfloor x^{\lambda/2}/4\rfloor$. As in \src{S}, Section 8.2, discard
+$x^{o(1)}$ labels, correct to $n=p_0\bmod M$ including $p_0$ itself,
+then switch to $n=-1\bmod q$ at every new prime. This proves (1).
+As $21\gamma<\lambda/4$, the logarithm of each output is at most
+$(1+o(1))h\log x$. Its factorization identifies all but $x^{o(1)}$
+of the chosen pool entries. The logarithm of the number of distinct
+outputs is at least $(\lambda/4-o(1))h\log x$. This proves Theorem 4.
+
+\newpage
+\topic{CONSEQUENCES OF THEOREM 4}{Simultaneous strong pseudoprimes}
+Fix any reduced progression for $n$ and its factors. For each $T$ take
+a list of monic polynomials $F$ of degrees one through three with
+$F(0)\Disc(F)\ne0$. Let $\|F\|$ be maximum absolute coefficient and require
+\[
+                \sum_F\log(2+\|F\|)=o(\log\log T).                    \tag{8}
+\]
+Theorem 4 yields at least $T^{c_1}$ composites satisfying Grantham's strong
+Frobenius test for every linear and quadratic on the list, and for
+every cubic on it whose discriminant has Jacobi symbol $-1$ at $n$.
+One may require that symbol in advance by compatible residue choices.
+
+\subt{Controlling the parts of the orders divisible by two}
+Fix $e=v_2(b^2-1)$ by lifting the progression at two as on page 7.
+Use Theorem 4 with this lifted class and take $E$ to be the compositum
+of the splitting fields of $F(X^{2^e})$ over the list.
+Each degree is bounded in terms of $e$, and the ramified primes divide
+the corresponding discriminants, whose logarithms are
+$O_e(\log(2+\|F\|))$. Hence (5) holds. All primes of the constructed
+$n$ exceed the bad primes for large $T$.
+
+For each $p\mid n$, the action of Frobenius on the roots and on their
+$2^j$th roots, $0\le j\le e$, is the same up to relabeling.
+For an orbit of length $i\le2$ the root $\alpha$ has a $2^j$th root
+in $\F_{p^i}$ precisely when Frobenius to the power $i$ fixes a member
+of that fiber. The largest such $j\le v_2(p^i-1)$ determines
+$v_2(\ord(\alpha))$ by cyclicity. The same applies to ratios of roots
+using ratios of the lifted roots. In a quadratic the two ratios
+are inverses and have identical orders.
+
+\subt{Checking the tests}
+By (1) and the common class, the local splitting degrees agree,
+and $v_2(n^i-1)=v_2(p^i-1)$ for $i=1,2$. For the cubics under consideration
+all local signs are negative since the number of factors is odd.
+Thus every orbit has length at most two. The $n$th power is Frobenius,
+so the ordinary steps hold as on page 3, with the Jacobi sign
+given by the common local sign raised to the odd power $\omega(n)$. In the square-root step of
+\src{G}, Section 5, the roots in an orbit of length $i$ lie in the
+part indexed by $v_2(\ord(\alpha))$, because $p^i-1\mid n^i-1$.
+The degrees of these parts are multiples of $i$ independent of $p$.
+Their monic gcds therefore exist by CRT and give the required partition.
+
+Linear factors give Miller--Rabin. For a quadratic $X^2-PX+Q$ the
+root ratio has order dividing $p-(\Disc(F)/p)$, hence dividing
+$n-(\Disc(F)/n)$. Its common order valuation gives the same successful
+strong Lucas step at every factor.
+
+\newpage
+\topic{SCOPE AND REFERENCES}{What this leaves open}
+\tagline{An explicit growing list}
+For any fixed $0<\eta<1/3$, use all linear, quadratic and cubic
+polynomials from page 11 of heights at most
+$(\log\log T)^{1/3-\eta}$. There are $O((\log\log T)^{1-3\eta})$
+of them, so (8) holds. Taking $a_0=2483\bmod5520$ makes this
+include the strong Frobenius test for $X^3-X-1$, as well as the
+two Baillie--PSW tests by \src{S}, Lemma 6.4. Every fixed finite
+list is eventually allowed. For a list consisting only of Miller--Rabin
+bases, the analogous exponent can be $1-\eta$.
+
+\tagline{A limitation on cubic tests}
+The Q argument uses Frobenius of order two. An irreducible cubic has
+a three-cycle. Formula (1) does not give the needed Frobenius action
+on $\F_{p^3}$. The I case and the existence of order-three Carmichael
+numbers are left open here.
+
+\tagline{The two polynomial questions}
+For the order-four family of \src{S}, Proposition 9.1 requires
+$\tau_{p,r}\mid(n-p^{\omega(n)})/(2r(p^2-1))$ at every prime for
+Popovych's additional shift $X+2$. The extra order divides
+$(p^2+1)/(2r)$ and can vary with $p$. Prescribing $\omega(n)$ fixes the
+Frobenius iterate modulo four but does not establish that divisibility.
+For the single-shift AKS question \src{M}, the selected index must
+give order exceeding a threshold growing as $(\log_2 n)^2$. The
+order-four construction falls short even when the index is large.
+The degrees used on pages 2 and 4 have $n^2=1$ modulo those degrees.
+
+\subt{Sources}
+\begingroup\small\setlength{\parskip}{3pt}
+\src{P} \emph{Strong Williams numbers in progressions}, research draft,
+25 December 2026, Theorem A, diagonal case, pp.~2--5.
+
+\src{S} J.~M. Shunia, \href{https://arxiv.org/html/2612.38104v1}{\emph{Infinitely many Williams numbers}}, arXiv:2612.38104v1.
+
+\src{F} J.~M. Shunia, \href{https://arxiv.org/pdf/2611.02280}{\emph{Deterministic polynomial-time primality testing with a single binomial congruence}}, revision of 12 December 2026, Section 8.
+
+\src{A} W.~W. Adams, \emph{Characterizing pseudoprimes for third-order linear recurrence sequences}, Math. Comp. 48 (1987), Section 7.
+
+\src{G} J. Grantham, \href{https://arxiv.org/pdf/1903.06820}{\emph{Frobenius pseudoprimes}}, Math. Comp. 70 (2001), Sections 4, 5 and 8.
+
+\src{D} J.-P. Serre, \emph{Quelques applications du th\'eor\`eme de densit\'e de Chebotarev}, Publ. Math. IH\'ES 54 (1981), Proposition 5.
+
+\src{B} E. Bach and J. Sorenson, \emph{Explicit bounds for primes in residue classes}, Math. Comp. 65 (1996), Theorem 5.1.
+
+\src{M} B. Mamaraimov et al., \href{https://www.mdpi.com/2073-431X/15/12/958}{\emph{Theoretical constraints and large-scale computation for a single-shift variant of the AKS primality test}}, Computers 15 (2026), 958, Conjecture 1.
+\endgroup
+\end{document}
