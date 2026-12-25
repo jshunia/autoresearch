@@ -1,0 +1,769 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.92in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strong Williams numbers in progressions},pdfsubject={Research draft. The odd-power criterion and the number of prime factors}}
+\definecolor{ink}{HTML}{172D42}
+\definecolor{accent}{HTML}{07645F}
+\definecolor{muted}{HTML}{475766}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}NUMBER THEORY\quad /\quad RESEARCH DRAFT}
+\fancyhead[R]{\small\sffamily\color{muted}Strong Williams numbers in progressions}
+\fancyfoot[L]{\small\sffamily\color{muted}25 December 2026\quad /\quad For mathematical review}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcounter{sectionpage}
+\newcommand{\topic}[2]{\stepcounter{sectionpage}\pdfbookmark[1]{#2}{p\thesectionpage}\par\noindent{\color{accent}\sffamily\bfseries\small #1}\par\vspace{3pt}{\color{ink}\LARGE\bfseries #2\par}\vspace{5pt}}
+\newcommand{\subt}[1]{\par\vspace{4pt}\noindent{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\tagline}[1]{\par\noindent{\color{accent}\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\ph}{\varphi}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\src}[1]{\textup{[#1]}}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\la}{\lambda}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\locals}{\mathcal L}
+\newcommand{\WW}{\mathcal W}
+\topic{THE THREE QUESTIONS}{Strong Williams numbers in progressions}
+Let $\WW$ be the set of positive squarefree composite integers $n$ with
+\[
+                         p^2-1\mid n-p\qquad(p\mid n,\ p\text{ prime}).       \tag{1}
+\]
+We call these strong Williams numbers in this note. Shunia \src{S}, (1.1),
+uses Williams number for the two conditions $p-1\mid n-1$ and
+$p+1\mid n+1$. Together these give only $(p^2-1)/2\mid n-p$.
+Every argument below retains the full modulus in (1).
+
+\subt{The proposed classification}
+Fix $m\ge2$ and units $a,b\bmod m$. Write $W_{a,b}(T;m)$ for the number
+of $n\in\WW$ up to $T$ with $n\equiv b\bmod m$ and every prime factor
+$p\equiv a\bmod m$.
+
+\textbf{Theorem A.} Subject to the inputs from \src{S} specified below,
+with $C=4^{\,2\cdot10^{15}}$ and $c=1/C$, we have
+\[
+ \boxed{\begin{aligned}
+ b\in a\langle a^2\rangle &\ \Longrightarrow\
+       W_{a,b}(T;m)\ge T^c\quad\text{for all sufficiently large }T,\\
+ b\notin a\langle a^2\rangle &\ \Longrightarrow\
+       W_{a,b}(T;m)=0\quad\text{for every }T .
+ \end{aligned}}                                                        \tag{2}
+\]
+Here $a\langle a^2\rangle$ consists of the odd powers of $a$.
+The threshold may depend on the prescribed data. The zero statement
+is elementary. The case $b=a$ alone answers the first two questions.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Prescription & Admissible classes\\
+\midrule
+$n\equiv b\bmod m$ & Every unit $b$\\
+All $p\mid n$ satisfy $p\equiv a\bmod m$ & Every unit $a$\\
+Both simultaneously & Exactly $b\in a\langle a^2\rangle$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{A stronger count with a prescribed number of factors}
+\textbf{Theorem B.} For every sufficiently large odd integer $k$ there
+are at least $k^{(1-o(1))k}$ distinct $n\in\WW$ with exactly $k$
+prime factors, all $a\bmod m$, and $n\le k^{(C/3+o(1))k}$.
+Here $m,a$ are fixed. Necessarily $n\equiv a^k\bmod m$.
+
+\textbf{Status.} These are proposed proofs for review. The short diagonal
+proof on pages 2--5 is independent of the additional argument proving
+Theorem B. The latter is included in full relative to the cited results
+of \src{S}. Page 16 gives a shorter route to all of Theorem A.
+
+\newpage
+\topic{NECESSITY AND LOCAL LIFTING}{Why exactly the odd powers occur}
+An even squarefree composite has an odd prime factor $p$, contradicting
+(1) modulo two. So $n$ is odd. For $p\mid n$ let $u=v_2(p-1)$.
+Since $2^{u+1}\mid p^2-1$, condition (1) gives
+\[
+                 n\equiv p\equiv1+2^u\pmod{2^{u+1}}.
+\]
+Thus $u=v_2(n-1)$ is common to all factors. Multiplication of their
+residues gives $1+2^u\equiv 1+k2^u\bmod 2^{u+1}$, so $k=\omega(n)$
+is odd. This applies also when $n\equiv1\bmod24$.
+
+If all factors are $a\bmod m$, then $b=a^k$ in the unit group.
+The condition $b\equiv a\bmod\gcd(m,a^2-1)$ follows automatically.
+The two weaker tests of being a power and satisfying this congruence
+miss, for instance, $(m,a,b)=(5,2,4)$. The odd powers of two modulo
+five are two and three. When $\operatorname{ord}_m(a)$ is odd every
+power has an odd representative. For even order precisely half do.
+
+\subt{Freezing the full prime powers}
+Pick an integer $a_0>1$ congruent to $a\bmod m$ and coprime to $6m$.
+This is possible by the Chinese remainder theorem. For the primes
+$\locals=\{\ell:\ell\mid6m\}$ put
+\[
+ d_\ell=v_\ell(a_0^2-1),\qquad
+ H=\prod_{\ell\in\locals}
+           \ell^{\max(v_\ell(m),\,d_\ell+1)},\qquad
+ L_{\rm loc}=\prod_{\ell\in\locals}\ell^{d_\ell}.
+\]
+Every prime $p\equiv a_0\bmod H$ has the same part $L_{\rm loc}$
+of $p^2-1$ supported on $\locals$. If $n$ is a product of $k$ such
+primes, $k$ odd, then
+\[
+                  n\equiv a_0^k\equiv a_0\equiv p\pmod{L_{\rm loc}}.       \tag{3}
+\]
+There is no need for $a_0^2\equiv1\bmod H$. This distinction permits
+the residue of $n$ to differ from that of each factor modulo $m$.
+
+\subt{The eight classes modulo 24}
+A member of $\WW$ cannot contain three, since a different prime factor
+would force $n\not\equiv0\bmod3$. For each prime $p>3$ one has
+$24\mid p^2-1$. Thus the only possible pairs modulo 24 are $(a,a)$
+for $a=1,5,7,11,13,17,19,23$. All eight follow from page 5.
+For the identity class one can take $a_0=25$ and $H=288$.
+
+\newpage
+\topic{PRIME SUPPLY}{Any fixed reduced class can be used}
+Write $P^+(z)$ for the largest prime factor of $z$. Use the progression
+\[
+ p\equiv a_0\bmod H,\qquad p\equiv2\bmod\ell
+              \quad(5\le\ell\le B,\ \ell\notin\locals),                         \tag{4}
+\]
+where $B$ is fixed and at least the largest prime in $\locals$.
+Set
+\[
+ g=\prod_{\ell\in\locals}\ell^{v_\ell(a_0-1)},\qquad
+ D=\frac H g\prod_{\substack{5\le\ell\le B\\\ell\notin\locals}}\ell,\qquad
+ z=(p-1)/g .
+\]
+Condition (4) is a single class $z\equiv h\bmod D$, with
+$(h,D)=(gh+1,D)=1$. Indeed $H/g$ still contains every prime of $H$,
+and $(a_0-1)/g$ is a unit at each. At the other primes $gz\equiv1$.
+
+\subt{Adapting Proposition 3.1 of \src{S}}
+Use scale $V$, upper exponent $\beta=10^{-4}$ and $0<\delta<\beta$.
+Replace the smooth weight of \src{S}, Lemma 2.3, by
+$W(gz/V)\ind_{P^+(z)\le V^\delta}$. The mass constant becomes
+$H_g=g^{-1}\rho(1/\delta)\int W$, with $\rho$ the Dickman function.
+The fixed scale change gives the factor $2/g$ in the mass. The Mellin
+proof of (2.5) uses the same contour and prime cutoff, with error
+$O_{g,\delta,W}(u V^{2/3})$ for a modulus $u$. The fixed progression
+restriction in the Hughes comparison is allowed after \src{S}, (2.6).
+Smoothness of $p-1$ is equivalent to smoothness of $z$ for large $V$.
+
+At sieve primes outside $D$ the two exclusions are $-1/g$ for primality
+and $-2/g$ for the selected divisors of $p+1$. They are distinct unit
+classes. All prime divisors of $g$ divide $D$, and the primes of $D$
+are exactly the primes through $B$. Thus the local products and the
+conditional loss in \src{S}, (3.4)--(3.9), are unchanged. The lower bound
+for the log-weight with $l$ required factors is
+\[
+       \left(\tfrac34-4000\,2^{l-1}\sqrt{\delta/\beta}+o(1)\right)
+                                           H_g V/\ph(D).
+\]
+Whenever the subtracted term is at most $1/4$, this gives
+$\gg_{g,\delta}V/(\ph(D)\log V)$ primes in $(V/2,V]$ satisfying (4),
+$P^+(p-1)\le V^\delta$, and at least $l$ distinct prime divisors of
+$p+1$ in $(V^\delta,V^\beta]$, with constant independent of $B$.
+
+\newpage
+\topic{TWO LISTS}{What is needed from the Williams construction}
+Set $\alpha=10^{-14}$, $K=2\cdot10^{15}$, $C=4^K$, $Z=X^C$, and
+let $X$ tend to infinity. Use page 3 at $(V,\delta,l)=(X,\alpha,2)$
+and $(Z,\alpha/(2C),K)$. Color primes $\ell\notin\locals$ with signs,
+keeping list entries $u$ only if odd divisors outside $\locals$ of
+$u-1$ have sign $+1$ and those of $u+1$ have sign $-1$ at each prime.
+For primes in $\locals$ equation (3) handles all compatibility.
+
+The argument of \src{S}, Lemma 6.1, applies. Through $B$ no prime
+outside $\locals$ divides either neighbor. Above $B$ the Brun--Titchmarsh bound uses modulus
+$gD\ell$, with $\ph(gD)\ge\ph(D)$. The fraction of conflicting
+pairs is bounded by a constant times $\sum_{\ell>B}(\ell-1)^{-2}+o(1)$.
+After fixing $B$ large enough, random signs retain simultaneous list sizes
+$X^{1-o(1)}, Z^{1-o(1)}$. By \src{S}, Lemma 6.2, compress the larger
+list to $\FF$ of size at least $X^7$ with
+$\log\lcm_{f\in\FF}(f^2-1)=o(X^\alpha)$. The proof fixes the cofactor of
+$K$ selected divisors of $f+1$ and samples their possible values. The
+expected surviving count is at least $X^{\alpha K/2-o(1)}$.
+
+\subt{The correction list}
+Repeat \src{S}, Section 6.2, for the primes in $(X/2,X]$.
+Put $V_0=X^{1/2-\alpha/2}$. In Case I at least half have
+$P^+(p+1)\le V_0$. Keep those and put $A=1$, $q_p=1$, $W_0=V_0$.
+In Case II retain those with $q_p=P^+(p+1)>V_0$ occurring exactly once.
+Write $p+1=A_p q_p r'_1r'_2$ using two distinct band divisors, fix
+dyadic intervals for the four quantities, then fix $A_p=A$. Let
+$(Q,2Q]$ be the interval for $q_p$ and $W_0$ the larger upper endpoint
+for $r'_1,r'_2$. In this case \src{S}, (6.5)--(6.6), give
+\[
+ X^\alpha<W_0\le2X^\beta,\quad X^{0.49}\le Q,\quad 2Q<X/2,\quad
+ \max_q\#\{p:q_p=q\}\ll X/(AQ).                                    \tag{5}
+\]
+In both cases the correction list $\PP$ has $N\ge X^{1-o(1)}/A$
+members, each $-1\bmod A$. With $q_f=1$ put
+\[
+ L_*=\lcm_{u\in\FF\cup\PP}\frac{u^2-1}{q_u},\qquad
+ \log L_*\ll W_0,\qquad \sqrt X W_0\ll X^{1-\alpha/2}/A.            \tag{6}
+\]
+These follow as in \src{S}, (6.5)--(6.7). In particular $A\mid L_*$.
+
+\newpage
+\topic{THE DIAGONAL CASE}{A short proof of the first two assertions}
+For $b=a$ we can complete the argument with the assembly of \src{S}.
+Choose the auxiliary prime $p_0>Z$ by imposing $p_0\equiv a_0\bmod H$
+and the assigned sign at every prime power of $L_*$ outside $\locals$.
+These prescriptions form a unit class. By \src{S}, Corollary 2.2, take
+$\log p_0\ll\log(HL_* Z)\ll W_0$. By construction
+\[
+    L_*\mid p_0^2-1,\qquad
+    p_0\equiv u\pmod{(u^2-1)/q_u}\quad(u\in\FF\cup\PP).
+\]
+Indeed on $\locals$ this uses the exact valuations on page 2.
+Use the working modulus
+\[
+                          M=\lcm(H,p_0^2-1).
+\]
+The factor $H$ makes the final integer agree with $a$ modulo $m$.
+
+\subt{Why the assembly in \src{S} applies}
+Delete list primes dividing $M$ and, in Case II, those with $q_p\mid M$.
+This costs $O(\log M)$ for the first deletion and
+$O((\log M)X/(AQ))$ for the second by (5). The bounds (5)--(6)
+give $|\FF|\ge X^7/2$, at least $X^{1-o(1)}/A$ correction primes,
+and $\sqrt X\log(MX)\le X^{1-\alpha/3}/A$.
+Apply \src{S}, Proposition 4.1, with residue $-1\bmod A$. The
+resulting subgroup has index at most $\ph(A)X^{o(1)}\le X^{0.6}$.
+In Case II the logarithm of $M$ is $O(X^{0.0001})$, and (5)
+bounds the point probabilities of the extra moduli exactly as in
+\src{S}, (6.9). Those moduli eventually exceed every prime of $H$.
+
+Consequently \src{S}, Sections 6.3--6.6, give the same choices of
+free factors, corrections and switches with $n\equiv p_0\bmod M$
+and $n\equiv-1\bmod q_p$ for each included $q_p>1$.
+The extra prime occurs to exponent one, so these congruences supply
+the full modulus $p^2-1$ at every prime. All factors, including $p_0$,
+are $a_0\bmod H$. The count is unchanged, since the additional fixed
+modulus does not affect the estimates for $\log M$ or $\log p_0$.
+
+This proves the power lower bound for $b=a$ and hence for each
+single prescription. The remaining question is how to reach every
+odd power when $n$ need not agree with $p_0$ on all of $H$.
+We do so by fixing the number of prime factors in advance.
+
+\newpage
+\topic{PROOF OF THEOREM B}{A single group for all possible moduli}
+Start again with the lists on page 4, before choosing $p_0$. For any
+odd $X^3\le k\le 3X^3/2$ we will construct products with exactly
+$k$ prime factors. Put $L=W_0 X^{\alpha/4}$. The final modulus $M$
+will have $\log M\le L$ and will have part $H$ on $\locals$.
+Identify a Dirichlet character with its primitive representative when
+comparing characters of different moduli, and evaluate on units of a
+common multiple. Put $\tau=\alpha/100$. Let $\CC$ consist of the primitive characters of
+conductor $\le\exp L$ whose part on $\locals$ divides $H$ and which
+take some fixed unit value on at least $(1-X^{-\tau})N$ primes of
+$\PP$. The value may depend on the character. Regard two such characters as
+equivalent if their quotient is induced by a character modulo $A$.
+
+\subt{There are only $X^{o(1)}$ equivalence classes}
+Take $l$ inequivalent representatives $\chi_i$. Rotate them by constants $z_i$ of absolute value one so their frequent value becomes one. Over $\PP$,
+the real part of the total sum is at least $4lN/5$. Cauchy--Schwarz gives
+\[
+ (4/5)^2l^2 N\le
+ \sum_{\substack{X/2<p\le X\\p\equiv-1\bmod A}}
+           \left|\sum_{i=1}^l z_i\chi_i(p)\right|^2
+ \ll l X/\ph(A)+l^2\sqrt X(\log X)^3(L+\log X).
+\]
+For a cross term, expand the progression indicator by characters modulo
+$A$. Each twist is nonprincipal by inequivalence. Apply \src{S}, Lemma 2.1,
+(2.3), to the possibly imprimitive quotient on the common modulus of
+the two characters and $A$. The sum of absolute coefficients is one.
+The diagonal follows from Brun--Titchmarsh. By (6) the cross term is
+$o(l^2N)$. Consequently $l\ll X/(\ph(A)N)=X^{o(1)}$.
+
+Every power of a character in $\CC$ has primitive representative in
+$\CC$, since its conductor can only decrease and constancy persists.
+Thus each class has order at most the number of classes in the quotient
+by characters modulo $A$. Let $J$ be the group generated by $\CC$ and
+all characters modulo $A$ and $H$. If there are $l$ classes, then
+\[
+            |J|\le\ph(A)\ph(H) l^l=\exp(X^{o(1)}).               \tag{7}
+\]
+Use a common modulus $D_0$ given by the lcm of $A,H$ and the conductors
+of one representative per class. Then $\log D_0\le X^{O(1)}$ and $J$
+acts on its unit group.
+
+\subt{A reference prime}
+Choose $p_*\in\PP$ coprime to $D_0$ attaining the frequent value of every
+character in $\CC$. Indeed it suffices to treat one representative per
+class since all primes are $-1\bmod A$. The exceptional fraction is
+$\le lX^{-\tau}=o(1)$, and $\log D_0\ll L X^{o(1)}=o(N)$ by (6).
+Later every character constant on the retained correction set will
+evaluate there as it does at $p_*$, upon passage to its primitive
+representative. This remains meaningful if $p_*$ itself is later deleted.
+
+\newpage
+\topic{REFERENCE PRODUCTS}{Fixing the number of factors in advance}
+Three places are reserved for two extra primes $r_1,r_2$ and the final
+auxiliary prime $p_0$. We choose one prime from each of $s_0$ correction pairs,
+where
+\[
+ s_0=\begin{cases}
+ \lceil X^{1/2-\alpha/4}\rceil&\text{in Case I},\\
+ \lceil X^{0.01}\rceil&\text{in Case II}.
+ \end{cases}
+ \qquad h=k-3-s_0.
+\]
+For the other $h$ places take a fixed pool of $\lfloor X^6\rfloor$
+primes from $\FF$, avoiding $D_0$ and exceeding $(Z+1)/2$. This is
+possible by (6) and the size of $\FF$. Choose any $h$ of these as
+reference factors with product $v_0$. Put
+\[
+                          P=v_0 p_*^{s_0}.
+\]
+The repeated prime records the common value of certain characters on
+the eventual correction set. The actual $s_0$ factors will be distinct.
+
+\subt{The product target on the known characters}
+Define the unit $y\bmod D_0$ by
+\[
+                  y\equiv a_0^{k-1}\bmod H,\qquad y\equiv1\bmod D_0/H.
+\]
+These moduli are coprime since the part of $D_0$ on $\locals$ is exactly
+$H$, by the conductor restrictions and $A\mid L_*$. The reference
+product has $h+s_0=k-3$ factors counted with multiplicity. Hence
+\[
+                        y/P\equiv a_0^2\bmod H .
+\]
+This is the local compatibility that allows both extra primes to
+lie in the prescribed class.
+
+Take an even integer $R\sim\exp(X^{\alpha/2})$ and put
+$w=\exp(X^{\alpha/8})$. Eventually $w>Z+1$ and $R/2>w$.
+At every prime $\ell\le w$ outside $\locals$ fix the sign from page 4,
+arbitrarily if unused. Forbid the opposite sign as a residue at $\ell$.
+At each prime dividing $v_0$ forbid \emph{both} signs instead. Such
+primes divide no list neighbor by their size.
+
+\textbf{Claim.} There are distinct primes $R/2<r_i\le R$ for $i=1,2$ in the
+class $a_0\bmod H$, coprime to $D_0$, avoiding every
+forbidden residue, and satisfying
+\[
+             \chi(r_1 r_2)=\chi(y/P)\qquad(\chi\in J).     \tag{8}
+\]
+No prime outside $\locals$ divides the predecessor of one and the
+successor of another.
+
+Equation (8) is chosen before the final modulus is known. It will
+supply the desired coset modulo the subgroup generated by ratios
+of correction primes.
+
+\newpage
+\topic{CHOOSING THE ADDITIONAL PRIMES}{A lower bound before imposing primality}
+Take two independent uniform units modulo the lcm of $D_0$ and the
+primes up to $w$ outside $\locals$. Their product is uniform.
+By orthogonality the probability of (8) is $1/|J|$. Indeed the
+indicator is the average of the characters of $J$ evaluated on the
+product times $P/y$. Only the principal character has nonzero mean.
+
+\subt{Conditioning on the full product}
+For every product satisfying (8), its class modulo $H$ is $a_0^2$
+because $J$ contains all characters modulo $H$. Conditional on this
+product, the first unit remains uniform and the second is determined.
+Thus the probability of both being $a_0\bmod H$ is $1/\ph(H)$.
+
+At every prime $\ell\le w$ outside $\locals$, each coordinate
+separately remains uniform given the product. Write $b_\ell$ for
+the number of forbidden classes, two at the reference factors and
+one elsewhere. A union bound leaves probability at least
+$1-2b_\ell/(\ell-1)$ of avoiding all forbidden residues at $\ell$.
+The choices at different primes are independent given the full
+product by the Chinese remainder theorem.
+
+\subt{Uniform lower bound}
+Every $\ell$ in this product is at least five. Those with $b_\ell=2$
+exceed $Z/2$, so the total cost of the additional exclusions in the
+logarithm is $O(h/Z)=o(1)$. Consequently the model probability of
+(8) together with all small classes and exclusions is at least
+\[
+ \frac{1}{\ph(H)|J|}
+ \prod_{\substack{\ell\le w\\\ell\notin\locals}}
+          \left(1-\frac{2 b_\ell}{\ell-1}\right)
+                             \gg \frac{(\log w)^{-2}}{|J|}.         \tag{9}
+\]
+Here we used $\sum_{\ell\le w}1/\ell=\log\log w+O(1)$ over primes.
+
+The full modulus in this model can greatly exceed $R$. Only a
+truncated expansion of the exclusions will be used on primes.
+The choice of $w$ also makes it possible to discard conflicts above
+$w$ after counting, because $\log |J|=X^{o(1)}$.
+
+\newpage
+\topic{THE SIEVE}{Transferring the lower bound to primes}
+For a fixed $\chi\in J$ and one coordinate let $F_i$ be the indicator
+of the required class $a_0\bmod H$ and avoidance of all forbidden
+residues through $w$. Compare the mean of $\chi F_i$ in the uniform
+model with its mean on primes in $(R/2,R]$, setting the latter to zero
+at primes dividing $D_0$.
+
+\subt{Truncation with complex weights}
+Truncate inclusion and exclusion just before order
+$m_0=\lfloor X^{\alpha/8}\rfloor$. In absolute value the error is
+bounded by the number of subsets of $m_0$ failed exclusions. This follows
+pointwise from the alternating binomial identity, also after multiplying
+by $\chi$ of absolute value at most one. In the uniform model its mean
+is bounded by
+\[
+              \frac{1}{m_0!}
+              \left(\sum_{\substack{\ell\le w\\\ell\notin\locals}}
+                                   \frac{b_\ell}{\ell-1}\right)^{m_0}
+                         \le\exp(-c_1m_0\log X)
+\]
+for some $c_1>0$, since the sum is $O(\log X)$.
+
+After splitting double exclusions, every term through order $m_0$ is a single reduced class (or unrestricted
+at $H$ for the error bound), times a character. Expand the class by
+character inversion. The absolute coefficients sum to one and the log
+of the required modulus is at most
+$\log D_0+\log H+m_0\log w=X^{O(1)}$. By \src{S}, (2.3), and the
+prime number theorem, each term's prime mean differs from its model
+mean by $O(X^{O(1)}R^{-1/2})$. For a principal twist the only loss is
+the primes dividing the modulus. This also handles the unweighted
+order-$m_0$ error estimate. There are at most $(1+2w)^{m_0+1}$
+terms, with logarithm $O(X^{\alpha/4})=o(\log R)$.
+Hence the difference of the means of $\chi F_i$ is
+$O(\exp(-c_2m_0\log X))$ uniformly in $\chi$.
+
+\subt{Finishing the choice}
+Expand (8) as the average over $J$ and multiply the independent means.
+The total error is negligible against (9) by (7). Repetitions have
+probability $O((\log R)/R)$. The number of
+integer tuples with an opposite-sign conflict above $w$ is at most
+\[
+ O\left(\sum_{w<l\le R+1}(R/l+1)^2\right)\ll R^2/w.
+\]
+Its probability for primes is $O((\log R)^2/w)$, again negligible.
+This proves the claim without conditioning a prime estimate on an
+unknown final modulus.
+
+\newpage
+\topic{THE AUXILIARY PRIME}{Completing the modulus}
+For $\ell\notin\locals$ take the highest powers dividing $L_*$ or any
+$r_i^2-1$ and prescribe $p_0$ equal to the assigned sign on each.
+Above $w$ use the consistent sign from the $r_i$. Also prescribe
+$p_0\equiv a_0\bmod H$ and
+$p_0\equiv2\bmod r_i$ for all $i$. These are compatible unit classes.
+In fact $r_i>Z+1$, and one $r_i$ cannot divide another's neighbor.
+The primes are in $(R/2,R]$ with $R$ even, so that neighbor is even
+and less than $2r_i$.
+
+\subt{Avoiding all reference factors at once}
+Write $D$ for the modulus of these prescriptions. It divides the
+product of $L_*$, $H$ and the $r_i(r_i^2-1)$, so $\log D\ll W_0$.
+It is coprime to $v_0$ by the extra exclusions on page 7.
+We can take $p_0>R$ with
+\[
+       \log p_0\ll W_0,\qquad p_0\not\equiv\pm1\bmod f\quad(f\mid v_0
+                                           \text{ prime}).
+\]
+Indeed use the interval $(P_0/2,P_0]$ for $P_0=(DRZ)^{10}$.
+By \src{S}, (2.3), each reduced class modulo $D$ or $Df$ has count
+given by the prime count divided by the totient, up to
+$O(\sqrt{P_0}\log^4 P_0)$. The sum of the excluded main terms relative
+to the original one is $\le2\sum_{f\mid v_0}1/(f-1)\ll h/Z$ over primes.
+The $O(h+1)$ errors together are negligible.
+
+\subt{The final group}
+Define
+\[
+ M=H\prod_{\substack{\ell\mid p_0^2-1\\\ell\notin\locals}}
+                           \ell^{v_\ell(p_0^2-1)},\qquad
+ G=(\ZZ/M\ZZ)^\times .
+\]
+Then $A\mid M$, $L_*\mid M$ and $\log M\ll W_0$, hence $\log M\le L$.
+At primes of $\locals$ all list and additional primes have the same
+local part of their squared value minus one, and this part divides $H$.
+Outside $\locals$ the assigned signs give the divisibility. In particular
+$M=\lcm(H,p_0^2-1)$. Every $r_i$ and every reference prime is a unit
+modulo $M$.
+
+Delete from $\FF,\PP$ the primes dividing $M$, and in Case II the
+correction primes with $q_p\mid M$. We lose $O(\log M)$ for the first
+reason and $O((\log M)X/(AQ))$ for the second, by (5).
+Thus $|\FF|\ge X^7/2$ and the correction list loses a fraction
+$o(X^{-2\tau})$ by (5)--(6).
+
+\newpage
+\topic{FIXED LENGTH PRODUCTS}{Pruning by ratios}
+We adapt \src{S}, Proposition 4.1, to choosing one prime from each pair.
+For any subset $T'$ of at least $N/2$ remaining correction primes set
+\[
+   D_{T'}=\langle p/p':p,p'\in T'\rangle\le G,\qquad
+   \mu_{T'}(\chi)=|T'|^{-1}\sum_{p\in T'}\chi(p).
+\]
+Up to characters modulo $A$, at most $K_0=X^{o(1)}$ characters modulo
+$M$ have $|\mu_{T'}(\chi)|\ge1/2$. This follows from page 6 with
+the sums rotated over $T'$ in place of $\PP$ and lower bound
+$l^2|T'|/4$ in the Cauchy--Schwarz estimate. In particular
+\[
+          [G:D_{T'}]\le\ph(A)K_0\le X^{0.6},                     \tag{10}
+\]
+since characters trivial on the ratio group are constant on $T'$.
+
+\subt{Eliminating near-constant characters}
+Start with the remaining correction list. If a character $\chi$ is
+nontrivial on $D_{T'}$ but $1-|\mu_{T'}(\chi)|<X^{-3\tau}$, its first
+$K_0$ powers and the identity all have mean of absolute value at least
+$1/2$. Indeed the mean squared distance to the nearest common unit phase
+is $2(1-|\mu_{T'}|)$ and taking the $i$th power increases it by at most
+$i^2$ relative to the corresponding powered phase.
+
+Two of these powers agree up to a character modulo $A$, constant on
+$T'$. Hence the order of the restriction of $\chi$ to $D_{T'}$ is
+at most $K_0$. The values of $\chi$ on $T'$ are in a rotation of the
+roots of unity of that order. All but $O(K_0^2 X^{-3\tau})$ of their
+proportion equal a common value, by the separation of those roots.
+Keep just that fiber. The ratio group shrinks by index at least two.
+
+By (10) there are $O(\log X)$ steps, since even that many deletions
+would leave more than half the list. Thus we reach a set $S$ with
+$|S|\ge(1-X^{-\tau})N$ and, writing $D_M=D_S$,
+\[
+            1-|\mu_S(\chi)|\ge X^{-3\tau}
+                     \quad\text{whenever }\chi|_{D_M}\ne1.        \tag{11}
+\]
+If $\chi|_{D_M}=1$, the primitive representative lies in $\CC$
+and its constant value on $S$ equals its value at $p_*$.
+This follows from the size of $S$ and the reference choice on page 6.
+Here we use the primitive value at $p_*$ even if $p_*\mid M$.
+
+\newpage
+\topic{CORRECTION PAIRS}{Coverage in a single coset}
+Draw $s_0$ independent ordered pairs $(p_{i,0},p_{i,1})$ uniformly
+with replacement from $S$. The ratios $p_{i,1}/p_{i,0}$ belong to
+$D_M$. For every nontrivial character of $D_M$, extend it to $\chi$
+on $G$ as in \src{S}, Section 4. By (11),
+\[
+ \E\left|\frac{1+\chi(p_{i,1}/p_{i,0})}{2}\right|
+ \le\left(\frac{1+|\mu_S(\chi)|^2}{2}\right)^{1/2}
+ \le 1-\tfrac14 X^{-3\tau}.
+\]
+The expected sum over nontrivial characters of the absolute products
+of these coefficients is at most $M\exp(-s_0 X^{-3\tau}/4)=o(1)$.
+Indeed $s_0 X^{-3\tau}\gg W_0 X^\tau$ in both cases. Orthogonality
+as in \src{S}, (4.2), gives coverage of $D_M$ by subset products of
+the ratios with probability $1-o(1)$. Thus products choosing exactly
+one member of each pair cover
+\[
+                         p_\circ^{s_0} D_M                         \tag{12}
+\]
+for any $p_\circ\in S$. In Case I the collision probability is
+$O(s_0^2/|S|)=o(1)$. In Case II each individual extra prime $q$
+has probability at most $X^{o(1)}/Q$ by (5). With probability $1-o(1)$
+the $2s_0$ extra primes are distinct and hence so are the draws.
+
+\subt{The required coset}
+Let $y_M$ equal $a_0^{k-1}$ on $H$ and one on $M/H$.
+Then
+\[
+    y_M(r_1r_2 v_0)^{-1}\in p_\circ^{s_0}D_M .              \tag{13}
+\]
+Indeed, for each character $\chi$ annihilating $D_M$ its primitive
+representative $\chi^*$ belongs to $\CC$. Its conductor divides
+both $D_0$ and $M$. Evaluating (8) on that representative gives
+\[
+ \chi(y_M)\chi(r_1r_2 v_0)^{-1}
+                    =\chi^*(p_*)^{s_0}=\chi(p_\circ)^{s_0}.
+\]
+The first equality uses $P=v_0p_*^{s_0}$ and the agreement of $y,y_M$
+on the conductor. The second uses page 11. Characters of the quotient
+separate its elements, proving (13). This is why the additional primes
+can be chosen before $M$ and before any correction pair has been drawn.
+
+\newpage
+\topic{KEEPING THE LENGTH FIXED}{Replacing equal numbers of factors}
+In Case I keep the reference product $v_0$. In Case II use the switches
+of \src{S}, Section 6.4, with two changes. Make one row for each of the
+$2s_0$ individual draws, and use subsets of equal cardinality. Reserve
+$\lceil X^2\rceil$ disjoint blocks of length $l=\lceil X^{0.02}\rceil$
+from $\FF$ outside the entire reference pool for each row. Do so before
+the draws. This requires $O(X^{2.03})$ primes.
+
+Just before draw $i$, find in each block two different subsets of
+size $\lfloor l/2\rfloor$ whose products agree modulo
+$M\prod_{b<i}q_b$, where $q_b$ are the previous extra primes.
+This is possible because $\binom l{\lfloor l/2\rfloor}\ge 2^l/(l+1)$
+and the log of the modulus is $o(l)$. Cancel common factors, leaving
+two products $U_{iv},V_{iv}$ of the same positive length and with a
+nontrivial ratio. The supports are disjoint, and their primes exceed all possible $q_i$.
+
+By \src{S}, Proposition 5.1, conditional on any previous history,
+at most $O_C(Q X^{-0.04})$ new primes fail to give full coverage of
+$\mathbb F_{q_i}^{\times}$ by subset products of these ratios, even
+after deleting up to $X^{0.6}$ pairs. The point probability on page 12
+and a union bound over the draws give a successful list satisfying
+all requirements, including (12) and distinctness.
+
+\subt{Using the reference factors}
+Assign to each pair a disjoint group of reference factors, product
+$B_{iv}$, of the same length as $V_{iv}$. There is ample room since
+$h\sim k$ and the total length is $O(X^{2.03})$.
+Apply \src{S}, Lemma 4.2, to the labels $V_{iv}/B_{iv}$ in $G/D_M$.
+By (10) fewer than $X^{0.6}$ labels need be discarded to make the
+remaining product one in that quotient.
+
+On a discarded label keep the reference factors and remove the
+corresponding switch. On each retained label replace $B_{iv}$ by
+$V_{iv}$. This gives a product $v$ of exactly $h$ distinct primes with
+$v/v_0\in D_M$. In Case I set $v=v_0$. In either case (12)--(13)
+now yield a choice of one prime per correction pair, with product $m'$,
+such that
+\[
+                     (r_1r_2) v m'\equiv y_M\bmod M .
+\]
+The discarded labels have not changed the number of factors.
+
+\newpage
+\topic{VERIFICATION}{Restoring the full divisibility at every prime}
+Start with $n=p_0 r_1r_2 v m'$. In Case II visit the rows in order
+and multiply by a subset of the available ratios in row $i$ to make
+$n\equiv-1\bmod q_i$. Every denominator divides the current product,
+and each $q_i$ is smaller than every factor of $n$. Each exchange
+preserves $M$ and all earlier $q_b$, even when the associated correction
+prime was not included in $m'$. Disjoint supports ensure squarefreeness.
+
+We finish with exactly $1+2+h+s_0=k$ distinct prime factors.
+Every one of them is $a_0\bmod H$, and
+\[
+             n\equiv a_0^k\bmod H,\qquad n\equiv p_0\bmod M/H.    \tag{14}
+\]
+The second congruence follows from $y_M\equiv1\bmod M/H$.
+We check (1) at an arbitrary included prime $p$.
+
+\subt{Inside and outside the prescribed set}
+On $\locals$ the part of $p^2-1$ is exactly $L_{\rm loc}$ from page 2.
+By oddness of $k$ we have $n\equiv p\bmod L_{\rm loc}$ by (3).
+This step includes the entire power of two in $p^2-1$.
+
+Outside $\locals$, (14) handles $p_0$ by the definition of $M/H$.
+It handles $r_1,r_2$ because $p_0$ matches the required sign at each prime power
+occurring in either neighbor of $r_1$ or $r_2$. For a list prime $p$, the part outside
+$\locals$ of $(p^2-1)/q_p$ divides $M/H$ and $p_0$ agrees with $p$
+on this part by the same choice of signs. If $q_p>1$, the missing
+prime occurs only once in $p^2-1$ and we arranged
+$n\equiv-1\equiv p\bmod q_p$. Thus $p^2-1\mid n-p$ in all cases.
+
+\subt{What changes when the two residues differ}
+The proof does not require $n\equiv p_0\bmod H$. That requirement
+would force the diagonal $b=a$. Instead (3) supplies exactly the
+divisibility needed on the primes of $H$, while the product of $k$
+prescribed prime residues determines the rest of the digits there.
+For example, $m=5$, $a=2$ and $b=3$ are attained for every sufficiently
+large $k\equiv3\bmod4$. No choice of $k$ can give $b=4$ with this $a$.
+
+\newpage
+\topic{COUNTING AND DEPENDENCIES}{From a fixed count to a power lower bound}
+The pool of $\lfloor X^6\rfloor$ primes is fixed before choosing $v_0$.
+All subsequent choices may depend on $v_0$. A final integer identifies
+its surviving reference factors by prime factorization, since no other
+factors come from the pool. At most $O(X^{2.03})$ original factors were
+replaced. An output therefore arises from at most
+$\exp(O(X^{2.03}\log X))$ reference choices. The logarithm of the
+number of distinct outputs is at least
+\[
+          \log\binom{\lfloor X^6\rfloor}{h}-O(X^{2.03}\log X)
+                                  \ge (3-o(1))k\log X .
+\]
+Here $X^3\le k\le 3X^3/2$ and $h\sim k$. The logarithm of each output
+is at most $(C+o(1))k\log X$ since all list primes are at most $Z=X^C$
+and $\log p_0+\log r_1+\log r_2=O(W_0)$. Taking $X=k^{1/3}$ proves
+Theorem B for every sufficiently large odd $k$.
+
+\subt{The simultaneous prescription}
+If $b\equiv a^{2j+1}\bmod m$, take $X$ satisfying
+$X^3\log X=(\log T)/(2C)$. In $[X^3,3X^3/2]$ choose $k$ in the class
+$2j+1\bmod\lcm(2,\operatorname{ord}_m(a))$. The modulus is fixed,
+so such a choice exists for every sufficiently large $T$.
+The outputs then lie below $T^{3/4+o(1)}$ and their number is at
+least $T^{3/(2C)-o(1)}\ge T^{1/C}$. Together with page 2 this proves
+Theorem A.
+
+\subt{Inputs and status}
+The proof uses the analytic estimates in \src{S} as stated, including
+Lemma 2.1 on characters, Lemma 2.3 and the single-shift comparison,
+and Proposition 5.1 on products at a new prime modulus. It uses the
+proofs of Proposition 3.1 and Lemmas 6.1--6.2 with the fixed local
+changes on pages 2--4. The short proof on page 5 uses Proposition 4.1
+directly. Pages 6--14 adapt the character and switching arguments to
+exact cardinality. These extensions have not been independently verified.
+
+\begingroup\small
+\src{S} J. M. Shunia, \emph{Infinitely many Williams numbers},
+\href{https://arxiv.org/html/2612.38104v1}{arXiv:2612.38104v1} (2026).
+All section and result numbers cited above refer to this version.
+
+\src{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions
+at shifted primes}, \href{https://arxiv.org/html/2612.15815v1}{arXiv:2612.15815v1}
+(2026), Theorem 3, used through \src{S}, (2.6).
+\endgroup
+
+\newpage
+\topic{A SHORTER ROUTE TO THEOREM A}{Reaching any odd power with extra pairs}
+For the three questions alone, exact control of $k$ can be omitted.
+This argument uses pages 2--10 with the changes below.
+It avoids the fixed-length subgroup analysis and the replacements
+by reference factors on pages 11--13.
+
+Write $b=a^{2j+1}$ modulo $m$ with $j$ fixed and positive. The case
+$j=0$ is page 5. Keep the lists of page 4. Form $\CC,J,D_0$ by page 6
+using the threshold $9N/10$ in place of $(1-X^{-\tau})N$.
+The bound (7) still holds, since the real-part lower bound is still
+$4lN/5$. There is no need to choose $p_*$.
+
+\subt{A pair contributes two to the exponent}
+Use $R,w$ as on page 7. Take $j$ pairs of extra primes, each prime
+$a_0\bmod H$. For each pair $r,r'$ separately impose $\chi(rr')=\chi(z)$ for all $\chi\in J$,
+where $z=a_0^2$ on $H$ and $z=1$ on $D_0/H$. Use pages 8--9 with
+$y/P$ replaced by $z$ and no reference factors. At each outside prime
+up to $w$ forbid just the opposite sign. The proportion of admissible
+pairs before excluding repetitions and conflicts above $w$ is
+$\gg(\log w)^{-2}/|J|$. For $j$ independent pairs raise this bound to
+the $j$th power. The total cost of repetitions and conflicts above $w$,
+including those between different pairs, is
+$O_j((\log R)^2/w+(\log R)/R)$, still negligible by (7).
+Write $B'$ for the product of the $2j$ distinct extra primes.
+
+\subt{Putting the new target in the original subgroup}
+Choose $p_0,M$ by page 10 for all these primes. The log cost remains
+$O_j(W_0)$. After the usual deletions apply \src{S}, Proposition 4.1,
+to get a subgroup $D$ generated by $(1-o(1))N$ correction primes.
+The fraction follows from its proof after (4.6), since each step loses
+$O(1/\log X)$ of the list and the number of steps is $o(\log X)$
+by the bound $X^{o(1)}$ in \src{S}, (4.5). Thus every character modulo $M$ trivial on $D$ has primitive
+representative in $\CC$.
+
+Let $z_M=a_0^{2j}$ on $H$ and one on $M/H$. The pair equations give
+$z_M/B'\in D$ by testing those characters. In the assembly of \src{S},
+Section 6.5, include $B'$ permanently with $p_0$. The retained label
+product $v$ is in $D$, so choose the correction product to be
+$z_M/(B'v)$ modulo $M$. The later switches preserve $M$.
+Now $n\equiv a_0^{2j+1}\bmod H$ and $n\equiv p_0\bmod M/H$.
+The verification on page 14 and the count of \src{S}, Section 6.6,
+give (2), since only a fixed number of extra primes were introduced.
+\end{document}
