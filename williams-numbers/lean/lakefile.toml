@@ -1,5 +1,5 @@
 name = "williams_numbers"
-defaultTargets = ["AstraWilliams", "AstraWilliamsCorrection", "AstraWilliamsSieve", "AstraWilliamsFourier", "AstraWilliamsSwitch", "AstraNeighborCoupling", "WilliamsTests", "WilliamsCongruences", "WilliamsResults", "WilliamsConditioning", "WilliamsPrefixes", "WilliamsMoments", "WilliamsFrobenius", "WilliamsRows", "WilliamsReserve", "WilliamsLocal", "WilliamsLength"]
+defaultTargets = ["AstraWilliams", "AstraWilliamsCorrection", "AstraWilliamsSieve", "AstraWilliamsFourier", "AstraWilliamsSwitch", "AstraNeighborCoupling", "WilliamsTests", "WilliamsCongruences", "WilliamsResults", "WilliamsConditioning", "WilliamsPrefixes", "WilliamsMoments", "WilliamsFrobenius", "WilliamsRows", "WilliamsReserve", "WilliamsLocal", "WilliamsLength", "WilliamsAlgebra", "WilliamsProgressions", "WilliamsCommon", "WilliamsLifts", "WilliamsReciprocal", "WilliamsCubics", "WilliamsAnalyticInputs", "WilliamsSmooth", "WilliamsSieveBound", "WilliamsWindows", "WilliamsProductGroup", "WilliamsKummer", "WilliamsNewPrime", "WilliamsAssemblyBridge", "WilliamsExactLength", "WilliamsFrobeniusClass", "WilliamsMainTheorems"]
 
 [[require]]
 name = "mathlib"
@@ -59,3 +59,54 @@ name = "WilliamsLocal"
 
 [[lean_lib]]
 name = "WilliamsLength"
+
+[[lean_lib]]
+name = "WilliamsAlgebra"
+
+[[lean_lib]]
+name = "WilliamsProgressions"
+
+[[lean_lib]]
+name = "WilliamsCommon"
+
+[[lean_lib]]
+name = "WilliamsLifts"
+
+[[lean_lib]]
+name = "WilliamsReciprocal"
+
+[[lean_lib]]
+name = "WilliamsCubics"
+
+[[lean_lib]]
+name = "WilliamsAnalyticInputs"
+
+[[lean_lib]]
+name = "WilliamsSmooth"
+
+[[lean_lib]]
+name = "WilliamsSieveBound"
+
+[[lean_lib]]
+name = "WilliamsWindows"
+
+[[lean_lib]]
+name = "WilliamsProductGroup"
+
+[[lean_lib]]
+name = "WilliamsKummer"
+
+[[lean_lib]]
+name = "WilliamsNewPrime"
+
+[[lean_lib]]
+name = "WilliamsAssemblyBridge"
+
+[[lean_lib]]
+name = "WilliamsExactLength"
+
+[[lean_lib]]
+name = "WilliamsFrobeniusClass"
+
+[[lean_lib]]
+name = "WilliamsMainTheorems"

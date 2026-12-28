@@ -11,7 +11,13 @@ modules=(AstraWilliams AstraWilliamsCorrection AstraWilliamsSieve
          AstraWilliamsFourier AstraWilliamsSwitch AstraNeighborCoupling
          WilliamsRows WilliamsTests WilliamsCongruences Prove2Me.Goals
          WilliamsResults WilliamsFrobenius WilliamsConditioning WilliamsMoments
-         WilliamsPrefixes WilliamsReserve WilliamsLocal WilliamsLength)
+         WilliamsPrefixes WilliamsReserve WilliamsLocal WilliamsLength
+         WilliamsAlgebra WilliamsProgressions WilliamsCommon WilliamsLifts
+         WilliamsReciprocal WilliamsCubics
+         WilliamsAnalyticInputs WilliamsSmooth WilliamsSieveBound
+         WilliamsWindows WilliamsProductGroup WilliamsKummer WilliamsNewPrime
+         WilliamsAssemblyBridge WilliamsExactLength WilliamsFrobeniusClass
+         WilliamsMainTheorems)
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 if [[ -z $packages ]]; then
