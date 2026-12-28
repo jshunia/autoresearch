@@ -1,5 +1,5 @@
 name = "williams_numbers"
-defaultTargets = ["AstraWilliams", "AstraWilliamsCorrection", "AstraWilliamsSieve", "AstraWilliamsFourier", "AstraWilliamsSwitch", "AstraNeighborCoupling"]
+defaultTargets = ["AstraWilliams", "AstraWilliamsCorrection", "AstraWilliamsSieve", "AstraWilliamsFourier", "AstraWilliamsSwitch", "AstraNeighborCoupling", "WilliamsTests", "WilliamsCongruences", "WilliamsResults", "WilliamsConditioning", "WilliamsPrefixes", "WilliamsMoments", "WilliamsFrobenius", "WilliamsRows", "WilliamsReserve", "WilliamsLocal", "WilliamsLength"]
 
 [[require]]
 name = "mathlib"
@@ -23,3 +23,39 @@ name = "AstraWilliamsSwitch"
 
 [[lean_lib]]
 name = "AstraNeighborCoupling"
+
+[[lean_lib]]
+name = "WilliamsTests"
+
+[[lean_lib]]
+name = "WilliamsCongruences"
+
+[[lean_lib]]
+name = "Prove2Me"
+
+[[lean_lib]]
+name = "WilliamsResults"
+
+[[lean_lib]]
+name = "WilliamsConditioning"
+
+[[lean_lib]]
+name = "WilliamsPrefixes"
+
+[[lean_lib]]
+name = "WilliamsMoments"
+
+[[lean_lib]]
+name = "WilliamsFrobenius"
+
+[[lean_lib]]
+name = "WilliamsRows"
+
+[[lean_lib]]
+name = "WilliamsReserve"
+
+[[lean_lib]]
+name = "WilliamsLocal"
+
+[[lean_lib]]
+name = "WilliamsLength"

@@ -250,17 +250,14 @@ theorem power_of_character_kernel [IsCyclic G] (ψ : AddChar (Additive G) ℂ)
   obtain ⟨v, hv⟩ := hd.trans (orderOf_dvd_of_pow_eq_one he)
   exact ⟨g ^ v, by rw [← pow_mul, mul_comm v d, ← hv]⟩
 
-/-- Deterministic version of the residue lemma. The two local inputs are an
-upper bound for the collision count and enough nonpowers for small prime
-divisors of the group order. No probability distribution on residues is
-assumed. -/
-theorem coverage_of_collision_and_nonpowers [IsCyclic G] [DecidableEq G]
+/-- Separate large orders from prime divisors of small orders, so that the
+same low-order estimate applies to all even collision moments. -/
+theorem coverage_of_large_order_and_nonpowers [IsCyclic G]
     (s : Finset ι) (f : ι → G) (J b : ℕ) (E : ℝ)
     (hE : 8 * Real.log (Fintype.card G) + 4 * b ≤ E)
     (hsize : (J : ℝ) ^ 2 * E ≤ s.card)
-    (hcoll : (Fintype.card G : ℝ) *
-      (∑ i ∈ s, ∑ j ∈ s, if f i = f j then (1 : ℝ) else 0) <
-        (J : ℝ) * ((s.card : ℝ) / 2) ^ 2)
+    (hlarge : ∀ ψ : AddChar (Additive G) ℂ, J ≤ orderOf ψ →
+      (J : ℝ)^2 * (∑ i ∈ s, ‖1 - ψ (ofMul (f i))‖ ^ 2) ≤ s.card → False)
     (hpower : ∀ d : ℕ, d.Prime → d ≤ J → d ∣ Fintype.card G →
       ∃ u ⊆ s, (J : ℝ) ^ 2 * E < u.card ∧ ∀ i ∈ u, ¬∃ y : G, y ^ d = f i)
     (t : Finset ι) (ht : t ⊆ s) (hb : s.card ≤ t.card + b) (g : G) :
@@ -271,7 +268,7 @@ theorem coverage_of_collision_and_nonpowers [IsCyclic G] [DecidableEq G]
   by_contra! hsmall
   have he := mul_le_mul_of_nonneg_left hsmall (sq_nonneg (J : ℝ))
   by_cases hj : J ≤ orderOf ψ
-  · exact (not_le.mpr hcoll) (high_order_collision s f ψ J hj (he.trans hsize))
+  · exact hlarge ψ hj (he.trans hsize)
   have hm : 0 < orderOf ψ := orderOf_pos _
   obtain ⟨d, hprime, hd⟩ := Nat.exists_prime_and_dvd
     (show orderOf ψ ≠ 1 from fun h => hψ (orderOf_eq_one_iff.mp h))
@@ -297,5 +294,24 @@ theorem coverage_of_collision_and_nonpowers [IsCyclic G] [DecidableEq G]
     exact one_le_pow₀ hg
   simp only [sum_const, nsmul_eq_mul, mul_one] at hsum
   exact hsum.trans (sum_le_sum_of_subset_of_nonneg hu (fun _ _ _ => by positivity))
+
+/-- Deterministic version of the residue lemma. The two local inputs are an
+upper bound for the collision count and enough nonpowers for small prime
+divisors of the group order. No probability distribution on residues is
+assumed. -/
+theorem coverage_of_collision_and_nonpowers [IsCyclic G] [DecidableEq G]
+    (s : Finset ι) (f : ι → G) (J b : ℕ) (E : ℝ)
+    (hE : 8 * Real.log (Fintype.card G) + 4 * b ≤ E)
+    (hsize : (J : ℝ) ^ 2 * E ≤ s.card)
+    (hcoll : (Fintype.card G : ℝ) *
+      (∑ i ∈ s, ∑ j ∈ s, if f i = f j then (1 : ℝ) else 0) <
+        (J : ℝ) * ((s.card : ℝ) / 2) ^ 2)
+    (hpower : ∀ d : ℕ, d.Prime → d ≤ J → d ∣ Fintype.card G →
+      ∃ u ⊆ s, (J : ℝ) ^ 2 * E < u.card ∧ ∀ i ∈ u, ¬∃ y : G, y ^ d = f i)
+    (t : Finset ι) (ht : t ⊆ s) (hb : s.card ≤ t.card + b) (g : G) :
+    ∃ u ⊆ t, ∏ i ∈ u, f i = g := by
+  exact coverage_of_large_order_and_nonpowers s f J b E hE hsize
+    (fun ψ hj he => (not_le.mpr hcoll) (high_order_collision s f ψ J hj he))
+    hpower t ht hb g
 
 end AstraShunia
