@@ -6,59 +6,53 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{22,54,87}
 \usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Prime gaps and Goldbach sums with prescribed Hecke signs},pdfauthor={OpenAI Codex},pdfsubject={Conditional mathematical research note}}
-\newcommand{\gln}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L#1}{#2}}
-\newcommand{\results}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean\#L#1}{#2}}
-\newcommand{\sourceversion}{\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\texttt{constantterm/gln}, revision \texttt{9924a353b78b}}}
-\newcommand{\GL}{\mathrm{GL}}
-\newcommand{\SU}{\mathrm{SU}}
-\newcommand{\R}{\mathbb R}
-\newcommand{\C}{\mathbb C}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\F}{\mathbb F}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\A}{\mathbb A}
-\newcommand{\N}{\mathrm N}
-\newcommand{\ind}{\mathbf{1}}
-\newcommand{\re}{\operatorname{Re}}
-\newcommand{\im}{\operatorname{Im}}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\Li}{\operatorname{Li}}
-\newcommand{\rank}{\operatorname{rank}}
-\newcommand{\e}{\mathrm e}
-\newcommand{\Res}{\operatorname{Res}}
-\newcommand{\Gal}{\operatorname{Gal}}
-\newcommand{\Frob}{\operatorname{Frob}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\End}{\operatorname{End}}
-\newcommand{\NS}{\operatorname{NS}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\meas}{\operatorname{meas}}
-\newcommand{\av}{\operatorname{av}}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\manuscripttitle}{Prime gaps and Goldbach sums with prescribed Hecke signs}
+\newcommand{\manuscriptkeywords}{Goldbach problem, prime gaps, short intervals, Hecke eigenvalues, automorphic L-functions, Sato--Tate distribution}
+\hypersetup{pdftitle={\manuscripttitle},pdfauthor={Joseph M. Shunia},
+ pdfsubject={Prime gaps and Goldbach representations with prescribed Hecke signs in short intervals},
+ pdfkeywords={\manuscriptkeywords}}
+
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{hypothesis}[theorem]{Hypothesis}
-\newtheorem{example}[theorem]{Example}
 \numberwithin{equation}{section}
-\setlength{\emergencystretch}{1.3em}
+
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\setlength{\emergencystretch}{1.4em}
 \raggedbottom
-\title{\normalfont\bfseries Prime gaps and Goldbach sums with prescribed Hecke signs}
-\date{December 29, 2026. Conditional research note prepared by OpenAI Codex}
+
+\title{\manuscripttitle}
+\author{Joseph M. Shunia}
+\address{Independent researcher, Ann Arbor, Michigan, United States}
+\email{jshunia@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 11P32. Secondary 11F30, 11M26, 11N05, 11N36}
+\keywords{\manuscriptkeywords}
+
 \begin{document}
 
 \begin{abstract}
-Assume temperedness and the Riemann hypothesis for the standard and Rankin--Selberg functions specified below. Let $\pi_1,\pi_2$ be fixed self-dual unitary cuspidal representations over $\Q$ of degrees $r_1,r_2\ge2$. Prescribe either sign independently for their prime traces and require the corresponding signed traces to exceed fixed thresholds less than $1/r_i$. Every interval $(X,X+H]$ with $C\log^2 X\le H\le X/4$ contains $\gg H$ even integers with $\gg X/\log^2 X$ such representations as a sum of two distinct primes. For the primes with either prescribed sign the sum of squared gaps up to $X$ is $O(X\log^3 X)$. We also transfer short interval estimates to intervals starting at $X-p$ with $p$ prime. Under additional joint Sato--Tate hypotheses this gives an asymptotic for the total number of pairs and allows the angle condition on the second prime to depend on the first.
+Assuming temperedness and the Riemann hypothesis for the relevant standard and Rankin--Selberg $L$-functions, let $\pi_1,\pi_2$ be fixed self-dual unitary cuspidal automorphic representations over $\Q$ of degrees $r_1,r_2\ge2$. Prescribe either sign independently for their prime traces and require the corresponding signed traces to exceed fixed thresholds less than $1/r_i$. Every interval $(X,X+H]$ with $C\log^2 X\le H\le X/4$ contains $\gg H$ even integers with $\gg X/\log^2 X$ such representations as a sum of two distinct primes. For the primes with either prescribed sign the sum of squared gaps up to $X$ is $O(X\log^3 X)$. We also transfer short-interval estimates to intervals starting at $X-p$ with $p$ prime. Under additional joint Sato--Tate hypotheses this gives an asymptotic for the total number of pairs and allows the angle condition on the second prime to depend on the first.
 \end{abstract}
-\maketitle
-\markboth{Conditional research note}{Prime gaps and Goldbach sums with Hecke signs}
 
-\section{Two restrictions on the summands}
+\maketitle
+\markboth{\manuscripttitle}{\manuscripttitle}
+
+\section{Introduction}\label{sec:intro}
 
 Let $\pi$ be a self-dual unitary cuspidal automorphic representation of $\GL_r(\A_\Q)$ of degree $r\ge2$. At an unramified prime $p$ write
 \[
@@ -77,10 +71,10 @@ The representation is tempered at every place. The functions
                 \zeta(s),\qquad L(s,\pi),\qquad
                         L(s,\pi\times\widetilde\pi)
 \]
-have their usual local factors, continuation and functional equations. Their completed functions, with the pole factors at $0,1$ cleared, are entire of order at most one, with all zeros on $\re s=1/2$. The pole orders at one are $1,0,1$, respectively, and there are no other poles of the completions except the corresponding ones at zero.
+have their usual local factors, continuation, and functional equations. Their completed functions, with the pole factors at $0,1$ cleared, are entire of order at most one, with all zeros on $\re s=1/2$. The pole orders at one are $1,0,1$, respectively, and there are no other poles of the completions except the corresponding ones at zero.
 \end{hypothesis}
 
-These are the parts of the \results{127-L130}{Ramanujan} and \results{132-L136}{standard and pair assertions} of \sourceversion\ used in the first two theorems, under their usual mathematical interpretation. The \gln{22046-L22073}{completed function and tensor parameter clauses} specify the factors. The pole of the self-pair is simple by Rankin--Selberg theory. A twist by $|\det|^{it}$ fixing $\pi$ forces $rt=0$ by central characters. In particular there are no translated poles to include. We require no $L$-function pairing $\pi_1$ with $\pi_2$.
+Assuming the Ramanujan bound and the standard and Rankin--Selberg pair Grand Riemann hypothesis theorems announced in the anonymous Lean development \cite{gln} under their conventional mathematical interpretation (see \cite{Shunia} for a mathematical exposition of the standard automorphic Grand Riemann hypothesis and unramified Ramanujan input in \cite{gln}), Hypothesis~\ref{hyp:H} holds for every fixed $\pi$ as above. The pole of the self-pair $L(s,\pi\times\widetilde\pi)$ at $s=1$ is simple by Rankin--Selberg theory, and a twist by $|\det|^{it}$ fixing $\pi$ forces $rt=0$ by central characters, so there are no translated poles on $\re s=1$. We require no $L$-function pairing $\pi_1$ with $\pi_2$.
 
 \begin{theorem}\label{thm:gold}
 For $i=1,2$ choose $\mathcal P_i=\mathcal P(\pi_i,\sigma_i,\eta_i)$ as above. The representations may coincide. Under Hypothesis~\ref{hyp:H} there exist $c,C>0$ such that, for all sufficiently large $X$ and
@@ -112,9 +106,12 @@ For the discriminant form $\Delta$, the normalized eigenvalue is $\tau(p)/p^{11/
                    \tau(p)>\tfrac{49}{100}p^{11/2},\qquad
                    \tau(q)<-\tfrac{49}{100}q^{11/2}.
 \]
-The same two theorems apply to a fixed level-one Hecke--Maass cusp form. With the stronger family of $L$-functions of Section~\ref{sec:full} the thresholds for $\Delta$ can be any fixed numbers below 2.
+The same two theorems apply to a fixed level-one Hecke--Maass cusp form. With the stronger family of $L$-functions of Section~\ref{sec:full} the thresholds for $\Delta$ can be any fixed numbers below $2$.
 
-The unrestricted positive-proportion result under RH goes back to Goldston \cite{Goldston}. See Languasco \cite{Languasco} for the singular series, and Cully-Hugill and Dudek \cite{CHD} and Chirre and Hagen \cite{CH} for explicit estimates. Selberg's mean square \cite{Selberg} is the analytic starting point. We give the details of its use here because a small exceptional set of real starting points need not be small when sampled at the points $X-p$. Section~\ref{sec:sample} handles this passage by an exact identity for triangular weights.
+The unrestricted positive-proportion result under RH goes back to Goldston \cite{Goldston}. See Languasco \cite{Languasco} for the singular series, and Cully-Hugill and Dudek \cite{CHD} and Chirre and Val{\aa}s~Hagen \cite{CH} for explicit estimates. Selberg's mean square \cite{Selberg} is the analytic starting point. We give the details of its use here because a small exceptional set of real starting points need not be small when sampled at the points $X-p$. Section~\ref{sec:sample} handles this passage by an exact identity for triangular weights.
+
+All deductions below are conventional mathematical consequences of Hypotheses~\ref{hyp:H} and \ref{hyp:compact} (together with the uniform conductor and archimedean bounds of Section~\ref{sec:moving} for Corollary~\ref{cor:boxes}); they have no accompanying Lean formalization. Section~\ref{sec:minorant} constructs the sharp quadratic minorant for signed traces. Section~\ref{sec:selberg} establishes the short-interval mean square and pointwise bounds and proves Theorem~\ref{thm:gaps}. Section~\ref{sec:sample} transfers mean-square estimates to reflected prime starting points, and Section~\ref{sec:sieve} combines this with a Selberg upper-bound sieve to prove Theorem~\ref{thm:gold}. Section~\ref{sec:equal} treats almost equal summands (Theorem~\ref{thm:equal}), Section~\ref{sec:full} derives the pair asymptotic (Theorem~\ref{thm:asymp}) and the moving-box estimate (Proposition~\ref{prop:stinput} and Corollary~\ref{cor:boxes}), and Section~\ref{sec:cramer} remarks on why the method does not resolve Cram\'er's conjecture.
+
 
 \section{A sharp two-moment threshold}\label{sec:minorant}
 
@@ -160,7 +157,7 @@ If $w\in C_c^\infty(0,1)$ is fixed with integral one, then for every $y\in[X/8,3
 \end{lemma}
 
 \begin{proof}
-We prove both bounds first with a smooth weight $w$, allowing any fixed compact support provided the variable being counted stays comparable to $X$. The main term is then multiplied by $\int w$. Treat the three logarithmic derivatives separately. Write $\rho=1/2+i\gamma$ for a zero of a pole-cleared completion, counted with multiplicity. The number of ordinates within one of $t$ is $O(\log(2+|t|))$. Indeed at $2+it$ each such zero contributes a positive amount bounded below in the real part of the Hadamard logarithmic derivative. The constant term vanishes by reflection about the critical line and the upper bound follows from the Euler product and Stirling's formula.
+We prove both bounds first with a smooth weight $w$, allowing any fixed compact support provided the variable being counted stays comparable to $X$. The main term is then multiplied by $\int w$. Treat the three logarithmic derivatives separately. Write $\rho=1/2+i\gamma$ for a zero of a pole-cleared completion, counted with multiplicity. The number of ordinates within one of $t$ is $O(\log(2+|t|))$. Indeed at $2+it$ each such zero contributes a positive amount bounded below in the real part of the Hadamard logarithmic derivative; the sum of the real parts converges absolutely, the remaining real constant vanishes by reflection about the critical line, and the upper bound follows from the Euler product and Stirling's formula.
 
 Put $\delta=u/X$. For all prime powers, subtracting the pole term in the smooth explicit formula leaves
 \begin{align}
@@ -177,7 +174,7 @@ For each fixed $j,N\ge0$ we have
 \]
 Differentiating costs at most $(1+\delta|\gamma|)^j$. For $\delta|\gamma|\ge1$ integrate by parts $N+j$ times in $t$ against the phase $\gamma\log(1+ut/y)$. The bound holds also in a slightly enlarged range of $y$. Alternatively insert a smooth cutoff in $(y+ut)/X$ equal to one on the support being used. Summing absolute values proves the pointwise assertion for all powers.
 
-For the mean square multiply by a smooth majorant of the range in $y/X$, expand and integrate by parts three times in $\log(y/X)$. With $a(t)=(1+\delta |t|)^{-4}$, the normalized second moment of the zero sum is at most a constant times
+For the mean square multiply by a smooth majorant of the range in $y/X$, expand, and integrate by parts three times in $\log(y/X)$. With $a(t)=(1+\delta |t|)^{-4}$, the normalized second moment of the zero sum is at most a constant times
 \[
  X\delta^2\sum_{\gamma,\gamma'}
    \frac{a(\gamma)a(\gamma')}{(1+|\gamma-\gamma'|)^3}
@@ -202,7 +199,7 @@ For nonnegative $w$ of integral one, \eqref{eq:point} and \eqref{eq:minor} give 
  \meas\{y\in[X/8,3X]:\Theta_{\mathcal P}(y,H)<\beta H/2\}
             \ll X\min\{1,H^{-1}\log^2(2X/H)\}
 \]
-by \eqref{eq:mean}. For $X<p_j\le2X$ the intervals $[p_j,p_{j+1}-H)$, when nonempty, are disjoint and contained in this exceptional set. Their total length gives \eqref{eq:tail}. Since $d_j<X/4$ in this range for large $X$, integration from $0$ to $X/4$, with the trivial length bound below 1, gives
+by \eqref{eq:mean}. For $X<p_j\le2X$ the intervals $[p_j,p_{j+1}-H)$, when nonempty, are disjoint and contained in this exceptional set. Their total length gives \eqref{eq:tail}. Since $d_j<X/4$ in this range for large $X$, integration from $0$ to $X/4$, with the trivial length bound below $1$, gives
 \[
        \frac12\sum_{X<p_j\le2X}d_j^2
              \ll X+X\int_1^{X/4}\log^2(2X/H)\frac{dH}{H}
@@ -214,7 +211,7 @@ Summing dyadically proves \eqref{eq:gaps}.
 
 \section{Sampling at a reflected prime}\label{sec:sample}
 
-Put $J=(X/2,2X/3]$ and $L_0=\log^2(2X)$. We next convert a short interval mean square over the real variable into a first moment over $p\in J$. This goes in a useful direction for Goldbach's problem, since a suitable second summand lies in $(X-p,X-p+H]$.
+Put $J=(X/2,2X/3]$ and $L_0=\log^2(2X)$. We next convert a short-interval mean square over the real variable into a first moment over $p\in J$. This goes in a useful direction for Goldbach's problem, since a suitable second summand lies in $(X-p,X-p+H]$.
 
 \begin{proposition}\label{prop:sample}
 Let $\mathcal B$ be a family of prime weights $b$ with constants $\beta_b$, all bounded by a common constant. Suppose that for $L_0\le u\le H$, $8L_0\le H\le X/4$, one has
@@ -246,7 +243,7 @@ Indeed the two conditions on $y$ have intersection of length $uT_u(p+q-S')$. Sub
          \Theta(y,u)\sup_b|\Theta_b(S'-y,u)-\beta_b u|\,dy
        \ll X E(u)
 \end{align*}
-for $X-4L_0\le S'\le X+H$, $L_0\le u\le H$. Both arguments lie in the range of the norm in \eqref{eq:input}. Without subtracting a mean, the analogous absolute sum for the weight 1 is $O(Xu)$ by applying the first estimate of \eqref{eq:input} to both factors.
+for $X-4L_0\le S'\le X+H$, $L_0\le u\le H$. Both arguments lie in the range of the norm in \eqref{eq:input}. Without subtracting a mean, the analogous absolute sum for the weight $1$ is $O(Xu)$ by applying the first estimate of \eqref{eq:input} to both factors.
 
 For $u_j=H2^{-j}$ stop at the largest $J_0$ with $u_{J_0}\ge L_0$. Approximate $\ind_{(0,H]}(s)$ from below by
 \begin{equation}\label{eq:tent}
@@ -266,7 +263,8 @@ For the finite family of the two minorants for $\pi_2$, \eqref{eq:input} holds w
 \end{equation}
 where $\beta_2$ is the positive constant of Section~\ref{sec:minorant}. The diagonal can still be omitted. This is a bound for the total shortfall, with no assumption on the first prime beyond its range.
 
-\section{From many pairs to many sums}
+
+\section{From many pairs to many sums}\label{sec:sieve}
 
 \begin{proof}[Proof of Theorem~\ref{thm:gold}]
 Applying \eqref{eq:point} with a nonnegative weight supported in $J$ after rescaling gives $\sum_{p\in J\cap\mathcal P_1}\log p\gg X$. In fact any subset of the primes of $J$ of logarithmic weight at least $c_1 X$ will serve as the first summands. Choose an arbitrary sign $\sigma(p)$ for the second prime. By \eqref{eq:sample}, omitting $q=p$,
@@ -284,10 +282,10 @@ when $H\ge C\log^2 X$ with $C$ sufficiently large. All the second primes lie bet
 We spell out the multiplicity bound. The Selberg upper-bound sieve for Goldbach representations gives
 \begin{equation}\label{eq:sieve}
  R(m)\ll\frac{X}{\log^2 X}D(m),\qquad
-       D(m)=\prod_{\substack{\ell\mid m\\\ell>2\ {\rm prime}}}
+       D(m)=\prod_{\substack{\ell\mid m\\\ell>2\ \text{prime}}}
                                   \frac{\ell-1}{\ell-2}.
 \end{equation}
-Here is a derivation for the ranges needed. Sieve integers $n\in J$ by the two residues $0,m$ modulo each odd prime $\ell\le z=X^{1/8}$, counting the coincident residues once. Write $\omega(\ell)=2-\ind_{\ell\mid m}$, $h(\ell)=\omega(\ell)/\ell$ and $g(\ell)=h(\ell)/(1-h(\ell))$, extended multiplicatively on odd squarefree numbers. For such $d$, the number excluded at every $\ell\mid d$ is $|J|h(d)+O(\omega(d))$ by the Chinese remainder theorem. Both primes in each pair exceed $z$.
+Here is a derivation for the ranges needed. Sieve integers $n\in J$ by the two residues $0,m$ modulo each odd prime $\ell\le z=X^{1/8}$, counting the coincident residues once. Write $\omega(\ell)=2-\ind_{\ell\mid m}$, $h(\ell)=\omega(\ell)/\ell$, and $g(\ell)=h(\ell)/(1-h(\ell))$, extended multiplicatively on odd squarefree numbers. For such $d$, the number excluded at every $\ell\mid d$ is $|J|h(d)+O(\omega(d))$ by the Chinese remainder theorem. Both primes in each pair exceed $z$.
 
 For completeness put $G(z)=\sum_{d\le z}g(d)$ on this support. For real weights $\lambda_d$ supported there up to $z$ with $\lambda_1=1$, use the square of $\sum_{d\mid n(n-m)}\lambda_d$ as majorant. Its main quadratic form is
 \[
@@ -311,7 +309,6 @@ To see the required lower bound on $G(z)$, expand $\prod_{2<\ell\le z^{1/8}}(1+g
 \]
 This proves \eqref{eq:sieve}.
 
-
 Finally write $D(m)^2=\sum_{d\mid m}b(d)$, with $b$ multiplicative supported on odd squarefree numbers and $b(\ell)=2/(\ell-2)+1/(\ell-2)^2$ for odd primes. Then
 \[
   \sum_{X<m\le X+H}D(m)^2
@@ -321,6 +318,7 @@ Finally write $D(m)^2=\sum_{d\mid m}b(d)$, with $b$ multiplicative supported on 
 \]
 Here all products run over primes. The first product converges and the second uses Mertens' theorem. Discard the $m$ with $R(m)<c_0 X/\log^2 X$ for a sufficiently small constant $c_0$. At least half the lower bound in \eqref{eq:pairs} survives, so \eqref{eq:sieve} and Cauchy's inequality give $\gg H$ remaining integers. They are even since both primes are odd.
 \end{proof}
+
 
 \section{Almost equal summands}\label{sec:equal}
 
@@ -349,6 +347,7 @@ The sieve proof of \eqref{eq:sieve} with the first prime restricted to this inte
 
 For example one can take $Y=X^{3/4}$ and $H=C X^{1/4}\log^2 X$. Taking $Y$ to be a small fixed multiple of $X$ returns the logarithmic scale. At $Y=H=C\sqrt X\log X$ the summands are both within the individual prime-gap scale of $X/2$.
 
+
 \section{An asymptotic for the number of pairs}\label{sec:full}
 
 With more $L$-functions we can count the pairs prior to the sieve. We give a qualitative version in a general group and a rate for joint angle conditions. For this section, suppose the prime classes $g_q$ of a compact Lie group $G$ satisfy the following additional hypothesis over $\Q$.
@@ -357,7 +356,7 @@ With more $L$-functions we can count the pairs prior to the sieve. We give a qua
 For each irreducible character $\chi$ of $G$, the good prime power traces $\chi(g_q^j)$ are those of an $L$-function with bounded local roots of modulus at most one at every finite place. There are finitely many omitted primes. The completed function has the analytic properties of Hypothesis~\ref{hyp:H}, with gamma shifts of nonnegative real part and the simple poles at zero and one only for the trivial character. For a nontrivial character the completion is entire. All pole-cleared completions are of order at most one, have their zeros on the critical line, and satisfy the unitary functional equation. The prime conditions are read from the given classes outside the omitted set.
 \end{hypothesis}
 
-This formulation only asks for estimates for each fixed character. In the language of \sourceversion, the relevant additional input is the \results{157-L163}{global parameter correspondence} together with the \results{178-L187}{joint assertions}. For a fixed normalized family the joint group is the closure of its parameter image. Composing a character representation with the dense map gives an irreducible unitary parameter and therefore a cuspidal representation. The \gln{25415-L25425}{untwisted condition} excludes additional norm poles. The companion note \emph{Joint Sato--Tate in short intervals} \cite{Joint} details this reading and the separate uniformity required for variable characters. The general result below only needs Hypothesis~\ref{hyp:compact}, independently of how it is supplied.
+This formulation only asks for estimates for each fixed character. Assuming the global parameter correspondence and joint distribution theorems of \cite{gln} under their conventional mathematical interpretation, Hypothesis~\ref{hyp:compact} holds for any fixed normalized automorphic family: taking $G$ to be the closure of the parameter image, composing an irreducible character of $G$ with the dense parameter map produces an irreducible unitary parameter and hence a cuspidal representation, while the untwisted normalization condition excludes additional imaginary norm poles. The general result below depends only on Hypothesis~\ref{hyp:compact}.
 
 \begin{theorem}\label{thm:asymp}
 Take two prime conditions from fixed conjugacy-invariant subsets $A_i$ of compact groups $G_i$ satisfying Hypothesis~\ref{hyp:compact}, with Haar-null boundary and positive masses $\delta_i$. No relation between the two systems is required. As $X\to\infty$, for $H/\log^2 X\to\infty$ and $H\le X/4$,
@@ -375,7 +374,7 @@ For a finite linear combination $f$ of irreducible characters the proof of Lemma
  \sum_{p\in J} f(g_p)\log p
                  =\mu(f)|J|+O_f(\sqrt X\log^2 X).
 \]
-For a central set $A$ with null boundary and any $\epsilon>0$ choose real character polynomials $f^-\le\ind_A\le f^+$ with $\mu(f^+-f^-)<\epsilon$. Indeed by regularity one can first bracket by continuous functions, using the closure and interior, average under conjugation, approximate uniformly by finite character sums by Peter--Weyl, then shift the constants slightly outwards. In particular the logarithmic weight of eligible first primes is $\delta_1X/6+o(X)$.
+For a central set $A$ with null boundary and any $\epsilon>0$ choose real character polynomials $f^-\le\ind_A\le f^+$ with $\mu(f^+-f^-)<\epsilon$. Indeed by regularity one can first bracket by continuous functions, using the closure and interior, average under conjugation, approximate uniformly by finite character sums by Peter--Weyl, and then shift the constants slightly outwards. In particular the logarithmic weight of eligible first primes is $\delta_1X/6+o(X)$.
 
 Apply Proposition~\ref{prop:sample} to the two polynomials for $A_2$ and sum over eligible first primes. The total error in replacing the second weight by its mean is
 \[
@@ -385,6 +384,7 @@ Let $X$ tend to infinity first, then $\epsilon$ to zero. This gives the logarith
 \end{proof}
 
 \subsection{The extent of the sign condition}
+
 For a self-dual cuspidal representation with the indicated compact parameter, its trace is a real irreducible character $\chi$. Indeed it is self-dual on the dense parameter image. Its maximum is $r$ at the identity and its minimum is negative by orthogonality to constants. The set $\{\sigma\chi>\eta\}$ has null boundary. On any component where the trace is constant the boundary is empty. On each other component the relevant level set is the zero set of a nonzero real analytic function and has measure zero. The mass is positive precisely when $\eta<\max_G\sigma\chi$.
 
 Consequently under this extra hypothesis \eqref{eq:asymp} holds throughout the full positive-mass range. The conclusion of Theorem~\ref{thm:gold} also holds there, by taking a fixed lower character polynomial of positive mean for each of the finitely many second conditions. The gap argument uses the same lower polynomial. On $\SU(2)$ the trace is $2\cos\theta$, so either sign has threshold range $0\le\eta<2$ and density
@@ -392,20 +392,61 @@ Consequently under this extra hypothesis \eqref{eq:asymp} holds throughout the f
             \delta(\eta)=\frac2\pi
                 \int_0^{\arccos(\eta/2)}\sin^2\theta\,d\theta.
 \]
-This gives the assertion for the non-CM form $\Delta$ using the \gln{25457-L25464}{rank two group assertion}. In particular for any two prescribed strict signs of $\tau(p)$ and $\tau(q)$ the main term of \eqref{eq:asymp} is $XH/(24\log^2 X)$.
+For the non-CM discriminant form $\Delta$, assuming the rank-two Sato--Tate group identification of \cite{gln}, this gives the full range $0\le\eta<2$. In particular for any two prescribed strict signs of $\tau(p)$ and $\tau(q)$ the main term of \eqref{eq:asymp} is $XH/(24\log^2 X)$.
 
-\subsection{A simultaneous estimate for moving angle boxes}
+\subsection{A simultaneous estimate for moving angle boxes}\label{sec:moving}
 
-Let the second condition be a box $I$ in the $k$ angles of a fixed $\SU(2)^k$ system over $\Q$. Write $\Theta_I$ for its good prime sum and $\mu(I)$ for its product Sato--Tate mass. Use the uniform hypotheses of \cite[Hypothesis~2.1]{Joint}. In addition to Hypothesis~\ref{hyp:compact}, for the tensor of symmetric powers indexed by $\mathbf m$ they require a common good set, logarithmic conductor $O(\prod_i(m_i+1))$ and gamma shifts $O(1+\max_i m_i)$ in absolute value. For clarity, the precise analytic estimate used is
+Let the second condition be a box $I=I_1\times\cdots\times I_k\subset[0,\pi]^k$ in the $k$ angles of a fixed $\SU(2)^k$ system over $\Q$. Write $\Theta_I$ for its good prime sum and $\mu(I)=\prod_{i=1}^k\frac2\pi\int_{I_i}\sin^2\theta\,d\theta$ for its product Sato--Tate mass. For each irreducible character $\chi=\bigotimes_{i=1}^k\Sym^{m_i}(\mathrm{Std}_i)$ of $\SU(2)^k$ ($m_i\ge0$), put $d_\chi=\prod_{i=1}^k(m_i+1)$ and $R_\chi=1+\max_i m_i$. In addition to Hypothesis~\ref{hyp:compact} with a common finite omitted set $S$, assume uniformly in $\chi$ that the arithmetic conductor $Q_\chi$ and the $d_\chi$ archimedean shifts $\mu_{\chi,a}$ of $\Gamma_\R(s+\mu_{\chi,a})=\pi^{-(s+\mu_{\chi,a})/2}\Gamma((s+\mu_{\chi,a})/2)$ satisfy
+\begin{equation}\label{eq:unifst}
+ 0\le\log Q_\chi\ll d_\chi,\qquad
+ \re\mu_{\chi,a}\ge0,\qquad
+ |\mu_{\chi,a}|\ll R_\chi.
+\end{equation}
+(For a fixed global parameter with image in $\SU(2)^k$, the first bound follows from finiteness of the continuous image of each local inertia group, and the third from the Casimir bound on the Lie algebra.)
+
+\begin{proposition}\label{prop:stinput}
+Assume Hypothesis~\ref{hyp:compact} and \eqref{eq:unifst} for $G=\SU(2)^k$ over $\Q$. For $1\le u\le X/4$ with $\mathcal T_u=\sqrt u/\log(2X)\ge2$,
 \begin{equation}\label{eq:stinput}
  \left\|\sup_I|\Theta_I(y,u)-\mu(I)u|\right\|_{2,X}
-   \ll u\,\mathcal T_u^{-1/2}(1+\log \mathcal T_u)^{k-1},
-                   \qquad \mathcal T_u=\frac{\sqrt u}{\log(2X)}\ge 2 .
+   \ll u\,\mathcal T_u^{-1/2}(1+\log \mathcal T_u)^{k-1}.
 \end{equation}
-This is the mean square part of \cite[Theorem~1.1]{Joint} on a fixed number of comparable dyadic ranges. One can obtain the same range $[X/8,3X]$ directly in that proof by changing the compact support of the majorant and slightly reducing the width of the exterior smoothing strips. If $\mathcal T_u$ is bounded and $u\ge L_0$, the bound $O(u)$ follows already from the trivial weight in Lemma~\ref{lem:mean}.
+\end{proposition}
+
+\begin{proof}
+Consider a smooth prime-interval weight $w_y(x)=w((x-y-a)/L)\Omega(x/X)$ with $1\le L\le u$, $0\le a\le u$, and $\Omega\in C_c^\infty(0,\infty)$ equal to $1$ on $[X/16,4X]$. Put $\mathcal E_y(f)=\sum_{p\notin S}f(g_p)(\log p)w_y(p)-\mu(f)\int_0^\infty w_y(x)\,dx$. By \eqref{eq:unifst}, Stirling's bound on $\re s\ge2$, and the Hadamard product at $2+it$, the zeros $\rho=1/2+i\gamma$ of the pole-cleared completion of $L_\chi$ satisfy $\#\{\gamma:|\gamma-t|\le1\}\ll d_\chi\log(2+R_\chi+|t|)$. Tracking the dependence on $d_\chi$ and $R_\chi$ in the mean-square proof of Lemma~\ref{lem:mean} (with $\delta=L/X$ and $z=y+a\asymp X$, noting that the gamma-pole residues sum to $O(d_\chi L/X)$ and the higher prime powers contribute $O(d_\chi\sqrt L)$ in norm) gives
+\begin{equation}\label{eq:charlayer}
+ \|\mathcal E_y(\chi)\|_{2,X}
+ \ll d_\chi\sqrt L\log(2+R_\chi+X/L)
+ \ll \sqrt L\log(2X)\,d_\chi\left(1+\frac{\log R_\chi}{\log(2X)}\right).
+\end{equation}
+
+For any interval $I_i=[a,a']\subset[0,\pi]$ and integer $m\ge0$, put $w_m=2^{-m}$ and set $\varphi_m(\theta)=\vartheta((\theta-a)/w_m)\vartheta((a'-\theta)/w_m)$ on $[0,\pi]$, extended evenly and $2\pi$-periodically, where $\vartheta$ is the cutoff from Lemma~\ref{lem:mean}. Put $\varphi_{-1}=0$, $F_m=\varphi_m-\varphi_{m-1}$, and let $P_m$ be a smooth nonnegative even $2\pi$-periodic majorant of $\ind_{I_i}-\varphi_{m-1}$ ($P_0\equiv1$, and for $m\ge1$ supported within $w_m$ of $\{a,a'\}$ on $[0,\pi]$ and equal to $1$ within $w_m/2$). Both $F_m$ and $P_m$ have Haar mass $O(w_m)$, support of length $O(w_m)$, and $r$th derivative $O_r(w_m^{-r})$. For the $n$-dimensional character $\chi_n(\theta)=\sin(n\theta)/\sin\theta$ ($n\ge1$), integrating $\frac2\pi\int_0^\pi f(\theta)\sin\theta\sin(n\theta)\,d\theta$ by parts $N=4$ times gives $|\langle f,\chi_n\rangle|\le C w_m(1+nw_m)^{-4}$ uniformly in $a,a'$, since $f(\theta)\sin\theta$ is odd, smooth, and $2\pi$-periodic with $L^1$-norm of its $r$th derivative $O_r(w_m^{1-r})$. Summing over $n\ge1$ yields $\sum_{n\ge1}n\cdot Cw_m(1+nw_m)^{-4}(1+\log(2+n)/\log(2X))\ll 2^m$ whenever $w_m\ge X^{-1}$.
+
+For $\mathbf a=(a_1,\ldots,a_k)\in\Z_{\ge0}^k$ put $|\mathbf a|_1=\sum_i a_i$, $F_{\mathbf a}=\prod_{i=1}^k F_{i,a_i}$, and $P_{\mathbf a}=\prod_{i=1}^k P_{i,a_i}$. Since the product of the individual character bounds is independent of the box endpoints and $1+\log R_\chi/\log(2X)\le\prod_i(1+\log(2+m_i)/\log(2X))$, summing $|\mathcal E_y(\chi)|$ against this common coefficient envelope before taking the norm in \eqref{eq:charlayer} gives
+\[
+ \left\|\sup_I|\mathcal E_y(F_{\mathbf a})|\right\|_{2,X}
+   +\left\|\sup_I|\mathcal E_y(P_{\mathbf a})|\right\|_{2,X}
+   \ll \sqrt L\log(2X)\,2^{|\mathbf a|_1}
+\]
+whenever $2^{-|\mathbf a|_1}\ge X^{-1}$, while $\mu(P_{\mathbf a})\ll 2^{-|\mathbf a|_1}$. Moreover, for any integer $M\ge0$, writing $\mathcal P_M=\sum_{|\mathbf a|_1\le M}F_{\mathbf a}$ gives
+\[
+ 0\le\ind_I-\mathcal P_M\le\sum_{|\mathbf a|_1=M+1}P_{\mathbf a},
+\]
+since in the coordinatewise expansion of $\ind_I$ (with endpoint terms indexed by $\infty$) every omitted multi-index dominates some finite $\mathbf a$ with $|\mathbf a|_1=M+1$, and summing all terms above $\mathbf a$ gives $\prod_i(\ind_{I_i}-\varphi_{i,a_i-1})\le P_{\mathbf a}$.
+
+Now telescope $\ind_{(0,u]}(p-y)$ using $\phi_j((p-y)/u)$ from $j=0$ to $J=\lfloor\log_2\mathcal T_u\rfloor$, so that $L_j=u2^{-j}$ satisfies $L_J\asymp u/\mathcal T_u=\sqrt u\log(2X)\ge1$. At each level $0\le j\le J$ set $M=\lfloor\frac12\log_2(\mathcal T_u 2^{-j})\rfloor$, noting that $2^{-(M+1)}\gg\mathcal T_u^{-1/2}\ge X^{-1/4}$. Write $B_u=\sqrt u\log(2X)=u/\mathcal T_u$. Bounding the remainder $\ind_I-\mathcal P_M$ by its majorant sum (adding twice the majorant's main integral) and using $\binom{r+k-1}{k-1}\ll_k(1+r)^{k-1}$, the contribution from time level $j$ is
+\[
+ \ll B_u 2^{-j/2}\sum_{r=0}^{M+1}(1+r)^{k-1}2^r
+      +u2^{-j}(1+M)^{k-1}2^{-(M+1)}
+ \ll u\,\mathcal T_u^{-1/2}2^{-j/2}(1+\log\mathcal T_u)^{k-1}.
+\]
+The two remaining end strips of $(y,y+u]$ are bounded by smooth nonnegative majorants of width $L_J$ with $\ind_I\le1$, costing $O(B_u)=O(u/\mathcal T_u)\ll u\,\mathcal T_u^{-1/2}$ by the trivial character. Summing over $0\le j\le J$ gives \eqref{eq:stinput}. The supremum over $I$ is measurable because the finite set of primes in $(y,y+u]$ changes at only finitely many $y$.
+\end{proof}
+
+If $\mathcal T_u$ is bounded and $u\ge L_0$, the bound $O(u)$ follows already from the trivial weight in Lemma~\ref{lem:mean}.
 
 \begin{corollary}\label{cor:boxes}
-Under these assumptions and $8L_0\le H\le X/4$,
+Under the hypotheses of Proposition~\ref{prop:stinput} and $8L_0\le H\le X/4$,
 \[
  \sum_{p\in J}(\log p)\sup_I
        |\Theta_I(X-p,H)-\mu(I)H|
@@ -425,23 +466,77 @@ Thus for any subset $\mathcal A$ of the primes in $J$ and any choice of a box $I
 \]
 with the error in Corollary~\ref{cor:boxes}. For example, if each box has mass at least a fixed positive constant and $\sum_{p\in\mathcal A}\log p\gg X$, the sieve argument supplies the same positive proportion of distinct sums. This allows correlations in the choice of the two conditions. It makes no assertion about a prescribed even integer.
 
-\section{Why the gap conclusion stops earlier}
+
+\section{Why the gap conclusion stops earlier}\label{sec:cramer}
 
 At $H=C\log^2 X$ the exceptional measure in Section~\ref{sec:selberg} is $O(X/C)$. This leaves ample room to average over first summands in a Goldbach problem. A single empty interval of length $2H$ contributes only $H$ to the exceptional measure by translation. The estimate would need to be smaller than $H$ to rule this out by that argument. For a fixed starting point \eqref{eq:zeros} still requires cancellation among the phases $y^{i\gamma}$. Locating the zeros gives the individual square-root scale in \eqref{eq:gaps}. The proof does not establish Cram\'er's conjecture, even for unrestricted primes. For the latter problem see \cite{CMS}.
 
-\subsection*{Status}
-This is a conditional research note. It expands the earlier four-page note on the same problem. Theorems~\ref{thm:gold}, \ref{thm:gaps}, \ref{thm:equal} and \ref{thm:asymp} are proved here under their indicated assumptions. Corollary~\ref{cor:boxes} uses the separately proved estimate \eqref{eq:stinput}. The deductions have not been formalized or independently reviewed, and no claim of priority is made.
+\section*{AI use declaration}
+OpenAI's Codex assisted with developing the conditional short-interval, triangular-sampling, and sieve arguments and drafting the initial manuscript. Gemini assisted with verifying the proofs and algebraic identities, integrating the self-contained proof of Proposition~\ref{prop:stinput}, updating the references, editing the exposition, and preparing the manuscript for preprint distribution. The deductions in this paper are conditional on Hypotheses~\ref{hyp:H} and \ref{hyp:compact} and the uniform bounds \eqref{eq:unifst} (supplied under the conventional interpretation of \cite{gln}) and have no accompanying Lean formalization.
 
+% Retain the amsplain label style with the bibliography included inline.
+\makeatletter
+\def\@biblabel#1{#1.}
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{9}
 
-\begin{thebibliography}{99}
-\raggedright
-\bibitem{CMS} E. Carneiro, M. B. Milinovich and K. Soundararajan, \emph{Fourier optimization and prime gaps}, \href{https://arxiv.org/abs/1708.04122}{arXiv:1708.04122}.
-\bibitem{CH} A. Chirre and M. Val{\aa}s Hagen, \emph{On Goldbach numbers in short intervals}, \href{https://arxiv.org/abs/2512.23534}{arXiv:2512.23534}.
-\bibitem{CHD} M. Cully-Hugill and A. W. Dudek, \emph{An explicit mean-value estimate for the PNT in intervals}, \href{https://arxiv.org/abs/2206.00433}{arXiv:2206.00433}.
-\bibitem{Goldston} D. A. Goldston, \href{https://doi.org/10.1017/S001708950000937X}{\emph{Linnik's theorem on Goldbach numbers in short intervals}}, Glasgow Math. J. \textbf{32} (1990), 285--297.
-\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004.
-\bibitem{Languasco} A. Languasco, \href{https://doi.org/10.4064/aa-83-2-171-179}{\emph{A singular series average and Goldbach numbers in short intervals}}, Acta Arith. \textbf{83} (1998), 171--179.
-\bibitem{Joint} OpenAI Codex, \emph{Joint Sato--Tate in short intervals}, companion conditional research note, \texttt{joint-sato-tate.tex}, 2026.
-\bibitem{Selberg} A. Selberg, \emph{On the normal density of primes in small intervals, and the difference between consecutive primes}, Arch. Math. Naturvid. \textbf{47} (1943), no.~6, 87--105.
+\bibitem{gln}
+{Anonymous}, \emph{\texttt{constantterm/gln}},
+  \href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{Lean
+  source and comparator challenge}, revision \texttt{9924a353b78b},
+  December~29, 2026.
+
+\bibitem{CMS}
+Emanuel Carneiro, Micah~B. Milinovich, and Kannan Soundararajan,
+  \emph{\href{https://doi.org/10.4171/CMH/467}{Fourier optimization and prime
+  gaps}}, Comment. Math. Helv. \textbf{94} (2019), 533--568,
+  \href{https://arxiv.org/abs/1708.04122}{arXiv:1708.04122}.
+
+\bibitem{CH}
+Andr{\'e}s Chirre and Markus Val{\aa}s~Hagen, \emph{On {Goldbach} numbers in
+  short intervals}, \href{https://arxiv.org/abs/2512.23534}{arXiv:2512.23534},
+  2025.
+
+\bibitem{CHD}
+Michaela Cully-Hugill and Adrian~W. Dudek,
+  \emph{\href{https://doi.org/10.1017/S1446788723000113}{An explicit mean-value
+  estimate for the prime number theorem in intervals}}, J. Aust. Math. Soc.
+  \textbf{117} (2024), 1--15,
+  \href{https://arxiv.org/abs/2206.00433}{arXiv:2206.00433}.
+
+\bibitem{Goldston}
+Daniel~A. Goldston,
+  \emph{\href{https://doi.org/10.1017/S001708950000937X}{Linnik's theorem on
+  {Goldbach} numbers in short intervals}}, Glasgow Math. J. \textbf{32} (1990),
+  285--297.
+
+\bibitem{IK}
+Henryk Iwaniec and Emmanuel Kowalski, \emph{Analytic number theory}, American
+  Mathematical Society Colloquium Publications, vol.~53, American Mathematical
+  Society, Providence, RI, 2004.
+
+\bibitem{Languasco}
+Alessandro Languasco,
+  \emph{\href{https://doi.org/10.4064/aa-83-2-171-179}{A singular series
+  average and {Goldbach} numbers in short intervals}}, Acta Arith. \textbf{83}
+  (1998), 171--179.
+
+\bibitem{Selberg}
+Atle Selberg, \emph{On the normal density of primes in small intervals, and the
+  difference between consecutive primes}, Arch. Math. Naturvid. \textbf{47}
+  (1943), no.~6, 87--105.
+
+\bibitem{Shunia}
+Joseph~M. Shunia, \emph{The anonymous proof of the {Grand} {Riemann}
+  hypothesis}, \href{https://hexagonmath.org/2612.11294v1}{Hexagon
+  2612.11294v1}, December~29, 2026.
+
 \end{thebibliography}
 \end{document}
