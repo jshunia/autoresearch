@@ -1,0 +1,889 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=6.42in,height=9.06in,hcentering,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,54,87}
+\definecolor{codebg}{RGB}{248,249,251}
+\definecolor{codecomment}{RGB}{90,104,118}
+\definecolor{codestring}{RGB}{120,58,28}
+\usepackage{listings}
+\usepackage{upquote}
+\lstdefinestyle{pycode}{
+  language=Python,
+  deletekeywords={print},
+  morekeywords={True,False,None},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{ink}\bfseries,
+  commentstyle=\color{codecomment},
+  stringstyle=\color{codestring},
+  backgroundcolor=\color{codebg},
+  frame=tb,
+  framerule=0.6pt,
+  rulecolor=\color{ink!35},
+  framesep=6pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  columns=fullflexible,
+  keepspaces=true,
+  upquote=true,
+  showstringspaces=false,
+  breaklines=false,
+  aboveskip=8pt,
+  belowskip=8pt,
+}
+\lstdefinestyle{termout}{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=tb,
+  framerule=0.6pt,
+  rulecolor=\color{ink!35},
+  framesep=6pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  columns=fullflexible,
+  keepspaces=true,
+  upquote=true,
+  showstringspaces=false,
+  breaklines=false,
+  aboveskip=8pt,
+  belowskip=8pt,
+}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+
+\newcommand{\manuscripttitle}{Two Frobenius traces and the rank of an elliptic K3 surface}
+\newcommand{\manuscriptkeywords}{elliptic K3 surfaces, Mordell--Weil group, Picard number, Frobenius traces, Nagao's formula, Legendre pencil}
+\hypersetup{pdftitle={\manuscripttitle},pdfauthor={Joseph M. Shunia},
+ pdfsubject={Frobenius trace criteria, unconditional Nagao formulas, and rank recovery for elliptic K3 surfaces},
+ pdfkeywords={\manuscriptkeywords}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\numberwithin{equation}{section}
+
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\NS}{\operatorname{NS}}
+
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+
+\title{\manuscripttitle}
+\author{Joseph M. Shunia}
+\address{Independent researcher, Ann Arbor, Michigan, United States}
+\email{jshunia@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 14J27. Secondary 11G05, 11G40, 14G10, 14J28}
+\keywords{\manuscriptkeywords}
+
+\begin{document}
+
+\begin{abstract}
+For an elliptic K3 surface with a section and seventeen nonidentity fibre components, we prove unconditionally that geometric rank zero is equivalent to a condition on two first Frobenius traces. The test compares two sets of at most two negative square classes each, and suitable pairs always exist in rank zero. We apply the criterion to $c\,t(t-a)y^2=x(x-1)(x-t)$ over a number field $K$, with $a\ne0,1$ and $c\ne0$. Using a character sum of Ahlgren, Ono, and Penniston, we identify the Galois action on the sections up to torsion. The geometric rank is at most one. Over $\Q$ we list the seven parameters admitting positive geometric rank and give the field of definition of the free part for every constant twist. Modularity and a Rankin--Selberg prime number theorem give an unconditional Nagao formula over $\Q$ with error $O(X\exp(-b\sqrt{\log X}))$, also with fixed Dirichlet twists. Separately we test a conditional explicit finite-sum recovery bound against the exact answer for all twenty-one rational parameters for which $a$ and $1-a$ are units away from $2$ and $3$.
+\end{abstract}
+
+\maketitle
+\markboth{\manuscripttitle}{\manuscripttitle}
+
+\section{Introduction}\label{sec:intro}
+
+For $a,c\in K$ with $ac(a-1)\ne0$ let
+\begin{equation}\label{eq:pencil}
+         E_{a,c}:\quad c\,t(t-a)y^2=x(x-1)(x-t)
+\end{equation}
+over $K(t)$. Take the origin at infinity. Its $j$-invariant varies with $t$. The auxiliary elliptic curve
+\begin{equation}\label{eq:aux}
+         C_a:\quad Y^2=(X-1)\left(X^2-\frac{1}{1-a}\right)
+\end{equation}
+is defined over the constant field. For $u\in K^\times$ let $\chi_u$ denote the possibly trivial character of $G_K=\Gal(\overline K/K)$ given by its action on $\sqrt u$. Write
+\[
+             M_{a,c}=E_{a,c}(\overline K(t))\otimes_\Z\Q.
+\]
+Here $\overline K(t)$ extends just the constants.
+
+\begin{theorem}\label{thm:rank}
+For a number field $K$ the torsion subgroup of \eqref{eq:pencil} over $\overline K(t)$ is $(\Z/2\Z)^2$, already defined over $K(t)$. If $C_a$ has no complex multiplication, $M_{a,c}=0$. If it has complex multiplication by an order in $\Q(\sqrt D)$ with $D<0$, then
+\[
+                M_{a,c}\simeq\Q(\chi_{c(a-1)D})
+\]
+as a one-dimensional representation. In particular the rank over $K(t)$ is one precisely in the latter case with $c(a-1)D\in K^{\times 2}$.
+\end{theorem}
+
+The theorem is unconditional. Section~\ref{sec:two} gives an alternative rank-zero test for any elliptic K3 surface with this number of nonidentity fibre components. The certificate consists of two rational numbers computed from the fibres at two primes, together with the known configuration of the singular fibres. For the pencil here the test can be performed by hand on several residue classes.
+
+The surface underlying \eqref{eq:pencil} is a constant quadratic twist of the surface $X_{-a}$ studied by Ahlgren, Ono, and Penniston \cite{AOP}. Their zeta calculation and the correspondence of van~Geemen and Top \cite{vGT} explain the appearance of \eqref{eq:aux}. We keep track of the fibration and the constant twist, which are important for the action on sections. The exceptional rational parameters already occur, with the parameter sign reversed, in \cite{AOP}. Our purpose is to extract the arithmetic of this pencil, establish a general two-trace criterion for geometric rank zero, and test an explicit conditional finite-sum rank recovery bound against the exact unconditional classification.
+
+\begin{corollary}\label{cor:table}
+For $a\in\Q\setminus\{0,1\}$ the following table gives all cases of geometric rank one. The last row is the square class $d_a$ giving the character when $c=1$. For general $c$ use $\chi_{cd_a}$.
+\[
+ \begin{array}{lrrrrrrr}
+ \toprule
+ a&-8&-1&-1/8&1/64&1/4&4&64\\
+ \midrule
+ \text{CM discriminant}&-4&-8&-16&-28&-12&-3&-7\\
+ d_a&1&1&2&1&1&-1&-1\\
+ \bottomrule
+ \end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+A calculation in \eqref{eq:aux} gives $j(C_a)=64(4-a)^3/a^2$. Write $a=A/B$ in lowest terms with $B>0$. Integrality of $j=64(4B-A)^3/(A^2 B)$ implies $B\mid64$. Also $A^2\mid64\gcd(A,4B-A)^3$ since at each prime dividing $A$ one may truncate the valuation of $4B-A$ at that of $A$ in this divisibility. Thus $A^2\mid 64\cdot4^3$ and $|A|\mid64$. It remains to compare $a=\pm2^i$, $-6\le i\le6$, $a\ne1$, with the thirteen rational singular moduli \cite[Table~1]{BLP}. In the displayed order the seven matches have $j$ equal to
+\[
+               1728,\quad 8000,\quad 287496,\quad 16581375,
+                  \quad 54000,\quad 0,\quad -3375 .
+\]
+Multiplication of $a-1$ by the CM discriminant modulo squares gives the last row. The finite verification is included in the script of Appendix~\ref{app:legendre}.
+\end{proof}
+
+For example $E_{-1,1}$ has the section $(x,y)=(t^2,t(t-1))$. At $a=4$ the geometric free part acquires its rank over $\Q(i)$, while at $a=1/4$ the rank is already one over $\Q$. The substitution $u=1/t$, $z=x/t$ takes \eqref{eq:pencil} to
+\[
+                  -ac\,u(u-1/a)y^2=z(z-1)(z-u).
+\]
+Thus reciprocal parameters can have different arithmetic ranks.
+
+Sections~\ref{sec:surface}--\ref{sec:two} are entirely unconditional: Section~\ref{sec:surface} constructs the smooth K3 model and proves Theorem~\ref{thm:rank}; Section~\ref{sec:pnt} establishes an unconditional Nagao formula over $\Q$ with Dirichlet twists (Theorem~\ref{thm:pnt}); and Section~\ref{sec:two} proves the general two-prime criterion for geometric rank zero and Picard number $19$ (Theorem~\ref{thm:two} and Corollary~\ref{cor:Pic}). Only Section~\ref{sec:finite} is conditional, testing an explicit finite-sum recovery bound under Hypothesis~\ref{hyp:finite} (which is supplied under the conventional interpretation of \cite{gln}; see \cite{Shunia} for an exposition of the standard automorphic Grand Riemann hypothesis proved there). The complete integer-arithmetic verification script and its output are included in Appendix~\ref{app:legendre}.
+
+
+\section{The surface and the trace}\label{sec:surface}
+
+\subsection{A smooth model}
+
+Put $z=c\,t(t-a)y$. The equation $z^2=c\,x(x-1)t(t-a)(x-t)$ gives a double cover of $\mathbf P^1_x\times\mathbf P^1_t$ with reduced branch divisor of bidegree $(4,4)$. Its components are
+\[
+         x=0,1,\infty,\qquad t=0,a,\infty,\qquad x=t.
+\]
+There are two ordinary triple points, at $(0,0)$ and $(\infty,\infty)$, and nine ordinary double points. Blow up the triple points and include each exceptional curve in the new branch divisor. Now blow up the fifteen double points, leaving these exceptional curves out of the branch divisor. The resulting branch curves are smooth and disjoint. Everything works over the local ring at each odd place where $a,1-a,c$ are units. Indeed all centers are sections, with distinct tangent directions at every multiple point, and the same intersections occur on reduction.
+
+On the blown-up rational surface $Y$ the branch divisor is linearly equivalent to $2L$ where $L=-K_Y$. This holds before blowing up and at each step both $L$ and $-K_Y$ change by pullback minus the exceptional curve, since the multiplicity is two or three. The smooth double cover $S\to Y$ therefore has trivial canonical class. The pushforward of its structure sheaf is $\mathcal O_Y\oplus\omega_Y$, giving $H^1(S,\mathcal O_S)=0$ by rationality and duality. Thus $S$ is a K3 surface with the section over $x=\infty$.
+
+The singular fibres of the projection to the $t$-line are
+\begin{equation}\label{eq:fibres}
+ \begin{array}{lcccc}
+ \toprule
+       t&0&1&a&\infty\\
+ \midrule
+       \text{type}&I_2^*&I_2&I_0^*&I_2^*\\
+       \text{components minus one}&6&1&4&6\\
+ \bottomrule
+ \end{array}
+\end{equation}
+Here is a direct count. At $t=1$ the collision of the diagonal and the section $x=1$ yields two rational components meeting twice. The strict base fibre and the exceptional curve each have double cover branched at two points. At $a$ the ramified vertical line has multiplicity two and meets four simple rational curves above the four exceptional divisors. At either triple value the strict vertical line and the first exceptional curve are ramified. Between them is the double cover of the exceptional curve from blowing up their intersection. These three components have multiplicity two, and two simple rational curves are attached at each end. Away from these four values the four branch points on the $x$-line are distinct. This verifies \eqref{eq:fibres}, including at the good odd reductions.
+
+At $t=a$ the residue field of the geometric function field valuation has characteristic zero. The kernel of reduction has no torsion and the connected component of the special fibre of the N\'eron model is additive. Torsion thus injects into the component group of $I_0^*$, of order four \cite[Ch.~IV]{Sil}. The three nonidentity two-torsion points in \eqref{eq:pencil} attain this bound.
+
+\subsection{The two descriptions of the trace}
+
+At a good place $v$ write $q=\#k_v$, and write $\phi$ for the quadratic character on $k_v$ extended by zero at zero. Let $A_v=q^{-1}\sum_{t\in\mathbf P^1(k_v)}a_v(t)$ with $a_v(t)$ the geometric Frobenius trace on the first cohomology of the fibre. In the three additive fibres this trace is zero. At $1$ it is $\phi(c(1-a))$ by the two tangent directions of the node, in agreement with the cubic character sum. Hence
+\begin{equation}\label{eq:sum}
+        -q A_v=\phi(c)\sum_{x,t\in k_v}
+                          \phi\big(x(x-1)t(t-a)(x-t)\big).
+\end{equation}
+For the representation
+\[
+ V_\ell=\langle\text{fibre, zero section, nonidentity components}\rangle^\perp
+                    \subset H^2_{\mathrm{\acute et}}(S_{\overline K},\Q_\ell)(1)
+\]
+we have $\dim V_\ell=22-2-17=3$ by \eqref{eq:fibres} and the intersection pairing. Counting points on the surface and on its fibres gives
+\begin{equation}\label{eq:V}
+                     \tr(\Frob_v\mid V_\ell)=-A_v\qquad(v\nmid\ell).
+\end{equation}
+In detail, the cohomological count is $1+q^2+q\,\tr(\Frob_v\mid H^2(1))$. The fibre count is $(q+1)^2-q A_v+q b_v$ where $b_v$ is the number of fixed nonidentity components. The classes removed from $H^2(1)$ have trace $2+b_v$, giving \eqref{eq:V}.
+
+On the other hand, substitute $x=-u$, $t=-a w$ in \eqref{eq:sum}. The polynomial inside $\phi$ becomes $-a^2u(u+1)w(w+1)(u-aw)$. At every good prime of residue degree one, the character identity of Ahlgren, Ono, and Penniston \cite[Theorem~2.1]{AOP} with $\lambda=-a$ gives
+\begin{equation}\label{eq:aop}
+           -A_v=\phi\big(c(a-1)\big)
+                    \left(\frac{a_v(C_a)^2}{q}-1\right),
+          \quad a_v(C_a)=q+1-\#C_a(k_v).
+\end{equation}
+For such a place we can use any rational integer lifting the residue of $-a$ in that identity. In particular this argument applies to $a$ in an arbitrary number field. The sign in $a-1$ comes from the factor $-a^2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Let $H_\ell=H^1_{\mathrm{\acute et}}((C_a)_{\overline K},\Q_\ell)$ and let $\End_0 H_\ell$ denote the trace-zero endomorphisms with action by conjugation. If the eigenvalues on $H_\ell$ are $\alpha,\beta$ then $\alpha\beta=q$ and
+\[
+            \tr(\Frob_v\mid\End_0 H_\ell)
+            =1+\alpha/\beta+\beta/\alpha=a_v(C_a)^2/q-1 .
+\]
+The primes of residue degree greater than one have Dirichlet density zero. Thus \eqref{eq:V} and \eqref{eq:aop} give equality of traces on a dense set of Frobenius classes by Chebotarev. It follows that
+\begin{equation}\label{eq:ad}
+           V_\ell \simeq \chi_{c(a-1)}\otimes\End_0 H_\ell.
+\end{equation}
+Indeed both sides are semisimple. On the left this is semisimplicity for K3 surfaces \cite[Ch.~17, \S3.2 and Remark~3.6(ii)]{Huy}. On the right, Faltings' semisimplicity theorem implies that the Zariski closure on $H_\ell$ has reductive identity component, so its action on the endomorphisms is semisimple as well. We can therefore use Brauer--Nesbitt.
+
+Take the subspaces consisting of vectors with finite orbit. On the left these are precisely the divisor classes in $V_\ell$ by the divisor Tate theorem over every finite extension of $K$ \cite[Ch.~17, \S3.2 and Remark~3.6(ii)]{Huy}. They identify with $M_{a,c}\otimes\Q_\ell$ by Shioda--Tate \cite{Shioda}. Explicitly, restriction to the generic fibre followed by subtraction of degree times the origin kills the vertical and zero-section classes. Every section closes on $S$ and a generically principal divisor differs from a principal divisor by a vertical divisor. Projection off the removed classes realizes the quotient.
+
+On the right the finite-orbit endomorphisms before removing scalars are the geometric endomorphisms of $C_a$ tensored with $\Q_\ell$, by Faltings' isogeny theorem over finite extensions \cite{Faltings}. Twisting by a finite character does not change the space of finite-orbit vectors. The trace-zero part is zero in the non-CM case. In the CM case it is the conjugation-anti-invariant line in the imaginary quadratic field. Its character is $\chi_D$, as is also seen by letting endomorphisms act on a nonzero invariant differential defined over $K$. The resulting embedding of the endomorphism algebra in $\overline K$ is Galois equivariant. This proves the asserted character. The torsion assertion was proved after \eqref{eq:fibres}.
+\end{proof}
+
+
+\section{An unconditional prime sum over the rationals}\label{sec:pnt}
+
+For this section $a,c\in\Q$. Regard quadratic characters also as Dirichlet characters, and let $\xi$ be any fixed Dirichlet character, possibly complex. A star means we omit a fixed finite set containing $2$, all primes at which one of $a,1-a,c$ is a nonunit, and the prime divisors of the modulus of $\xi$. For a quadratic CM field let $D$ be as in Theorem~\ref{thm:rank}.
+
+\begin{theorem}\label{thm:pnt}
+There is $b>0$, depending on the fixed data, such that for $X\ge2$
+\[
+ -\sum_{p\le X}^{*}\overline{\xi(p)} A_p\log p
+      =m_\xi X+O_{a,c,\xi}\big(X\exp(-b\sqrt{\log X})\big),
+\]
+where $m_\xi=1$ if $C_a$ has CM and $\xi=\chi_{c(a-1)D}$ as primitive characters, and $m_\xi=0$ otherwise. The omitted set may also enter the constant. In particular $\xi=1$ gives a quantitative Nagao formula for the rank over $\Q(t)$.
+\end{theorem}
+
+\begin{proof}
+By modularity of elliptic curves over $\Q$ \cite{BCDT}, let $\pi$ be the unitary cuspidal representation of $C_a$. It is self-dual with trivial central character and $a_\pi(p)=a_p(C_a)/\sqrt p$ at the good primes. Put $\eta=\chi_{c(a-1)}\overline{\xi}$, interpreted via its primitive character. Equation \eqref{eq:aop} expresses the coefficient on the left, before multiplying by $\log p$, as
+\[
+                  a_{\pi\otimes\eta}(p)\overline{a_\pi(p)}-\eta(p).
+\]
+Apply the Rankin--Selberg prime number theorem of Liu and Ye \cite[Theorem~2.3]{LY} to $\pi\otimes\eta,\pi$. Their self-contragredience condition holds for the second representation. An equivalence up to $|\det|^{it}$ forces $t=0$ and $\eta^2=1$ by the central characters, since $\eta$ has finite order. We can discard prime powers $p^j$ with $j\ge2$ at cost $O(\sqrt X)$ by the unitary bounds on the local roots and Chebyshev's estimate. At the finitely many excluded primes the powers cost $O(\log X)$, using the standard local factors of the holomorphic forms. Subtract the prime number theorem for the fixed Dirichlet character $\eta$. A possible fixed exceptional real zero can be absorbed by decreasing $b$. The coefficient of $X$ is therefore
+\[
+                   \ind_{\pi\otimes\eta\simeq\pi}-\ind_{\eta=1}.
+\]
+
+For $\eta=1$ this is zero. For a nontrivial quadratic $\eta$ the self-twist condition is equivalent to a nonzero intertwiner on $H_\ell$ transforming by $\eta$. Indeed the forward implication follows by matching good traces and semisimplicity, and conversely use absolute irreducibility of $H_\ell$ over $\Q$ as a Galois representation and strong multiplicity one. Absolute irreducibility follows from Faltings and $\End_\Q(C_a)=\Z$. An intertwiner for a nontrivial character has trace zero. The finite-orbit computation in the proof of Theorem~\ref{thm:rank} shows that such a line exists precisely for CM with $\eta=\chi_D$. This is exactly the indicated value of $m_\xi$.
+\end{proof}
+
+The theorem also gives the sum on any fixed reduced progression by Dirichlet character orthogonality. In the CM case the main term on $p\equiv u\pmod m$ is $\chi_{c(a-1)D}(u)X/\varphi(m)$ if the conductor of the character divides $m$, and is zero otherwise. In the non-CM case all the main terms are zero.
+
+
+\section{A two-prime criterion for geometric rank zero}\label{sec:two}
+
+Here we allow any elliptic K3 surface $S\to\mathbf P^1$ with a section over a number field $K$, subject to
+\begin{equation}\label{eq:b}
+             \sum_{t\in\mathbf P^1(\overline K)}
+                    (\#\{\text{geometric components of the fibre at }t\}-1)=17 .
+\end{equation}
+Let $V_\ell$ again be the three-dimensional orthogonal complement defined above. Omit the finite set of places needed for smooth proper reduction and for the singular fibre components, their incidence, and the section to specialize with unchanged geometric data. As in \eqref{eq:V}, put
+\[
+                s_v=-A_v=\tr(\Frob_v\mid V_\ell)\in[-3,3]\cap\Q.
+\]
+Here $\ell$ is any rational prime different from the residue characteristic. The trace bound is purity of the normalized cohomology. We call a trace usable if $s_v\notin\{-3,-1,1,3\}$. For a usable trace put
+\begin{equation}\label{eq:delta}
+ \mathcal D(s)=\left\{
+       [(s-e)^2-4]\in\Q^\times/\Q^{\times 2}:
+                      e\in\{1,-1\},\quad |s-e|<2\right\}.
+\end{equation}
+This is a nonempty set of at most two negative square classes. It does not change when $s$ is replaced by $-s$.
+
+\begin{theorem}\label{thm:two}
+Under \eqref{eq:b} the geometric Mordell--Weil rank is either zero or one. It is zero if and only if two usable good places $v,w$ satisfy
+\[
+                         \mathcal D(s_v)\cap\mathcal D(s_w)=\varnothing.
+\]
+If the rank is zero, then for every finite list of usable good places there is a positive-density set of good places $w$ of rational prime norm for which $\mathcal D(s_w)$ is disjoint from the union of the listed sets. The empty list is allowed.
+\end{theorem}
+
+Here positive density means that one may select a subset of positive Dirichlet density. The theorem is a variant of the comparison of discriminants at two reductions due to van~Luijk \cite{vL}. Charles \cite[Proposition~18]{Charles} proves the existence of pairs of reductions with different N\'eron--Severi discriminants under general monodromy conditions. In dimension three the point of \eqref{eq:delta} is that the first trace alone suffices even when the sign on a possible extra divisor line is unknown. We do not compute the full characteristic polynomial or the N\'eron--Severi group of a reduction.
+
+\begin{proof}
+The rank bound follows from Shioda--Tate and the Picard bound $20$. The cup product identifies the spaces $V_\ell$ as quadratic spaces with $V\otimes\Q_\ell$ for a single rational ternary space $V$. Indeed fix an embedding in $\C$ and use Betti comparison with the divisor classes removed, in the Tate-twisted pairing.
+
+Suppose first that the rank is one. The geometric divisor space in $V$ is a nondegenerate line by the index theorem. Denote its orthogonal complement in $V$ by $T$. Frobenius acts on the line by some $e=\pm1$ and on $T\otimes\Q_\ell$ by a plane isometry with trace $s_v-e$. At a usable place this trace is nonzero, so the plane isometry has determinant one, since a plane isometry of determinant $-1$ has eigenvalues $1,-1$. Its trace has absolute value strictly less than two by purity and the exclusions on $s_v$.
+
+Diagonalize the rational form on $T$ as a scalar times $\langle1,d\rangle$. A determinant-one isometry over $\Q_\ell$ has matrix
+\[
+          \begin{pmatrix}a&-db\\ b&a\end{pmatrix},\qquad
+               a^2+db^2=1 .
+\]
+Consequently $(s_v-e)^2-4=-4db^2$ in $\Q_\ell$. The sign $e$ is independent of $\ell$ since the line consists of divisor classes. The equality of square classes with $-d$ holds for every $\ell$ away from $v$, so it holds already over $\Q$. Indeed a nonsquare rational ratio would be a nonsquare at infinitely many primes by quadratic Chebotarev. Thus all the sets in \eqref{eq:delta} contain $[-d]$.
+
+Suppose next that the geometric rank is zero. We first prove that, for each odd $\ell$, the image $\Gamma_\ell$ on $V_\ell$ contains a neighborhood of the identity in $\mathrm{SO}(V_\ell)(\Q_\ell)$. There are no nonzero vectors with finite orbit, even after extension of scalars to $\overline\Q_\ell$, by the divisor Tate theorem over finite extensions and \eqref{eq:b}. Invariants commute with scalar extension, since they are intersections of kernels in finite dimension. The action is semisimple by the K3 theorem cited above. It is absolutely irreducible. Otherwise in dimension three a semisimple self-dual representation has a self-dual one-dimensional summand. In fact the non-self-dual characters pair off with their inverses and the number of one-dimensional summands, counted with multiplicity, in a reducible representation of dimension three is odd. Such a self-dual character has finite image, a contradiction.
+
+Here are details of the openness argument. In a stable $\Z_\ell$-lattice let $\Gamma_\ell(1)$ be the kernel of reduction modulo $\ell$. It is infinite since the image is infinite. The logarithms of its elements lie in $\mathfrak{so}(V_\ell)$, by taking logarithms of the adjoint-inverse identity. Their $\Q_\ell$-span is nonzero and stable under conjugation by $\Gamma_\ell$. But as a $\Gamma_\ell$-module
+\[
+       \mathfrak{so}(V_\ell)\simeq \bigwedge^2 V_\ell
+                                  \simeq V_\ell^\vee\otimes\det V_\ell
+\]
+is irreducible. Choose three elements $\gamma_i$ whose logarithms form a basis. The map
+\[
+ \Z_\ell^3\longrightarrow\mathrm{SO}(V_\ell)(\Q_\ell),\qquad
+        (u_1,u_2,u_3)\longmapsto
+              \prod_{i=1}^3\exp(u_i\log\gamma_i)
+\]
+has image in $\Gamma_\ell$ by approximation by integer powers and compactness. Its differential at zero is an isomorphism. The $\ell$-adic inverse function theorem proves the claim.
+
+Let $\mathcal B$ be the finite union of the square-class sets in the list. Choose a large odd prime $\ell$ at which $V_\ell$ is split, $12$ is a square, and every member of $\mathcal B$ is a nonsquare. Such primes exist. The ternary form is isotropic at every sufficiently large $\ell$ by reduction of a nonsingular integral model and lifting a nonzero isotropic vector over the finite field. For the other conditions take $\ell\equiv-1$ modulo $24$ times the product of the odd prime divisors of the absolute squarefree representatives in $\mathcal B$. By reciprocity all their positive prime factors are squares at $\ell$, while $-1$ is a nonsquare. Dirichlet's theorem supplies infinitely many choices.
+
+In a basis whose first and last vectors form a hyperbolic pair perpendicular to the middle vector take $g=\operatorname{diag}(z,1,z^{-1})$ with $z\in\Q_\ell^\times$ sufficiently close to $1$ but different from it. By openness $g\in\Gamma_\ell$. For $s=\tr g$,
+\[
+               (s-1)^2-4=(z-z^{-1})^2,\qquad
+               (s+1)^2-4\ \longrightarrow\ 12
+                    \quad\text{as }z\to1 .
+\]
+Both values are nonzero squares in $\Q_\ell$. This property of the trace persists on an open conjugation-invariant neighborhood, and excludes $s=\pm1,\pm3$. A nonempty union of conjugacy classes of a finite congruence quotient pulls back inside this open set. By Chebotarev this gives a positive-density set of places $w$, still of positive density on restricting to residue degree one. Every candidate in $\mathcal D(s_w)$ is a square in $\Q_\ell$ and therefore lies outside $\mathcal B$. Starting with the empty list and then a list of one place gives the desired pair.
+\end{proof}
+
+\begin{corollary}\label{cor:Pic}
+Let $S$ be a projective K3 surface over a number field with a known Galois-stable nondegenerate rational subspace $U$ of geometric divisor classes of dimension $19$. For a good place $v$ put
+\[
+             s_v=\frac{\#S_v(k_v)-1-q_v^2}{q_v}
+                                  -\tr(\Frob_v\mid U).
+\]
+Then the geometric Picard number is $19$ if and only if there are two usable places with disjoint sets \eqref{eq:delta}.
+\end{corollary}
+\begin{proof}
+The trace formula identifies $s_v$ with the trace on $U^\perp$ in $H^2(1)$. This is a ternary quadratic space. Its finite-orbit subspace has dimension $\rank\NS(S_{\overline K})-19$ by the divisor Tate theorem. When one-dimensional it is nondegenerate by the index theorem and the assumption on $U$. The two parts of the previous proof apply without an elliptic fibration.
+\end{proof}
+
+\subsection{Three small primes for the Legendre pencil}
+
+For geometric rank we may put $c=1$, since a constant twist disappears over $\overline K$. The following table gives a convenient sufficient test for any rational $a$ having the indicated good reductions. Each row lists a value of $|S_p(a)|$ from \eqref{eq:sum} and the resulting possible squarefree representatives from \eqref{eq:delta} with $s=S_p(a)/p$.
+\[
+ \begin{array}{rcrl}
+ \toprule
+  p & a\bmod p & |S_p(a)| & \mathcal D(s)\\
+ \midrule
+  5 & 2,3 & 1 & -1,-21\\
+  7 & 2,4 & 9 & -3\\
+  7 & 3,5 & 3 & -5,-6\\
+ 11 & 5,7,8,9 & 5 & -7,-57\\
+ 11 & 2,6 & 7 & -10,-13\\
+ 11 & 10 & 25 & -2\\
+ \bottomrule
+ \end{array}
+\]
+For example at $p=5$ the two discriminants after clearing the denominator are $-84$ and $-64$. At $p=7$ with $|S_p(a)|=9$ only $-192$ is admissible. All sets from different primes in the table are disjoint. Thus satisfying rows at any two different primes proves geometric rank zero. This uses only the small double sums and the first half of Theorem~\ref{thm:two}. For integer $a$ the criterion covers $214$ residue classes modulo $385$. Indeed the three sets of allowed residues have sizes $2,4,7$, giving
+\[
+           2\cdot4\cdot11+2\cdot7\cdot7+4\cdot7\cdot5
+                      -2\cdot2\cdot4\cdot7=214
+\]
+classes satisfying at least two of the three conditions. This conclusion also follows from the full rational classification, but the calculation here uses no CM table.
+
+
+\section{A finite test with twenty-one parameters}\label{sec:finite}
+
+We now set aside the rank computation and the prime number theorem above. This section tests an explicit conditional finite-sum rank recovery bound using only \eqref{eq:fibres}, \eqref{eq:sum}, \eqref{eq:V}, and the analytic properties of the quadratic twists of $V_\ell$ stated below. The calculation itself is a finite sum of integers and enclosed logarithms; its use to recover ranks in this section is conditional.
+
+Let $K=\Q$, $c=1$, $\Sigma=\{2,3\}$, and suppose that $a,1-a\in\Z[1/6]^\times$. These are exactly the twenty-one distinct entries in
+\begin{equation}\label{eq:params}
+ \bigcup_{u\in\{2,3,4,9\}}
+          \left\{u,\frac1u,1-u,\frac1{1-u},\frac{u}{u-1},\frac{u-1}u\right\}.
+\end{equation}
+Indeed clearing denominators gives three pairwise coprime positive integers supported on $2$ and $3$, with two summing to the third. One of them is one. Besides $1+1=2$ we need $|2^i-3^j|=1$ with $i,j\ge1$. For $i\ge3$, reduction modulo $8$ forces $3^j=2^i+1$ and $j$ even. Factoring $3^j-1$ then gives two powers of two differing by two, necessarily $2$ and $4$. The cases $i=1,2$ are immediate. Permuting the three points $0,1,\infty$ gives \eqref{eq:params}.
+
+By \eqref{eq:fibres} and the geometric Picard bound $20$, the free part $M_{a,1}$ has dimension at most one. Its action is unramified away from $\Sigma$ by good reduction at every $p\ge5$ and the divisor embedding in \eqref{eq:V}. Thus if nonzero it has character $\chi_d$ for exactly one
+\[
+                          d\in\{1,-1,2,-2,3,-3,6,-6\}.
+\]
+This follows also from the discriminant formula for quadratic fields. At each $p\ge5$ let $S_p(a)$ be the double sum in \eqref{eq:sum} for $c=1$, so $-A_p=S_p(a)/p$. For $X=2^{14}$ compute
+\begin{equation}\label{eq:test}
+       M_d(a)=\frac{4}{X^2}\sum_{5\le p\le X}
+             S_p(a)\chi_d(p)\log p\log(X/p).
+\end{equation}
+
+\begin{hypothesis}\label{hyp:finite}
+For each $a$ in \eqref{eq:params} and each $d\in\{\pm1,\pm2,\pm3,\pm6\}$, let $m_d\in\{0,1\}$ denote the multiplicity of $\chi_d$ in $M_{a,1}$, and let
+\[
+ L_d(s)=\prod_p\prod_{j=1}^3(1-\alpha_{d,p,j}p^{-s})^{-1}
+ \quad(\re s>1),\qquad |\alpha_{d,p,j}|\le1,
+\]
+be the normalized finite $L$-function of $V_\ell\otimes\chi_d$ (padding by zeros if needed), with local factors and Artin conductor $Q_d=\prod_{p\in\{2,3\}}p^{a_p(V\otimes\chi_d)}$ independent of $\ell$, and $\sum_{j=1}^3\alpha_{d,p,j}=-A_p\chi_d(p)$ for $p\ge5$. Write $\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$. For some $\mu_j\in\{0,1,2\}$ the function
+\[
+ F_d(s)=[s(s-1)]^{m_d}Q_d^{s/2}\prod_{j=1}^3\Gamma_\R(s+\mu_j)L_d(s)
+\]
+is entire of order at most one, satisfies $F_d(s)=\epsilon_d\overline{F_d(1-\bar s)}$ with $|\epsilon_d|=1$, and has all its zeros on $\re s=1/2$.
+\end{hypothesis}
+
+Under its conventional mathematical interpretation, the pure-representation purity and Riemann hypothesis theorem of Anonymous \cite{gln} implies Hypothesis~\ref{hyp:finite} for each $V_\ell\otimes\chi_d$ (going beyond the standard cuspidal automorphic Grand Riemann hypothesis treated in \cite{Shunia}): each representation is geometric of weight zero with Hodge indices in $\{-1,0,1\}$, and the divisor Tate theorem identifies the multiplicity of the trivial composition factor with $m_d$.
+
+\begin{proposition}\label{prop:finite}
+Assume Hypothesis~\ref{hyp:finite}. For each $a$ in \eqref{eq:params} and $d\in\{\pm1,\pm2,\pm3,\pm6\}$,
+\[
+                    |M_d(a)-m_d|<0.799 .
+\]
+The interval about each of the $168$ computed values with this radius contains just one integer. The five nonzero multiplicities are all one, with $(a,d)$ given in Table~\ref{tab:tests}.
+\end{proposition}
+
+\begin{proof}
+We first bound the Artin conductor $Q_d$. For $p\in\{2,3\}$ set $\ell=3$ if $p=2$ and $\ell=2$ if $p=3$. Choose stable $\Z_\ell$-lattices in $V_\ell$ and $\chi_d$ by compactness, and let $B/\Q_p$ be the finite Galois extension cut out by reduction modulo $\ell$ on both lattices simultaneously. Its ramification index $e$ divides $|\GL_3(\F_\ell)|\,|\GL_1(\F_\ell)|$. Since the congruence kernel is pro-$\ell$ and wild inertia is pro-$p$, the action of the positive upper ramification groups factors through $\Gal(B/\Q_p)$. Integrating the codimension of the fixed space over positive upper indices, changing variables to the lower ramification groups $G_i$, using $|G_i|\le2(|G_i|-1)$ for $G_i\ne1$, and bounding the different exponent of $B/\Q_p$ via an Eisenstein polynomial by $e-1+e\,v_p(e)$ \cite[Chs.~III, IV and VI]{Serre} gives
+\[
+ a_p\le 3+\frac{3}{e}\sum_{\substack{i\ge1\\G_i\ne1}}|G_i|
+    \le 3+\frac{6}{e}v_B(\mathfrak D_{B/\Q_p})
+    \le 3\big(3+2v_p(e)\big).
+\]
+Since $v_2(|\GL_3(\F_3)|)=5$, $v_2(|\GL_1(\F_3)|)=1$, $v_3(|\GL_3(\F_2)|)=1$, and $v_3(|\GL_1(\F_2)|)=0$, we obtain
+\[
+ \log Q_d
+   \le 3\big(3+2(5+1)\big)\log2+3\big(3+2(1+0)\big)\log3
+   =45\log2+15\log3=:L.
+\]
+
+Write $D_d=-L_d'/L_d$ and $\psi_\R=\Gamma_\R'/\Gamma_\R$. By Hadamard factorization and the functional equation, $\re(F_d'/F_d)(\sigma+it)=\sum_\rho\frac{\sigma-1/2}{(\sigma-1/2)^2+(t-\gamma)^2}$ for $\sigma>1/2$, where $\rho=1/2+i\gamma$ runs over the zeros of $F_d$ with multiplicity and the real constant vanishes by evaluating on $\re s=1/2$ away from zeros. At $s=2$ we have $|2-\rho|=|1+\rho|$, $\psi_\R(2+\mu_j)=(\psi(1+\mu_j/2)-\log\pi)/2\le(1-\gamma_{\mathrm{E}}-\log\pi)/2<0$ (where $\gamma_{\mathrm{E}}$ is Euler's constant), $m_d\le3$, and $|L_d'/L_d(\sigma+it)|\le 3\sum_{k\ge2}(\log k)k^{-\sigma}$ ($\le 6$ at $\sigma=2$ and $\le 15$ at $\sigma=3/2$). Hence
+\[
+ \frac32\sum_\rho\frac{1}{|1+\rho|^2}
+ \le\frac92+\frac{L}{2}+6,
+ \qquad\text{so}\qquad
+ \sum_\rho\frac{1}{|1+\rho|^2}\le\frac{L}{3}+7.
+\]
+For $s=-1/2+it$, logarithmic differentiation of the functional equation cancels the polynomial factors and bounds $|D_d(s)|$ by $L+15+\sum_{j=1}^3(|\psi_\R(s+\mu_j)|+|\psi_\R(1-\bar s+\mu_j)|)$. Setting $u=z/2$ and shifting by two via $\psi(u)=\psi(u+2)-1/u-1/(u+1)$ with $\psi(1+a)=-\gamma_{\mathrm{E}}+\sum_{k\ge1}a/(k(k+a))$ ($a=u+1$, $\re a\ge3/4$) gives $|\psi_\R(z)|\le8+\log(2+|t|)$ at every argument. Integrating against the probability measure $dt/(2\pi(1/4+t^2))$ (against which $\log(2+|t|)$ integrates to less than $3$) yields
+\[
+ \frac{1}{2\pi}\int_\R\frac{|D_d(-1/2+it)|}{1/4+t^2}\,dt\le L+96.
+\]
+
+Now let $w(u)=u\log(1/u)$ on $(0,1]$ and $w(u)=0$ for $u>1$, so $\widehat w(s)=(1+s)^{-2}$. Shift $\frac{1}{2\pi i}\int_{(2)}D_d(s)X^s(1+s)^{-2}\,ds$ to $\re s=-1/2$ (justifying the horizontal segments from the Hadamard zero density). The pole at $s=1$ gives $m_d X/4$, the pole at $s=0$ has residue of modulus $|\#\{j:\mu_j=0\}-m_d|\le3$, the nontrivial zeros contribute $-\sum_\rho X^\rho/(1+\rho)^2$, and the shifted vertical integral has modulus at most $(L+96)/\sqrt X$. On $(0,1]$ we have $0\le w\le1/\e$. For each of the $31$ primes $p\le128=\sqrt X$, the higher powers $p^k\le X$ ($k\ge2$) together contribute at most $3\log X/\e$, and the omitted first powers at $p=2,3$ contribute at most $3\log 6/\e$. Multiplying by $4/X$ with $X=2^{14}$ gives
+\[
+ |M_d(a)-m_d|
+ \le\frac1{32}\left(\frac L3+7+\frac{3}{128}+\frac{L+96}{16384}
+                    +\frac{3}{128\e}\big(31\log X+\log6\big)\right)<0.799 .
+\]
+For the numerical inequality use $\log2<0.694$, $\log3<1.099$, and $1/\e<0.37$.
+
+The computation in Appendix~\ref{app:legendre} encloses each result within $0.036$ of the nearest integer, so the error bound singles it out since $0.799+0.036<1$. The additional check on the computed values is necessary since the uniform error exceeds one half. All remaining tests give multiplicity zero.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The five estimates in \eqref{eq:test} isolating multiplicity one.}\label{tab:tests}
+\begin{tabular}{rrcc}
+\toprule
+$a$&$d$&Lower bound&Upper bound\\
+\midrule
+$-8$&$1$&$0.982365927577$&$0.982365927578$\\
+$-1$&$1$&$0.986378394101$&$0.986378394102$\\
+$-1/8$&$2$&$0.982365927577$&$0.982365927578$\\
+$1/4$&$1$&$0.986919285277$&$0.986919285278$\\
+$4$&$-1$&$0.986919285277$&$0.986919285278$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducing the test}
+
+For self-contained reproducibility, the complete integer-arithmetic Python script \texttt{legendre.py} is given in Appendix~\ref{app:legendre}. It computes all first powers in \eqref{eq:test} at the $1{,}898$ primes from $5$ through $2^{14}$ using a bit count to accelerate the double sum. To see the identity, put
+\[
+        R_p=\{x:\phi(x)=1\},\qquad
+        B_p=\{x:\phi(x(x-1))=1\}.
+\]
+Since $\phi(x(x-1))=2\ind_{B_p}(x)-1+\ind_{\{0,1\}}(x)$, the inner sum for a fixed $t$ is
+\[
+ \sum_x\phi(x(x-1))\phi(x-t)
+ =2\big(2|B_p\cap(t+R_p)|-|B_p|+\ind_{B_p}(t)\big)
+                              +\phi(-t)+\phi(1-t).
+\]
+Representing each set by an integer with $p$ bits makes the intersection a cyclic shift followed by intersection and population count. Multiplication by $\phi(t)\phi(t-a)$ and summation over $t$ then give $S_p(a)$.
+
+For $p<101$ the script compares with the direct double sum and with \eqref{eq:aop}. The reciprocal twist is checked at all primes. It encloses logarithms by extracting powers of two and using, for $1\le u\le2$ and $z=(u-1)/(u+1)$,
+\[
+ 0\le\log u-2\sum_{j=0}^{27}\frac{z^{2j+1}}{2j+1}
+       \le\frac{2(1/3)^{57}}{57(1-1/9)}<2^{-80},
+\]
+with outward rounding in integer arithmetic and endpoint reversal whenever the integer coefficient is negative. The resulting enclosure of each $M_d(a)$ has width below $10^{-15}$. The largest distance to the isolated integer is at most $0.035653085637$. All sixteen parameters with vanishing multiplicities also satisfy the two-prime test in Section~\ref{sec:two}. The CM list is consulted only after these tests. The outcome agrees in all cases with Corollary~\ref{cor:table}.
+
+\appendix
+\section{Verification script}\label{app:legendre}
+
+We include the complete standalone source code of \texttt{legendre.py} used for the numerical bounds in Section~\ref{sec:finite}, the two-prime table verification in Section~\ref{sec:two}, and the CM comparison in Corollary~\ref{cor:table}. It requires only Python~3 and the standard library (\texttt{fractions}, \texttt{math}), uses strictly integer and exact rational arithmetic with outward rounding, and must be run without optimization (\texttt{python3 legendre.py}, without \texttt{-O}) so that all assertions execute.
+
+\begin{lstlisting}[style=pycode]
+"""Verify the 21 rational Legendre twists with a, 1-a units away from 2, 3.
+
+The 168 estimates use the original double character sum at every prime.
+Each logarithm is bracketed between multiples of 2**-80 by the atanh
+series. No floating-point arithmetic enters the computation.
+"""
+from fractions import Fraction as F
+from math import isqrt
+
+Q = 1 << 80
+X = 1 << 14
+CHARACTERS = (1, -1, 2, -2, 3, -3, 6, -6)
+
+
+def primes_to(limit):
+    prime = bytearray(b"\x01") * (limit + 1)
+    prime[:2] = bytes(2)
+    for j in range(2, isqrt(limit) + 1):
+        if prime[j]:
+            prime[j*j::j] = bytes((limit - j*j) // j + 1)
+    return [j for j in range(limit + 1) if prime[j]]
+
+
+def log_unit(n, d):
+    """Return lower/upper bounds for Q log(n/d) when 1 <= n/d <= 2."""
+    assert d <= n <= 2*d
+    a, b = n - d, n + d
+    zlo, zhi = Q * a // b, -(-Q * a // b)
+    lo = hi = 0
+    for j in range(1, 56, 2):
+        lo += (2 * zlo) // j
+        hi += -(-2 * zhi // j)
+        zlo = (zlo * a * a) // (b * b)
+        zhi = -(-zhi * a * a // (b * b))
+    assert 2 * Q * 9 < 57 * 8 * 3**57
+    return lo, hi + 1
+
+
+LOG2 = log_unit(2, 1)
+
+
+def log_integer(n):
+    k = n.bit_length() - 1
+    lo, hi = log_unit(n, 1 << k)
+    return lo + k * LOG2[0], hi + k * LOG2[1]
+
+
+def format_bound(n, d, up=False):
+    scale = 10**12
+    v = -(-n*scale//d) if up else n*scale//d
+    return f"{v//scale}.{v%scale:012d}"
+
+
+def parameters():
+    out = set()
+    for n in (2, 3, 4, 9):
+        a = F(n)
+        out.update((a, 1/a, 1-a, 1/(1-a), a/(a-1), (a-1)/a))
+    assert len(out) == 21
+    return sorted(out)
+
+
+def symbol(p):
+    # Multiplicative character on 0,...,p-1 with value zero at zero.
+    chi = [-1]*p
+    chi[0] = 0
+    for j in range(1, (p+1)//2):
+        chi[j*j % p] = 1
+    return chi
+
+
+def bitmask(seq):
+    return int("".join("1" if x == 1 else "0" for x in reversed(seq)), 2)
+
+
+def fibre_sums(chi):
+    # w(x) = chi(x(x-1)). Its zeros at 0 and 1 require the last two terms.
+    p = len(chi)
+    w = [chi[x]*chi[x-1] for x in range(p)]
+    r, l = bitmask(chi), bitmask(w)
+    r = r | (r << p)   # two copies implement a cyclic translation
+    n = l.bit_count()
+    return [2*(2*(l & (r >> (p-t))).bit_count() - n + int(w[t] == 1))
+            + chi[-t] + chi[1-t] for t in range(p)]
+
+
+def traces(p, aa):
+    chi = symbol(p)
+    fibres = fibre_sums(chi)
+    if p < 101:
+        assert fibres == [sum(chi[x]*chi[x-1]*chi[x-t] for x in range(p))
+                          for t in range(p)]
+    assert fibres[1] == -1
+    weights = [z*c for z, c in zip(fibres, chi)]
+    results = {}
+    for a in aa:
+        k = a.numerator * pow(a.denominator, -1, p) % p
+        assert k not in (0, 1)
+        results[a] = sum(x*y for x, y in zip(weights, chi[-k:]+chi[:-k]))
+        assert abs(results[a]) <= 3*p
+        if p < 101:
+            # Compare with the independent single character sum of AOP.
+            m = pow(1-k, -1, p)
+            trace = sum(chi[x-1]*chi[(x*x-m) % p] for x in range(p))
+            assert results[a] == chi[k-1]*(trace**2-p)
+    # The substitution u=1/t realizes the -a twist of the reciprocal family.
+    for a in aa:
+        k = a.numerator * pow(a.denominator, -1, p) % p
+        assert results[a] == chi[-k]*results[1/a]
+    return results, {d: chi[d % p] for d in CHARACTERS}
+
+
+def estimate(aa):
+    lo = {a: {d: 0 for d in CHARACTERS} for a in aa}
+    hi = {a: {d: 0 for d in CHARACTERS} for a in aa}
+    xl, xu = log_integer(X)
+    ps = primes_to(X)[2:]
+    for p in ps:
+        sums, twists = traces(p, aa)
+        pl, pu = log_integer(p)
+        small = 4*pl*max(0, xl-pu)
+        large = 4*pu*(xu-pl)
+        for a in aa:
+            for d in CHARACTERS:
+                z = sums[a]*twists[d]
+                lo[a][d] += z*(small if z >= 0 else large)
+                hi[a][d] += z*(large if z >= 0 else small)
+    den = (X*Q)**2
+    print(len(ps), "primes from 5 through", X)
+    return {(a, d): (F(lo[a][d], den), F(hi[a][d], den))
+            for a in aa for d in CHARACTERS}
+
+
+def square_class(n):
+    """Signed squarefree representative of a nonzero integer."""
+    assert n
+    j = 2
+    while j*j <= abs(n):
+        while n % (j*j) == 0:
+            n //= j*j
+        j += 1
+    return n
+
+
+def small_certificates(aa):
+    """Use just the 5, 7, 11 table, with direct double sums."""
+    rows = [(5, (2, 3), 1, {-1, -21}), (7, (2, 4), 9, {-3}),
+            (7, (3, 5), 3, {-5, -6}), (11, (5, 7, 8, 9), 5, {-7, -57}),
+            (11, (2, 6), 7, {-10, -13}), (11, (10,), 25, {-2})]
+    tests = {}
+    for p, residues, val, classes in rows:
+        chi = symbol(p)
+        for k in residues:
+            z = sum(chi[(x*(x-1)*t*(t-k)*(x-t)) % p]
+                    for x in range(p) for t in range(p))
+            assert abs(z) == val and abs(z) not in (p, 3*p)
+            got = {square_class((z-e*p)**2 - 4*p*p)
+                   for e in (-1, 1) if abs(z-e*p) < 2*p}
+            assert got == classes
+            tests[p, k] = got
+    covered = sum(sum((p, a % p) in tests for p in (5, 7, 11)) >= 2
+                  for a in range(385))
+    assert covered == 214
+    ranks_zero = set()
+    for a in aa:
+        matches = [(p, S) for (p, k), S in tests.items()
+                   if (a.numerator - k*a.denominator) % p == 0]
+        if any(p != q and not s & t for p, s in matches for q, t in matches):
+            ranks_zero.add(a)
+    assert len(ranks_zero) == 16
+    print("Two-prime certificates using 5, 7, 11:", len(ranks_zero),
+          "geometric rank zeros.")
+    return ranks_zero
+
+
+def cm_table():
+    """Compare the rational possibilities with the class number one table."""
+    ds = [-3, -4, -7, -8, -11, -12, -16, -19, -27, -28, -43, -67, -163]
+    js = [0, 1728, -3375, 8000, -32768, 54000, 287496, -884736,
+          -12288000, 16581375, -884736000, -147197952000, -262537412640768000]
+    cm = dict(zip(js, ds))
+    result = {}
+    for sign in [-1, 1]:
+        for i in range(-6, 7):
+            a = sign*F(2)**i
+            if a == 1:
+                continue
+            j = 64*(4-a)**3/a**2
+            if j in cm:
+                d = cm[j]
+                possible = []
+                for k in CHARACTERS:
+                    t = d*(a-1)/k
+                    if (t > 0 and isqrt(t.numerator)**2 == t.numerator
+                            and isqrt(t.denominator)**2 == t.denominator):
+                        possible.append(k)
+                assert len(possible) == 1
+                result[a] = (d, possible[0])
+    assert len(result) == 7
+    return result
+
+
+def error_bound():
+    assert len(primes_to(isqrt(X))) == 31
+    def group_valuation(n, q, p):
+        order = 1
+        for i in range(n):
+            order *= q**n-q**i
+        power = 0
+        while order % p == 0:
+            order //= p
+            power += 1
+        return power
+
+    c2 = 3*(3+2*(group_valuation(3, 3, 2)+group_valuation(1, 3, 2)))
+    c3 = 3*(3+2*(group_valuation(3, 2, 3)+group_valuation(1, 2, 3)))
+    assert (c2, c3) == (45, 15)
+    log2, log3 = F(694, 1000), F(1099, 1000)
+    assert log_integer(2)[1] < Q*log2 and log_integer(3)[1] < Q*log3
+    assert F(65, 24) > F(100, 37)  # first five terms of exp(1)
+    L = c2*log2 + c3*log3
+    B = (L/3 + 7 + F(3, 128) + (L+96)/X
+         + F(3*37, 128*100)*(31*14*log2+log2+log3))
+    assert B/32 < F(4, 5)
+    return B/32
+
+
+def display(t, up=False):
+    return format_bound(t.numerator, t.denominator, up)
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Run without -O.")
+    aa = parameters()
+    err = error_bound()
+    print("Uniform conditional error below", display(err, True), flush=True)
+    tests = estimate(aa)
+    found = {}
+    worst = F(0)
+    for (a, d), (lo, hi) in tests.items():
+        assert 0 <= hi-lo < F(1, 10**15)
+        first = -((-(lo-err))//1)
+        last = (hi+err)//1
+        assert first == last and first in (0, 1)
+        if first:
+            assert a not in found
+            found[a] = d
+            print(f"a={str(a):>4s}  d={d:2d}  "
+                  f"estimate in [{display(lo)}, {display(hi, True)}]")
+        worst = max(worst, abs(hi-first), abs(lo-first))
+    print(len(tests), "tests. Largest distance to isolated integer at most",
+          display(worst, True))
+    assert worst < F(1, 10)
+    assert small_certificates(aa) == set(aa)-set(found)
+    table = cm_table()
+    assert found == {a: d for a, (_, d) in table.items() if a in aa}
+    print("All rational CM cases (parameter, discriminant, character)")
+    for a, (disc, d) in sorted(table.items()):
+        print(str(a).rjust(5), str(disc).rjust(3), str(d).rjust(2))
+    print(len(aa)-len(found), "of 21 parameters have geometric rank zero.")
+    print("All 168 results agree with the unconditional CM criterion.")
+
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+Running \texttt{python3 legendre.py} produces the following output:
+\begin{lstlisting}[style=termout]
+Uniform conditional error below 0.798896621933
+1898 primes from 5 through 16384
+a=  -8  d= 1  estimate in [0.982365927577, 0.982365927578]
+a=  -1  d= 1  estimate in [0.986378394101, 0.986378394102]
+a=-1/8  d= 2  estimate in [0.982365927577, 0.982365927578]
+a= 1/4  d= 1  estimate in [0.986919285277, 0.986919285278]
+a=   4  d=-1  estimate in [0.986919285277, 0.986919285278]
+168 tests. Largest distance to isolated integer at most 0.035653085637
+Two-prime certificates using 5, 7, 11: 16 geometric rank zeros.
+All rational CM cases (parameter, discriminant, character)
+   -8  -4  1
+   -1  -8  1
+ -1/8 -16  2
+ 1/64 -28  1
+  1/4 -12  1
+    4  -3 -1
+   64  -7 -1
+16 of 21 parameters have geometric rank zero.
+All 168 results agree with the unconditional CM criterion.
+\end{lstlisting}
+\end{minipage}
+
+\section*{AI use declaration}
+OpenAI's Codex assisted with developing the proofs, constructing the verification script \texttt{legendre.py} (Appendix~\ref{app:legendre}), and drafting the initial manuscript; an additional AI review pass checked Theorem~\ref{thm:two} and the small-prime table. Gemini assisted with verifying the arguments, making Section~\ref{sec:finite} and Appendix~\ref{app:legendre} self-contained, updating the references, editing the exposition, and preparing the manuscript for preprint distribution. Sections~\ref{sec:intro}--\ref{sec:two} are unconditional; only Section~\ref{sec:finite} is conditional on Hypothesis~\ref{hyp:finite} (supplied under the conventional interpretation of \cite{gln}), and the paper has no accompanying Lean formalization.
+
+% Retain the amsplain label style with the bibliography included inline.
+\makeatletter
+\def\@biblabel#1{#1.}
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{14}
+
+\bibitem{AOP}
+Scott Ahlgren, Ken Ono, and David Penniston,
+  \emph{\href{https://doi.org/10.1353/ajm.2002.0007}{Zeta functions of an
+  infinite family of {K3} surfaces}}, Amer. J. Math. \textbf{124} (2002),
+  353--368.
+
+\bibitem{gln}
+{Anonymous}, \emph{\texttt{constantterm/gln}},
+  \href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{Lean
+  source and comparator challenge}, revision \texttt{9924a353b78b},
+  December~29, 2026.
+
+\bibitem{BLP}
+Yuri Bilu, Florian Luca, and Amalia Pizarro-Madariaga,
+  \emph{\href{https://doi.org/10.1016/j.jnt.2015.07.011}{Rational products of
+  singular moduli}}, J. Number Theory \textbf{158} (2016), 397--410,
+  \href{https://arxiv.org/abs/1410.1806}{arXiv:1410.1806}.
+
+\bibitem{BCDT}
+Christophe Breuil, Brian Conrad, Fred Diamond, and Richard Taylor,
+  \emph{\href{https://doi.org/10.1090/S0894-0347-01-00370-8}{On the modularity
+  of elliptic curves over {$\Q$}: wild {$3$}-adic exercises}}, J. Amer. Math.
+  Soc. \textbf{14} (2001), 843--939.
+
+\bibitem{Charles}
+Fran{\c c}ois Charles,
+  \emph{\href{https://doi.org/10.2140/ant.2014.8.1}{On the {Picard} number of
+  {K3} surfaces over number fields}}, Algebra Number Theory \textbf{8} (2014),
+  1--17, \href{https://arxiv.org/abs/1111.4117}{arXiv:1111.4117}.
+
+\bibitem{Faltings}
+Gerd Faltings,
+  \emph{\href{https://doi.org/10.1007/BF01388432}{Endlichkeitss{\"a}tze f{\"u}r
+  abelsche {Variet{\"a}ten} {\"u}ber {Zahlk{\"o}rpern}}}, Invent. Math.
+  \textbf{73} (1983), 349--366; erratum,
+  \href{https://doi.org/10.1007/BF01388572}{Invent. Math. \textbf{75} (1984),
+  381}.
+
+\bibitem{Huy}
+Daniel Huybrechts,
+  \emph{\href{https://doi.org/10.1017/CBO9781316594193}{Lectures on {K3}
+  surfaces}}, Cambridge Studies in Advanced Mathematics, vol.~158, Cambridge
+  University Press, Cambridge, 2016.
+
+\bibitem{LY}
+Jianya Liu and Yangbo Ye,
+  \emph{\href{https://doi.org/10.4310/PAMQ.2007.v3.n2.a4}{Perron's formula and
+  the prime number theorem for automorphic {$L$}-functions}}, Pure Appl. Math.
+  Q. \textbf{3} (2007), 481--497.
+
+\bibitem{Serre}
+Jean-Pierre Serre,
+  \emph{\href{https://doi.org/10.1007/978-1-4757-5673-9}{Local fields}},
+  Graduate Texts in Mathematics, vol.~67, Springer-Verlag, New York, 1979,
+  Translated from the French by M.~J. Greenberg.
+
+\bibitem{Shioda}
+Tetsuji Shioda, \emph{On the {Mordell--Weil} lattices}, Comment. Math. Univ.
+  St. Pauli \textbf{39} (1990), 211--240.
+
+\bibitem{Shunia}
+Joseph~M. Shunia, \emph{The anonymous proof of the {Grand} {Riemann}
+  hypothesis}, \href{https://hexagonmath.org/2612.11294v1}{Hexagon
+  2612.11294v1}, December~29, 2026.
+
+\bibitem{Sil}
+Joseph~H. Silverman,
+  \emph{\href{https://doi.org/10.1007/978-1-4612-0851-8}{Advanced topics in the
+  arithmetic of elliptic curves}}, Graduate Texts in Mathematics, vol.~151,
+  Springer-Verlag, New York, 1994.
+
+\bibitem{vGT}
+Bert van~Geemen and Jaap Top,
+  \emph{\href{https://doi.org/10.1112/S0024609306018170}{An isogeny of {K3}
+  surfaces}}, Bull. London Math. Soc. \textbf{38} (2006), 209--223,
+  \href{https://arxiv.org/abs/math/0309272}{arXiv:math/0309272}.
+
+\bibitem{vL}
+Ronald van~Luijk,
+  \emph{\href{https://doi.org/10.2140/ant.2007.1.1}{{K3} surfaces with {Picard}
+  number one and infinitely many rational points}}, Algebra Number Theory
+  \textbf{1} (2007), 1--15,
+  \href{https://arxiv.org/abs/math/0506416}{arXiv:math/0506416}.
+
+\end{thebibliography}
+\end{document}
