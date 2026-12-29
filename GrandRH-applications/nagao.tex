@@ -82,9 +82,6 @@
 \newcommand{\Hom}{\operatorname{Hom}}
 \newcommand{\End}{\operatorname{End}}
 \newcommand{\NS}{\operatorname{NS}}
-\newcommand{\gln}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L#1}{#2}}
-\newcommand{\results}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean\#L#1}{#2}}
-\newcommand{\sourceversion}{\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\texttt{constantterm/gln}, revision \texttt{9924a353b78b}}}
 
 \setlength{\emergencystretch}{1.4em}
 \raggedbottom
@@ -172,9 +169,9 @@ The conductor is fixed as $X$ varies. For fixed $K$, the sufficient cutoff is $O
 
 \subsection{Scope and organization}
 
-The passage from divisor classes to sections and the geometric computation for the Kummer surface in Section~\ref{sec:kummer} are classical. All analytic deductions, explicit bounds, and numerical conclusions below are conditional on Hypothesis~\ref{hyp:G}, whose clauses correspond to the conventional interpretation of the assertions for pure representations in the anonymous Lean repository \cite{gln}. The conditional deductions and computations presented here have no accompanying Lean formalization.
+The passage from divisor classes to sections and the geometric computation for the Kummer surface in Section~\ref{sec:kummer} are classical. All analytic deductions, explicit bounds, and numerical conclusions below are conditional on Hypothesis~\ref{hyp:G}, which states the expected analytic continuation, functional equation, local purity, and Riemann hypothesis for the $L$-functions attached to the pure Galois representations $W_{\tau,\ell}$. Assuming the results announced in the anonymous Lean development \cite{gln} under their conventional mathematical interpretation (see \cite{Shunia} for a mathematical exposition of the standard automorphic Grand Riemann hypothesis proved there), Hypothesis~\ref{hyp:G} holds for all twists used below. The conditional deductions and computations in this paper are conventional proofs and have no accompanying Lean formalization.
 
-Section~\ref{sec:geo} establishes the trace identity and the Galois decomposition of the orthogonal complement of the trivial and vertical classes. Section~\ref{sec:analytic} formulates Hypothesis~\ref{hyp:G} and records its correspondence with \cite{gln}. Section~\ref{sec:sums} proves Theorem~\ref{thm:char}. Section~\ref{sec:explicit} derives the explicit zero-sum and contour estimates and proves Theorem~\ref{thm:finite}. Section~\ref{sec:cond} bounds the arithmetic conductor and establishes finite recovery of the rational Galois representation $M$ without a prescribed splitting field (Theorem~\ref{thm:recognition}). Section~\ref{sec:kummer} treats $\operatorname{Km}(E_0\times E_0)$ over $\Q$ (script in Appendix~\ref{app:kummer}).
+Section~\ref{sec:geo} establishes the trace identity and the Galois decomposition of the orthogonal complement of the trivial and vertical classes. Section~\ref{sec:analytic} formulates Hypothesis~\ref{hyp:G} and explains how it follows from the automorphy, purity, and Grand Riemann hypothesis assertions of \cite{gln} together with $\ell$-independence of the local factors. Section~\ref{sec:sums} proves Theorem~\ref{thm:char}. Section~\ref{sec:explicit} derives the explicit zero-sum and contour estimates and proves Theorem~\ref{thm:finite}. Section~\ref{sec:cond} bounds the arithmetic conductor and establishes finite recovery of the rational Galois representation $M$ without a prescribed splitting field (Theorem~\ref{thm:recognition}). Section~\ref{sec:kummer} treats $\operatorname{Km}(E_0\times E_0)$ over $\Q$ (script in Appendix~\ref{app:kummer}).
 
 
 \section{Two trace identities}\label{sec:geo}
@@ -255,13 +252,13 @@ with the local Artin exponents. For some $\mu_j\in\{0,1,2\}$ the function
 is entire of order at most one, satisfies $F_\tau(s)=\epsilon_\tau\overline{F_\tau(1-\bar s)}$ with $|\epsilon_\tau|=1$, and all its zeros have real part $1/2$.
 \end{hypothesis}
 
-\subsection{Source of the hypothesis}
+\subsection{Automorphy, purity, and \texorpdfstring{$\ell$}{l}-independence}
 
-We use the conventional interpretation of the assertions for pure representations in \sourceversion\ \cite{gln}. Here are the specific identifications. The entry point is \results{146-L150}{\texttt{Results.purity\_and\_riemann\_hypothesis}}, specifically the clause \gln{24284-L24285}{\texttt{Field.PureRepresentations}}. This is an extra input beyond a zero statement for cuspidal automorphic functions.
+Under its conventional mathematical interpretation, the pure-representation purity and Riemann hypothesis theorem of Anonymous \cite{gln} implies Hypothesis~\ref{hyp:G} for every twist $W_{\tau,\ell}$ used here. We note that this invokes the automorphic matching and local purity assertions for pure geometric Galois representations in \cite{gln}, going beyond the zero assertion for standard cuspidal automorphic $L$-functions treated in the companion exposition \cite{Shunia}.
 
-Our representations are geometric, by smooth proper cohomology, Tate twist, direct summand, and tensoring by a representation with finite image. They are pure of weight zero at good primes by the Weil conjectures. Their Hodge indices lie in $\{-1,0,1\}$, and a finite twist has index zero. In the \gln{24120-L24157}{archimedean and local factor conventions}, splitting $\Gamma_\C(s)=\Gamma_\R(s)\Gamma_\R(s+1)$ gives exactly the three possible real shifts above. The \gln{24169-L24181}{Tate multiplicity and analytic clauses} use \gln{21822-L21825}{composition factors}; Lemma~\ref{lem:geom} identifies this multiplicity with $m_\tau$. The \gln{24241-L24267}{automorphic matching and local purity clauses} give the ramified factors, their bound in weight zero, and the \gln{19619-L19623}{conductor convention}. The zeros are those of the \gln{24158-L24162}{entire completion}, with \gln{9833-L9836}{the pole factors included} as in \eqref{eq:entire}.
+Concretely, each representation $W_{\tau,\ell}$ is geometric, being obtained from smooth proper cohomology by Tate twist, passage to a direct summand, and tensoring by a representation with finite image. By the Weil conjectures it is pure of weight zero at every good prime. Its Hodge indices lie in $\{-1,0,1\}$, and a finite twist has index zero; splitting $\Gamma_\C(s)=\Gamma_\R(s)\Gamma_\R(s+1)$ therefore yields real archimedean shifts $\mu_j\in\{0,1,2\}$. By Lemma~\ref{lem:geom}, the multiplicity of the trivial composition factor in $W_{\tau,\ell}$ is $m_\tau$, which gives the pole factor $[s(s-1)]^{m_\tau}$ in \eqref{eq:entire}. Automorphic matching and local purity in weight zero then supply the ramified local factors with $|\alpha_{\tau,v,j}|\le1$, the Artin conductor $Q_\tau$, the functional equation, and the vanishing of $F_\tau$ solely on $\re s=1/2$.
 
-For clarity about the prime above $\ell$, at common good places the characteristic polynomials agree for different $\ell$ by smooth proper base change, the Weil conjectures, and the permutation description of $U_\ell$. We transport the same complex finite character each time. Under the stated automorphic matching, strong multiplicity one for isobaric sums \cite{JS81} then identifies the global representations, hence also their factors and conductors everywhere. This allows $\ell$ to be changed when reading off any one local factor. All results here are conditional on the indicated classical assertions; the links to \cite{gln} specify the mathematical interpretation being used.
+For the primes dividing $\ell$, at all common good places the characteristic polynomials of Frobenius agree as $\ell$ varies, by smooth proper base change, the Weil conjectures, and the permutation description of $U_\ell$, transporting the same complex finite character $\tau$ each time. Under automorphic matching, strong multiplicity one for isobaric sums \cite{JS81} identifies the corresponding global automorphic representations, and hence also their local factors and conductors at every place. One may therefore change $\ell$ whenever reading off any particular local factor. All subsequent results are proved directly from Hypothesis~\ref{hyp:G}.
 
 
 \section{Sharp and smooth sums}\label{sec:sums}
@@ -662,7 +659,7 @@ Conditional character 1 + chi_{-4} by the geometric rank bound 2.
 \end{minipage}
 
 \section*{AI use declaration}
-OpenAI's Codex assisted with developing the conditional analytic estimates, deriving the explicit constants, writing the verification script \texttt{kummer.py} (Appendix~\ref{app:kummer}), tracing the relevant clauses in \cite{gln}, and drafting the initial manuscript. Gemini assisted with verifying the arguments and numerical bounds, editing the exposition, and preparing the manuscript for preprint distribution. The analytic hypotheses for pure representations discussed in Section~\ref{sec:analytic} are taken from the conventional interpretation of \cite{gln}; the conditional deductions, explicit bounds, and calculations in this paper have no accompanying Lean formalization.
+OpenAI's Codex assisted with developing the conditional analytic estimates, deriving the explicit constants, writing the verification script \texttt{kummer.py} (Appendix~\ref{app:kummer}), and drafting the initial manuscript. Gemini assisted with verifying the arguments and numerical bounds, editing the exposition, and preparing the manuscript for preprint distribution. The deductions and calculations in this paper are conditional on Hypothesis~\ref{hyp:G} (supplied under the conventional interpretation of \cite{gln}) and have no accompanying Lean formalization.
 
 % Retain the amsplain label style with the bibliography included inline.
 \makeatletter
@@ -675,7 +672,7 @@ OpenAI's Codex assisted with developing the conditional analytic estimates, deri
   \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
 }
 \providecommand{\href}[2]{#2}
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 
 \bibitem{gln}
 {Anonymous}, \emph{\texttt{constantterm/gln}},
@@ -733,6 +730,11 @@ Jean-Pierre Serre,
 \bibitem{Shioda}
 Tetsuji Shioda, \emph{On the {Mordell--Weil} lattices}, Comment. Math. Univ.
   St. Pauli \textbf{39} (1990), 211--240.
+
+\bibitem{Shunia}
+Joseph~M. Shunia, \emph{The anonymous proof of the {Grand} {Riemann}
+  hypothesis}, \href{https://hexagonmath.org/2612.11294v1}{Hexagon
+  2612.11294v1}, December~29, 2026.
 
 \end{thebibliography}
 \end{document}

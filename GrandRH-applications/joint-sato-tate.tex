@@ -32,9 +32,6 @@
 \newcommand{\re}{\operatorname{Re}}
 \newcommand{\Frob}{\operatorname{Frob}}
 \newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\gln}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L#1}{#2}}
-\newcommand{\results}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean\#L#1}{#2}}
-\newcommand{\sourceversion}{\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\texttt{constantterm/gln}, revision \texttt{9924a353b78b}}}
 
 \setlength{\emergencystretch}{1.4em}
 \raggedbottom
@@ -126,9 +123,9 @@ For one angle an interval of length $\delta$ in a fixed compact subinterval of $
 
 A smooth interval of prime norms costs $B_p$ times the degree of the character, with logarithmic dependence on its frequency. In one angle, a smooth cutoff on an interval of width $w$ where $\sin\theta\ll s$ costs $O(s/w)$ in the corresponding character sum. Its Haar mass is $O(s^2w)$. Near a corner of a box the costs multiply, but so do the gains in mass. The proof organizes the cutoffs according to the \emph{sum} of the dyadic indices of the individual sides. This is the origin of the power $1/2$ in \eqref{eq:main} for every $k$.
 
-For earlier effective results see Bucur, Fit\'e, and Kedlaya \cite{BFK}, Thorner \cite{Thorner}, and Wong \cite{Wong}. Lemke Oliver and Thorner \cite{LOT} treat short intervals by zero density methods. Amri \cite{Amri} and El Kaouni \cite{ElK} give spectral methods for general regions. Chen \cite{Chen} considers joint Frobenius spectra of abelian varieties. We work conditionally, keep the family fixed, and study the dependence on the prime interval and the region simultaneously. We state the analytic assumptions explicitly to separate this question from constructing the joint parameters. All deductions below are conventional mathematical consequences of Hypothesis~\ref{hyp:L}, whose clauses match the conventional interpretation of the global parameter and joint distribution assertions in \cite{gln}; the deductions here have no accompanying Lean formalization.
+For earlier effective results see Bucur, Fit\'e, and Kedlaya \cite{BFK}, Thorner \cite{Thorner}, and Wong \cite{Wong}. Lemke Oliver and Thorner \cite{LOT} treat short intervals by zero density methods. Amri \cite{Amri} and El Kaouni \cite{ElK} give spectral methods for general regions. Chen \cite{Chen} considers joint Frobenius spectra of abelian varieties. We work conditionally, keep the family fixed, and study the dependence on the prime interval and the region simultaneously. We state the analytic assumptions explicitly in Hypothesis~\ref{hyp:L} to separate the analytic deductions from constructing the joint parameters. Assuming the global parameter, joint distribution, and Grand Riemann hypothesis theorems announced in the anonymous Lean development \cite{gln} under their conventional mathematical interpretation (see \cite{Shunia} for a mathematical exposition of the standard automorphic Grand Riemann hypothesis proved there), Hypothesis~\ref{hyp:L} holds for the families considered below, including products of pairwise nonisogenous non-CM elliptic curves. The deductions here are conventional proofs and have no accompanying Lean formalization.
 
-Section~\ref{sec:hyp} states Hypothesis~\ref{hyp:L} and records its correspondence with \cite{gln}. Section~\ref{sec:one} establishes the pointwise and root mean square bounds for a single character on a smooth interval. Section~\ref{sec:time} sets up the dyadic time smoothing and uniform envelope bound. Section~\ref{sec:boxes} proves Theorems~\ref{thm:boxes} and \ref{thm:small} (allowing additional circle factors) and deduces the long-interval and torus consequences. Section~\ref{sec:ap} treats joint distribution in arithmetic progressions. Section~\ref{sec:general} handles general compact Lie groups and boundary-controlled sets (Theorem~\ref{thm:general}), and Section~\ref{sec:example} illustrates the relative bound on a pair of non-CM elliptic curves over $\Q$.
+Section~\ref{sec:hyp} states Hypothesis~\ref{hyp:L}, explains how it follows from the global parameter and automorphy assertions of \cite{gln}, and verifies the uniform bounds \eqref{eq:uniform} and the $\SU(2)^k\times\Gamma$ product case for non-CM elliptic curves. Section~\ref{sec:one} establishes the pointwise and root mean square bounds for a single character on a smooth interval. Section~\ref{sec:time} sets up the dyadic time smoothing and uniform envelope bound. Section~\ref{sec:boxes} proves Theorems~\ref{thm:boxes} and \ref{thm:small} (allowing additional circle factors) and deduces the long-interval and torus consequences. Section~\ref{sec:ap} treats joint distribution in arithmetic progressions. Section~\ref{sec:general} handles general compact Lie groups and boundary-controlled sets (Theorem~\ref{thm:general}), and Section~\ref{sec:example} illustrates the relative bound on a pair of non-CM elliptic curves over $\Q$.
 
 
 \section{The analytic hypotheses}\label{sec:hyp}
@@ -165,16 +162,16 @@ For the elliptic example these are the functions for
 \]
 Here $\mathrm{Std}_i$ is the defining two-dimensional representation on the $i$th factor, and $g_v$ is determined by the angles and the finite class. Thus $d_\chi=(\dim\tau)\prod_i(m_i+1)$ and $R_\chi\asymp1+\max_i m_i$. For the trivial character $L_\chi$ is $\zeta_K$. The analytic hypothesis itself suffices for all the deductions below.
 
-\subsection{Reading the anonymous results}\label{sec:source}
+\subsection{Global parameters and uniform bounds}\label{sec:source}
 
-We explain the inputs from \sourceversion\ \cite{gln} under their conventional mathematical interpretation. In particular a bound with an unspecified dependence on a \emph{fixed} character in a prime sum would not justify \eqref{eq:main}.
+We explain how Hypothesis~\ref{hyp:L} follows from the global parameter, joint distribution, and Grand Riemann hypothesis theorems of Anonymous \cite{gln} under their conventional mathematical interpretation (for an exposition of the standard automorphic Grand Riemann hypothesis in \cite{gln}, see \cite{Shunia}). Note that a prime-sum bound with an unspecified dependence on each \emph{fixed} character would not suffice for \eqref{eq:main}; one needs the uniformity in \eqref{eq:uniform}.
 
-Take finitely many normalized unitary automorphic parameters over $K$ and let $G$ be the closure of the image of their product. The \results{157-L163}{global parameter assertion} includes the \gln{23120-L23133}{correspondence} and the \gln{23206-L23218}{local Weil--Deligne description}. We use the following consequences.
+Take finitely many normalized unitary automorphic parameters over $K$ and let $G$ be the closure of the image of their product. Assuming the global parameter correspondence and local Weil--Deligne compatibility of \cite{gln}, we obtain the following properties:
 
 \begin{enumerate}
-\item By the \gln{23065-L23089}{parameter and bijection clauses}, an irreducible representation of $G$ pulls back to an irreducible unitary parameter, hence to a cuspidal representation. Irreducibility is preserved because the image is dense. The local maps of the fixed family compose with this representation at every place. In particular, outside a common $S$ the good Frobenius powers have the traces in Hypothesis~\ref{hyp:L}.
-\item The \results{178-L187}{joint distribution assertions}, through \gln{25540-L25545}{\texttt{Name.OverField}} and \gln{25450-L25455}{\texttt{Joint.Sums}}, include the \gln{25415-L25425}{untwisted condition} for normalized families. It excludes a nonzero imaginary norm power among the one-dimensional characters. The trivial representation is then the only one contributing poles, with the two simple pole factors displayed above. This is essential for the stated Haar main term.
-\item The \results{132-L136}{standard function assertion} supplies the \gln{22046-L22067}{order bound, equation, zeros, local factors and conductor}. Unitarity identifies the contragredient factors with the complex conjugates. Tempered local parameters give $\re\mu_{\chi,a}\ge0$ and local roots of modulus at most one. In a block with local $\SU(2)$ highest weight $j$ the inverse Euler factor uses the inertia invariants of the Weil part with the shift $j/2$.
+\item Every irreducible representation of $G$ pulls back to an irreducible unitary global parameter, hence to a cuspidal automorphic representation of $\GL_{d_\chi}(\mathbb A_K)$, since irreducibility is preserved by density of the image. The local parameters of the fixed family compose with this representation at every place, so outside a common finite set $S$ the good Frobenius powers satisfy $\sum_a\alpha_{\chi,v,a}^m=\chi(g_v^m)$.
+\item By the untwisted normalization condition for joint distribution in \cite{gln}, no nontrivial one-dimensional character of $G$ pulls back to a nonzero imaginary norm power $|\cdot|_{\mathbb A_K}^{it}$. Consequently only the trivial representation $\chi=1$ contributes poles at $s=0,1$, with the simple pole factors displayed in Hypothesis~\ref{hyp:L}; this yields the stated Haar main term.
+\item The standard $L$-function theorem of \cite{gln} (see also \cite{Shunia}) supplies analytic continuation, functional equation, order at most one, local factors, Artin conductor, and all zeros of $F_\chi$ on $\re s=1/2$. Unitarity identifies the contragredient factors with complex conjugates, while local temperedness gives $\re\mu_{\chi,a}\ge0$ and $|\alpha_{\chi,v,a}|\le1$ (with the inverse Euler factor of a local $\SU(2)$-block of highest weight $j$ using inertia invariants of the Weil part shifted by $j/2$).
 \end{enumerate}
 
 Here is why the constants in \eqref{eq:uniform} can be taken independently of the character. At a finite place the map of inertia into $G$ is continuous. Its image is a compact profinite Lie group and therefore finite. Beyond a fixed upper ramification index $b_v\ge0$ the map kills the ramification groups. On composing with any representation of dimension $d_\chi$, the integral of the wild codimensions is at most $b_v d_\chi$ and the tame codimension, including monodromy, is at most $d_\chi$. Outside $S$ both inertia and the local $\SU(2)$ already act trivially on the fixed family. Inserting these inequalities in the Artin conductor formula gives the first bound, including the field discriminant. This reasoning applies equally to a disconnected image.
@@ -188,9 +185,9 @@ Consequently both the integer weights and the imaginary exponents are $O(R_\chi)
 
 \subsection{The product case}
 
-For unitary cuspidal representations of $\GL_2$ with trivial central character, nonscalar infinitesimal character at some embedding for each, no nontrivial self-twist, and no two related by a Hecke twist, the \gln{25457-L25464}{product assertion} gives the full $\SU(2)^k$. Indeed the determinants are one by the \gln{23109-L23113}{character clause}, and trivial determinant gives normalization by \gln{25430-L25437}{the finite determinant criterion}. A finite Galois quotient can be attached by the \gln{23104-L23107}{Galois clause}, using a faithful finite-image representation. The result is $\SU(2)^k\times\Gamma$. The image of the kernel of the finite quotient has closure of finite index in the connected factor and hence fills it. For a disconnected group one must instead take the actual joint image.
+For unitary cuspidal representations of $\GL_2$ with trivial central character, nonscalar infinitesimal character at some embedding for each, no nontrivial self-twist, and no two related by a Hecke twist, the product theorem of \cite{gln} gives the full joint group $\SU(2)^k$ (trivial central character gives determinant one, hence normalization). Attaching a finite Galois quotient with group $\Gamma$ via a faithful finite-image representation yields the product $\SU(2)^k\times\Gamma$: the image of the kernel of the finite quotient has closure of finite index in the connected factor $\SU(2)^k$ and hence fills it. For a disconnected image one must instead take the actual joint image.
 
-For the curves of Section~\ref{sec:intro} use the \results{146-L150}{pure representation assertion} with $H^1$ and the \gln{24241-L24267}{cuspidality and local compatibility clauses}, or the \results{211-L216}{abelian variety assertions}. In weight one the unitary normalization divides the good eigenvalues by $\sqrt{q_v}$, with trivial determinant and distinct Hodge indices $0,1$. By Faltings' theorem \cite{Faltings}, the two-dimensional cohomology of each non-CM curve is absolutely irreducible over every finite extension, since its geometric endomorphism algebra is $\Q$ and the action is semisimple. Thus the associated representations are cuspidal. A twist relation would be quadratic or trivial by determinants. Matching traces at good primes, Chebotarev, and semisimplicity then give the analogous relation on $H^1$. For two different curves, restriction to the kernel of the twisting character would imply a geometric isogeny by Faltings. For a self-twist an intertwiner would be scalar on restriction, forcing the character to be trivial. This verifies the product criteria under the stated reading. These uses of the correspondence and automorphy go beyond the Riemann hypothesis for individual standard functions.
+For the elliptic curves $E_1,\ldots,E_k$ of Section~\ref{sec:intro}, the automorphy and purity assertions of \cite{gln} associate to each $H^1(E_i)$ (normalized by $q_v^{-1/2}$ in weight one) a unitary automorphic parameter with trivial determinant and Hodge indices $\{0,1\}$. By Faltings' theorem \cite{Faltings}, the two-dimensional cohomology of each non-CM curve is absolutely irreducible over every finite extension, since its geometric endomorphism algebra is $\Q$ and the action is semisimple; thus the associated representations are cuspidal. Any twist relation must be quadratic or trivial by determinants. Matching traces at good primes, Chebotarev, and semisimplicity then give the analogous relation on $H^1$. For two different curves, restriction to the kernel of the twisting character would imply a geometric isogeny by Faltings. For a self-twist an intertwiner would be scalar on restriction, forcing the character to be trivial. This verifies the product criteria under the stated automorphy and global parameter hypotheses, which go beyond the Riemann hypothesis for individual standard $L$-functions.
 
 
 \section{One character in a smooth interval}\label{sec:one}
@@ -402,7 +399,7 @@ When $b\ge1$ use the uniform scales, $J=\lfloor\log_2 T\rfloor$ and keep $v\le J
 
 \section{An arithmetic progression}\label{sec:ap}
 
-For clarity we give a version in which the finite extension varies. Work over $\Q$ with connected joint group $\SU(2)^k$, $k\ge1$, and impose $p'\equiv a\pmod m$ on the prime $p'$ in place of the fixed finite condition. Write $\Theta_{I,a,m}$ for this sum. In this section assume the analytic continuation, equation, order, and zero assertions of Hypothesis~\ref{hyp:L} also for the primitive Dirichlet twists of every character, with the usual twisted local factors and conductors. There is a pole only for the trivial character with principal twist. In the interpretation of Section~\ref{sec:source}, the cyclotomic quotient is independent of the connected factor.
+For clarity we give a version in which the finite extension varies. Work over $\Q$ with connected joint group $\SU(2)^k$, $k\ge1$, and impose $p'\equiv a\pmod m$ on the prime $p'$ in place of the fixed finite condition. Write $\Theta_{I,a,m}$ for this sum. In this section assume the analytic continuation, equation, order, and zero assertions of Hypothesis~\ref{hyp:L} also for the primitive Dirichlet twists of every character, with the usual twisted local factors and conductors. There is a pole only for the trivial character with principal twist. Under the global parameter hypothesis of Section~\ref{sec:source}, the cyclotomic quotient is independent of the connected factor $\SU(2)^k$.
 
 \begin{corollary}\label{cor:ap}
 Let $m\ge1$, put $B'=B\log(2mX)/\log(2X)$ and $T'=H/(\varphi(m)B')$, where $\varphi$ is Euler's totient. If $T'\ge2$, then
@@ -507,7 +504,7 @@ For $0<\delta\le1/4$ ask for primes $p'$ at which the first normalized angle is 
 provided $H\delta^{10}/\log^2 X\to\infty$. For every interval the sufficient condition is $H\delta^5/(\sqrt X\log X)\to\infty$. These are direct consequences of Theorem~\ref{thm:small}, conditional on the family of $L$-functions specified above.
 
 \section*{AI use declaration}
-OpenAI's Codex assisted with developing the conditional short-interval and spectral estimates, tracing the relevant clauses in \cite{gln}, and drafting the initial manuscript. Gemini assisted with verifying the proofs and examples, updating the references, editing the exposition, and preparing the manuscript for preprint distribution. The analytic hypotheses discussed in Section~\ref{sec:source} are taken from the conventional interpretation of \cite{gln}; the deductions in this paper have no accompanying Lean formalization.
+OpenAI's Codex assisted with developing the conditional short-interval and spectral estimates and drafting the initial manuscript. Gemini assisted with verifying the proofs and examples, updating the references, editing the exposition, and preparing the manuscript for preprint distribution. The deductions in this paper are conditional on Hypothesis~\ref{hyp:L} (supplied under the conventional interpretation of \cite{gln}) and have no accompanying Lean formalization.
 
 % Retain the amsplain label style with the bibliography included inline.
 \makeatletter
@@ -520,7 +517,7 @@ OpenAI's Codex assisted with developing the conditional short-interval and spect
   \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
 }
 \providecommand{\href}[2]{#2}
-\begin{thebibliography}{12}
+\begin{thebibliography}{13}
 
 \bibitem{Amri}
 Mohammed~Amin Amri, \emph{Effective {Chebotarev--Sato--Tate} distribution for
@@ -580,6 +577,11 @@ Robert~J. Lemke~Oliver and Jesse Thorner,
   density estimates for automorphic {$L$}-functions and the {Sato--Tate}
   conjecture}}, Int. Math. Res. Not. IMRN (2019), 6988--7036,
   \href{https://arxiv.org/abs/1505.03122}{arXiv:1505.03122}.
+
+\bibitem{Shunia}
+Joseph~M. Shunia, \emph{The anonymous proof of the {Grand} {Riemann}
+  hypothesis}, \href{https://hexagonmath.org/2612.11294v1}{Hexagon
+  2612.11294v1}, December~29, 2026.
 
 \bibitem{Thorner}
 Jesse Thorner,
