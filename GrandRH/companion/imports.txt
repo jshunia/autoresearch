@@ -1,0 +1,42 @@
+root	local files	lines
+codes	586	82180
+rank_one	702	95231
+rank_two	5413	643184
+tempered	6563	784467
+cusp_forms	6672	798879
+shtukas	3213	423142
+series	332	50946
+contradiction	6917	835672
+all_ranks	8118	994488
+assembly	5102	2005529
+results	128001	17966890
+AllRanks.Main by directory
+GaussianModel.AllRanks	1188
+GaussianModel.FiniteCovers	1
+GaussianModel.Foundations	1500
+GaussianModel.MaassForms	770
+GaussianModel.QuaternionForms	204
+GaussianModel.Ramanujan	1118
+GaussianModel.RankTwo	3298
+GaussianModel.SteinbergForms	2
+GaussianModel.SteinbergRankThree	37
+AllRanks.Main by direct import (disjoint counts)
+contradiction	4671
+contradiction+series	179
+contradiction+series+shtukas	98
+contradiction+shtukas	1969
+root	1
+series	54
+series+shtukas	1
+shtukas	1145
+all_ranks outside results	0
+rank_two outside tempered	0
+rank_one outside all_ranks	0
+codes outside rank_one	0
+tempered outside all_ranks	0
+all_ranks outside tempered	1555
+SHA-256 of sorted manifests
+rank_one	b562a8247f456f78fb715f4bff9ee654be04b125bd4973df4885bbd09082cc5b
+tempered	87f3703a464b8fff8ba5dd87ec35a9340cc7f59405cfef1dc755ef83bf0a4064
+all_ranks	5feb8df730ef5bad0411652018de54ed736e78a9fdf99b1cfcc30c29a8920f40
+results	2445db5611a36b7b79e1654082b7abfea05e7829d8abfb7e17f18f02deb27322

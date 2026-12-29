@@ -1,0 +1,1527 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=6.42in,height=9.06in,hcentering,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,54,87}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+
+\newcommand{\manuscripttitle}{The anonymous proof of the Grand Riemann hypothesis}
+\newcommand{\manuscriptkeywords}{Grand Riemann hypothesis, automorphic L-functions, Hecke characters, Godement--Jacquet integrals, shtukas, Hodge index theorem}
+\hypersetup{pdftitle={\manuscripttitle},pdfauthor={Joseph M. Shunia},
+ pdfsubject={Zeros of standard automorphic L-functions over number fields},
+ pdfkeywords={\manuscriptkeywords}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{sourceinput}[theorem]{Input}
+\numberwithin{equation}{section}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\src}[2]{\csname source#1\endcsname{#2}}
+\input{links}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+
+\title{\manuscripttitle}
+\author{Joseph M. Shunia}
+\address{Independent researcher, Ann Arbor, Michigan, United States}
+\email{jshunia@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 11M41. Secondary 11F66, 11M26, 11R42}
+\keywords{\manuscriptkeywords}
+
+\begin{document}
+
+\begin{abstract}
+We present a mathematical exposition of the proof of the Grand Riemann hypothesis in the anonymous Lean repository \texttt{constantterm/gln}, released in December 2026. We isolate the argument for the standard $L$-function of a cuspidal automorphic representation of $\GL_r$ over a number field. In rank one a bound for the intersection of two translates of a graph gives a one-sided estimate for primes with a square-root error. In higher rank the critical line enters through the dilation of a single intersection number. A zero off the line gives a class with vanishing self-pairing. Its pairing with a reflected class is a nonzero multiple of a positive weighted sum of squares. We explain why a quantitative Hodge inequality forces this second pairing to vanish as well.
+
+The argument applies to zeros of arbitrary multiplicity. We give the uniform estimates needed as the polarization degenerates and a choice of weights reducing the final twelve steps to five. We distinguish the geometric and analytic inputs invoked from the repository and give a correspondence between the principal results and their Lean declarations.
+\end{abstract}
+
+\maketitle
+\markboth{\manuscripttitle}{\manuscripttitle}
+
+\section{Introduction}\label{sec:intro}
+
+Let $F$ be a number field and let $\pi$ be a unitary cuspidal automorphic representation of $\GL_r(\A_F)$. At a finite place $v$ where $\pi$ is unramified, write $q_v$ for the cardinality of the residue field and $\alpha_{v,1},\ldots,\alpha_{v,r}$ for the Satake parameters, normalized so that
+\[
+ L_v(s,\pi)=\prod_{j=1}^r(1-\alpha_{v,j}q_v^{-s})^{-1}.
+\]
+For the trivial character of $\GL_1(\A_\Q)$ the coefficient of $p^{-s}$ is $1$ at every prime. For the normalized form associated with the discriminant function $\Delta$, the corresponding coefficient is $\tau(p)/p^{11/2}$, where $\tau$ is Ramanujan's function. The Grand Riemann hypothesis predicts the same line of zeros in both cases, and in every rank over every number field.
+
+To state the result without exceptions for trivial zeros, let $\Lambda(s,\pi)$ denote the product of all the local factors, including those at infinity. We leave the conductor out of $\Lambda$. Put
+\begin{equation}\label{eq:polar}
+ P_\pi(s)=
+ \begin{cases}
+ (s-i\tau)(s-1-i\tau),& r=1,\quad \pi=|\cdot|_{\A_F}^{-i\tau},\quad \tau\in\R,\\
+ 1,&\text{otherwise},
+ \end{cases}
+ \qquad \Xi_\pi(s)=P_\pi(s)\Lambda(s,\pi).
+\end{equation}
+Thus $\Xi_\pi$ is entire. For example, $\Xi_{\mathbf 1}(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ over $\Q$.
+
+\begin{theorem}[Anonymous \cite{gln}]\label{thm:main}
+Let $r\ge1$ and let $\pi$ be a unitary cuspidal automorphic representation of $\GL_r(\A_F)$. Every zero of $\Xi_\pi$ has real part $1/2$.
+\end{theorem}
+
+In particular, the theorem includes the Riemann hypothesis for Dedekind zeta functions and for the $L$-functions of Hecke characters of infinite order. More generally, if $\Pi=\pi\otimes|\det|_{\A_F}^{x}$ with $x$ real, then the zeros of $P_\pi(s+x)\Lambda(s,\Pi)$ have real part $1/2-x$. This sign matters when comparing the theorem with \src{cuspidal}{GrandRiemannCuspidal} in \cite{gln}.
+
+The following consequence gives one interpretation of the cancellation in Theorem~\ref{thm:main}. Let $S$ be a finite set of finite places containing all the ramified places of $\pi$, and put $a_\pi(v)=\sum_j\alpha_{v,j}$ for $v\notin S$. For $W\in C_c^\infty(0,\infty)$ write $\widehat W(s)=\int_0^\infty W(t)t^{s-1}\,dt$.
+
+\begin{corollary}\label{cor:primes}
+For $X\ge2$ we have
+\begin{equation}\label{eq:prime}
+ \sum_{v\notin S}a_\pi(v)\log q_v\,W(q_v/X)
+   =\sum_{P_\pi(1+i\tau)=0} X^{1+i\tau}\widehat W(1+i\tau)
+      +O_{\pi,S,W}(\sqrt X),
+\end{equation}
+where the sum on the right is over real $\tau$ and is empty if $r\ge2$.
+\end{corollary}
+
+Taking $\pi$ associated with $\Delta$ gives $\sum_p\tau(p)p^{-11/2}\log p\,W(p/X)\ll_W\sqrt X$. We use the unramified Ramanujan bound of \cite{gln} in both the theorem and its corollary. In higher rank the order of the deductions is important. We first exclude zeros and only then estimate sums over primes.
+
+\subsection{Where the exponent one half enters}
+
+For a Hecke character the argument studies a nonnegative weight on the id\`ele class group. Two translates of a single function, of relative amplitudes $1$ and $h$ and separated by a factor $X$ in norm, enter a B\'ezout inequality. The contribution which counts primes is bilinear in the amplitudes. After division by $h$ the two quadratic errors are of orders $1/h$ and $Xh$. Taking $h=X^{-1/2}$ gives the required error, provided that the coefficient of $X$ is exactly right. An excess of even $10^{-100}X$ in the main term would leave a pole at $1$ in the subsequent application of Landau's theorem. We derive the coefficient in Section~\ref{sec:graphs}.
+
+For $r\ge2$ consider a zero $\rho$ with $1/2<\re\rho<1$. After a purely imaginary translation and reflection the Godement--Jacquet variable is a number $s_0$ with
+\[
+ \sigma=\re s_0=\frac{r+1}{2}-\re\rho,\qquad
+ r-2\sigma=2\re\rho-1>0.
+\]
+Two classes $\xi,\xi'$ are obtained by taking moments of theta series with values in an intersection algebra. Write $X^*$ for complex conjugation in this algebra, $\zeta$ for the reflection of $\xi'$ and $I$ for the intersection number in degree $2r$. The essential calculation is
+\begin{equation}\label{eq:pair}
+                    I(\xi\xi^*)=0,\qquad I(\xi\zeta)\ne0 .
+\end{equation}
+Indeed, dilating a shell by a factor $q=11/10$ introduces a multiplier $q^{r-2\sigma}$ in the first pairing. Reflection contributes precisely the missing factor $q^{2\sigma-r}$ in the second. For a simple zero the distinction is already visible in the identity
+\[
+ (1-q^{r+b-\overline{s_0}-s})M(s)=A(s),\qquad A(s_0)=0.
+\]
+For $b=0$ we obtain $M(s_0)=0$. For $b=2\sigma-r$ we obtain $(\log q)M(s_0)=A'(s_0)$, and the derivative is a nonzero multiple of a weighted square. On the critical line the first multiplier is also $1$ and the argument gives no contradiction.
+
+If $(-1)^r I(X X^*)$ were positive semidefinite on the span of $\xi$ and $\zeta^*$, Cauchy's inequality would immediately contradict \eqref{eq:pair}. The difficulty is that the sign theorem controls classes annihilated by a polarization, and the divisor known to annihilate both classes has square zero. The proof uses a family of polarizations for which the defect in the sign inequality is of order $\varepsilon^4$, up to a polynomial loss, whereas the mixed term for $\xi+c\varepsilon^3\zeta^*$ is of order $\varepsilon^3$. We give the choice of $\varepsilon$ after determining the loss.
+
+\subsection{Relation to the earlier proofs}\label{sec:history}
+
+In his announcement of November 20, 2026, Alp\"oge \cite[p.~1]{Alpoge} describes the proof with Claude for $\zeta(s)$ and Dirichlet $L$-functions in terms of Stepanov's method \cite{Stepanov}. A chain of theta lifts of length about $\sqrt X$ plays the role of an imposed multiplicity. In the shortened proof described by Rubinstein \cite[Steps~1--10]{Rubinstein}, one needs a one-sided bound for a weighted sum over inert primes. The sign of the difference between the bound and the sum makes it possible to use a theorem on singularities of transforms of positive measures.
+
+A closer antecedent of the rank-one argument here is the December development of Alp\"oge, an anonymous collaborator and Claude \cite{AAC}. In the account of Sernau's edition \cite[Section~IV, item~1]{FortyOne}, two bumps in a Castelnuovo--Severi inequality give a one-sided prime estimate for Dedekind zeta functions. Both the two-bump calculation and the use of positivity survive in \cite{gln}. Here one can choose a quotient of the id\`ele class group through which a prescribed continuous character factors. The choice permits detection of an individual Hecke zero, including one for a character of infinite order. A separate argument with cyclic subgroups removes the possible obstruction of a real Dedekind zero.
+
+Two other comparisons help locate the role of cancellation. The December~11 preprint of OpenAI \cite[Sections~1--2]{ERH} uses tensors to impose divisibility at many primes, following the Stepanov--Bombieri approach \cite{Stepanov,Bombieri}. The resulting Dedekind theorem gives the conclusion for finite-order Hecke characters by class field theory. In the December~19 treatment of elliptic curves over $\Q$ and their symmetric powers \cite[Section~1]{Sym}, varying the orders of vanishing in an intersection calculation changes the sign of a Frobenius trace term. This gives a two-sided estimate for a weighted sum over prime powers. For an elliptic curve the line $\re s=1$ in that arithmetic normalization becomes $\re s=1/2$ in ours.
+
+In higher rank theta lifting occurs in \cite{gln}, for instance, in the proof of nonvanishing on $\re s=1$. The exclusion of zeros \emph{inside} the strip uses neither a chain of length $\sqrt X$ nor a one-sided bound for the generally complex numbers $a_\pi(v)$. It uses the two pairings in \eqref{eq:pair}. This is the main distinction between the arguments. These comparisons concern the mathematics visible in the sources. They entail no identification of the anonymous author.
+
+\subsection{Scope of the reconstruction}
+
+The declaration \src{bundle}{Results.grandRiemann} includes results on pairs, lifts and Sato--Tate. Even its cuspidal clause specifies local parameters, epsilon factors and Artin conductor exponents. The zero assertion of that clause can be reached much earlier. We work with
+\[
+                    L^S(s,\pi)=\prod_{v\notin S} L_v(s,\pi)
+\]
+and use the classical functional equation over $F$ itself. This avoids any appeal to general automorphic induction to $\Q$ or to a global Langlands group in passing to the completed function.
+
+We use the anonymous development as a mathematical source. Results labelled \emph{Input} below are invoked from that source, with their precise uses specified. In particular we do not reprove the existence of the arithmetic models, the unramified Ramanujan theorem or the construction of the intersection theory. We give the deductions that turn these results into a zero exclusion. The last section locates the inputs and the corresponding deductions in a fixed revision of the source. This is an exposition, with no claim of an independent verification of the Lean development.
+
+Section~\ref{sec:reduction} makes the reduction to partial products. Sections~\ref{sec:graphs} and~\ref{sec:landau} treat rank one. Sections~\ref{sec:zero}--\ref{sec:cost} give the higher rank argument, and Section~\ref{sec:finish} completes the proof and deduces Corollary~\ref{cor:primes}.
+
+\section{The reduction to partial products}\label{sec:reduction}
+
+We use the continuation and functional equation of Tate \cite{Tate} and Godement and Jacquet \cite{GJ}. With $\widetilde\pi$ the contragredient of $\pi$, these give
+\begin{equation}\label{eq:fe}
+ \Xi_\pi(s)=\eta_\pi C_\pi^{1/2-s}\Xi_{\widetilde\pi}(1-s),
+ \qquad |\eta_\pi|=1,\qquad C_\pi>0 .
+\end{equation}
+Indeed $P_{\widetilde\pi}(1-s)=P_\pi(s)$. The two poles of the completion in the exceptional case of \eqref{eq:polar} are simple. The function $\Xi_\pi$ is of order at most one. This follows also from boundedness of the completion in vertical strips after clearing the poles, Stirling's estimate and absolute convergence far to the right, followed by \eqref{eq:fe} on the left. We use the standard normalization $C_\pi=|d_F|^r N\mathfrak f_\pi$, with $d_F$ the discriminant and $\mathfrak f_\pi$ the conductor ideal.
+
+\begin{proposition}\label{prop:partial}
+Suppose that, for every unitary cuspidal $\pi$, there is a finite $S$ as above for which
+\begin{equation}\label{eq:partial}
+ L^S(s,\pi)\ \text{has no zero in }\ \re s>1/2 .
+\end{equation}
+Then Theorem~\ref{thm:main} holds.
+\end{proposition}
+
+\begin{proof}
+Write $B(s)=\prod_{v\in S\cup S_\infty}L_v(s,\pi)^{-1}$, with $S_\infty$ the infinite places. At a finite place the reciprocal is a polynomial in $q_v^{-s}$, and at infinity it is a product of shifted reciprocal gamma factors and nonvanishing exponentials. In particular $B$ is entire. By continuation,
+\[
+                   P_\pi(s)L^S(s,\pi)=B(s)\Xi_\pi(s).
+\]
+A zero of $\Xi_\pi$ to the right of the line would give a zero of $L^S$ there, since at the two possible roots of $P_\pi$ the cleared function $\Xi_\pi$ is nonzero. Apply the same argument to $\widetilde\pi$ and use \eqref{eq:fe}.
+\end{proof}
+
+The direction of this implication is useful. We do not need to identify any missing Euler factor from the zeros of a partial product. Nor do we need to exclude extraneous zeros \emph{to the left} of the line in that product. For instance, omitting $p$ from $\zeta(s)$ introduces all the zeros of $1-p^{-s}$.
+
+\subsection{Eigenforms and shifts}
+
+Take a nonzero smooth cusp form $\phi$ in $\pi$ which is spherical outside $S$ and finite under a maximal compact group at infinity. It is continuous and bounded, by rapid decay modulo the center and unitarity. At $v\notin S$ the spherical operator attached to the diagonal matrix with $j$ entries $\varpi_v$ and $r-j$ entries $1$, with the maximal compact subgroup of volume one, acts by
+\begin{equation}\label{eq:satake}
+ q_v^{j(r-j)/2}e_j(\alpha_{v,1},\ldots,\alpha_{v,r}) .
+\end{equation}
+Here $e_j$ is the $j$th elementary symmetric polynomial. Together with left invariance under $\GL_r(F)$ and vanishing of the maximal parabolic constant terms, these are the hypotheses on an eigenform in \cite{gln}. In particular a classical cuspidal representation supplies the required vector. The definition in the source allows more general vectors.
+
+\begin{sourceinput}[Unramified Ramanujan bound {\cite{gln}}]\label{in:ram}
+For an eigenform as above, $|\alpha_{v,j}|=1$ at every $v\notin S$.
+\end{sourceinput}
+
+For $r=1$ this follows from unitarity. The higher rank assertion takes up a substantial part of the development. We describe the dependence on the rank here to address a possible circularity.
+
+The first step treats places whose residue degree over $\Q$ is greater than one. For $r\ge3$ the source uses a local theorem on generic eigenforms, applied to the action on lattices in \src{beyondthree}{beyond\_of\_three\_le}. For $r=2$ it takes the Ramanujan assertion of the separate \src{twoclaim}{RankTwoForms} theorem, which also proves a Riemann hypothesis in that rank. The projection to the Ramanujan assertion is in \src{ramtwo}{ramanujan\_two}. No use is made here of the all-ranks conclusion proved below.
+
+One can see the reason for passing to a quadratic extension by considering a place $v$ of degree one which is inert in the extension. The residue degree above it is two, and the parameters predicted by base change are $\alpha_{v,j}^2$. This observation gives a conditional proof in \src{baseconditional}{ramanujan\_of\_beyond}. The proof used in \src{ram}{RamanujanBound.Main.ramanujan} obtains the bound on the squared parameters by a comparison of Kuznetsov formulas. In outline, induction in the rank gives subexponential growth of the proper constant terms under powers of normalized Hecke operators. The estimate at places of higher residue degree supplies the corresponding operator bound above the inert place. The comparison \src{kuznetsov}{slowKuznetsov} and the spectral argument in \src{ramlocal}{SlowConstant.ramanujanAt} then give, with $\beta_j=\alpha_{v,j}^2$,
+\[
+             |P(\beta_1,\ldots,\beta_r)|
+                 \le \max_{|z_1|=\cdots=|z_r|=1}|P(z_1,\ldots,z_r)|
+\]
+for homogeneous symmetric polynomials of degree divisible by $r$. We invoke these estimates from \cite{gln}.
+
+To finish this step, take $P(z)=e_j(z_1^{rk},\ldots,z_r^{rk})$ for each $1\le j\le r$ and positive integer $k$. The coefficients of $\prod_i(T-\beta_i^{rk})$ are bounded by $2^r$ independently of $k$. Hence its roots are bounded by $1+2^r$, which forces $|\beta_i|\le1$. Equality follows from $|\prod_i\beta_i|=1$, by unitarity of the central character. This is the elementary argument of \src{small}{tempered\_of\_small}.
+
+Input~\ref{in:ram} implies absolute convergence and nonvanishing in $\re s>1$. It also permits us to enlarge $S$ without changing the zeros in $\re s>0$. For $r\ge2$ we put
+\begin{equation}\label{eq:shift}
+ z=s+\frac{r-1}{2},\qquad
+ \LL(z)=L^S\left(z-\frac{r-1}{2},\pi\right).
+\end{equation}
+The reflection $s\mapsto1-s$ becomes $z\mapsto r-z$. The interior of the half-strip to be excluded is $r/2<\re z<(r+1)/2$. For the right edge one can use Jacquet and Shalika \cite{JS}, together with regularity of the omitted local factors there. We describe the source's argument for the edge in Section~\ref{sec:zero}.
+
+\section{Two translates of a graph}\label{sec:graphs}
+
+Let $C_F=F^\times\backslash\A_F^\times$ and put
+\[
+ \ell(u)=-\log |u|_{\A_F},\qquad E(u)=e^{\ell(u)} .
+\]
+Haar measure on $C_F$ is the product of Lebesgue measure in $\ell$ and probability measure on its compact kernel. For a finite place $v$ let $p_v$ be the class of an id\`ele equal to a uniformizer at $v$ and $1$ elsewhere. Thus $\ell(p_v)=\log q_v$. We write $v\in\PP_1$ if $q_v$ is a rational prime. Our convention gives $\chi(p_v)=q_v^{it}$ for $\chi=|\cdot|_{\A_F}^{-it}$.
+
+\begin{proposition}\label{prop:weil}
+Let $\chi$ be a continuous unitary character of $C_F$ and $\delta>0$. There is a nonzero nonnegative $f\in C_c(C_F)$, supported where
+\begin{equation}\label{eq:small}
+              |\chi(u)-1|<\delta,\qquad |\ell(u)|<\delta,
+\end{equation}
+and a constant $C>0$ such that for every $z\in C_F$,
+\begin{equation}\label{eq:weil}
+ \sum_{v\in\PP_1}\log q_v\, f(p_v z^{-1})
+ \le E(z)\int_{C_F} E(u) f(u)\,du+C\sqrt{E(z)} .
+\end{equation}
+\end{proposition}
+
+We give the part of the construction which accounts for both terms on the right. In particular, no uniformity in $\delta$ or $\chi$ is required.
+
+\subsection{The arithmetic input}
+
+The repository calls a family $A(u)$ encoding the translations $u\mapsto u p_v$ a \emph{code}. Its parameter group is a quotient $Z$ of $C_F$ through which $\ell$ factors. We keep the notation $\ell,E$ on this quotient. For a finite set $I$ the model specifies a lattice of subgroups of $M^I$ for an abelian group $M$, closed under images and inverse images by integral matrices. Call the members subobjects. The rank takes real values, with $\operatorname{rk}M^I=|I|$ and
+\[
+ \operatorname{rk}(U\vee W)+\operatorname{rk}(U\wedge W)
+                  =\operatorname{rk}U+\operatorname{rk}W .
+\]
+The difference of the ranks on the left is the distance between $U$ and $W$. The values of $A$ are finite-height subobjects for $|I|=1$. To each prime there corresponds an effective divisor $D_v$ of degree one, with $D_v\wedge D_w=0$ for $v\ne w$. Among the defining estimates are
+\[
+ \operatorname{ht} A(u)\ll E(u),\qquad
+ \operatorname{dist}_{hE(u)\log q_v\,D_v}
+       (A(u\bar p_v^{\,j}),A(u))\ll h\qquad(j\ge1),
+\]
+where $\bar p_v$ is the image of $p_v$ in $Z$. The second estimate is for all $h>0$ and all but finitely many $v$ depending on $h$, uniformly in $u$ and $j$. The subscript denotes the distance after imposing the indicated divisor. Faithfulness means that a translation in $\ker\ell$ fixing the entire family is trivial.
+
+There are two quite different issues in obtaining such a family. One needs a notion of rank in which the prescribed congruences can be made inexpensively, and one must prevent all the translates from coinciding in the limit. We describe where these two issues are addressed.
+
+\emph{The initial separation.} For $N=2^k$ put $T(a,b,c,d)=\ind_{a=c}\ind_{b=d}$ on $\{1,\ldots,N\}^4$. A typical array in the planar crossing problem is
+\begin{equation}\label{eq:planar}
+ \sum_{i,j,l,m,p,q}
+      A(a,m,i,p) B(b,i,j,q) C(c,j,l,p) D(d,l,m,q)
+\end{equation}
+with entries of $A,B,C,D$ in $\{0,1\}$. For some $0\le\theta\le1$ the ranges of $i,l$ have size at most $N^{\theta+\delta}$, those of $j,m$ at most $N^{1-\theta+\delta}$ and those of $p,q$ at most $N^\delta$. Thus the two indices directly joining opposite corners have very small ranges. For a family $\mathcal F$ of such arrays let $V_\epsilon(\mathcal F)$ be the rational span of the integral arrays at sup distance at most $\epsilon$ from the real span of $\mathcal F$. The assertion \src{planar}{Seed.claim} says that for some $\delta>0$ and $C>0$ there are arbitrarily large $k$ for which
+\[
+     T\notin V_{N^{-C}}(\mathcal F)
+                  \qquad\text{whenever }|\mathcal F|\le N^\delta .
+\]
+The rational span is taken \emph{after} the approximation. In particular the assertion is stronger than a lower bound for the number of summands in an exact representation of $T$.
+
+There is a short diagonal argument at the end of the proof of this assertion which is worth giving. In a system of tiles, a filling has a total counter $c$ with integer coordinates, obtained by addition. Give the filling weight zero if any coordinate is negative, and $(-1)^{c_1}2^{-c_0}$ otherwise. Write $P(x)$ for the sum of the weights of the fillings with input $x$. The approximation used here is modulo $\Z$. Write $\|t\|_{\R/\Z}$ for the distance of $t$ to the nearest integer.
+
+Suppose that the separation fails. Then \eqref{eq:planar} can be used repeatedly to remove crossings in the computation of such sums. We invoke the compression, universality and cutting statements of \cite{gln} in the following form. At a sufficiently large common scale $h=16^t$ there is a system $U$ which, for every tile system $P$ of the prescribed smaller size, has some admissible input $x$ with $U(x)=P(x)$. By \src{compress}{exists\_small\_agreeing\_with\_system} applied with a shift of $1/2$, one obtains $P_1$ with
+\[
+                 \|P_1(x)-U(x)-1/2\|_{\R/\Z}\le1/5
+\]
+on the admissible inputs. Cutting the surfaces for $P_1$ gives a system $S$ of smaller volume bound with $S(x)=P_1(x)$ for all $x$. A second compression, this time without the shift, gives $P_2$ of the size covered by universality with $\|P_2(x)-S(x)\|_{\R/\Z}\le1/5$. Take the input supplied by $U$ for $P_2$. Now $1/2\le2/5$, a contradiction. The need to compress twice is that the output size of the first application can exceed the size for which $U$ was chosen. The simultaneous size bounds are checked in \src{diagonal}{Round.claim\_of}.
+
+\emph{From separation to a rank.} To describe what is retained in the arithmetic model, take two copies of the bit strings on a finite set $B$. Write $\sigma_J$ for interchange of the bits on $J\subseteq B$ between the two copies. The row
+\[
+                        M_J(a)=(1,\sigma_J e_a)
+\]
+is formed in a group algebra, with $e_a e_b=e_{a+b}$. The separation is used to give a lower bound for the cost of interchanging two bits, in \src{swap}{swapArrayLowerBound\_of\_claim}. In the resulting family of matrix costs multiplication by $e_a$ scales the cost by $e^{-a}$. The passage to additive volumes gives, for the systems with $|B|=4^l$,
+\[
+       \int_0^\infty\operatorname{vol}(M_J(a))\,da=D|J|,
+       \qquad \operatorname{vol}(M_{\{b\}}(a))\ll e^{-a}\quad(a\ge0)
+\]
+with $D>0$. There is also an arithmetic inequality. For a full matrix $M$ in the construction, a finite covering family $P$ of absolute values and $\epsilon>0$,
+\[
+                 |P|\operatorname{vol}(M)
+                    \le \sum_{v\in P}\operatorname{vol}_{v,\epsilon}(M).
+\]
+Here the coefficients are represented by growing matrices over $F$. Covering requires controlled exponential growth at these places and entries eventually in a subring on whose nonzero elements $\prod_{v\in P}|x|_v\ge1$. This is how the product formula enters the construction of heights.
+
+The volume estimates enter the construction of filtrations $Q_\xi(t)$ by height-zero subobjects of a rank-one object, indexed by real vectors $\xi$ on finite sets of sites. Their probability laws have tails $\operatorname{rk}Q_\xi(t)$. The joint upper tails for a pair are the ranks of the intersections. In the resulting normalization, writing $X_\xi$ for the corresponding real variable, one has
+\[
+   \mathbb E X_\xi=0,\qquad
+   \mathbb E X_\xi X_\eta=\sum_b\xi_b\eta_b,\qquad
+   \mathbb E X_\xi^4\ll\left(\sum_b\xi_b^2\right)^2 .
+\]
+Only pairwise joint laws are asserted here. In particular for $\|\xi\|_2=1$ the mass on $|X_\xi|\ge1/2$ is bounded below absolutely, by Cauchy's inequality applied to $X_\xi^2$ on this set. This uniformity is needed as the number of sites grows. We invoke \src{complexity}{nonempty\_complexityMeasureFamily} for the costs and \src{volumes}{exists\_volumes} for the volumes. The normalized filtrations are part of \src{chargeaxioms}{Charges}.
+
+\emph{The arithmetic separation.} On a finite set of marked points $b\in F$ the basic linear conditions are on Taylor coefficients. In the ordinary polynomial notation the matrix of the restriction at $b$ has entries
+\[
+             T_b(j,l)=\binom lj b^{l-j}\qquad (0\le j<m,\ 0\le l<D)
+\]
+with zero for $j>l$. The construction uses large blocks of these matrices. Given marks $M_b$, it forms $\bigcap_b T_b^{-1}(M_b^m)$ and evaluates this space at another point. For example, if there are $b_0$ nontrivial marks and $D\ge m b_0$, the rank of the intersection is
+\[
+                  D-m\sum_b(1-\operatorname{rk} M_b).
+\]
+This is the count obtained by prescribing arbitrarily the first $m$ Taylor coefficients at the $b_0$ points by interpolation. Its analogue for the large matrices is part of \src{lines}{Lines}. Restricting the marked set to an ultrametric ball about each point gives the local comparison used for congruence at a prime. To choose the marks one evaluates additive characters at the points of an adelic lattice and its translate by $u$. If $u$ is a nonprincipal id\`ele, the two copies $F$ and $uF$ in $\A_F$ have zero intersection, since $a=ub$ with $b\ne0$ implies $u=a/b$. This independence permits simultaneous approximation of the two sets of character values on a finite list of basis elements. The filtrations above give marks detecting their difference. The estimates in \src{marks}{marksSeparate} and \src{theta}{exists\_theta} give, for each $u\ne1$ of norm one, a family separating $1$ from every point of a neighborhood of $u$. Any fixed finite list of these separations is available in the same sufficiently rescaled model.
+
+Here is why finitely many suffice. Choose a level $N$ such that the image $U_N$ in $C_F$ of the finite units congruent to $1$ modulo $N$, with infinite component $1$, lies in $\ker\chi$. Such a level exists by continuity and the absence of small subgroups in the circle. Let $q_N:C_F\to C_F/U_N$ be the quotient and take a neighborhood $V$ of $1$ there containing no nontrivial subgroup. Cover the compact set
+\[
+                 \ker\ell\ \setminus\operatorname{int}(q_N^{-1} V)
+\]
+by finitely many separating neighborhoods. Include a further nonidentity norm-one class to ensure nonconstancy. In the averaged family the distance is the average of the component distances. Any period of the family in $\ker\ell$ therefore maps into $V$, and the entire subgroup of such periods maps to $1$. Quotienting by this subgroup gives a faithful family on $Z$ with quotient kernel contained in $U_N$, as in \src{faithful}{exists\_faithful}. In particular $\chi$ descends. If $\bar p_v^a=\bar p_w^b$ for positive $a,b$, the corresponding ratio lies in $U_N$ before this last quotient. Its infinite component is $1$, so the principal id\`ele needed to turn the ratio into a finite unit must itself be $1$. The finite valuations give $v=w$.
+
+The equidistribution of the primes used in constructing the model is qualitative. For $g\in C_c(Z)$ it takes the form
+\[
+     \sum_{v\in\PP_1}\frac{\log q_v}{q_v}g(\bar p_v z^{-1})
+                          \longrightarrow\int_Z g(u)\,du
+                   \qquad(\ell(z)\to\infty).
+\]
+This is the prime number theorem input in \src{equidistributed}{instPrimeFacts}. For instance, given a neighborhood $V$ of $1$ choose a nonnegative $g$ supported in $V^{-1}$ with positive integral. For fixed $x_0$ and all sufficiently large $\ell(x)$ there is a prime outside any prescribed finite exceptional set with $x\bar p_v^{-1}x_0^{-1}\in V$. Use this with $x_0$ near a minimum of the normalized average of the section ranks. The comparison at $v$ bounds the average at $x$ from above by that near $x_0$ up to an arbitrarily small error. This is \src{countnear}{Test.count\_near}, used for the congruence estimate in \src{countcongr}{Test.congruent}. No square-root remainder is assumed. The next step is the Riemann--Roch theory of a rescaled limit. We state the geometric consequences used below.
+
+\begin{sourceinput}[Limit curves and periodic places {\cite{gln}}]\label{in:curve}
+For the given $\chi$ there is a commutative Lie quotient $Z$ as above through which $\chi$ factors, with the same measure normalization, and a family of closed orbits $\gamma$ with periods $\tau_\gamma\in Z$, $\ell(\tau_\gamma)>0$. The following hold.
+\begin{enumerate}
+\item For all but finitely many $v\in\PP_1$, $\bar p_v=\tau_{\gamma(v)}^{k_v}$ with $k_v\ge1$ and $\ell(\tau_{\gamma(v)})>1$. Distinct primes in this set can be assigned distinct orbits.
+\item To a nonnegative continuous compactly supported profile $\varphi$ on $Z$ and integer $k\ge1$ corresponds a graph kernel $K_k(\varphi)$ in rank $k$, with
+\[
+ \operatorname{rk}K_k(\varphi)=\max\left(k-\int_Z\varphi,0\right),\qquad
+ K_k(\max(\varphi,\varphi'))=K_k(\varphi)\cap K_k(\varphi').
+\]
+In every neighborhood of $1$ there is such a profile $\psi$ supported there, with
+\begin{equation}\label{eq:mass}
+          \int_Z\psi=\int_Z E(u)\psi(u)\,du=\mu>0 .
+\end{equation}
+For all $h>0$ and $z\in Z$ the kernels for $\varphi(u)=h\psi(uz^{-1})$ have finite height and satisfy
+\begin{equation}\label{eq:height}
+             \operatorname{ht}K_k(\varphi)\le hE(z)(\mu k+Dh)
+\end{equation}
+with $D$ independent of $h,z,k$.
+\item For two such finite-height profiles with disjoint supports and masses adding to $k$, take the spaces of multiples of their kernels in a second variable of width $m$. These have zero intersection and respective ranks at least $m\operatorname{rk}K_k(\varphi)-\operatorname{ht}K_k(\varphi)$ and the corresponding quantity for $\varphi'$. Write $e_m$ for the codimension of their sum in rank $mk$. For any finite set $J$ of distinct orbits, powers $b_\gamma$ of their periods and compact measurable sets $B_\gamma$, one has
+\begin{multline}\label{eq:stair}
+ \sum_{\gamma\in J}\ell(\tau_\gamma)
+ \int_{B_\gamma} E(u)\big\{\varphi(u)\varphi'(ub_\gamma)
+    -A\varphi'(ub_\gamma)^2\\
+    -A E(b_\gamma)^{-1}\varphi(u)^2\big\}\,du
+ \le e_m+o(1)
+\end{multline}
+along a sequence of auxiliary widths tending to infinity as the approximations to the integrals are refined. Here $A$ is independent of the profiles and the orbits.
+\end{enumerate}
+\end{sourceinput}
+
+We recall some details of this input. A periodic place has stabilizer generated by $\tau_\gamma$ and the orbit identifies places up to translation. Lipschitz congruence gives recurrence at places above a prime, and faithfulness separates nonidentity translations. The absence of small subgroups in $Z$ is used to obtain the cyclic stabilizer. Independence in the code construction says that $\bar p_v^{\,a}=\bar p_w^{\,b}$ for positive $a,b$ implies $v=w$. This explains the last assertion in part~1, since powers of one period have a common positive power.
+
+\emph{Sections and degrees.} We give the meaning of the graph kernel in part~2. For a sheaf $\mathcal E$ of the model let $r(\mathcal E)$ be the rank of its saturation and $\operatorname{ht}\mathcal E$ its height. Put
+\[
+ h^0(\mathcal E,w)=\sup_{0\le\mathcal D\le\mathcal E}
+                 \{w r(\mathcal D)-\operatorname{ht}\mathcal D\}.
+\]
+The section theorem \src{sect}{Sections} realizes this number for $0\le w\le m$ as the rank of the sections of $\mathcal E$ in a filtration of width $w$ inside the space $\Gamma_m(\mathcal E)$. At $w=m$ take $\mathcal D=\mathcal E$. This gives
+\[
+  \operatorname{rk}\Gamma_m(\mathcal E)
+      \ge m r(\mathcal E)-\operatorname{ht}\mathcal E .
+\]
+The sections of the sheaf of a kernel, moved to disjoint sites, are the multiples in part~3. The theorem also gives preservation of intersections for these sheaves.
+
+At a generic point $y$ of the limit curve there is an offset $u_y(v)\in Z$ for each place $v$ and a density $b_y(v)\ge0$ with $(u_y)_*(b_y(v)\,dv)=du$. The graph of $\varphi$ is the moving divisor of values $b_y(v)\varphi(u_y(v))$. Its degree is therefore exactly $\int_Z\varphi$. The graph kernel consists at $y$ of sections vanishing along this divisor. The vanishing law for a divisor of degree $a$ gives remaining rank $(k-a)_+$, and vanishing along two divisors is vanishing along their maximum. This gives both formulas of part~2, as in \src{graphmass}{mass\_graph} and \src{graphrk}{rk\_K}. The normalization of the pushforward here accounts for the coefficient $1$ of the integral in the rank formula.
+
+\emph{The height estimate.} For \eqref{eq:height} the balanced profiles arise from the relation $\psi(u^{-1})=E(u)\psi(u)$. The numerical step in the height calculation is worth recording. In the comparison of a graph with its transpose, let the height bounds on the two families at level $m$ be $a/m$ and $a'/m$, and let $\mu'$ be the transposed mass. With width $w\ge30a$ in the first variable and $w'=30a'$ in the second, the tensor estimate for the two limiting ranks $R,R'$ gives
+\[
+ \operatorname{ht}\le w'R-(w-15a)R',\qquad
+ R\le w,\qquad R'\ge w'-\mu'.
+\]
+Substitution gives at most $w\mu'+450aa'$, since $15aw'=450aa'$. For $w<30a$ use width $30a$ in the first variable and $15a'$ in the second before passing to the limit. Discarding the subtracted rank gives at most $30a\cdot15a'$, and restriction to width $w$ does not increase height. For the translated bump, $\mu'=hE(z)\mu$ and $aa'=C_0^2h^2 E(z)$, giving \eqref{eq:height} at $w=k$. This is where the quadratic dependence on the amplitude is needed.
+
+In part~3 the graph kernels intersect trivially by the maximum formula in part~2. Taking sections on a disjoint copy of the sites preserves the intersection, and the rank bounds are Riemann--Roch inequalities. For \eqref{eq:stair} the local conditions are first counted on a finite staircase approximating the two profiles along a period. The product of the two heights of the profiles gives the rectangular area. The two subtracted squares bound the loss in passing to local boxes. Independence of the conditions on different orbits permits addition for a fixed finite $J$. More precisely, given an error $\eta>0$, one chooses the staircases and the partitions of the period domains, then chooses $m$ sufficiently large for all the conditions at once. This order of choices suffices below.
+
+\subsection{The square-root estimate}
+
+\begin{lemma}\label{lem:cross}
+Let $\psi$ be as in Input~\ref{in:curve} and put
+\[
+            f_0(y)=\int_Z E(u)\psi(u)\psi(uy)\,du .
+\]
+Write $X=E(z)$. For $X$ sufficiently large, any finite set $J$ and any $b_\gamma=\tau_\gamma^{k_\gamma}$ with $k_\gamma\ge1$ and $b_\gamma z^{-1}\in\supp f_0$, we have
+\begin{equation}\label{eq:cross}
+ \sum_{\gamma\in J}\ell(\tau_\gamma)
+ \big(f_0(b_\gamma z^{-1})-C_1X^{-1/2}\big)
+             \le \mu^2 X+C_1\sqrt X .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $h>0$ put $a=((1+h)\mu)^{-1}$ and choose $k=1$,
+\[
+                \varphi=a\psi,\qquad \varphi'(u)=ah\psi(uz^{-1}).
+\]
+The supports are disjoint for $X$ large. The ranks add to one, so $e_m\le\operatorname{ht}K_1(\varphi)+\operatorname{ht}K_1(\varphi')$. Apply \eqref{eq:stair} with $B_\gamma=\supp\psi$, let the approximation error tend to zero and divide by $a^2h$. By \eqref{eq:height} the resulting right side is at most
+\begin{equation}\label{eq:twobumps}
+ \frac{(1+h)\mu^2+D}{h}
+               +X\big((1+h)\mu^2+Dh\big)
+ =\mu^2 X+\mu^2+(\mu^2+D)(h^{-1}+Xh).
+\end{equation}
+The mixed integral is $f_0(b_\gamma z^{-1})$. The two losses, after extending the square integrals to all of $Z$, are bounded together by
+\[
+       A f_0(1)\left(\frac{h}{E(b_\gamma z^{-1})}
+                         +\frac{1}{h E(b_\gamma)}\right).
+\]
+Since $E(b_\gamma z^{-1})$ stays in a fixed compact subinterval of $(0,\infty)$, the choice $h=X^{-1/2}$ proves \eqref{eq:cross}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:weil}]
+As $f_0(1)>0$, on some neighborhood $U$ of $1$ we have $f_0\ge f_0(1)/2$. Cover $\supp f_0$ by finitely many translates $u_i U$. Apply \eqref{eq:cross} at $zu_i$ to the orbits in each translate, taking $X$ large enough that the subtracted term is less than $f_0(1)/4$. Since $E(zu_i)\asymp X$, we obtain
+\begin{equation}\label{eq:cheb}
+            \sum_{\gamma\in J}\ell(\tau_\gamma)\ll X .
+\end{equation}
+Use this once in \eqref{eq:cross} to remove the subtracted term. The full bound $\mu^2X+O(\sqrt X)$ now holds with weight $\ell(\tau_\gamma)$.
+
+A prime for which $k_v>1$ requires the larger weight $k_v\ell(\tau_{\gamma(v)})$. For such a prime in the support we have
+\[
+             1<\ell(\tau_{\gamma(v)})\le\tfrac12\log X+O(1).
+\]
+There are $O(e^t/t)$ orbits with $1<\ell(\tau_\gamma)\le t$ for $t\ge2$. Indeed, the argument for \eqref{eq:cheb} applies to any compact set in place of $\supp f_0$, since that set too is covered by finitely many translates of $U$. Apply it with first powers on successive unit intervals of $\ell$, using compactness of $\ker\ell$. The bounded initial range is covered by taking a power of each period into a fixed sufficiently distant compact strip. Summing $O(e^j/j)$ proves the assertion. Thus $O(\sqrt X/\log X)$ primes require correction, each by $O(\log X)$. The finitely many exceptions in Input~\ref{in:curve} disappear for large $X$.
+
+Finally, by Haar invariance and \eqref{eq:mass},
+\[
+       \int_Z E(y) f_0(y)\,dy
+       =\int_Z\psi(u)\,du\int_Z E(w)\psi(w)\,dw=\mu^2 .
+\]
+Pull $f_0$ back to $C_F$. The kernel of the quotient is compact and the normalized measures are compatible. The support of $f_0$ lies in $(\supp\psi)^{-1}\supp\psi$, so we obtain \eqref{eq:small} by choosing the original neighborhood small enough. For bounded $X$ there are only finitely many possible primes, and for $X$ sufficiently small there are none. Increasing $C$ proves \eqref{eq:weil} for all $z$.
+\end{proof}
+
+\section{From a one-sided bound to Hecke zeros}\label{sec:landau}
+
+Write
+\[
+ D_\chi(s)=\sum_{v\in\PP_1}\frac{\chi(p_v)\log q_v}{q_v^s},\qquad
+ M_\chi(s)=\int_{C_F} E(u)^s\chi(u)^{-1} f(u)\,du .
+\]
+In $\re s>1$ the first series differs from $-L'/L(s,\chi)$ by a function holomorphic in $\re s>1/2$. Indeed the ramified places give a finite correction and the terms from higher prime powers or residue degrees are locally dominated by a constant times $\sum_p(\log p)p^{-2\re s}$. Thus, in the open strip $1/2<\re s<1$,
+\begin{equation}\label{eq:res}
+                  \Res_{s=\rho} D_\chi(s)=-\ord_\rho L(s,\chi).
+\end{equation}
+In particular the sign here is negative at a zero.
+
+\begin{lemma}\label{lem:landau}
+Suppose $1/2\le\beta<1$ and $\zeta_F$ has no real zero in $(\beta,1)$. Then $L(s,\chi)$ has no zero in $\beta<\re s<1$ for any unitary Hecke character $\chi$ of $F$.
+\end{lemma}
+
+\begin{proof}
+Take $f$ as in Proposition~\ref{prop:weil} with $\delta<\log 2$, and let $B(z)$ be the right side of \eqref{eq:weil} minus the left. For $\re s>1$ form
+\[
+             T_\chi(s)=\int_{\ell(z)>0} E(z)^{-s}\chi(z) B(z)\,dz .
+\]
+If $f(p_vz^{-1})\ne0$ then $\ell(z)>\log q_v-\delta>0$. Thus the change of variables $u=p_vz^{-1}$ gives the full transform $M_\chi(s)$ in every prime term. With
+\[
+ U_\chi(w)=\int_{\ell(z)>0} E(z)^{-w}\chi(z)\,dz
+\]
+we obtain
+\begin{equation}\label{eq:laplace}
+ T_\chi(s)=M_1(1) U_\chi(s-1)+C U_\chi(s-1/2)-M_\chi(s)D_\chi(s).
+\end{equation}
+By integration over $\ker\ell$, $U_\chi(w)$ is zero unless $\chi(z)=E(z)^{it}$ for some real $t$, in which case it is $(w-it)^{-1}$.
+
+For the trivial character the residue at $1$ is $M_1(1)-M_1(1)=0$. By hypothesis \eqref{eq:laplace} is therefore regular on the real interval $(\beta,\infty)$. Since $B\ge0$, the defining integral for $T_1$ converges throughout $\re s>\beta$. To recall Landau's argument, if its abscissa of convergence were $\lambda>\beta$, expand about a real $a>\lambda$ so close to $\lambda$ that the Taylor disc extends to the left of $\lambda$. At $a-h$, $h>0$, the series under the integral has terms
+\[
+                 E(z)^{-a} B(z)\frac{(h\ell(z))^j}{j!}\ge0 .
+\]
+Monotone convergence would give convergence at some $a-h<\lambda$.
+
+The same integral with $\chi$ inserted now converges absolutely, locally uniformly in $\re s>\beta$. Given a proposed zero $\rho$ in the strip, choose $\delta$ small enough that $\re(E(u)^\rho\chi(u)^{-1})>0$ on \eqref{eq:small}. Then $\re M_\chi(\rho)>0$. By \eqref{eq:res} the last term of \eqref{eq:laplace} has a pole at $\rho$ and the first two terms are regular there, a contradiction.
+\end{proof}
+
+The hypothesis on real zeros cannot simply be dropped from this proof. At a real zero the pole of $-M_1(s)D_1(s)$ has positive residue, quite consistent with positivity. We need the sign of a whole family of residues at their rightmost possible real pole.
+
+\begin{lemma}\label{lem:cyclic}
+Let $K/E$ be a cyclic extension of number fields of degree $m$, let $g\in\Gal(K/E)$ and set
+\[
+ D_{E,g}(s)=m\sum_{\substack{v\in\PP_1(E)\\ \Frob_v=g}}
+                            \frac{\log q_v}{q_v^s},
+\]
+omitting ramified places. If $1/2<\beta<1$ and $\zeta_E$ has no real zero in $(\beta,1)$, then $D_{E,g}$ has at most a simple pole at $\beta$ and its residue there is nonpositive.
+\end{lemma}
+
+\begin{proof}
+By Artin reciprocity \cite{Neukirch}, a faithful character of $\Gal(K/E)$ gives a finite-order Hecke character $\chi$ with $\chi(p_v)=\chi(\Frob_v)$ at unramified places, where we use arithmetic Frobenius. Put $\omega=\chi(g)$. Then
+\[
+           m\ind_{\chi(z)=\omega}=\sum_{j=0}^{m-1}\omega^{-j}\chi(z)^j.
+\]
+Take $f$ in Proposition~\ref{prop:weil} over $E$ with support so small in the character coordinate that $\chi=1$ there. Thus $M_{\chi^j}(s)=M_1(s)$ for every $j$. The transform of $m\ind_{\chi(z)=\omega}B(z)$ converges for $\re s>\beta$ by the proof of Lemma~\ref{lem:landau}. On summing \eqref{eq:laplace} with coefficients $\omega^{-j}$ we see that near $\beta$ it differs from $-M_1(s)D_{E,g}(s)$ by a holomorphic function. Its pole is at most simple by \eqref{eq:res}. Multiply by $s-\beta$ and let $s$ decrease to $\beta$ through real values. The limit is nonnegative and $M_1(\beta)>0$, which proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:hecke}
+For every number field $F$ and unitary Hecke character $\chi$, \eqref{eq:partial} holds.
+\end{proposition}
+
+\begin{proof}
+Let $K$ be a Galois closure of $F/\Q$, $G=\Gal(K/\Q)$. For $g\in G$ and a rational prime $p$ unramified in $K$, put
+\[
+ b_g(p)=\sum_{\substack{\mathfrak P\mid p\ \text{in }K\\
+                         \Frob_{\mathfrak P}=g}} f(\mathfrak P/p),
+ \qquad D_g(s)=\sum_p b_g(p)(\log p)p^{-s},
+\]
+where $f(\mathfrak P/p)$ denotes residue degree. For any subgroup $H\le G$, with fixed field $E$, we have
+\begin{equation}\label{eq:subgroups}
+ \sum_{g\in H} b_g(p)= |H|\#\{v\mid p\text{ in }E : f(v/p)=1\}.
+\end{equation}
+Indeed, for $v=\mathfrak P\cap\OO_E$, $f(v/p)$ is the index of $H\cap\langle\Frob_{\mathfrak P}\rangle$ in $\langle\Frob_{\mathfrak P}\rangle$. For $f(v/p)=1$ the residue degrees above $v$ sum to $|H|$.
+
+For $H=\langle g\rangle$ all the primes over a fixed degree-one $v$ have the same Frobenius in $H$, since $H$ is abelian. Consequently $D_g=D_{K^{\langle g\rangle},g}$ up to finitely many terms. Let $r_g(\sigma)$ be its residue at a real $\sigma\in(1/2,1)$. By \eqref{eq:subgroups},
+\begin{equation}\label{eq:sumres}
+             \sum_{g\in H} r_g(\sigma)=-|H|\ord_\sigma\zeta_{K^H}.
+\end{equation}
+If some residue is nonzero, choose the largest such $\beta$. This is possible since the finite family of meromorphic functions has only finitely many poles on $[\sigma,1]$ for every $\sigma>1/2$. By \eqref{eq:sumres} no intermediate zeta function has a real zero in $(\beta,1)$. Lemma~\ref{lem:cyclic} gives $r_g(\beta)\le0$ for every $g$. On the other hand the sum for $H=G$ is zero, since $(1-2^{1-\beta})\zeta(\beta)=\sum_{n\ge1}(-1)^{n-1}n^{-\beta}>0$. This contradicts the choice of $\beta$.
+
+Applying \eqref{eq:sumres} to $\Gal(K/F)$ now permits $\beta=1/2$ in Lemma~\ref{lem:landau}. The line $\re s=1$ is covered by classical Hecke nonvanishing \cite[Chapter~5]{IK}, and deleting local factors introduces zeros only on $\re s=0$. This proves the proposition.
+\end{proof}
+
+\section{A zero and its two leading coefficients}\label{sec:zero}
+
+Suppose henceforth that $r\ge2$ and write $d=[F:\Q]$, $n=rd$, $G_k=\GL_k(\A_F)$, $G=G_r$ and $\nu(g)=|\det g|_{\A_F}$. We write $g^\vee={}^{t}g^{-1}$ and use the variable $z$ of \eqref{eq:shift}. For a Bruhat--Schwartz function $\Phi$ on $\operatorname{Mat}_r(\A_F)$ consider the Godement--Jacquet integral
+\[
+ Z(\Phi,\phi,z;g)=\int_G \Phi(x)\phi(gx)\nu(x)^z\,d^\times x .
+\]
+We use its entire continuation. With the Fourier transform and transpose combined in $\widetilde\Phi$, the functional equation interchanges $(\Phi,\phi,z,g)$ with $(\widetilde\Phi,\phi^\vee,r-z,g^\vee)$, where $\phi^\vee(x)=\phi(x^\vee)$.
+
+\subsection{Common zeros}
+
+Let $G(S)$ consist of the $x\in G$ integral and invertible at every $v\notin S$. For $\Phi$ standard outside $S$, put
+\[
+ B_S(\Phi,\phi,z;g)=\int_{G(S)}\Phi(x)\phi(gx)\nu(x)^z\,d^\times x.
+\]
+For $\re z$ sufficiently large, spherical integration gives
+\begin{equation}\label{eq:bad}
+                 Z(\Phi,\phi,z;g)=\LL(z)B_S(\Phi,\phi,z;g).
+\end{equation}
+When the restriction of $\Phi$ to $G(S)$ is compactly supported there, $B_S$ is entire. At any prescribed $z$ one may arrange $B_S\ne0$ by taking $\phi(g)\ne0$ and a nonnegative test concentrated near $1$ at the exceptional and infinite places. These identities also give continuation of $\LL$ by overlapping quotients, since the cross products agree on a half-plane.
+
+\begin{lemma}\label{lem:common}
+If $\LL$ has a zero of order $m$ at $z_0$, $\re z_0>r/2$, all the functions $Z(\Phi,\phi,z;g)$ vanish there to order at least $m$. The analogous assertion holds at $r-z_0$ for $\phi^\vee$.
+\end{lemma}
+
+\begin{proof}
+We recall the divisibility argument in \cite{gln}. Enlarge $S$ to $T$ so that $\Phi$ is standard outside $T$. This multiplies $\LL$ by a finite product of inverse Euler factors. Project the two sides of \eqref{eq:bad}, with $T$ in place of $S$, onto a nondegenerate Whittaker coefficient in the variable $g$. On the right this replaces $\phi(gx)$ by its Whittaker function $W_\phi(gx)$. We use \src{whit}{IsCusp.integrable\_whittaker} of \cite{gln}, which gives
+\begin{equation}\label{eq:whit}
+ \int_{G(T)}|\Phi(x)W_\phi(gx)|\nu(x)^{\re z}\,d^\times x<\infty
+                      \qquad(\re z>r/2)
+\end{equation}
+for every Bruhat--Schwartz test. Thus the projected bad integral is holomorphic in this half-plane, by domination on smaller strips using the two endpoints. This step is needed because the support of a general $\Phi$ can meet the singular matrices.
+
+The projected identity continues to $\re z>r/2$. Its first $m$ Taylor coefficients at $z_0$ vanish for every $g$. The corresponding derivatives of the continued zeta operator are cuspidal functions of $g$, and differentiation commutes with taking the Whittaker coefficient, as proved in \src{vanishes}{vanishes} of \cite{gln}. A cusp form on $\GL_r$ whose Whittaker coefficient vanishes identically is zero, by successive Fourier expansion along the unipotent radicals \cite{Shalika}. The functional equation and Fourier inversion give the reflected assertion.
+\end{proof}
+
+\emph{The right edge.} For $\re z_0=(r+1)/2$, the contragredient parameters are $\alpha_{v,j}^{-1}=\overline{\alpha_{v,j}}$. Applying Lemma~\ref{lem:common} also to the conjugate zero for the dual gives simultaneous vanishing for $\phi$ at $z_0$ and $r-\overline{z_0}=z_0-1$. For comparison with \cite{JS}, the argument in \cite{gln} uses the lift
+\[
+ \int_{\GL_r(F)\backslash G}\nu(h)^{z_0}\phi(h)
+       \sum_{t\in\operatorname{Mat}_{r+1,r}(F)}
+                       \Phi(g^{-1}th)\,dh,\qquad g\in G_{r+1},
+\]
+with $\Phi(0)=\widehat\Phi(0)=0$. In its proper constant terms the contributions left by cuspidality unfold to zeta integrals at precisely these two arguments. The lift would therefore be cuspidal. Pairing the kernel against a cusp form of rank $r+1$ gives zero, since the image of each matrix has dimension at most $r$ and the corresponding nonzero orbit has a proper unipotent stabilizer containing a parabolic radical. The lift must vanish. On the other hand, after right translation, a nonzero Whittaker coefficient of $\phi$ gives a balanced $\Phi$ for which the lift is nonzero. These two assertions are the constant term and Whittaker calculations cited in Section~\ref{sec:dictionary}. We henceforth assume
+\begin{equation}\label{eq:open}
+                       r/2<\re z_0<(r+1)/2 .
+\end{equation}
+
+\subsection{The first nonvanishing moment}
+
+Twisting by $\nu^{it}$ replaces $\LL(z)$ by $\LL(z+it)$. Make this twist so that the central character is trivial on the positive scalar ray and relabel the zero $z_0$. We may take a rapidly decreasing vector modulo the center with $\phi(1)=1$, translating and enlarging $S$ if necessary. Put
+\[
+     s_0=r-z_0,\qquad \sigma=\re s_0,\qquad o=m-1,\qquad
+     \phi_1=\phi^\vee,\qquad \phi_2=\overline\phi .
+\]
+Both have common zeros of order at least $m$ at $s_0$. Indeed $\overline{\phi^\vee}$ has the same spherical eigenvalues as $\phi$, so we may apply Lemma~\ref{lem:common} to it before reflecting.
+
+Write $a(u)$ for the central element of $G$ with scalar $e^{u/n}$ at every infinite place and $1$ elsewhere. Thus $\nu(a(u))=e^u$. On the determinant-one-in-norm quotient $[G]^1=\GL_r(F)\backslash\ker\nu$ use the measure compatible with $du$. With $\varphi$ equal to either $\phi_1$ or $\phi_2$ put
+\begin{align*}
+ P_\varphi H(u)&=\int_{[G]^1}\varphi(h)H(a(u)h)\,dh,\\
+ \MM_\varphi H(s)&=\int_\R e^{su}P_\varphi H(u)\,du,\qquad
+ M_j(H)=(\MM_\varphi H)^{(j)}(s_0).
+\end{align*}
+We suppress $\varphi$ when there is no ambiguity. Write $R=M_o$, $L=M_{o+1}$, so that
+\begin{equation}\label{eq:log}
+ R((\log\nu)H)=L(H),\qquad
+ \MM_\varphi(H(a(t)\,\cdot\,))(s)=e^{-st}\MM_\varphi H(s).
+\end{equation}
+The moments have no factorial denominators.
+
+For $\Psi$ on $\operatorname{Mat}_{r,k}(\A_F)$ define
+\[
+          \theta_\Psi(\gamma)=
+            \sum_{Y\in\operatorname{Mat}_{r,k}(F)}\Psi(Y\gamma),
+            \qquad\gamma\in G_k .
+\]
+For $k=r$ its Mellin period is $Z(\Psi,\varphi,s;1)$ by unfolding, the lower-rank terms disappearing by cuspidality. For large positive $u$ the nonconstant theta sum decreases rapidly after integration against the cusp form. Poisson summation gives the corresponding statement at the other end. More precisely the period is bounded by $C_A e^{-A|u|}$ times a Schwartz seminorm with level weight, for every $A>0$ \cite{gln}. In particular
+\begin{equation}\label{eq:zero}
+ M_j(\theta_\Psi)=0\quad(0\le j\le o),\qquad
+ \lambda_\varphi(\Psi,g)=L(\theta_{\Psi(g\,\cdot\,)}).
+\end{equation}
+It follows from \eqref{eq:log} and the vanishing of all lower derivatives that
+\begin{equation}\label{eq:scale}
+           \lambda_\varphi(\Psi,a(t)g)=e^{-s_0t}\lambda_\varphi(\Psi,g).
+\end{equation}
+
+\subsection{Choosing the two tests}
+
+The construction in the next section requires extra regularity of the tests. Express the columns of $F^r$ in a rational basis, giving $n$ rows over $\Q$. At each of two distinct rational primes the columns and their $F$-multiples must span locally, both on the support of the test where it is nonzero and on the corresponding set for its field Fourier transform. At infinity the transformed columns must span with a uniform bound for a right inverse. These are the conditions of \src{adm}{Admissible}. In the square case at a finite place they amount to avoiding the singular matrices.
+
+\begin{proposition}\label{prop:tests}
+There are admissible tests $\Psi_1,\Psi_2$ for the same two primes and a common finite level such that, writing $\lambda_i(g)=\lambda_{\phi_i}(\Psi_i,g)$,
+\begin{equation}\label{eq:dual}
+          \lambda_1(1)\ne0,\qquad
+          \lambda_2(g^\vee)=\nu(g)^{2\sigma}\overline{\lambda_1(g)} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We detail the normalization, using the auxiliary-place construction in \cite{gln}. For a small real nonnegative bump $\Phi$ about $1$ as in \eqref{eq:bad}, take $B_S(\Phi,\phi,z_0;1)\ne0$. For $V$ the places above two sufficiently large rational primes away from $S$, put
+\[
+ P_v(\alpha,z)=\prod_j(1-\alpha_j q_v^{-(z-(r-1)/2)}),\qquad
+ Q(z)=\prod_{v\in V}P_v(\alpha_v,z)P_v(\alpha_v^{-1},r-z).
+\]
+The cut at $v$ first restricts the test at that place to matrices with unit determinant in absolute value. For a standard local test this removes the Euler factor. The same operation on the Fourier side supplies the second polynomial by the functional equation. The point of \src{cut}{IsCut.step} is to realize the two restrictions together by finite combinations of left and right translates. The translations preserve nonsingularity already imposed. Iterating gives a test with multiplier $Q(z)$, with both it and its transform regular at all $v\in V$. This local assertion, including preservation of the imposed support, is used from \cite{gln}.
+
+Both arguments of $P_v$ have positive real part after the shift in \eqref{eq:shift}. Hence $Q(z_0)\ne0$ by Input~\ref{in:ram}. Multiply the original test by
+\[
+            \kappa=\big((-1)^m\LL^{(m)}(z_0)Q(z_0)\big)^{-1}
+\]
+and take the inverse transform of the cut test. For the resulting $\Psi_1$ the functional equation gives
+\[
+ Z(\Psi_1,\phi_1,s;g)=
+ \kappa\LL(r-s)Q(r-s)B_S(\Phi,\phi,r-s;g^\vee).
+\]
+The $m$th derivative at $s_0$ is exactly $B_S(\Phi,\phi,z_0;g^\vee)$. All terms in which a derivative falls on $Q$ or $B_S$ vanish. This is the only place in this calculation where exact order, as opposed to a lower bound on the order, is needed.
+
+Repeat the construction for $\overline{\phi^\vee}$ with the same $V$, starting with the test which on $G(S)$ is
+\[
+             \Phi'(x)=\nu(x)^{-z_0-\overline{z_0}}\Phi(x^\vee).
+\]
+Here the support at the exceptional places can be taken in a small compact neighborhood of $1$ invariant under $x\mapsto x^\vee$. At infinity the support stays a positive distance from singular matrices, so extension by zero gives a smooth test. Changing variables $x\mapsto x^\vee$ in the bad integral shows that the two resulting $m$th derivatives $A_i(g)=\partial_s^m Z(\Psi_i,\phi_i,s_0;g)$ satisfy $A_2(g^\vee)=\overline{A_1(g)}$. Finally, substituting $x\mapsto gx$ in the test and using \eqref{eq:zero} gives
+\[
+                \lambda_i(g)=\nu(g)^{-s_0}A_i(g^{-1}).
+\]
+This proves \eqref{eq:dual}. A common multiple of the two levels and the two rational primes suffices.
+\end{proof}
+
+\subsection{The two boundary faces}\label{sec:faces}
+
+One further property of the periods is essential. If $\Phi$ has $r+1$ columns, its two faces are
+\[
+         \partial_0\Phi(Y)=\Phi(Y,0),\qquad
+         \partial_1\Phi(Y)=\int_{\A_F^r}\Phi(Y,v)\,dv .
+\]
+The two operations are interchanged by Fourier transformation. For a countable family $F=(F_i)$ write $\Theta(F)=\sum_i\theta_{F_i}$. We use pairs $F^-,F^+$ at a common finite level with continuous sums. In rank $k$ the scalar in $a(u)$ is $e^{u/(kd)}$. Take $\nu(h)=1$ with denominators of $h,h^{-1}$ dividing a fixed reduction level, and put $H(h)=1+\|h_\infty\|+\|h_\infty^{-1}\|$. The two bounds in \src{isseries}{IsSeries} are
+\[
+                \sum_i|\theta_{F_i^\pm}(a(u)h)|
+                       \le C e^{bu} H(h)^K
+\]
+for arbitrarily negative $b$ on the minus side and arbitrarily positive $b$ on the plus side. The constants $C,K$ may depend on $b$. The reduction level is chosen so that every norm-one class has such a representative.
+
+\begin{sourceinput}[Boundary identity {\cite{gln}}]\label{in:faces}
+For either of the two periods, suppose $F^\pm,Z^\pm$ are such families in $r+1$ columns with
+\begin{equation}\label{eq:closed}
+ \Theta(F^-)+\Theta(F^+)=(\log\nu)\{\Theta(Z^-)+\Theta(Z^+)\}.
+\end{equation}
+For $i=0,1$ the periods of the two halves after applying $\partial_i$ are negatives of one another, separately for $F$ and $Z$. Moreover
+\[
+             M_j(\Theta(\partial_i F^-))=
+             M_j(\Theta(\partial_i Z^-))=0\qquad(0\le j\le o)
+\]
+whenever the face sums are taken with the convergence conditions above as in the generating series below.
+\end{sourceinput}
+
+We explain the two steps in the proof of this input. For $h\in G_{r+1}$ use the translated face $\partial_{i,h}\Phi=\partial_i(\Phi(\,\cdot\, h))$. Taking a parabolic average of \eqref{eq:closed}, at fixed $u$, gives a relation $U(h)=c(h)V(h)$ between the combined face periods for $F$ and $Z$, where
+\[
+                  c(h)=\frac{r+1}{r}u+\log\nu(h).
+\]
+This is the determinant of the translate in logarithmic coordinates. On replacing $h$ by $\operatorname{diag}(1,\ldots,1,a)h$ for an id\`ele $a$, both $U$ and $V$ are multiplied by $|a|_{\A_F}^{-ir}$, by change of variables in the last column. But $c$ increases by $\log|a|_{\A_F}$. Taking $|a|_{\A_F}\ne1$ and subtracting the relations gives $V=0$, hence $U=0$. This separates the logarithmic and ordinary terms.
+
+Vanishing of the moments of one half requires more. The opposite periods permit gluing the two halves with a cutoff in $\log\nu$, giving an entire Mellin integral. In the integral face calculation, testing against a Schwartz function on $r$ by $r+1$ matrices gives an identity
+\begin{equation}\label{eq:probe}
+                   P(s+1)=\LL_T(s+1) Q(s),
+\end{equation}
+where $\LL_T$ is the partial function for the vector defining the period, in the variable of \eqref{eq:shift}. Let $J_j(h)$ be the $j$th Mellin moment at $s_0$ of the translated integral face of the negative half. With $h$ in $G_{r+1}$ and $B$ in $G(T)$ write
+\[
+                  y=\operatorname{diag}(B^{-1},1)h .
+\]
+For an auxiliary test $\Phi$ localized at the row frame $(1_r,0)$ the derivative on the right is given by
+\begin{equation}\label{eq:frame}
+         Q^{(j)}(s_0)=
+           \int\!\!\int_{G(T)}
+             \nu(B)\Phi\big((1_r,0)y^\vee\big)J_j(y)\,d^\times B\,d\mu(h).
+\end{equation}
+Here $\mu$ is a finite measure of compact support giving the parabolic integration formula and positive mass to every neighborhood of $1$. The other integral $P(w)$ contains the zeta operator at $w-1$ applied to the transpose of an integral face of $\Phi$. The two unfoldings in \src{partner}{pairing\_partner} and \src{movedpair}{pairing\_moved} give \eqref{eq:probe} first in a right half-plane. We invoke the continuation of the integrals and differentiation in \src{moved}{integral\_moved}. In particular, all derivatives of $P(s+1)$ up to order $m-1$ vanish at $s_0$, by the common zero property of the zeta operator. Since $\sigma>(r-1)/2$, we have $\LL_T(s_0+1)\ne0$. Hence \eqref{eq:frame} is zero for $j<m$.
+
+If $J_j(1)\ne0$, divide $J_j$ by $J_j(1)$. Its real part is positive in a neighborhood $V$ of $1$. The localization in \src{momentsecond}{moment\_second} gives $\Phi\ge0$ positive at $(1_r,0)$, with $B$ confined to a compact set on the support of the integrand and
+\[
+       \Phi\big((1_r,0)y^\vee\big)\ne0
+        \quad\Longrightarrow\quad
+           y=\begin{pmatrix}1_r&x\\0&a\end{pmatrix}h_0
+                      \quad\text{for some }h_0\in V .
+\]
+Indeed the displayed parabolic matrices stabilize the row frame under inverse transpose. The integral face changes by $|a|_{\A_F}^{-r}$, which is positive. The normalized integrand in \eqref{eq:frame} therefore has nonnegative real part, strictly positive near $(1,1)$. This contradicts its vanishing. Duality gives the other face. In particular, Input~\ref{in:faces} is stronger than applying \eqref{eq:zero} term by term to a formal infinite sum.
+
+\section{Intersection numbers and the sign inequality}\label{sec:sign}
+
+We next describe the intersection theory used in the proof. One might try to put an inner product directly on the theta series of Section~\ref{sec:zero}. The sign needed here depends instead on a divisor $H$ and on how efficiently the product $HX$ can be written as a sum of terms with a small effective factor. We first give the inequality in its finite form, where this dependence is easiest to see.
+
+\subsection{The divisor algebra}
+
+Put $V=\{\varphi\in\mathcal S(\A_\Q^n,\R):\varphi(0)=\int\varphi=0\}$ and let $V^\dagger=\operatorname{Hom}_{\rm add}(V,\R)$. A polytope in the terminology of \cite{gln} is a function
+\[
+            H(G)=\max_{\varphi\in T}G(\varphi)
+            \qquad(G\in V^\dagger,\quad 0<|T|<\infty).
+\]
+Divisors are differences of such functions. In the commutative real algebra generated by their symbols $[D]$, impose additivity, $[G\mapsto G(\varphi)]=0$ and
+\[
+               \prod_{j=1}^k[D_j]=0
+       \quad\text{if }D_j\ge0\text{ and }\min_j D_j=0
+                      \text{ pointwise}.
+\]
+For instance, the positive and negative parts of $G\mapsto G(\varphi)$ have equal classes and their product is zero. Each therefore has square zero. Brackets will often be suppressed in products. Write $u\prec H$ if $H+u$ and $H-u$ are both polytopes. In particular $u\prec H$ is a condition on representatives.
+
+\begin{sourceinput}[Intersection numbers {\cite{gln}}]\label{in:sht}
+For $n=rd$ with its given $F$-structure there is a real linear functional $I$ concentrated in degree $2r$ on this algebra, nonnegative on $D H_1\cdots H_{2r-1}$ for $D\ge0$ and polytopes $H_i$. It has the chain, symmetry and power properties described below. On passing to the space of places $\mathcal P$ there is a complete commutative normed ring $\mathcal C$ with complex scalar multiplication, conjugation $*$ and a continuous complex linear extension of the intersection numbers. The class map on this space kills principal divisors and satisfies the same disjointness and positivity rules for the allowed divisors. There are two nonnegative convex divisors $Z,Z'$ and a reflection $\iota$ interchanging them, with
+\begin{equation}\label{eq:square}
+             [Z]^2=[Z']^2=0,\qquad I(X^*)=\overline{I(X)}.
+\end{equation}
+The action of $g\in G$ on places induces pullback on classes scaling $I$ by $\nu(g)^{-r}$.
+\end{sourceinput}
+
+We describe the construction behind this input to distinguish the geometric assertions being used from their numerical consequences. The object called \src{sht}{Shtukas} in \cite{gln} consists of intersection numbers and properties of those numbers. The definition does not require a smooth projective variety over a number field with the desired cohomology.
+
+\emph{The finite systems.} The construction starts with an arithmetic model and a field of shtukas. An exponent $\varphi\in V$ is represented by a sequence of units. Multiplication corresponds to addition of the exponents. To a polytope $H$ corresponds the set of exponents
+\[
+                      \{\varphi:G(\varphi)\le H(G)\ \text{for all }G\}.
+\]
+Think of taking the span of the monomials with exponents in this set. The formal construction replaces this span by a sequence of finite systems having the required inclusions in the limit. The two inclusions are made precise by \src{fills}{Monos.Fills}. The multiplicity assigned to the systems is the volume
+\[
+                        \operatorname{vol}(H)=\frac{I([H]^{2r})}{(2r)!}.
+\]
+In this description one uses the sign convention on exponents of \src{placevol}{Place.numbers}. The construction in \src{volumesys}{Monos.Filled.exists\_numbers} obtains the functional from ranks of sections. Applying the finite difference operator $f(H)\mapsto f(H+H_j)-f(H)$ successively for $j=1,\ldots,2r$ to the volume and evaluating at $0$ gives $I(\prod_j[H_j])$. Indeed all terms omitting one of the $H_j$ cancel, leaving the $(2r)!$ permutations of the full product.
+
+The upper and lower growth estimates with exponent $2r$, the existence of a system of positive volume and the comparison of two choices of the auxiliary heights are the substantial results used here from \cite{gln}. One can enlarge a finite list of heights to include the lists for both choices. Comparison with this enlargement gives proportionality by a positive scalar, in \src{proportional}{Setting.num\_eq\_smul}. Further, each finite set of exponents is covered by a rational space on which the numbers are realized by the construction of \src{variety}{Setting.exists\_variety}. This supplies the simultaneous copies of a fixed finite problem used in the sign argument below.
+
+\emph{The determinant exponent.} We give the calculation which fixes the power of $\nu$ in Input~\ref{in:sht}. For $2r$ exponents $\varphi=(\varphi_j)$ let
+\[
+  B(\varphi)(G)=\sum_{j=1}^{2r}\max(G(\varphi_j),0),
+       \qquad V_{\rm box}(\varphi)=\operatorname{vol}(B(\varphi)).
+\]
+The square-zero calculation for each summand gives $V_{\rm box}(\varphi)=I(\prod_j[\max(G(\varphi_j),0)])$. The normalization in \src{settingsht}{Setting} gives a tuple $e$ of even tests with $V_{\rm box}(e)=1$. Negating a whole edge leaves its class unchanged. Write $g\varphi$ for action on the tests by $x\mapsto g^{-1}x$. Comparison applied after this action gives
+\[
+                 V_{\rm box}(g\varphi)=\chi(g)V_{\rm box}(\varphi)
+\]
+for some $\chi(g)>0$, with the same factor for every intersection. Evaluating at $e$ gives $\chi(gh)=\chi(g)\chi(h)$.
+
+We also need $V_{\rm box}(t\varphi)=t^{2r}V_{\rm box}(\varphi)$ for positive real $t$. The evaluations $G$ were only assumed additive. The proof in \src{realvol}{vol\_smul} therefore applies the same comparison to scaling of the exponents. The resulting character of $\R_{>0}$ is bounded above on $[1,2]$ by the volume bound in terms of the Schwartz seminorms. Taking logarithms, an additive function bounded above on an interval is linear. At $2$ ordinary additivity of $G$ gives $2^{2r}$ for the factor. This proves the assertion for all $t>0$.
+
+Let $\varphi^\#$ denote the real part of the Fourier transform with respect to the trace pairing over $F$. Comparison with the reflected system in \src{det}{num\_comap} gives $V_{\rm box}((ge)^\#)=c V_{\rm box}(ge)$ with $c=V_{\rm box}(e^\#)>0$ independent of $g$. The same comparison applies to $e$ and $ge$ because both are fixed by the double transform. Change of variables in the Fourier integral gives
+\[
+               (g\varphi)^\#=\nu(g)\,g^\vee\varphi^\# .
+\]
+Consequently
+\begin{equation}\label{eq:chidet}
+             c\chi(g)=V_{\rm box}((ge)^\#)=\nu(g)^{2r}\chi(g^\vee)c .
+\end{equation}
+For a central $g$ one already obtains $\chi(g)^2=\nu(g)^{2r}$, hence $\chi(g)=\nu(g)^r$. This is all that the dilation calculation of Section~\ref{sec:pairings} requires.
+
+For completeness, the same conclusion holds for every $g$. Apply \eqref{eq:chidet} to the positive character $\chi(g)/\nu(g)^r$, which is unchanged by $g\mapsto g^\vee$. It is trivial on symmetric matrices, since there $g^\vee=g^{-1}$. Each elementary transvection is a product of two symmetric matrices, as is seen by interchanging its two relevant rows. These transvections, diagonal matrices and symmetric permutations suffice for elimination over $\A_F$. Indeed in the first column choose locally a nonzero entry, a unit at almost all finite places, and interchange its row with the first row. This is a single symmetric adelic matrix since only finitely many permutations are involved. The resulting pivot is an id\`ele, and one continues in the smaller block. This proves the assertion. Pullback on places uses the inverse action, giving $\nu(g)^{-r}$.
+
+\emph{The places.} A chain consists of two systems of Green measures indexed by intervals, dual under Fourier transformation and reversal of the interval. If $G^+_{a,b}$ and $G^-_{a,b}$ denote these measures, the duality has the form
+\[
+             \int \varphi^{\rm mir}\,dG^+_{a,b}
+                   =\int \varphi\,dG^-_{-b,-a}.
+\]
+Here $\varphi^{\rm mir}$ is the real part of the Fourier transform of the real test $\varphi$. The measures are additive on successive intervals, and the integrals at fixed finite level of $|\varphi|$ for $\varphi(0)=0$ on intervals $(a,0)$ are bounded by a Schwartz seminorm independently of $a<0$. Consequently on $V$ we have an additive evaluation
+\[
+        v_c(\varphi)=\int\varphi\,dG^+_{-\infty,0}
+                         +\int\varphi^{\rm mir}\,dG^-_{-\infty,0}.
+\]
+Indeed $\varphi^{\rm mir}(0)=\int\varphi=0$. The chains used as places are fixed under multiplication by $F^\times$ in this evaluation. For a sequence of exponents $\varphi_j$ summable in a specified gauge, put $m(c)=\sum_j|v_c(\varphi_j)|$. The following estimate controls the numbers. We have
+\[
+ \left.
+ \begin{array}{c}
+ D(v_c)\ge-\epsilon m(c),\quad |H_j(v_c)|\le m(c)\\
+ \text{for all fixed chains with }m(c)<\infty
+ \end{array}\right\}
+ \ \Longrightarrow\ I(D H_1\cdots H_{2r-1})\ge-C\epsilon
+\]
+for polytopes $H_j$, with $C$ depending on the sequence. This is the assertion called \src{sees}{SeesChains}. A second assertion singles out a chain admitting a full-rank lattice stage. In the limit there is a place $p_0$ on such a chain where every nonnegative allowed divisor $D$ with $D(p_0)>0$ satisfies
+\begin{equation}\label{eq:exceptional}
+             I([Z][D][H]^{2r-2})\ne0
+                    \quad\text{for some finite maximum }H .
+\end{equation}
+The distinction between nonnegativity and \eqref{eq:exceptional} will matter in proving that a particular square has nonzero total.
+
+\emph{The fibre.} The following calculation explains the square zero in \eqref{eq:square}. Take an even test $\theta$ of value $1$ at zero and integral zero. The regularized functional $\mathcal G_c$ of \src{green}{Chain.G} extends $v_c$ to all tests. Write $c'$ for the chain with the two measures interchanged and $A_c(k)=\mathcal G_c(\theta(k\,\cdot\,))$ for $k\in\Q^\times$, using the test of \src{origin}{Chain.origin}. The change of scale formula \src{shrink}{G\_shrink} is
+\[
+ \mathcal G_c(\varphi(k\,\cdot\,))-\mathcal G_c(\varphi)
+           =\varphi(0)A_c(k)-\left(\int\varphi\right)A_{c'}(k).
+\]
+In particular $A_c(2)=v_c(\theta(2\,\cdot\,)-\theta)$, since the difference is in $V$ by the product formula. Thus $A(2)$ is principal. At a place with chain $c$ put
+\[
+              Z=\frac{\max(-A_c(2),0)}{\log 2},
+               \qquad Z_+=\max(A_c(2),0).
+\]
+We have $[Z_+]=(\log 2)[Z]$ and $Z_+Z=0$ pointwise, so $[Z]^2=0$. The same argument with $c'$ gives $[Z']^2=0$. More generally,
+\begin{equation}\label{eq:fibresupport}
+      [Z]\prod_j[D_j]=0
+        \quad\text{if}\quad\prod_jD_j(p)=0\quad\text{whenever }Z(p)=0 .
+\end{equation}
+Indeed, replace $[Z]$ by $[Z_+]/\log 2$ and apply disjointness, taking positive and negative parts of real and imaginary parts if necessary. This support rule, \src{support}{z\_mul\_prod\_eq\_zero}, explains why we shall compute on the set $Z=0$ even when the intersection has a factor $[Z]$.
+
+\subsection{A finite sign calculation}\label{sec:finite}
+
+For a polytope $H$ write $\deg_H D=I(DH^{2r-1})$. Consider a real linear combination $X$ of products of $r$ divisors dominated by $H$ and an equality
+\begin{equation}\label{eq:decomp}
+            H X=\sum_{j\in J}\alpha_j D_j\prod_{i=1}^r u_{ji},
+       \qquad 0\le D_j,\quad D_j\prec H,\quad u_{ji}\prec H .
+\end{equation}
+The finite inequality is
+\begin{equation}\label{eq:finite}
+     (-1)^r I(X^2)\ge
+       -C_r\left(\sum_{j\in J}|\alpha_j|\sqrt{\deg_H D_j}\right)^2 .
+\end{equation}
+In particular a primitive class ($HX=0$) has the usual sign. Two features of the proof are useful for understanding its strength. The first is that an auxiliary parameter adds upon taking products. The second is that one may repeat a small summand as many times as one likes.
+
+Here are details of the first feature. We describe the part of the auxiliary intersection rings used in \cite{gln}. In these rings some classes are declared null on a set of valuations. Local nullity is an ideal condition, and a class null on the nonzero set of a divisor gives zero on multiplication by that divisor. Equalities of divisors may be taken on the defining filter of places. Write $B$ for the class of a pole divisor $b$ (one of the two parts of a principal divisor), and $b'$ for the opposite part. Thus $[b']=[b]=B$ and $bb'=0$ pointwise. The Lefschetz implication needed from the generic member theorem of \cite{gln} is
+\begin{equation}\label{eq:lefschetz}
+ ([K]+B)y=0,\quad [K]x\text{ null on }\{b>0\}
+       \quad\Longrightarrow\quad Bxy\text{ is in the kernel}
+\end{equation}
+for a polytope $K$. Here the kernel is a distinguished real subspace in the ring obtained after quotienting by globally null classes. The argument uses only its linearity.
+
+Say that $x$ admits a presentation of ratio $\rho$ if there are a polytope $H$, effective divisors $Y_j$ and classes $v_j$ with
+\begin{equation}\label{eq:string}
+ \sum_jY_j=H,\qquad Hx=0,\qquad
+ Hv_j=x\ \text{locally on }\{Y_j\ne0\},\qquad
+ \sum_jY_jv_j=\rho x .
+\end{equation}
+The local equality means that the difference is null there. This is \src{string}{IsString} in the source.
+
+\begin{lemma}\label{lem:string}
+Ratios add under multiplication of the classes. If $x$ has ratio $2$, then $Bx^2$ is in the kernel for every pole divisor $b$.
+\end{lemma}
+
+\begin{proof}
+For $x,x'$ take $H+H'$, the combined list of divisors, and classes $v_jx'$ and $v'_jx$. Since $Hx=H'x'=0$, the local equalities and the addition of ratios follow immediately.
+
+For the second assertion choose $0\le F_j\le Y_j$ with $\sum_j F_j=\min(b',H)$ by allotting the remaining positive part of $b'$ to the successive $Y_j$. Put
+\[
+ K=\max(H,b'),\qquad A=K-H,\qquad S=\sum_j F_j v_j .
+\]
+In classes $A+\sum_j F_j=B$. Since $F_j$ vanishes wherever $Y_j$ does, $HS=\sum_j F_j x$. Where $A>0$ every $F_j=Y_j$, so $AS=A\sum_j Y_jv_j=2Ax$. Also $BS=0$ by disjointness. Thus
+\[
+          (K+B)S=(B-A)x+2Ax=(K+B)x.
+\]
+On $\{b>0\}$ we have $A=0$, so $Kx$ is locally null there. Apply \eqref{eq:lefschetz} with $y=x-S$ and use $BS=0$.
+\end{proof}
+
+We specify the substantive input to which this calculation is applied. If $I(H^{2r})=0$, the intersection of any $2r$ divisors dominated by $H$ is zero. Indeed expand the products $\prod_{i=1}^{2r}(H\pm u_i)$ over all choices of signs. Each factor is a polytope. Subtracting one of its defining linear functions makes it nonnegative without changing the class. The intersection numbers are therefore nonnegative and sum to $2^{2r}I(H^{2r})$. Taking the alternating sum proves the assertion. We may thus take $I(H^{2r})>0$. For the moment suppose the $u_{ji}$ of \eqref{eq:decomp} are themselves polytopes. The power and deformation results of \cite{gln} give the following implication. If
+\begin{equation}\label{eq:rough}
+ (-1)^r I(X^2)\ge -c_r(|J|+1)\sum_j \alpha_j^2\deg_H D_j
+\end{equation}
+fails, then for arbitrarily large $p$ there are $p$ classes $x_i$ in a common auxiliary ring satisfying \eqref{eq:lefschetz}, each with a presentation of ratio $2/p$, and a pole class $B$ for which $B\prod_i x_i^2$ is a nonzero scalar multiple of a point class outside the kernel. More precisely, \src{seed}{hasSeed} produces a class for all sufficiently small positive ratios, with its square prescribed by the top class and four additional factors. The construction is made in the product over the copies and the possible $p$, so the threshold works simultaneously. The generic member construction \src{hasstring}{HasSeed.hasString} supplies \eqref{eq:string}. The construction of the deformations and the nonvanishing of the point class are inputs from \cite{gln}. Lemma~\ref{lem:string} applied to $\prod_i x_i$ gives the contradiction proving \eqref{eq:rough}.
+
+\begin{lemma}\label{lem:repeat}
+Inequality \eqref{eq:rough} for polytope factors implies \eqref{eq:finite} for arbitrary dominated factors.
+\end{lemma}
+
+\begin{proof}
+For polytope factors put $w_j=|\alpha_j|\sqrt{\deg_H D_j}$. Replace the $j$th summand by $n_j=1+\lfloor w_j/t\rfloor$ copies with coefficient $\alpha_j/n_j$. The quantity multiplying $c_r$ on the right of \eqref{eq:rough} is now
+\[
+ \left(1+\sum_j n_j\right)\sum_j\frac{w_j^2}{n_j}
+ \le\left((1+|J|)t+\sum_j w_j\right)\sum_j w_j .
+\]
+Let $t$ decrease to zero. For general $u$ write $u=(H+u)-H$ and expand each product. Both new factors are polytopes dominated by $2H$. Replacing $H$ by $2H$ doubles the coefficients in \eqref{eq:decomp} and multiplies the degrees by $2^{2r-1}$. There are at most $2^r$ terms for each original one. Absorbing the fixed factors proves \eqref{eq:finite}.
+\end{proof}
+
+\subsection{The estimate in the completion}\label{sec:within}
+
+For the rest of the paper use the class ring $\mathcal C$ of Input~\ref{in:sht}. The convex cone of divisors on $\PP$ replaces the polytopes and $u\prec H$ still means that $H\pm u$ are convex. Fix the majorant $\omega(p)>0$ of the construction. A divisor has size at most $M$ if $|D(p)|\le M\omega(p)$ everywhere. A real divisor is called tame if for every $k$ there is $C$ such that for each $J\ge1$ it can be approximated to within $CJ^{-k}\omega$ by a divisor of size at most $CJ$ dominated by a convex divisor of size at most $CJ$. Use real and imaginary parts for complex divisors. The map $D\mapsto[D]$ is linear on tame divisors. Put
+\begin{align*}
+ \GG(H)&=\{[u]:u\prec H\},\\
+ \TT(H,\gamma)&=\{\alpha[D]Y:\ Y\in\GG(H)^r,\ |\alpha|\le1,\
+      0\le D\prec H,\ \alpha^2\deg_H D\le\gamma\},
+\end{align*}
+where $\alpha$ is real and a power of a set denotes products with that many factors. Here and below $D\ge0$ is pointwise, whereas domination refers to the cone.
+
+Let $i$ tend to infinity through positive integers. We say a sequence is polynomially bounded if its norm is $O(i^A)$ for some fixed $A$, and negligible if its norm is $O_B(i^{-B})$ for every $B>0$. For divisors we use size when specifying a pointwise bound. Write $X_i\in_N\operatorname{span} S_i$ if, up to a negligible error in the class ring, $X_i$ is a combination of at most $N_i$ members of $S_i$ with complex coefficients of absolute value at most $N_i$. The sequence $N_i$ will always be polynomially bounded. This is the meaning of \src{within}{Within}.
+
+\begin{sourceinput}[Real sign estimate in the limit {\cite{gln}}]\label{in:limit}
+There is a constant $c$ with the following property. Let $2\le N\le M$, $\gamma\ge M^{-1}$, and let $H$ be convex of size at most $M$. Suppose $x$ is an exact sum of at most $N$ members of $\GG(H)^r$ with real coefficients bounded by $M$. If
+\[
+ \left\|[H]x-\sum_{j=1}^l \alpha_j[D_j]Y_j\right\|\le M^{-c},
+\]
+where $l\le N$, $|\alpha_j|\le M$, $Y_j\in\GG(H)^r$, $0\le D_j\prec H$ and $\alpha_j^2\deg_H D_j\le\gamma$, then $(-1)^r I(x^2)\ge-N^c\gamma$.
+\end{sourceinput}
+
+Here the $\alpha_j$ are real. This quantitative passage from \eqref{eq:finite} to an approximate relation is part of the limit construction. Mere continuity at a fixed $H$ would give no such uniform estimate. The norm of the class ring obeys $\|aX\|\le |a|^{1/e}\|X\|$ for a fixed positive integer $e$. The continuous functional $I$ therefore satisfies $|I(X)|\ll\|X\|^e$ by rescaling. In particular polynomial bounds and negligible errors are preserved in the estimates below.
+
+\begin{proposition}\label{prop:sign}
+Let $H_i$ be convex of polynomially bounded size, $X_i$ polynomially bounded, $N_i\ge2$ and $\gamma_i>0$ with $N_i,\gamma_i^{-1}$ polynomially bounded. If
+\[
+          X_i\in_N\operatorname{span}\GG(H_i)^r,\qquad
+          [H_i]X_i\in_N\operatorname{span}\TT(H_i,\gamma_i),
+\]
+then, for some fixed $c'$ independent of the sequences and all sufficiently large $i$,
+\begin{equation}\label{eq:sign}
+               (-1)^r I(X_i X_i^*)\ge -(N_i^{c'}+1)\gamma_i .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose the actual combinations $x_i,y_i$ in the two approximations. The norm of $[H_i]$ grows at most polynomially by the class bound on convex divisors, so $[H_i]x_i-y_i$ is negligible. Choose a polynomial $M_i$ dominating $N_i,\gamma_i^{-1}$ and the size of $H_i$. For $a=1,i_{\C}$, with $i_{\C}^2=-1$, take the real part $(ax_i+\overline a x_i^*)/2$, and similarly for $y_i$. Since the individual products are real, the new coefficients are bounded by $N_i$. The squared coefficient times the degree in each term of the second combination is at most $N_i^2\gamma_i$. The negligible error eventually meets the required tolerance $M_i^{-c}$. Apply Input~\ref{in:limit} twice and add, using
+\[
+       \left(\frac{x_i+x_i^*}{2}\right)^2+
+       \left(\frac{x_i-x_i^*}{2i_{\C}}\right)^2=x_ix_i^* .
+\]
+As $N_i\ge2$ the resulting loss is at most $N_i^{c+3}\gamma_i$. Replacing $x_i$ by $X_i$ costs a negligible error, eventually bounded by $\gamma_i$.
+\end{proof}
+
+\section{The class of a zero}\label{sec:class}
+
+Fix one of the pairs $(\varphi,\Psi)=(\phi_i,\Psi_i)$ in Proposition~\ref{prop:tests}. We explain how to obtain a class $\xi$ such that its product with a divisor supported on a lattice chart is given by the first nonvanishing moment $\lambda_\varphi(\Psi,g)$. The extra derivative in this moment comes from a logarithm.
+
+\subsection{Cuts and labels}
+
+Use a common level divisible by the field level and the two test levels. In the source a finite window at this level records the residue data accompanying a real lattice. A chart $U$ specifies the residue data and a box for a real frame. On the part of the chart with $Z(p)=0$ where the chain is in the patch (the \emph{sharp} part), write $a_U,b_U$ for its entry and exit times. A weighted time $t_U\ge0$ apportions the interval among the overlapping charts by integrating a partition of unity over the time spent on the patch. A divisor supported on $U$ is tame and bounded in absolute value by a constant times $t_U$. In a chart compatible with the field structure, the frame and residue data represent $g\in G$ up to the indicated changes of basis. The covolume is $\nu(g)$, and the density $\Delta$ of the lattice is $\nu(g)^{-1}$. The value of $\lambda_\varphi(\Psi,g)$ is unchanged by replacing $g$ by $g\delta$ for $\delta\in\GL_r(F)$, by reindexing the theta sum.
+
+Put $q=11/10$ and let $S_j(\Delta)=S(\Delta/q^j)$ for the smooth decreasing cutoff of \cite{gln}. The properties needed below are
+\begin{equation}\label{eq:step}
+ 0\le S\le1,\qquad S(x)=1\quad(x\le25/26),\qquad
+ S(x)=0\quad(x\ge26/25)
+\end{equation}
+for positive $x$. A chart of central density $\Delta_U$ is adapted to the cut $j$ if $2/3\le q^j/\Delta_U\le3/2$. On such a chart the cut time and the weighted change in the cutoff are respectively
+\begin{equation}\label{eq:jump}
+ x_{U,j}=a_U+S_j(\Delta)(b_U-a_U),\qquad
+ J_{U,j}=t_U\big(S_{j+1}(\Delta)-S_j(\Delta)\big).
+\end{equation}
+These formulas describe the sharp values. We use the tame representatives of the construction elsewhere. Write $x_U$ for a representative of the total cut at index zero on the patch. A class $X$ has \emph{label} $W$ if for every supported divisor $D$ one has
+\begin{equation}\label{eq:label}
+              [D]X=[Z][W_U D][x_U]^{r-1}.
+\end{equation}
+Here $W_U$ is the corresponding function in the frame coordinates. In \cite{gln} the labels are given with two derivatives on each box and polynomial bounds in its height. These bounds enter the passage between charts. The product inside the second pair of brackets in \eqref{eq:label} is pointwise. In general $[W_U D]$ cannot be replaced by $[W_U][D]$.
+
+\subsection{The generating series}
+
+Here is the generating series input in the form needed for the argument. All the series with values in $\mathcal C$ are taken first in complete normed complex vector spaces mapping continuously and linearly into $\mathcal C$. A moment of such a series means the image of the moment computed there. We give the reason this convention is unambiguous, as one needs a little more than uniqueness in the proof below.
+
+\begin{lemma}\label{lem:quotient}
+Let $e:B\to\mathcal C$, $e':B'\to\mathcal C$ be continuous complex linear maps from Banach spaces. Suppose $eF=e'F'$ pointwise, where $F$ has an entire Mellin period in $B$. If $R(\ell F')=0$ for every continuous linear functional $\ell$ on $B'$, then $eR(F)=0$.
+\end{lemma}
+
+\begin{proof}
+Take the quotient $Q$ of $B\oplus B'$ by the closed kernel of $(v,w)\mapsto e(v)+e'(w)$. The images of $(F,0)$ and $(0,F')$ in $Q$ agree. Every continuous linear functional on $Q$ therefore kills the image of $(R(F),0)$, by commuting the functional with the moment of $F$ and using the hypothesis on $F'$. The dual of $Q$ separates points. Thus $(R(F),0)$ belongs to the kernel.
+\end{proof}
+
+Applying this to the difference of two realizations with $F'=0$ gives uniqueness. Composition with a continuous linear map gives compatibility. These are the properties of \src{hasres}{HasRes} in \cite{gln}. The argument uses separation by the dual of $Q$ only. It requires no such property of $\mathcal C$.
+
+\begin{sourceinput}[Theta series with divisor coefficients {\cite{gln}}]\label{in:series}
+For each admissible $\Psi$ there are families $F_{j,U},B_{j,U}$ of tests in $r$ columns, with $j\in\Z$, giving
+\begin{equation}\label{eq:gen}
+ \AAc_k(\gamma)=\sum_{j<k}\sum_U
+     \left\{\theta_{F_{j,U}}(\gamma)
+        -\log\nu(\gamma)\,\theta_{B_{j,U}}(\gamma)\right\},
+ \qquad \AAc=\AAc_0 .
+\end{equation}
+The full sum over $j\in\Z$ is zero. Each half satisfies the corresponding growth bounds of Section~\ref{sec:faces}. At a fixed $j$ the theta sums may be integrated and differentiated termwise in the Mellin period. The following local identities hold.
+\begin{enumerate}
+\item Each $\theta_{B_{j,U}}$ is a multiple of $[Z]$, with another divisor factor supported on the change $J_{U,j}$. On restricting to $U$ at an adapted index $k$,
+\begin{equation}\label{eq:logpart}
+ [D]\AAc_k(\gamma)=\theta_T(\gamma)-
+ \frac{\log\nu(\gamma)}{d}\,[Z][\theta_{\Psi,U}(\gamma) D][x_{U,k}]^{r-1}
+\end{equation}
+for a test $T$ depending on $D,U,k$. The chart theta function $\theta_{\Psi,U}$ represents $\theta_{\Psi(g\,\cdot\,)}$ at the lattice of $g$.
+\item For a labelled class $X$ the ordinary term, after multiplication by $X$, equals
+\begin{equation}\label{eq:flux}
+ X\theta_{F_{j,U}}(\gamma)=
+ X[\theta_{\Psi,U}(\gamma)J_{U,j}]
+       \sum_{a=0}^{r-1}[x_{U,j+1}]^a[x_{U,j}]^{r-1-a}.
+\end{equation}
+\item For $e=0,1$ and a real Schwartz function $h$ on $\R^n$ one may adjoin a column to obtain a closed pair of families as in \eqref{eq:closed}. Write $F_e,B_e$ for the sums of the $e$th faces of the two negative halves, $Z_0=Z$, $Z_1=Z'$. Then
+\begin{equation}\label{eq:face}
+           B_e=\frac{h(0)}d [Z_e]\AAc,\qquad
+        [u_T]\AAc\longrightarrow F_e-(\log\nu)B_e .
+\end{equation}
+Here $u_T$ represents the corresponding cut integral of $h$ on the growing region of lattice height at most $T$, with a minus sign for the reflected cut. The two face sums on the negative side satisfy the summability bounds needed to apply Input~\ref{in:faces} after every continuous linear functional on their Banach space. There is a realization $\AAc=\jmath F$ with $F$ having an entire Mellin period in a Banach space $B$, $\jmath:B\to\mathcal C$ continuous linear, and a continuous linear $T_0:B\to\mathcal C$ such that, along a common sequence $T\to\infty$,
+\begin{equation}\label{eq:multiplier}
+                [u_T]\jmath(v)\longrightarrow T_0(v)\qquad(v\in B).
+\end{equation}
+\end{enumerate}
+\end{sourceinput}
+
+To prove \eqref{eq:multiplier}, \src{multiplier}{AllOrders.multiplier} first chooses $T_j\ge j$ of polynomial growth so that $[u_{T_{j+1}}]-[u_{T_j}]$ annihilates each of the level $j$ approximating products of the construction. The two representatives agree on the portion of the places supporting these products. The class of their difference has norm $O(j^D)$ for a fixed $D$. One then chooses a realization in which every $\jmath(v)$ for $\|v\|<1$ is within $O(j^{-D-2})$ of such a product or sum of products. This approximation, available to arbitrarily high order, is the hypothesis \src{allorders}{AllOrders}. The successive differences in \eqref{eq:multiplier} are now $O(j^{-2})$ uniformly on the unit ball. Completeness gives the continuous linear limit. We use this estimate also at the vector $R(F)$, which need not be a value of $F$.
+
+We recall how the identity of the full sum arises. For a product test the local difference of two products is expanded by
+\[
+ \prod_{\ell=1}^r u_\ell-\prod_{\ell=1}^r v_\ell
+ =\sum_{\ell=1}^r(u_\ell-v_\ell)
+                  \prod_{i<\ell}u_i\prod_{i>\ell}v_i .
+\]
+The difference factor localizes to a chart where the cut changes. After summing over the charts one recovers the difference between successive global cuts. With height truncation the sum from $-m$ through $m-1$ telescopes to the two endpoint terms. The endpoint bound and the error in removing the height truncation are the estimates of \src{totalflux}{TotalFlux}. They give zero in the limit. The extension to general tests, the logarithmic correction for the determinant and the extra column in \eqref{eq:face} are part of Input~\ref{in:series}. In particular the zero total in \eqref{eq:gen} is an identity before any specialization at a zero of an $L$-function.
+
+\begin{proposition}\label{prop:label}
+The moments $\xi=R(\AAc)$ and $\eta=-L(\AAc)/d$ exist. They satisfy
+\begin{equation}\label{eq:fibres}
+ [Z]\xi=[Z']\xi=0,\qquad
+             W_\xi(g)=-\lambda_\varphi(\Psi,g)/d,
+\end{equation}
+where $W_\xi$ is a label for $\xi$. For the cut representatives in \eqref{eq:face}, along the sequence given by the multiplier estimate,
+\begin{equation}\label{eq:hodgecut}
+                   [u_T]\xi\longrightarrow h(0)[Z_e]\eta .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At one end of the determinant range use the displayed sum in \eqref{eq:gen} and at the other use the negative of the complementary sum. Since the vector is rapidly decreasing in the norm-one quotient, the period decreases faster than any exponential at both ends. This proves existence of the moments. Applying Input~\ref{in:faces} to the additional column gives zero $R$ for every scalar projection of the face sums. With $h(0)=1$, apply Lemma~\ref{lem:quotient} to the first identity in \eqref{eq:face}, using the known realization of $\AAc$. This gives $[Z_e]\xi=0$.
+
+Next, write $\AAc=\jmath F$ as in \eqref{eq:multiplier}. Combining the two pointwise identities in \eqref{eq:face} gives
+\[
+                F_e=T_0 F+\frac{h(0)}d[Z_e](\log\nu)\AAc .
+\]
+The right side has a realization with entire Mellin period. Apply Lemma~\ref{lem:quotient} to this equality and use \eqref{eq:log} to obtain
+\[
+                0=T_0 R(F)+\frac{h(0)}d[Z_e]L(\AAc).
+\]
+But $T_0 R(F)=\lim_T [u_T]\xi$ along the chosen sequence. This proves \eqref{eq:hodgecut}.
+
+For the label, choose an index $k$ adapted to $U$ for which on the patch the cut agrees with the cut at zero on the sharp locus. In moving the endpoint from $0$ to $k$ the ordinary layers have zero $R$ by \eqref{eq:zero}. For the logarithmic layers the intervening changes vanish on this patch where $Z=0$. The support rule \eqref{eq:fibresupport} therefore kills these layers after multiplication by $[D]$. This is the choice of index and the support calculation in \src{haslabel}{Generates.hasLabel}. Now take $R$ in \eqref{eq:logpart}. The first term disappears and the second gives
+\[
+           [D]\xi=-d^{-1}[Z][L(\theta_{\Psi,U})D][x_U]^{r-1},
+\]
+which is \eqref{eq:label} with the asserted value on each represented lattice.
+\end{proof}
+
+Apply Proposition~\ref{prop:label} to both tests and call the resulting classes $\xi,\xi'$. Put $\zeta=\iota(\xi')$, and write $W=-\lambda_1/d$. The following transformation rule is the other use of the second face.
+
+\begin{sourceinput}[Reflection on the charts {\cite{gln}}]\label{in:mirror}
+If two labels satisfy $W'(g^\vee)=\nu(g)^a\overline{W(g)}$, the reflected second class in this construction has label
+\begin{equation}\label{eq:mirror}
+                (-1)^{r-1}\nu(g)^{a-r}\overline{W(g)} .
+\end{equation}
+\end{sourceinput}
+
+In the calculation of \src{mirror}{HasLabel.mirror} the dual lattice inverts the density, and the reversal of a cut uses $S_{-j}(\Delta^{-1})=1-S_j(\Delta)$. Rewriting the second fibre in terms of the first contributes the density once and the negative density for each of the $r-1$ cut factors. More precisely, \src{second}{second\_fibre} gives, with $x$ a cut, $y$ the dual cut and $D$ supported on the chart,
+\[
+       [Z'][D][y]^k=[Z][(-1)^k\Delta^{k+1}D][x]^k
+                                     \qquad(k\ge0).
+\]
+The case $k=0$ is the change of fibre, and the induction multiplies the label at each step by $-\Delta$ using the slope of the reversed cut. Thus the factor multiplying the transported value is $\Delta(-\Delta)^{r-1}$. The chart identity for the second fibre and compatibility on overlaps are needed for this substitution. In particular the power $-r$ in \eqref{eq:mirror} is independent of the location of the zero.
+
+By \eqref{eq:dual}, \eqref{eq:fibres} and \eqref{eq:mirror}, the following two classes $X$ satisfy $[Z]X=0$ and have label $\kappa\nu(g)^b\overline{W(g)}$ with
+\begin{equation}\label{eq:table}
+\begin{array}{c|cc}
+ X& b&\kappa\\ \hline
+ \xi^*&0&1\\
+ \zeta&2\sigma-r&(-1)^{r-1}.
+\end{array}
+\end{equation}
+The rest of the pairing calculation is the same in the two rows.
+
+\section{The two pairings}\label{sec:pairings}
+
+In this section we use the period for $\phi_1$, and put $\lambda=\lambda_1$. We first describe the summation on lattices that occurs when a theta layer is paired with $X$. Its change of variables formula is essential.
+
+\subsection{The total of a function on lattices}
+
+In the sum below use the charts $U$ with trivial torsion subgroup and invertible residue matrix, called \src{clean}{Clean} in the source. At a sharp place on such a chart the field structure gives a representative $g\in G$. Let $A_U,B_U$ be the two endpoint divisors, called \texttt{first} and \texttt{last}, with sharp values $a_U,b_U$. For a supported divisor $D$ put
+\begin{equation}\label{eq:localdeg}
+              d_U(D)=I\big([Z][D]([A_U][B_U])^{r-1}\big).
+\end{equation}
+A function $\Phi$ of the represented lattice has total $T(\Phi)$ when on each such chart it has a supported representative $D_U$ with sharp values $\Phi(g)t_U$, the multiplier of $t_U$ is continuous in the frame coordinates there, and the sum $\sum_U d_U(D_U)$ converges unconditionally to $T(\Phi)$. The other charts contribute zero. The choice of representative does not affect the answer by \eqref{eq:fibresupport}. We use this notation only for functions for which the representatives and sums exist. In particular this is a sum of intersection numbers. Substitution of Haar measure on $G$ here would change the answer.
+
+\begin{sourceinput}[Local intersections and transport {\cite{gln}}]\label{in:charts}
+For the supported divisors and cuts occurring in Input~\ref{in:series} the following rules hold.
+\begin{enumerate}
+\item On a chart we may use representatives of the cuts with sharp values given by \eqref{eq:jump} in the products with $[Z][D]$. For a cut $x_k$ of index $k$ put $w_k=1-S_k(\Delta)$. Then
+\begin{equation}\label{eq:slope}
+ \begin{aligned}
+ {}[Z][D]([x_k]-[B_U])&=[Z][w_kD]([A_U]-[B_U]),\\
+             {}[Z][D][B_U]^r&=0 .
+ \end{aligned}
+\end{equation}
+Here $w_kD$ is again supported on the chart.
+\item For the rapidly decreasing chart sums below, if $\Phi(a(t)g)=c\,\Phi'(g)$, then
+\begin{equation}\label{eq:transport}
+                      T(\Phi)=e^{rt}c\,T(\Phi').
+\end{equation}
+\item For $D\ge0$ one has $(-1)^{r-1}d_U(D)\ge0$. Given any $g\in G$, a chart representing $g$ can be chosen with an exceptional place of positive weighted time there. A nonnegative supported divisor bounded below by a positive multiple of that time on a neighborhood of this lattice has nonzero degree on that chart.
+\end{enumerate}
+\end{sourceinput}
+
+\emph{Products of cuts.} The pointwise equation $x_k-b_U=w_k(a_U-b_U)$ follows from \eqref{eq:jump}. Moving $w_k$ inside the brackets of $D$ in \eqref{eq:slope} is the assertion \src{slope}{z\_slope}. The vanishing of the $r$th power is \src{leave}{leave\_pow}. Suppose now that $S_0=1$ on the sharp part where $D$ is nonzero. In a product with $[Z][D]$ we can replace $[x_U]^{r-1}$ by $[B_U]^{r-1}$. Multiply the first identity of \eqref{eq:slope} by $[B_U]^{r-1}$. Both terms containing $[B_U]^r$ disappear, leaving
+\[
+        [Z][D][B_U]^{r-1}[x_k]
+            =[Z][w_kD][B_U]^{r-1}[A_U].
+\]
+We can repeat this calculation since the new supported divisor still satisfies the same condition on $S_0$. For $r-1$ cuts the result is
+\begin{equation}\label{eq:cutdegree}
+ I\left([Z][D][x_U]^{r-1}\prod_{\ell=1}^{r-1}[x_{k_\ell}]\right)
+         =d_U\left(D\prod_{\ell=1}^{r-1}(1-S_{k_\ell}(\Delta))\right).
+\end{equation}
+This is \src{cuts}{num\_cuts}. In particular the factors are the complements of the values of the cutoff.
+
+\emph{Change of variables.} To explain the power in \eqref{eq:transport}, put $A=a(t)$. A translated chart need not belong to the chosen atlas. On the part of $U$ carried to a chart $U'$ the two endpoints both change by the same amount,
+\[
+                  -\mathcal G_{\mathfrak c}(A^{-1}\theta),
+\]
+where $\mathfrak c$ denotes the chain at the original place and the action on $\theta$ is that on tests. This is \src{movetimes}{Moves.times}. The change is principal by \src{gprincipal}{cls\_G}, so the endpoint classes in \eqref{eq:localdeg} agree on the overlap after pullback. The length of the interval is unchanged. Apportion this length by the product of the two chart weights, and denote the resulting contribution for $\Phi'$ by $b_{U,U'}$. The contribution for $\Phi$ on the translated part is $c\,\nu(A)^r b_{U,U'}$, with $c$ as in part~2. Indeed the representatives agree up to $c$ after pullback and $I$ scales on pullback by $\nu(A)^{-r}$. Summing first over $U'$ recovers the degrees for $\Phi'$, and summing first over $U$ gives the transported degrees. The finite overlap at bounded height and the rapid decay in chart height justify the interchange in \src{move}{HasTotal.move}.
+
+\emph{Nonvanishing.} The sign in part~3 comes from using $A_U$ and $-B_U$ as the two positive factors on the chart. The action moves the full-rank lattice stage of \eqref{eq:exceptional} to the prescribed lattice. The comparison of the local volume with the nonzero intersection in \eqref{eq:exceptional} is the positive volume theorem of \cite{gln}.
+
+It follows in particular that
+\begin{equation}\label{eq:positive}
+ \Phi(g)\in c\R_{\ge0}\ \text{for all }g,\qquad
+ \Phi(g_0)\ne0\quad\Longrightarrow\quad T(\Phi)\ne0
+\end{equation}
+for a constant $c\ne0$. Indeed the representatives for $\Phi/c$ can be replaced by the positive parts of their real parts, since their sharp values are unchanged. All degrees then have the same weak sign. By continuity, at the chart in part~3 for $g_0$ the degree is nonzero.
+
+\subsection{Computing one layer}
+
+For $v>0$ put
+\begin{equation}\label{eq:kernel}
+ K_j(v)=(1-S_j(v^{-1}))^r-(1-S_{j+1}(v^{-1}))^r .
+\end{equation}
+These functions are nonnegative, have compact support in $(0,\infty)$ and satisfy $K_{j-1}(qv)=K_j(v)$. For one of the two rows of \eqref{eq:table} let
+\[
+  W_X(g)=\kappa\nu(g)^b\overline{W(g)},\qquad
+  \Theta_g(\gamma)=\theta_{\Psi_1(g\,\cdot\,)}(\gamma),\qquad
+  \GG_X(\gamma)=I(\AAc(\gamma)X).
+\]
+
+\begin{lemma}\label{lem:shell}
+There is a pointwise convergent expansion $\GG_X=\sum_{i\ge0}a_i$ in which each $a_i$ has an entire Mellin period and $M_j(a_i)=0$ for $0\le j\le o$. For $i\ge0$ we have
+\begin{align}
+ a_{i+1}(\gamma)
+   &=T\big(g\mapsto K_{-2-i}(\nu(g))W_X(g)\Theta_g(\gamma)\big),\label{eq:layer}\\
+ L(a_1)&=T\big(g\mapsto K_{-2}(\nu(g))W_X(g)\lambda(g)\big).\label{eq:lea}
+\end{align}
+Furthermore $R(\GG_X)=I(\xi X)$.
+\end{lemma}
+
+\begin{proof}
+Apply the continuous linear map $Y\mapsto I(YX)$ to \eqref{eq:gen} at $k=0$. The logarithmic terms vanish since $[Z]X=0$. Take $a_i$ to be the remaining layer $j=-1-i$. The assertions on each fixed layer follow from \eqref{eq:zero} and the fixed-layer convergence in Input~\ref{in:series}. Compatibility of moments with the linear map gives the last assertion.
+
+In \eqref{eq:flux} use the label \eqref{eq:label} of $X$ on the supported divisor containing $J_{U,j}$. For $j\le-2$, wherever $S_{j+1}-S_j$ is nonzero, \eqref{eq:step} gives $S_0=1$, since $(26/25)q^{-1}<25/26$. Thus \eqref{eq:cutdegree} applies. Write $u=1-S_j(\Delta)$, $v=1-S_{j+1}(\Delta)$. The jump and the $r-1$ cuts together contribute
+\[
+          (u-v)\sum_{a=0}^{r-1}v^a u^{r-1-a}
+                  =u^r-v^r=K_j(\nu(g)).
+\]
+The other factors are $W_X(g)\Theta_g(\gamma)$. On summing the local degrees this gives \eqref{eq:layer}, including its convergence by the chart bounds in \src{steps}{Generates.steps}. Taking the first nonvanishing moment at this \emph{one} layer replaces $\Theta_g$ by $\lambda(g)$ and proves \eqref{eq:lea}. The layer $j=-1$ was left out of the degree calculation because the cut at zero need no longer be fully on.
+\end{proof}
+
+\subsection{Dilation and multiplicity}
+
+\begin{proposition}\label{prop:dilation}
+For the classes constructed above, $I(\xi\xi^*)=0$ and $I(\xi\zeta)\ne0$.
+\end{proposition}
+
+\begin{proof}
+Put $t=\log q$ and $H=\GG_X-a_0$. Since $R(a_0)=0$, we still have $R(H)=I(\xi X)$. By \eqref{eq:scale},
+\[
+ W_X(a(t)g)=q^{b-\overline{s_0}} W_X(g),\qquad
+ \Theta_{a(t)g}(\gamma)=\Theta_g(a(t)\gamma).
+\]
+Use \eqref{eq:transport} and $K_{j-1}(qv)=K_j(v)$ in \eqref{eq:layer}. This gives
+\[
+              a_{i+2}(\gamma)=q^{r+b-\overline{s_0}}
+                                      a_{i+1}(a(t)\gamma).
+\]
+Sum over $i\ge0$ at fixed $\gamma$, obtaining
+\begin{equation}\label{eq:difference}
+            H(\gamma)-q^{r+b-\overline{s_0}} H(a(t)\gamma)=a_1(\gamma).
+\end{equation}
+Both $H$ and $a_1$ have entire Mellin periods. By \eqref{eq:log},
+\begin{equation}\label{eq:dilate}
+            (1-q^{r+b-\overline{s_0}-s})\MM_{\phi_1} H(s)
+                            =\MM_{\phi_1} a_1(s).
+\end{equation}
+The right side vanishes to order at least $m$. In the first row of \eqref{eq:table} the factor at $s=s_0$ is $1-q^{r-2\sigma}\ne0$, so $M_{m-1}(H)=0$. This proves the first assertion.
+
+In the second row, $r+b-\overline{s_0}=s_0$. The factor has a simple zero with derivative $t$ at $s_0$, so $\MM_{\phi_1} H$ vanishes to order at least $m-1$. Differentiating $m$ times gives
+\begin{equation}\label{eq:mixed}
+ m(\log q) I(\xi\zeta)=L(a_1)
+     =\frac{(-1)^r}{d}\,T\big(g\mapsto
+         K_{-2}(\nu(g))\nu(g)^{2\sigma-r}|\lambda(g)|^2\big).
+\end{equation}
+The factor $m$ is the binomial coefficient $\binom m1$. The function inside the total is nonnegative. By \eqref{eq:scale} we may move any witness to $\lambda(g)\ne0$ along the ray to $\nu(g)=(25/26)q^2$. Then $S_{-2}(\nu(g)^{-1})=0$ and $S_{-1}(\nu(g)^{-1})=1$, so $K_{-2}(\nu(g))=1$. The assertion follows from \eqref{eq:positive}.
+\end{proof}
+
+There is a tempting incorrect shortcut here. Each $R(a_i)$ vanishes, so interchanging $R$ and the sum over $i$ would give $I(\xi X)=0$ for both choices of $X$. The rapid bounds used for a single layer do not give this interchange over the entire half-series. Equation~\eqref{eq:difference} takes the difference of the sums \emph{before} integration. The simple zero of the factor in \eqref{eq:dilate} accounts for the missing derivative.
+
+For a scalar example of precisely this phenomenon, let $D=-d/du$, $h=(D-s_0)^{m-1}e^{-u^2}$ and $g(u)=h(u)-e^{s_0t}h(u+t)$, $t>0$. With $\mathcal M h(s)=\int_\R e^{su}h(u)\,du$ we have
+\[
+          \mathcal M g(s)=(1-e^{(s_0-s)t})(s-s_0)^{m-1}
+                                     \sqrt{\pi}\,e^{s^2/4}.
+\]
+Each term of $\sum_{j\ge0}e^{js_0t}g(u+jt)$ has a transform vanishing to order $m$ at $s_0$. Yet the sum telescopes pointwise to $h(u)$, whose transform has order exactly $m-1$. Even Gaussian decay of each term separately is insufficient for the interchange.
+
+\section{Degenerating the polarization}\label{sec:cost}
+
+It remains to show that a class with zero self-pairing is orthogonal to the reflected class in the particular situation of Proposition~\ref{prop:dilation}. We isolate the geometric step. One difficulty is the passage from $[Z]\xi=0$ to $[D]\xi=0$ for a tame divisor $D$ dominated pointwise by $Z$. The proof for $\xi$ uses its local description as well as the fibre relation.
+
+\subsection{Passing from local labels to products of divisors}
+
+Use the approximation convention of Section~\ref{sec:within}. For convex divisors $H_0,H'$ consider the two sets of products
+\begin{align}
+ \mathcal U(H_0,H')&=[Z]\GG(H')\GG(H_0)^{r-1},\label{eq:typesA}\\
+ \mathcal V(H_0,H')&=\{[D]Y:0\le D\le Z,\ D\prec H',\
+                                           Y\in\GG(H_0)^r\}.\label{eq:typesB}
+\end{align}
+Only the reflected class will require \eqref{eq:typesB}.
+
+\begin{sourceinput}[Local divisor estimates {\cite{gln}}]\label{in:local}
+For the two classes $\xi,\zeta$ of Section~\ref{sec:class} there are families of admissible convex divisors at successive stages $j=0,\ldots,12$. Their members are sequences of polynomially bounded size. At each stage finitely many requirements that a divisor be sufficiently large in the convex cone can be met simultaneously. The following assertions hold, with polynomially bounded numbers of terms and coefficients, up to negligible errors.
+\begin{enumerate}
+\item For sufficiently large $H_0$ at stage zero, $\xi,\zeta$ are in the span of $\GG(H_0)^r$.
+\item For each $j<12$, for sufficiently large $H_0$ at stage zero, for each $H$ at stage $j$, and then for sufficiently large $H'$ at stage $j+1$,
+\begin{equation}\label{eq:stepclasses}
+ \begin{aligned}
+ {}[H]\xi&\in\operatorname{span}\mathcal U(H_0,H'),\\
+ [H]\zeta&\in\operatorname{span}
+                   \big(\mathcal U(H_0,H')\cup\mathcal V(H_0,H')\big).
+ \end{aligned}
+\end{equation}
+\end{enumerate}
+Here sufficiently large means above a specified member in the order in which $H_2\ge H_1$ if $H_2-H_1$ is convex. In particular, the requirement on $H_0$ in part~2 precedes the choice of $H$.
+\end{sourceinput}
+
+We explain the source of the asymmetry in \eqref{eq:stepclasses}. The construction gives approximations to each of $\xi,\xi'$ and its companion $\eta$ by sums of products $[E]\prod_{\ell=1}^{r-1}[u_\ell]$. The first factor localizes to a region of controlled lattice height, and the remaining factors agree there with exact cut divisors. The number of factors in each product is fixed. The numbers of summands, the coefficients and the relevant seminorms grow at most polynomially in the approximation parameter. This is the content of \src{explicit}{Explicit} and the estimates used in \src{far}{Generates.exists\_far}.
+
+\emph{Uniformity of the cut limits.} We give one detail of the approximation argument since \eqref{eq:hodgecut} was stated for a fixed $h$. Let $\Omega_i$ be the increasing regions of chains of controlled height at the given level, for $i\ge2$. A family of tame divisors is uniformly controlled at scale $i$ if for every approximation order in Section~\ref{sec:within} its constants are bounded by a polynomial in $i$. For a class $X$ admitting the approximations above, \src{localize}{Explicit.negligible\_mul} gives
+\begin{equation}\label{eq:omega}
+        \sup_{p\in\Omega_i}\frac{|D_i(p)|}{\omega(p)}\ll_A i^{-A}
+             \quad\text{for all }A>0
+         \quad\Longrightarrow\quad
+        \|[D_i]X\|\ll_A i^{-A}\quad\text{for all }A>0
+\end{equation}
+for uniformly controlled $D_i$. The estimate holds also for families with several indices and a common scale.
+
+Suppose now that all the Schwartz seminorms of $h_i$ are polynomially bounded in $i$, with the polynomial allowed to depend on the seminorm. For a fixed face let $w_{i,m}$ be representatives of the corresponding signed cut of $h_i$, agreeing with it on $\Omega_{\max(i,m)}$ and uniformly controlled at scale $\max(i,m)$. We use the existence of these representatives from \cite{gln}. The difference $w_{i,m+1}-w_{i,m}$ is zero on $\Omega_{\max(i,m)}$. Thus by \eqref{eq:omega} with $X=\xi$,
+\[
+ \sum_{m\ge0}\|([w_{i,m+1}]-[w_{i,m}])\xi\|
+             \ll_A\sum_{m\ge0}\max(i,m)^{-A-2}\ll_A i^{-A}.
+\]
+For each fixed $i$ compare $w_{i,\lceil T\rceil}$ with $u_T$ along the sequence in \eqref{eq:hodgecut} for $h_i$. The difference vanishes on $\Omega_T$, so \eqref{eq:omega} identifies the limit with $h_i(0)[Z_e]\eta$. It follows that
+\[
+                  [w_{i,0}]\xi=h_i(0)[Z_e]\eta
+                                     +\text{a negligible error}.
+\]
+In particular, one needs no uniform rate of convergence in \eqref{eq:hodgecut} itself. This is the deduction in \src{takes}{takes\_of\_tendsto}.
+
+\emph{Localizing a product.} On a chart, \eqref{eq:label} already has the form of \eqref{eq:typesA}. To sum it over a growing collection of charts one needs cut representatives with uniform bounds. The local calculation \src{localdef}{Frame.Local} gives the following useful description. For a fixed range of lattice heights one obtains a covering weight $E\ge0$ and real weights $E_1,E_2$ with $|E_j|\le JE$ for polynomially bounded $J$. For allowed $D$ bounded in absolute value by a polynomial multiple of $E$ one has, modulo a negligible error,
+\[
+ [D]X=[Z]\left(\left[D\frac{E_1}{E}\right]+i\left[D\frac{E_2}{E}\right]\right)[y]^{r-1},
+\]
+where ratios at $E=0$ are set equal to zero and $y$ agrees to negligible error with the cut on the enlarged sharp region. The weights $E_1,E_2$ combine the real and imaginary parts of the labels. This division by the covering weight keeps the same number of divisor factors on each chart.
+
+The proof of \src{localstep}{Frame.step} separates two reference cuts, one in each direction, from the remaining divisor. The limits \eqref{eq:hodgecut} give for the reference cuts a multiple of $[Z]\eta$ and a multiple of $[Z']\eta$, respectively. For the latter one uses
+\begin{equation}\label{eq:trade}
+                   [Z']\eta=[Z]Y_i+\text{a negligible error},
+\end{equation}
+where $Y_i$ is approximated by controlled products of $r$ divisors. Locally the label for $[Z']$ is the density of the chart, with the finite torsion multiplicity included. Applying this formula to the first factor $[E]$, then multiplying by the remaining cut factors and summing, gives the passage from the local formula to \eqref{eq:trade} in \src{trade}{Base.trade}. The estimate is for these products. It does not assert proportionality of the two fibre classes on the whole ring.
+
+\emph{The vertical error.} For real divisors suppose $|D_i|\le J_i Z$ on $\Omega_i$, with $J_i\ge1$ polynomially bounded and $D_i$ uniformly controlled. The covering estimate used in \src{vertbound}{HasLabel.vertical} gives finitely many charts with $Z\le 2\sum_U t_U$ on $\Omega_i$. Clip $D_i$ to the interval of radius $J_i\min(Z,2\sum_U t_U)$. This preserves the uniform control and changes the product with $\xi$ by a negligible error by \eqref{eq:omega}. The clipped divisor vanishes wherever $Z=0$. It splits into a sum of divisors bounded by $2J_i t_U$ in absolute value, each still zero there. Indeed, successively clip the remainder to the interval of radius $2J_i t_U$ for the next chart. For each piece the product with $\xi$ is zero by \eqref{eq:label} and \eqref{eq:fibresupport}. This proves the vertical estimate of \src{isfar}{IsFar}. In particular a single tame $D$ with $|D|\le JZ$ satisfies $[D]\xi=0$ by taking a constant family.
+
+For $\zeta$ we have the transported label, while the explicit approximations supplied at the outset were for $\xi'$ before reflection. The argument retains a residual factor $D$ bounded in absolute value by $JZ$, with $J\ge1$ polynomially bounded. The elementary identity
+\[
+                     D=2J\frac{Z+D/J}{2}-JZ,\qquad
+                  0\le\frac{Z+D/J}{2}\le Z
+\]
+accounts for the second type of product. The estimates on the clipped divisors, the exceptional parts of the charts and the uniformity of \eqref{eq:trade} are the substantive assertions invoked in Input~\ref{in:local}.
+
+Choose $H_0$ satisfying part~1 and all twelve initial requirements of part~2. With $H=H_0$ choose $H_1$ for both classes, then use $H=H_1$ to choose $H_2$, and continue through $H_{12}$. We may require $H_{12}\ge0$ pointwise by adding a sufficiently large polynomial multiple of the convex majorant $\omega$. This preserves domination in the last step. In the following calculation we suppress the approximation index $i$ on the $H_j$.
+
+\subsection{The cost of a product}
+
+For $0<\varepsilon\le1$ take
+\begin{equation}\label{eq:pol}
+        H_\varepsilon=\varepsilon^{-6}Z+\sum_{j=0}^{12}\varepsilon^j H_j,
+              \qquad X_\varepsilon=\xi+c\varepsilon^3\zeta^*,
+                   \qquad c\in\C .
+\end{equation}
+The parameter $\varepsilon$ will depend on $i$. We first keep track of the bounds which are independent of it.
+
+\begin{lemma}\label{lem:degree}
+There is a polynomially bounded sequence $d_i\ge1$, independent of $\varepsilon$, such that
+\[
+              \deg_{H_\varepsilon} Z\le d_i,\qquad
+              \deg_{H_\varepsilon} H_{12}\le d_i\varepsilon^{-6}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $B=\sum_{j=0}^{12}\varepsilon^j[H_j]$. Since $[Z]^2=0$,
+\[
+       [H_\varepsilon]^{2r-1}
+             =B^{2r-1}+(2r-1)\varepsilon^{-6}[Z] B^{2r-2}.
+\]
+The second term disappears on multiplication by $[Z]$. Every intersection of the fixed number of factors from the remaining expressions is polynomially bounded in $i$ by the size bounds and continuity. Take a common upper bound for the sums of their absolute values.
+\end{proof}
+
+\begin{lemma}\label{lem:cost}
+Fix $c$. There is a polynomially bounded $N_i\ge2$, independent of $\varepsilon$, such that for any sequence $0<\varepsilon_i\le1$ with polynomially bounded reciprocal, writing $\varepsilon=\varepsilon_i$, we have
+\[
+ \begin{aligned}
+ X_\varepsilon&\in_N\operatorname{span}\GG(H_\varepsilon)^r,\\
+ [H_\varepsilon]X_\varepsilon&\in_N\operatorname{span}
+                       \TT(H_\varepsilon,d_i\varepsilon^4).
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+The first assertion follows from $H_\varepsilon-H_0$ convex and the reality of the generators. The singular term of $[H_\varepsilon]X_\varepsilon$ is zero by \eqref{eq:table} and fibre annihilation. Consider a class of weight $w=0$ or $3$, corresponding respectively to $\xi$ and $\zeta^*$. Complex conjugation changes only the coefficients in the approximations. We keep those coefficients outside the members of $\TT$.
+
+For $j<12$ a term of type \eqref{eq:typesA} is written as
+\begin{equation}\label{eq:cost1}
+ \varepsilon^{w+j}[Z][u]Y
+       =\varepsilon^{w+5}[\varepsilon^{-6}Z]
+                            [\varepsilon^{j+1}u]Y ,
+        \qquad u\prec H_{j+1},\quad Y\in\GG(H_0)^{r-1}.
+\end{equation}
+Both scaled factors are dominated by $H_\varepsilon$. The squared scalar times the degree of the effective divisor is at most
+\[
+          \varepsilon^{2w+10}\varepsilon^{-6}d_i
+                       \le d_i\varepsilon^4 .
+\]
+In particular the scalar in \eqref{eq:cost1} is independent of $j$ because the whole factor $\varepsilon^{j+1}$ is needed to control $u$.
+
+For type \eqref{eq:typesB} we have $w=3$, so
+\[
+                 \varepsilon^{j+3}[D]Y=
+                          \varepsilon^2[\varepsilon^{j+1}D]Y .
+\]
+The effective divisor is dominated by $H_\varepsilon$ and bounded pointwise by $Z$. Its degree is at most $\deg_{H_\varepsilon}Z$ by positivity applied to the difference. Finally the last term is $\varepsilon^w[\varepsilon^{12}H_{12}]Y$ with $Y\in\GG(H_0)^r$. By Lemma~\ref{lem:degree} its cost is at most $d_i\varepsilon^6$.
+
+There are only thirteen indices, and the coefficients in the original approximations are multiplied externally by at most $\max(1,|c|)$. The errors stay negligible since multiplication by the classes of the $H_j$ costs at most a polynomial. This gives the required common $N_i$.
+\end{proof}
+
+\begin{proposition}\label{prop:orth}
+For these classes, $I(\xi\xi^*)=0$ implies $I(\xi\zeta)=0$.
+\end{proposition}
+
+\begin{proof}
+Fix $c$ and set $\gamma_i=d_i\varepsilon_i^4$. All the hypotheses of Proposition~\ref{prop:sign} hold whenever $\varepsilon_i^{-1}$ grows at most polynomially. In particular $H_{\varepsilon_i}$ has polynomially bounded size. Expanding the inequality and dividing by $\varepsilon_i^3$ gives
+\[
+ 2(-1)^r\re\big(\overline c I(\xi\zeta)\big)
+   +\varepsilon_i^3 |c|^2(-1)^r I(\zeta\zeta^*)
+            \ge -(N_i^{c'}+1)d_i\varepsilon_i .
+\]
+Choose $\varepsilon_i=i^{-A}$ with $A$ greater than the degree of a polynomial majorizing $(N_i^{c'}+1)d_i$. This choice is possible because neither $N_i$ nor $d_i$ depends on $A$. Letting $i$ tend to infinity gives $(-1)^r\re(\overline c I(\xi\zeta))\ge0$ for every $c$. Taking $c=(-1)^{r+1} I(\xi\zeta)$ proves the assertion.
+\end{proof}
+
+\subsection{How many steps are needed?}\label{sec:short}
+
+The exponents in \eqref{eq:pol} can be understood without guessing them. With $\varepsilon^{-a}Z$, weight $\varepsilon^b$ on the second class and last index $l$, the three bounds used in Lemma~\ref{lem:cost} have exponents $a-2$, $2b-2$ and $l-a$. Each must exceed $b$ for this argument. The choices $a=6$, $b=3$, $l=12$ in \cite{gln} give $4,4,6$, respectively. Thus the number of auxiliary divisors is independent of the rank, the field and the order of the zero.
+
+We record a shorter choice for the numerical argument. This variation is ours. It uses the extra factor in the degree of the scaled divisor of type \eqref{eq:typesB}.
+
+\begin{proposition}\label{prop:short}
+The first five steps of \eqref{eq:stepclasses} suffice for Proposition~\ref{prop:orth}.
+\end{proposition}
+
+\begin{proof}
+Stop at $H_5$, increasing it by a multiple of the majorant to make it nonnegative. Take
+\[
+            H=\varepsilon^{-14}Z+\sum_{j=0}^5\varepsilon^{4j}H_j,
+              \qquad X=\xi+c\varepsilon^5\zeta^* .
+\]
+As in Lemma~\ref{lem:degree}, $\deg_H Z\le d_i$ and $\deg_H H_5\le d_i\varepsilon^{-14}$. For the first type of summand write
+\[
+ \varepsilon^{4j}[Z][u]Y
+       =\varepsilon^{10}[\varepsilon^{-14}Z]
+                         [\varepsilon^{4(j+1)}u]Y .
+\]
+The cost is at most $d_i\varepsilon^{20-14}$, and the additional weight on the second class can only decrease it. For the second type write
+\[
+      \varepsilon^{4j+5}[D]Y=\varepsilon[\varepsilon^{4(j+1)}D]Y .
+\]
+Now retain the full estimate $\deg_H(\varepsilon^{4(j+1)}D)\le\varepsilon^{4(j+1)}d_i$. The cost is at most $d_i\varepsilon^{4j+6}$. Finally $\deg_H(\varepsilon^{20}H_5)\le d_i\varepsilon^6$. Thus the three exponents are at least $6$ while the mixed term has exponent $5$. The same polynomial choice of reciprocal as in Proposition~\ref{prop:orth}, with the bounds for this shorter list, proves the result.
+\end{proof}
+
+In fact five is least for this particular comparison with weights $\varepsilon^{hj}$, $h>0$, and the two other exponents $a,b$ as above. The three exponents to compare with $b$ are now $a-2h$, $2b-h$ and $lh-a$. Strict improvement in each requires $b>h$, $a>b+2h$ and $lh>a+b$, whence $l>4$. This observation concerns only these termwise bounds.
+
+\section{Completion and the sum over primes}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It suffices by Proposition~\ref{prop:partial} to prove \eqref{eq:partial}. For $r=1$ this is Proposition~\ref{prop:hecke}. For $r\ge2$, Input~\ref{in:ram} and nonvanishing at the right edge reduce the problem to \eqref{eq:open}. Given such a zero, Lemma~\ref{lem:common} and Proposition~\ref{prop:tests} supply the common periods and dual leading coefficients of Section~\ref{sec:zero}. Apply Inputs~\ref{in:sht} and~\ref{in:series} at a common level. The two faces in Input~\ref{in:faces} give the fibre annihilations of Proposition~\ref{prop:label}. By reflection and the local degree calculation, Proposition~\ref{prop:dilation} gives $I(\xi\xi^*)=0$ and $I(\xi\zeta)\ne0$. But the sign estimate and local divisor bounds give Proposition~\ref{prop:orth}, a contradiction.
+\end{proof}
+
+For a unitary isobaric sum $\pi_1\boxplus\cdots\boxplus\pi_k$, the same conclusion follows by multiplying the $\Xi_{\pi_i}$, repeating the polar factors with their multiplicities. For a real norm twist the substitution $s\mapsto s+x$ in \eqref{eq:fe} gives
+\[
+ \Xi_\pi(s+x)=\eta_\pi C_\pi^{1/2-(s+x)}
+                      \Xi_{\widetilde\pi}(1-s-x).
+\]
+The two shifts are opposite, as required by duality. This also explains the convention in the formal statement, in which the factor $C_\pi^{(s+x)/2}$ is removed from the symmetrically completed function.
+
+\begin{proof}[Proof of Corollary~\ref{cor:primes}]
+For $\re s>1$,
+\[
+ -\frac{(L^S)'}{L^S}(s,\pi)
+    =\sum_{v\notin S}\sum_{k\ge1}
+             \frac{\log q_v}{q_v^{ks}}\sum_{j=1}^r\alpha_{v,j}^k .
+\]
+By Mellin inversion the sum with all prime powers and weight $W(q_v^k/X)$ is the integral of this logarithmic derivative with the indicated minus sign against $\widehat W(s)X^s\,ds/(2\pi i)$ on $\re s=2$.
+
+We include the contour argument to make clear why the error in \eqref{eq:prime} has no logarithmic factor. The function $Y=P_\pi L^S=B\Xi_\pi$ of Proposition~\ref{prop:partial} is entire of order at most one. By the proof of \eqref{eq:partial} all its zeros satisfy $\re s\le1/2$. At the two roots of $P_\pi$ in the exceptional case the partial $L$-function has a simple pole at $1+i\tau$, and the other root is on $\re s=0$. Thus clearing the poles introduces no zero to the right of the critical line. In $0<\re s<1/2$ the only possible zeros come from $B$. The zeros of each finite reciprocal factor lie on finitely many vertical lines and those of each reciprocal gamma factor on a sequence tending to the left. Choose a line $\re s=b$ with $0<b<1/2$ a positive distance from all these zeros and from $\re s=1/2$.
+
+Shift the contour to this line. To justify the shift, Hadamard factorization gives $\sum_{\rho\ne0}|\rho|^{-2}<\infty$ for the zeros of $Y$, listed with multiplicity. Off these zeros the logarithmic derivative is a constant plus $\ord_0(Y)/s$ and the sum of $1/(s-\rho)+1/\rho$ over the nonzero zeros. For $|\rho|>2|s|$ the sum is $O(|s|)$. There are $O(T^2)$ zeros with $|\rho|\le 4T$, so in each of $[T,T+1]$ and $[-T-1,-T]$ we can choose a height at distance at least $T^{-4}$ from their ordinates for large $T$. This gives polynomial bounds on the horizontal segments and on the new vertical line. Repeated integration by parts gives arbitrary power decay of $\widehat W$ on the strip.
+
+The pole of the partial function, when present, contributes the displayed main term. The zeros crossed contribute in absolute value at most
+\[
+                \sqrt X\sum_{\re\rho>b}|\widehat W(\rho)|
+                        \ll_{\pi,S,W}\sqrt X ,
+\]
+and the remaining integral is $O_{\pi,S,W}(X^b)$. Finally, by Input~\ref{in:ram} and the elementary Chebyshev bound $\sum_{q_v\le y}\log q_v\ll_F y$, the terms with $k\ge2$ contribute
+\[
+        \ll_{\pi,W} \sqrt X+X^{1/3}\log(2X)\ll_{\pi,W}\sqrt X .
+\]
+Indeed $q_v^k\ll_W X$ on the support, and the bound for prime ideals follows by grouping them above rational primes. This proves \eqref{eq:prime}.
+\end{proof}
+
+\section{Correspondence with the Lean development}\label{sec:dictionary}
+
+We use revision \href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\texttt{9924a353b78b}} of \cite{gln}. In the tables, an identifier links to its declaration in that revision. Names are shortened by omitting namespaces where the file makes the meaning clear. Some rows correspond to several successive lemmas, and the analytic deduction of Corollary~\ref{cor:primes} is included here for interpretation.
+
+\emph{The statement.} In \texttt{Results/Main.lean} consider the first conjunct of \src{bundle}{grandRiemann},
+\[
+                  \src{standard}{riemann\_hypothesis\_standard\_and\_pairs}.
+\]
+Its second group of assertions consists of the isobaric, cuspidal and pair statements, in that order. Thus the projection of the bundled proof to the cuspidal clause is
+\[
+                \texttt{Results.grandRiemann.1.2.1.2.1}.
+\]
+The proof placeholder on the corresponding line of \src{challenge}{Challenge.lean} belongs to the comparator target. The proof is in the implementation modules.
+
+The variable $k$ of \src{cuspidal}{GrandRiemannCuspidal} ranges over number fields in a fixed algebraic closure of $\Q$. The type \src{cf}{CF} consists of a positive integer $r$ and a cuspidal representation of rank $r$. In \src{iscusp}{IsCusp} the restriction to $\ker\nu$ is a nonzero irreducible right invariant space of continuous square-integrable cusp forms on the quotient. Closure is relative to the continuous cuspidal functions in the $L^2$ norm, as specified by \src{closedinv}{ClosedInv} and \src{cusprep}{CuspRep}. The action on the split central ray is exponential, and \src{unitary}{Cusp.Unitary} requires its exponent to have real part zero. These representation spaces and the individual eigenforms of Section~\ref{sec:reduction} have different definitions.
+
+For the unitary member $\pi$ of the real twist decomposition, \src{poles}{poles} records one copy of $\tau$ precisely in the first case of \eqref{eq:polar}. The formal predicate \src{completed}{IsEntireCompletedLFunction} for the twist requires an entire $\Xi$ of order at most one and the product identity
+\[
+ \prod_{v\nmid\infty} L_v(s,\Pi)
+ =\frac{\Xi(s)}{P_\pi(s+x)}\prod_{v\mid\infty}L_v(s,\Pi)^{-1}
+                   \qquad(\re s>1-x).
+\]
+Thus the comparison with our convention is by uniqueness of continuation. The field \texttt{equation} of \src{riemann}{Riemann} gives the reflected equation and the zero assertion. The other fields assert that the local epsilon factors are almost everywhere trivial, identify the conductor and specify the behavior of the parameters under duality. In the source \src{singleton}{Grand.cuspidal} uses \src{unitarytwist}{exists\_unitary} and applies the twisted part of the isobaric theorem to a singleton. The proof in this paper substitutes Proposition~\ref{prop:partial} for this last use of the isobaric theorem.
+
+\smallskip
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical assertion & Declaration in \cite{gln}\\
+\midrule
+Completed equation and zeros & \src{riemann}{Riemann}, \src{cuspidal}{GrandRiemannCuspidal}\\
+Conductor normalization & \src{isxi}{Grand.isXi}, \src{isobaric}{Grand.isobaric}\\
+Passage to a singleton & \src{singleton}{Grand.cuspidal}\\
+Eigenform and \eqref{eq:satake} & \src{eigen}{Eigenform}, \src{satake}{HasSatake}\\
+Input~\ref{in:ram} & \src{ram}{RamanujanBound.Main.ramanujan}, \src{tempered}{IsForm.tempered}\\
+Partial products, $r=1$ & \src{rankone}{FormsOfAllRanks.Main.rankOne}\\
+Partial products, $r\ge2$ & \src{all}{FormsOfAllRanks.Main.riemannHypothesis}\\
+Common zeros of integrals & \src{critical}{FormsOfAllRanks.Main.criticalLine}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+For the short reduction in Proposition~\ref{prop:partial} the two statements needed from this table are \src{rankstatement}{RankOne} and \src{partial}{RiemannHypothesis}. The former writes the partial product with denominator $(s-1-i\tau)^k$, $k\le1$, and an entire numerator having no zero in $\re s>1/2$. The latter gives an entire partial product with no zeros in $\re s>1/2$. The assertion \src{integrals}{CriticalLine} on common zeros of all zeta integrals is a parallel conclusion of the development.
+
+\emph{Scope of the dependency count.} The three direct imports of \src{all}{AllRanks.Main} supply the contradiction from the intersection and series hypotheses, the generating series and the existence of the intersection data. Counting each local module once, their union together with that file contains $8{,}118$ files, all under \texttt{GaussianModel}, of which $1{,}188$ are under \texttt{AllRanks}. This count includes the $702$ files reached from \src{rankproof}{CuspForms/RankOne.lean} and the $6{,}563$ reached from \src{ram}{Ramanujan/Main.lean}. Exactly $1{,}555$ files in the all-ranks count are outside the Ramanujan import set. The corresponding count for \src{bundle}{Results.Main} is $128{,}001$. These are transitive source import counts, excluding external libraries. They give a reproducible upper bound on the files to consult for this route. They do not measure the dependencies of an individual elaborated proof term. In particular the theorem giving the sign contradiction is conditional on an instance supplying the theta series. Reading its file alone would miss the construction in \src{series}{GeneratingSeries/Main.lean}.
+
+\emph{Rank one.} The following entries are under \texttt{GaussianModel/Foundations}. The first four rows lead to the geometric hypotheses of Input~\ref{in:curve}. One can instead take \src{weilbound}{Join.weilBound} directly and start at Section~\ref{sec:landau}.
+
+\smallskip
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Declaration\\
+\midrule
+Planar estimate and initial model & \src{planar}{Seed.claim}, \src{cube}{initialChargedBitModelsExist\_of\_seedClaim}\\
+Prime code & \src{code}{Code}, \src{enough}{Theta.enough\_codes}\\
+Sections and graphs & \src{joina}{Join.theoremA}, \src{joinb}{Join.theoremB}\\
+Height \eqref{eq:height} and periods & \src{height}{IsKernel.ht\_le}, \src{orbit}{Curve.exists\_orbit}\\
+B\'ezout comparison & \src{bezout}{Curve.bezout}, \src{cross}{IsBump.crossings}\\
+Lemma~\ref{lem:cross} and powers & \src{balance}{crossings\_of\_bezout}, \src{primes}{primes\_le}\\
+Proposition~\ref{prop:weil} & \src{flows}{weilBound\_of\_flows}, \src{bounds}{WeilBound.exists\_bounds}\\
+Lemma~\ref{lem:landau} & \src{landau}{Residues.converges}, \src{reszero}{WeilBound.residue\_eq\_zero}\\
+Lemma~\ref{lem:cyclic} & \src{resneg}{WeilBound.residue\_nonpos}, \src{cyclic}{exists\_poles\_cyclic}\\
+Identity \eqref{eq:subgroups} and real zeros & \src{frob}{sum\_frobWeight\_one}, \src{subfield}{residue\_subfield}\\
+Hecke characters & \src{hecke}{GaussianFoundations.Main.hecke\_ideles}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+\newpage
+\emph{Higher rank.} The remaining entries are under \texttt{GaussianModel/AllRanks}. The integer called $n$ in the geometric files is $r[F:\Q]$ in this paper. The names \texttt{frank} and \texttt{fdeg} recover $r$ and $d$. The zero in \src{zero}{Zeta.Zero} is $s_0$ on the left of the shifted line. Its field \texttt{o} is one less than the order of the zero used to construct it.
+
+\smallskip
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Declaration\\
+\midrule
+Partial product and divisibility & \src{entire}{exists\_isPartialLFunction}, \src{vanishes}{vanishes}\\
+Edge of the strip & \src{edge}{ne\_zero\_on\_edge}, \src{noedge}{Edge.not\_zeros}\\
+Proposition~\ref{prop:tests} & \src{leading}{exists\_leading}, \src{pair}{exists\_pair}, \src{dualzero}{nonempty\_zero}\\
+Input~\ref{in:faces} & \src{cancel}{cancels}, \src{momentsecond}{moment\_second}, \src{root}{IsRoot.exists\_root}\\
+Determinant exponent \eqref{eq:chidet} & \src{det}{num\_comap}, \src{action}{Setting.num\_act}, \src{detfactor}{numbers\_act}\\
+Input~\ref{in:sht} & \src{shtukas}{nonempty\_shtukas}, \src{setting}{Limit.exists\_setting}\\
+Fibre and support \eqref{eq:fibresupport} & \src{zp}{class\_fibreWeight}, \src{square}{z\_mul\_z}, \src{support}{z\_mul\_prod\_eq\_zero}\\
+Lemmas~\ref{lem:string} and~\ref{lem:repeat} & \src{kernel}{HasString.mem\_kernel}, \src{repeat}{sign\_free}, \src{signed}{Sign.signed}\\
+Input~\ref{in:limit} and Proposition~\ref{prop:sign} & \src{classes}{Classes.sign}, \src{sign}{sign\_within}\\
+Lemma~\ref{lem:quotient} & \src{reskill}{HasRes.eq\_zero}, \src{resunique}{HasRes.unique}\\
+Input~\ref{in:series} & \src{generates}{Generates}, \src{series}{Series.hasSeries}\\
+Proposition~\ref{prop:label} & \src{fibre}{fibre}, \src{hodge}{hodge\_limit}, \src{haslabel}{hasLabel}\\
+Input~\ref{in:mirror} & \src{second}{second\_fibre}, \src{mirror}{HasLabel.mirror}\\
+Cut calculation \eqref{eq:cutdegree} & \src{slope}{z\_slope}, \src{leave}{leave\_pow}, \src{cuts}{num\_cuts}\\
+Input~\ref{in:charts} & \src{total}{HasTotal}, \src{scale}{HasTotal.scale}, \src{nonzero}{HasTotal.ne\_zero}\\
+Lemma~\ref{lem:shell} & \src{numstep}{num\_step}, \src{steps}{Generates.steps}\\
+Proposition~\ref{prop:dilation} & \src{telescope}{telescope}, \src{izero}{res\_eq\_zero}, \src{ine}{res\_ne\_zero}\\
+Input~\ref{in:local} & \src{trade}{Base.trade}, \src{localstep}{Frame.step}, \src{iter}{orthogonal\_of\_steps}\\
+Lemmas~\ref{lem:degree} and~\ref{lem:cost} & \src{degrees}{Ladder.degrees}, \src{cost}{Ladder.cost}\\
+Proposition~\ref{prop:orth} & \src{orth}{Ladder.orthogonal}, \src{nopair}{not\_isPair}\\
+Exclusion of zeros & \src{empty}{isEmpty\_zero}, \src{right}{ne\_zero\_on\_right}, \src{euler}{exists\_euler}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+
+\emph{Verification.} Sutherland \cite{Sutherland} gives an independent report on the comparator challenge. The hashes of the challenge and configuration files in the revision used here agree with those in his report. The update of December~29, 2026 at 06:34 UTC recorded four checks passing, two still running and two giving no verdict owing to the size of the export. A comparison against the challenge tests the formal statements specified there. The identification of their hypotheses and normalizations with the classical ones is a separate mathematical question.
+
+\section*{AI use declaration}
+Neon produced a preliminary exposition from the Lean sources. OpenAI's Codex assisted with tracing the declarations, reconstructing the arguments in conventional notation, preparing the manuscript and checking the source correspondence. Its contributions include the shorter choice of weights in Proposition~\ref{prop:short}. The mathematical results attributed to the anonymous author are from \cite{gln}.
+
+\clearpage
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

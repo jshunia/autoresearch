@@ -1,0 +1,17 @@
+Title
+The anonymous proof of the Grand Riemann hypothesis
+
+Author
+Joseph M. Shunia
+
+Primary category
+math.NT
+
+Abstract
+We present a mathematical exposition of the proof of the Grand Riemann hypothesis in the anonymous Lean repository constantterm/gln, released in December 2026. We isolate the argument for the standard $L$-function of a cuspidal automorphic representation of $\mathrm{GL}_r$ over a number field. In rank one a bound for the intersection of two translates of a graph gives a one-sided estimate for primes with a square-root error. In higher rank the critical line enters through the dilation of a single intersection number. A zero off the line gives a class with vanishing self-pairing. Its pairing with a reflected class is a nonzero multiple of a positive weighted sum of squares. We explain why a quantitative Hodge inequality forces this second pairing to vanish as well. The argument applies to zeros of arbitrary multiplicity. We give the uniform estimates needed as the polarization degenerates and a choice of weights reducing the final twelve steps to five. We distinguish the geometric and analytic inputs invoked from the repository and give a correspondence between the principal results and their Lean declarations.
+
+Comments
+35 pages. Includes a correspondence with Lean declarations at a fixed source revision.
+
+MSC 2020
+11M41 (primary), 11F66, 11M26, 11R42 (secondary)
