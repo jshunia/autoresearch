@@ -1,0 +1,527 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=6.42in,height=9.06in,hcentering,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,54,87}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+
+\newcommand{\manuscripttitle}{A quantitative Nagao formula for elliptic K3 surfaces}
+\newcommand{\manuscriptkeywords}{Nagao's formula, elliptic K3 surfaces, Mordell--Weil group, Frobenius averages, pure Galois representations, Kummer surfaces}
+\hypersetup{pdftitle={\manuscripttitle},pdfauthor={Joseph M. Shunia},
+ pdfsubject={Frobenius averages and Mordell--Weil characters of elliptic K3 surfaces},
+ pdfkeywords={\manuscriptkeywords}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\numberwithin{equation}{section}
+
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\gln}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L#1}{#2}}
+\newcommand{\results}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean\#L#1}{#2}}
+\newcommand{\sourceversion}{\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\texttt{constantterm/gln}, revision \texttt{9924a353b78b}}}
+
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+
+\title{\manuscripttitle}
+\author{Joseph M. Shunia}
+\address{Independent researcher, Ann Arbor, Michigan, United States}
+\email{jshunia@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 11G40. Secondary 11G05, 11M26, 14J27, 14J28}
+\keywords{\manuscriptkeywords}
+
+\begin{document}
+
+\begin{abstract}
+Let an elliptic K3 surface with a section be defined over a number field. Assuming analytic continuation, the functional equation, local purity, and the Riemann hypothesis for the $L$-functions of the relevant pure Galois representations, we recover the character of its geometric Mordell--Weil group from averages of fibre counts over primes in individual Frobenius classes. The error for the logarithmically weighted sum up to $X$ is $O(\sqrt X\log^2 X)$ and becomes $O(\sqrt X)$ with a fixed smooth weight. Summing over the classes gives Nagao's rank formula. We give an explicit bound for a finite weighted sum which recovers the rank by rounding; it depends only on the field, a set of excluded primes, and the fibre configuration. A finite family of twists recovers the entire rational Galois representation without a prescribed splitting field. For a Kummer surface over $\Q$, two twists suffice and we carry out the calculation up to $2^{19}$.
+\end{abstract}
+
+\maketitle
+\markboth{\manuscripttitle}{\manuscripttitle}
+
+\section{Introduction}\label{sec:intro}
+
+Let $K$ be a number field, $d=[K:\Q]$, and let
+\[
+                    f:S\longrightarrow\mathbf P^1_K
+\]
+be an elliptic fibration with a section on a smooth projective K3 surface. Denote its generic fibre by $E/K(t)$. Write $G_K=\Gal(\overline K/K)$ and put
+\[
+ M=E(\overline K(t))\otimes_\Z\Q,\qquad
+ m=\rank E(K(t)).
+\]
+Here $\overline K(t)$ is the function field after extending the constants. The group of sections is finitely generated, even in the isotrivial case considered below. The action on $M$ factors through a finite quotient.
+
+For a finite place $v$ write $q_v=\#k_v$ for the residue cardinality. We omit a finite set $\Sigma$ as in Section~\ref{sec:geo}. For $t\in\mathbf P^1(k_v)$ put
+\begin{equation}\label{eq:nagao}
+ A_v=\frac{1}{q_v}\sum_{t\in\mathbf P^1(k_v)}a_v(t),\qquad
+ a_v(t)=\tr\big(\Frob_v\mid H^1_{\mathrm{\acute et}}
+       ((S_{v,t})_{\overline{k}_v},\Q_\ell)\big).
+\end{equation}
+We use geometric Frobenius and $\ell$ different from the residue characteristic. For a smooth fibre, $a_v(t)=q_v+1-\#S_{v,t}(k_v)$. For a singular fibre we take its first cohomology as written. This convention is important for the exact finite formula. Primes of every residue degree occur in the sums below.
+
+\begin{theorem}\label{thm:char}
+Let $L/K$ be finite Galois with group $G$ such that $G_L$ acts trivially on $M$. Enlarge $\Sigma$ to include the primes ramified in $L$. For a conjugacy class $C\subset G$ let $\chi_M(C)$ be the trace of a member on $M$. Under Hypothesis~\ref{hyp:G}, for $X\ge1$ we have
+\begin{equation}\label{eq:cheb}
+ -\sum_{\substack{v\notin\Sigma,\ q_v\le X\\\Frob_v\in C}}
+         A_v\log q_v
+     =\frac{|C|}{|G|}\chi_M(C) X+O_{S,f,K,L}(\sqrt X\log^2(2X)).
+\end{equation}
+For $W\in C_c^\infty(0,\infty)$, replacing the cutoff by $W(q_v/X)$ multiplies the main term by $\int_0^\infty W(u)\,du$ and gives an error $O_{S,f,K,L,W}(\sqrt X)$.
+\end{theorem}
+
+For the sum over all primes we need no splitting field. With just the untwisted analytic input, for $X\ge1$,
+\begin{equation}\label{eq:rank}
+         -\sum_{v\notin\Sigma,\ q_v\le X} A_v\log q_v
+                 =mX+O_{S,f,K}(\sqrt X\log^2(2X)).
+\end{equation}
+As usual, implied constants may depend on an enlarged excluded set. In \eqref{eq:cheb}, the identity class measures the geometric rank over the constants. Averaging the character over a subgroup $J\le G$ gives the rank over $L^J(t)$. A quadratic example in Section~\ref{sec:kummer} shows why replacing $\chi_M(C)$ by $m$ would give the wrong answer.
+
+Nagao \cite{Nagao} proposed recovering the rank from point counts. Rosen and Silverman \cite{RS} related the rank to the analytic Tate conjecture for the surface. Hindry and Pacheco \cite{HP} developed the trace calculation for fibrations of curves, including the correction for a constant part. See also \cite{HPW,Kim}. In the K3 case the divisor Tate theorem in characteristic zero and semisimplicity are known. These identify the integer in the prime sum. The additional analytic input gives a remainder, and the same calculation with finite twists gives \eqref{eq:cheb}. We give the proof since the two uses of Tate classes, before and after a finite extension, play different roles.
+
+\subsection{A finite form}
+
+For each singular geometric fibre count all its irreducible components except the one meeting the zero section. Let $b$ be the sum of these counts. Put
+\[
+ r=20-b,\quad n=rd,\quad R=\prod_{v\in\Sigma} q_v,\quad
+ w(u)=
+ \begin{cases}
+ u\log(1/u),&0<u\le1,\\
+ 0,&u>1 .
+ \end{cases}
+\]
+Thus $r$ measures the dimension remaining after removing the fibre, the section, and the indicated components. Let $Q$ be the arithmetic conductor, including the discriminant factor, of the compatible system $(V_\ell)$ in \eqref{eq:V}. Section~\ref{sec:cond} supplies a bound for $Q$ without computing local wild conductors.
+
+\begin{theorem}\label{thm:finite}
+Assume the untwisted part of Hypothesis~\ref{hyp:G}. For $X\ge256$ put
+\begin{equation}\label{eq:finite}
+ \widehat m(X)=-\frac4X\sum_{v\notin\Sigma} A_v(\log q_v)w(q_v/X),
+ \qquad B=\frac12\log Q+10n+\frac{r}{32}\log R .
+\end{equation}
+Then $|\widehat m(X)-m|\le4B/\sqrt X$. Thus $X>64B^2$ suffices to recover $m$ by rounding to the nearest integer. Any upper bound for $B$ may be used instead.
+\end{theorem}
+
+The conductor is fixed as $X$ varies. For fixed $K$, the sufficient cutoff is $O_K((1+\log R)^2)$ with an explicit constant. This estimates the largest norm needed. It says nothing about the running time of constructing a good model or of performing each point count.
+
+\subsection{Scope and organization}
+
+The passage from divisor classes to sections and the geometric computation for the Kummer surface in Section~\ref{sec:kummer} are classical. All analytic deductions, explicit bounds, and numerical conclusions below are conditional on Hypothesis~\ref{hyp:G}, whose clauses correspond to the conventional interpretation of the assertions for pure representations in the anonymous Lean repository \cite{gln}. The conditional deductions and computations presented here have no accompanying Lean formalization.
+
+Section~\ref{sec:geo} establishes the trace identity and the Galois decomposition of the orthogonal complement of the trivial and vertical classes. Section~\ref{sec:analytic} formulates Hypothesis~\ref{hyp:G} and records its correspondence with \cite{gln}. Section~\ref{sec:sums} proves Theorem~\ref{thm:char}. Section~\ref{sec:explicit} derives the explicit zero-sum and contour estimates and proves Theorem~\ref{thm:finite}. Section~\ref{sec:cond} bounds the arithmetic conductor and establishes finite recovery of the rational Galois representation $M$ without a prescribed splitting field (Theorem~\ref{thm:recognition}). Section~\ref{sec:kummer} carries out the explicit computation for $\operatorname{Km}(E_0\times E_0)$ over $\Q$.
+
+
+\section{Two trace identities}\label{sec:geo}
+
+Let $\mathcal C$ be the finite $G_K$-set of the $b$ components just counted. Choose $\Sigma$ so that outside it $S$ has smooth proper reduction, the fibration with section extends with geometrically connected fibres, and the geometric singular fibres and their components specialize with the same incidence and multiplicity data. In particular the sets of singular values and of components extend as finite \'etale sets and the component meeting the section is preserved. Such a choice is possible by spreading out the surface, the discriminant support, the components, and their intersections over a finite splitting field and then shrinking the base. This excludes finitely many primes. It does not require the components to be individually rational.
+
+Use the intersection pairing on
+\[
+ \mathcal H_\ell=H^2_{\mathrm{\acute et}}(S_{\overline K},\Q_\ell)(1).
+\]
+The classes of a fibre and the zero section span a nonsingular plane, since the fibre has square zero and meets the section once. The remaining components give mutually orthogonal blocks, one per reducible fibre, perpendicular to the plane. Each block is negative definite by the intersection lemma for a fibre, whose radical before removing a component is spanned by the full fibre. We have therefore obtained a nondegenerate subspace
+\begin{equation}\label{eq:V}
+ U_\ell\simeq\Q_\ell^2\oplus\Q_\ell[\mathcal C],
+ \qquad V_\ell=U_\ell^\perp,\qquad \dim V_\ell=22-2-b=r .
+\end{equation}
+
+\begin{lemma}\label{lem:trace}
+For $v\notin\Sigma$ and $\ell$ different from the residue characteristic,
+\[
+             -A_v=\tr(\Frob_v\mid V_\ell),\qquad |A_v|\le r.
+\]
+\end{lemma}
+\begin{proof}
+Write $q=q_v$. The cohomology in degrees one and three of a K3 surface vanishes. Smooth proper base change and the trace formula give
+\[
+ \#S_v(k_v)=1+q^2+q\tr(\Frob_v\mid\mathcal H_\ell).
+\]
+Count the same points one fibre at a time. The zeroth cohomology of each fibre contributes one. Its second cohomology contributes $q$ times the number of geometric components fixed by Frobenius. Indeed, passage to the reduced curve and then to its normalization leaves the top cohomology unchanged, and Frobenius permutes the fundamental classes after twisting. Over a rational base point the component through the zero section is fixed. Every fixed component lies over a rational point. Thus
+\[
+ \#S_v(k_v)=(q+1)^2-q A_v+q\#\mathcal C^{\Frob_v}.
+\]
+Subtracting and using \eqref{eq:V} proves the identity. The bound follows from purity of smooth proper cohomology over a finite field.
+\end{proof}
+
+The trace of $H^1$ of a singular fibre can also be read from its reduced curve. It is zero for the additive types and is $1$ or $-1$ for split or nonsplit multiplicative reduction. Dropping all singular fibres changes $A_v$ by $O_f(q_v^{-1})$. Omitting the point at infinity changes it by $O(q_v^{-1/2})$. Either change is harmless for \eqref{eq:cheb} by the elementary Chebyshev bound. We retain \eqref{eq:nagao} for Theorem~\ref{thm:finite}.
+
+\begin{lemma}\label{lem:geom}
+There is a $G_K$-equivariant decomposition
+\[
+ V_\ell\simeq(M\otimes_\Q\Q_\ell)\oplus T_\ell,
+ \qquad T_\ell=\big(\NS(S_{\overline K})\otimes_\Z\Q_\ell\big)^\perp.
+\]
+The action is semisimple and $T_\ell^{G_{K'}}=0$ for every finite extension $K'/K$.
+\end{lemma}
+\begin{proof}
+Here is the Shioda--Tate calculation \cite{Shioda}. Restrict a divisor to the generic fibre and subtract its degree times the origin. Every point of $E(\overline K(t))$ arises by closing a section. If the resulting class is trivial, subtract the zero section with its indicated coefficient and the divisor of the rational function giving the equivalence on the generic fibre. What remains is vertical. Modulo the fibre class, the vertical classes are generated by $\mathcal C$, since the omitted component in each fibre has multiplicity one. All these constructions commute with Galois action. As $\operatorname{Pic}^0 S_{\overline K}=0$, the quotient of the geometric N\'eron--Severi group by the indicated classes gives the group of sections. This also proves finite generation and finiteness of the image on $M$.
+
+The divisor subspace embeds by the cycle map and is nondegenerate by the index theorem. Projecting orthogonally off $U_\ell$ gives the asserted decomposition. Semisimplicity and the divisor Tate theorem over every number field hold for K3 surfaces, by the Kuga--Satake method and the theorems for abelian varieties. See \cite[Ch.~17, \S3.2 and Remark~3.6(ii)]{Huy}. The invariants of $\mathcal H_\ell$ over every $K'$ are therefore contained in the divisor subspace, as required.
+\end{proof}
+
+Choose an identification $\overline{\Q}_\ell\simeq\C$ to transport representations with finite image. For an irreducible complex representation $\tau$ of $G$ put
+\[
+ W_{\tau,\ell}=V_\ell\otimes\tau^\vee,\qquad
+ m_\tau=\dim_\C\Hom_G(\tau,M\otimes_\Q\C).
+\]
+Scalar extension is understood. The tensor is semisimple. Indeed the restriction to $G_L$ is semisimple, and an equivariant projection there can be averaged over the finite quotient. By Lemma~\ref{lem:geom}, the multiplicity of the trivial representation in $W_{\tau,\ell}$ is exactly $m_\tau$. In particular $m_{\ind}=m$, by descent for sections and exactness of finite group invariants in characteristic zero.
+
+
+\section{The analytic input}\label{sec:analytic}
+
+We specify the hypotheses also for the untwisted representation, for which no extension $L$ is needed. Put $r_\tau=r\dim\tau$, $n_\tau=d r_\tau$, and $\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$.
+
+\begin{hypothesis}\label{hyp:G}
+For each twist used, take the normalized finite $L$-function of $W_{\tau,\ell}$ with its true local factors. Write
+\[
+ L_\tau(s)=\prod_v\prod_{j=1}^{r_\tau}(1-\alpha_{\tau,v,j}q_v^{-s})^{-1}
+ \quad(\re s>1),\qquad |\alpha_{\tau,v,j}|\le1 ,
+\]
+padding by zeros if needed. At $v\nmid\ell$ these are the eigenvalues on inertia invariants, with geometric Frobenius. The local factors and conductor are compatible as $\ell$ varies. The conductor is
+\[
+ Q_\tau=|D_K|^{r_\tau}\prod_v q_v^{a_v(W_\tau)}
+\]
+with the local Artin exponents. For some $\mu_j\in\{0,1,2\}$ the function
+\begin{equation}\label{eq:entire}
+ F_\tau(s)=[s(s-1)]^{m_\tau}Q_\tau^{s/2}
+             \prod_{j=1}^{n_\tau}\Gamma_\R(s+\mu_j)L_\tau(s)
+\end{equation}
+is entire of order at most one, satisfies $F_\tau(s)=\epsilon_\tau\overline{F_\tau(1-\bar s)}$ with $|\epsilon_\tau|=1$, and all its zeros have real part $1/2$.
+\end{hypothesis}
+
+\subsection{Source of the hypothesis}
+
+We use the conventional interpretation of the assertions for pure representations in \sourceversion\ \cite{gln}. Here are the specific identifications. The entry point is \results{146-L150}{\texttt{Results.purity\_and\_riemann\_hypothesis}}, specifically the clause \gln{24284-L24285}{\texttt{Field.PureRepresentations}}. This is an extra input beyond a zero statement for cuspidal automorphic functions.
+
+Our representations are geometric, by smooth proper cohomology, Tate twist, direct summand, and tensoring by a representation with finite image. They are pure of weight zero at good primes by the Weil conjectures. Their Hodge indices lie in $\{-1,0,1\}$, and a finite twist has index zero. In the \gln{24120-L24157}{archimedean and local factor conventions}, splitting $\Gamma_\C(s)=\Gamma_\R(s)\Gamma_\R(s+1)$ gives exactly the three possible real shifts above. The \gln{24169-L24181}{Tate multiplicity and analytic clauses} use \gln{21822-L21825}{composition factors}; Lemma~\ref{lem:geom} identifies this multiplicity with $m_\tau$. The \gln{24241-L24267}{automorphic matching and local purity clauses} give the ramified factors, their bound in weight zero, and the \gln{19619-L19623}{conductor convention}. The zeros are those of the \gln{24158-L24162}{entire completion}, with \gln{9833-L9836}{the pole factors included} as in \eqref{eq:entire}.
+
+For clarity about the prime above $\ell$, at common good places the characteristic polynomials agree for different $\ell$ by smooth proper base change, the Weil conjectures, and the permutation description of $U_\ell$. We transport the same complex finite character each time. Under the stated automorphic matching, strong multiplicity one for isobaric sums \cite{JS81} then identifies the global representations, hence also their factors and conductors everywhere. This allows $\ell$ to be changed when reading off any one local factor. All results here are conditional on the indicated classical assertions; the links to \cite{gln} specify the mathematical interpretation being used.
+
+
+\section{Sharp and smooth sums}\label{sec:sums}
+
+Write $D_\tau=-L_\tau'/L_\tau$. In this section constants may depend on the fixed representations. The coefficient of $\log q_v$ at the first power, for $v\notin\Sigma$, is
+\begin{equation}\label{eq:local}
+    -A_v\,\overline{\chi_\tau(\Frob_v)}
+\end{equation}
+by Lemma~\ref{lem:trace}. At any power the coefficient has modulus at most $r_\tau$. If terms of the same rational prime power $p^a$ are grouped, their total with the logarithm included has modulus at most $n_\tau\log p$, since the sum of the residue degrees above $p$ is at most $d$.
+
+\begin{lemma}\label{lem:windows}
+Let $Y\ge 2$, $1\le h\le Y$, and let $g$ be smooth, supported on an interval of length $O(h)$ in $[Y/2,4Y]$ with $g^{(j)}\ll_j h^{-j}$. Then
+\[
+ -\sum_{v\notin\Sigma} A_v\overline{\chi_\tau(\Frob_v)}(\log q_v)g(q_v)
+   =m_\tau\int_0^\infty g(u)\,du+O\big(\sqrt Y\log(2Y/h)\big).
+\]
+The constant may depend on the derivative bounds.
+\end{lemma}
+\begin{proof}
+Write $\rho=1/2+i\gamma$ for the zeros of $F_\tau$, repeated with multiplicity. Hadamard factorization and the functional equation give
+\begin{equation}\label{eq:had}
+ \re\frac{F_\tau'}{F_\tau}(\sigma+it)
+   =\sum_\rho\frac{\sigma-1/2}{(\sigma-1/2)^2+(t-\gamma)^2}
+                     \quad(\sigma>1/2).
+\end{equation}
+Indeed, the sum of the real parts of the simple fractions converges absolutely since $\sum_\rho\re(\rho^{-1})<\infty$, and the remaining real constant vanishes by evaluating at a point of the critical line away from the zeros. Set $\sigma=2$. The Euler product converges absolutely there and Stirling's formula gives
+\begin{equation}\label{eq:units}
+                   \#\{\gamma:|\gamma-t|\le1\}\ll\log(2+|t|).
+\end{equation}
+
+For $\widehat g(s)=\int_0^\infty g(u)u^{s-1}\,du$, integration by parts gives on bounded strips
+\[
+ |\widehat g(\sigma+it)|\ll_N hY^{\sigma-1}(1+|t|h/Y)^{-N}.
+\]
+Integrate $D_\tau(s)\widehat g(s)$ on $\re s=2$ and move to $\re s=-1/2$. The pole at $s=1$ gives $m_\tau\widehat g(1)$, the zeros contribute $-\sum_\rho\widehat g(\rho)$, and the contribution from $s=0$ is $O(h/Y)$. The last vertical integral is $O(Y^{-1/2}\log(2Y/h))$ by the functional equation. For the horizontal sides one may take heights in each distant unit interval at distance $\gg1/\log(2+|t|)$ from all ordinates by \eqref{eq:units}. Subtracting the Hadamard logarithmic derivative at $2+it$ gives $O(\log^2(2+|t|))$ on those sides, since the distant terms decay quadratically. This also justifies the shift with the kernel used in the next section.
+
+Summing $|\widehat g(\rho)|$ by \eqref{eq:units} gives $O(\sqrt Y\log(2Y/h))$. The omitted powers $q_v^k$ with $k\ge2$ cost $O(\sqrt Y)$, since over a rational prime $p\le2\sqrt Y$ their total is $O(\log(4Y))$ and $\pi(z)\ll z/\log z$. The excluded first powers cost $O(1)$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:char}]
+For the smooth statement apply Lemma~\ref{lem:windows} on a fixed number of dilates with $h\asymp X$. For a sharp interval $(Y,Y+H]$ with $1\le H\le Y$ the error for one character is
+\begin{equation}\label{eq:short}
+ O\big(\sqrt Y\log(2Y)\log(2+H/\sqrt Y)\big).
+\end{equation}
+To see this, an endpoint strip of length $O(\sqrt Y)$ costs $O(\sqrt Y\log(2Y))$ by the elementary coefficient bound. If $H>\sqrt Y$, take a smooth increasing cutoff $\theta$, zero up to $1/8$ and one from $1/4$ on. With $u=(x-Y)/H$ use the functions
+\[
+             \phi_j(u)=\theta(2^ju)\theta(2^j(1-u)).
+\]
+Telescope from $\phi_0$ to $\phi_{\lfloor\log_2(H/\sqrt Y)\rfloor}$. Each difference is the sum of two bumps at scale $H2^{-j}$. Apply the lemma to each and use the strip estimate on the remainder. Summing \eqref{eq:short} over dyadic intervals proves the desired sharp estimate. Taking the trivial twist gives \eqref{eq:rank}.
+
+For any $c\in C$, character orthogonality gives
+\[
+ \ind_C(g)=\frac{|C|}{|G|}\sum_\tau
+                       \chi_\tau(c)\overline{\chi_\tau(g)}.
+\]
+Insert this identity and use $\sum_\tau m_\tau\chi_\tau(c)=\chi_M(c)$. This proves both assertions, and gives \eqref{eq:short} for individual classes with main term $|C|\chi_M(C)H/|G|$.
+\end{proof}
+
+
+\section{An explicit estimate}\label{sec:explicit}
+
+We now keep all constants, suppressing $\tau$ for the untwisted function. They are chosen for simplicity. Write $\psi_\R=\Gamma_\R'/\Gamma_\R$. The following bounds will be useful.
+
+\begin{lemma}\label{lem:explicit}
+For the untwisted function,
+\begin{align}
+ \sum_\rho\frac{1}{|1+\rho|^2}&\le \tfrac13\log Q+\tfrac73 n ,
+          \label{eq:zeros}\\
+ \frac1{2\pi}\int_\R\frac{|D(-1/2+it)|}{1/4+t^2}\,dt
+        &\le \log Q+32n . \label{eq:left}
+\end{align}
+\end{lemma}
+\begin{proof}
+At $\sigma=2, t=0$, \eqref{eq:had} gives
+\[
+ \frac32\sum_\rho\frac{1}{|1+\rho|^2}
+ =\frac32 m+\frac12\log Q
+       +\sum_{j=1}^n\psi_\R(2+\mu_j)+\re\frac{L'}L(2).
+\]
+The gamma terms are nonpositive, since the ordinary digamma function $\psi$ is increasing on the positive axis and $\psi(2)=1-\gamma_{\mathrm{E}}<\log\pi$, where $\gamma_{\mathrm{E}}$ denotes Euler's constant. Moreover $m\le n$ and, by the bound for rational prime powers,
+\[
+ \left|\frac{L'}{L}(\sigma+it)\right|
+ \le n\sum_{k\ge2}(\log k)k^{-\sigma}
+ \le \begin{cases}2n,&\sigma=2,\\5n,&\sigma=3/2.\end{cases}
+\]
+The last inequalities follow by separating the first two terms and integrating the decreasing tail. This proves \eqref{eq:zeros}.
+
+For $s=-1/2+it$, logarithmic differentiation of the functional equation, cancelling the polynomial factors, bounds $|D(s)|$ by
+\[
+ \log Q+5n+\sum_{j=1}^n\big(|\psi_\R(s+\mu_j)|
+                           +|\psi_\R(1-\bar s+\mu_j)|\big).
+\]
+At every argument $z$ in the sum we have
+\[
+ |\psi_\R(z)|\le 8+\log(2+|t|).
+\]
+Indeed set $u=z/2$, shift $u$ by two using the recurrence for $\psi$, and use
+\[
+ \psi(1+a)=-\gamma_{\mathrm{E}}+\sum_{k\ge1}\frac{a}{k(k+a)}
+ \qquad (a=u+1).
+\]
+Here $|1/u|+|1/(u+1)|\le4+4/3$. Since $\re a\ge0$, the summands are bounded by $\min(1/k,|a|/k^2)$. Splitting at $\lceil|a|\rceil$ and using $\psi_\R(z)=(\psi(u)-\log\pi)/2$ proves the estimate. The measure $dt/(2\pi(1/4+t^2))$ has mass one. Its integral against $\log(2+|t|)$ is below three, by splitting at $|t|=1$ and using $\log(3|t|)$ on the tails. These estimates imply \eqref{eq:left}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Mellin inversion uses $\widehat w(s)=1/(s+1)^2$. Start with all places and powers, integrating
+\[
+                 D(s)\frac{X^s}{(1+s)^2}
+\]
+on $\re s=2$ with the factor $1/(2\pi i)$. Move to $\re s=-1/2$. The residue at one is $mX/4$. The signed order of $L$ at zero is $\#\{j:\mu_j=0\}-m$, of absolute value at most $n$. There are no other poles of the integrand in the strip apart from the nontrivial zeros, whose contribution is $-\sum_\rho X^\rho/(1+\rho)^2$. Thus the error from these terms and the new line, divided by $\sqrt X$, is at most
+\[
+           \tfrac13\log Q+\tfrac73 n
+                   +\frac n{\sqrt X}+\frac{\log Q+32n}{X}.
+\]
+
+For removing higher powers use $\pi(z)\le7z/\log z$ for $z\ge2$. For example the central binomial coefficient gives $\sum_{p\le z}\log p\le4z\log 2$ by summing over dyadic powers. Splitting at $\sqrt z$ gives the asserted bound. Since $w\le1/\e$, all terms above $p$ with $q_v^k\le X$ and $k\ge2$ together cost at most $(n/\e)\log X$. In fact the same argument works for \emph{all} the terms with $q_v^k=p^a$ and $a\ge2$. Their sum in absolute value is at most
+\begin{equation}\label{eq:remove}
+       \frac{n}{\e}\pi(\sqrt X)\log X\le 6n\sqrt X .
+\end{equation}
+The excluded first powers contribute at most $(r/\e)\log R\le (r/32)\sqrt X\log R$ for $X\ge256$. Adding the bounds and using $X\ge256$ gives at most $B\sqrt X$ before multiplying by $4/X$. Now use Lemma~\ref{lem:trace}.
+\end{proof}
+
+In particular, the conclusion with the same $B$ holds if the sum in \eqref{eq:finite} uses only places of residue degree one over $\Q$. More generally we may discard any subset of first powers with $q_v=p^a$, $a\ge2$, by \eqref{eq:remove}. This observation is useful when varying the base field.
+
+
+\section{The conductor and finite recovery of the character}\label{sec:cond}
+
+For a rational prime $p$ take $\ell(p)=2$ if $p$ is odd and $\ell(2)=3$. Write $c_j(p)=v_p(|\GL_j(\F_{\ell(p)})|)$ and
+\[
+        P_j=|\GL_j(\F_2)|\,|\GL_j(\F_3)|,\qquad
+        e_v=e(K_v/\Q_p)\quad (v\mid p).
+\]
+
+\begin{proposition}\label{prop:cond}
+One may use
+\begin{align}
+ \log Q
+ &\le r\Bigl(\log|D_K|+3\log R+
+             2\sum_{v\in\Sigma} e_v c_r(p_v)\log q_v\Bigr)\label{eq:q}\\
+ &\le r\bigl(\log|D_K|+3\log R+2d\log P_r\bigr),\notag
+\end{align}
+where $p_v$ is the rational prime below $v$. For a finite-image rational representation $\tau$ of dimension $s$ unramified outside $\Sigma$, the same bound applies to $Q_\tau$ with outside factor $rs$ and $c_r,P_r$ replaced by $c_r+c_s,P_r P_s$, respectively.
+\end{proposition}
+\begin{proof}
+At $v$ use $\ell=\ell(p_v)$. Choose stable $\Z_\ell$-lattices by compactness and let $B/K_v$ be the finite Galois extension cut out by reduction modulo $\ell$, using the two representations together for a twist. Its ramification index $e$ divides the order of the relevant finite linear group or product of groups. On wild inertia reduction loses no information, since the congruence kernel is pro-$\ell$ and wild inertia is pro-$p_v$. In particular the action of the positive upper ramification groups factors through this finite quotient, even if tame inertia has infinite image.
+
+Let $a$ denote the Artin conductor exponent and $N$ the dimension. With $G_i$ the lower ramification groups of $B/K_v$, compatibility of the upper numbering with quotients gives
+\[
+ a\le N+\frac{N}{e}\sum_{\substack{i\ge1\\G_i\ne1}}|G_i|
+   \le N+\frac{2N}{e}v_B(\mathfrak D_{B/K_v})
+   \le N(3+2e_v v_{p_v}(e)).
+\]
+For the first bound integrate the codimension of the fixed space over positive upper indices, then change variables to the lower numbering. The tame codimension includes the effect of monodromy and is at most $N$. For the second bound use $|G_i|\le2(|G_i|-1)$ for nontrivial groups and the different formula. For the last bound pass to the maximal unramified subextension and take the derivative of an Eisenstein polynomial of a uniformizer of $B$. The nonzero terms of this derivative at the uniformizer have distinct valuations modulo $e$. The leading term gives the upper bound $e-1+e\,v_{K_v}(e)$ for the different exponent. See \cite[Chs.~III, IV and VI]{Serre}.
+
+Outside $\Sigma$ the conductor exponents vanish by good reduction and the choice of twist. Summing the inequalities proves the first bound. For the second, use $\sum_{v\mid p}e_v\log q_v=d\log p$ and $\sum_p c_j(p)\log p\le\log P_j$.
+\end{proof}
+
+There is a way to recover the whole character without first being given a splitting field. A uniform bound on the degrees of the \emph{representations} suffices. This keeps the estimate independent of the number of fields in any search.
+
+\begin{theorem}\label{thm:recognition}
+Let $h=r-2$ and suppose that Hypothesis~\ref{hyp:G} holds for the twists by all finite-image rational representations of $G_K$ of dimension at most $h$ unramified outside $\Sigma$. If $h=0$ then $M=0$. Otherwise set
+\[
+ B_* =rh\bigl(\tfrac12\log|D_K|+\tfrac{49}{32}\log R+
+                             d(10+\log(P_rP_h))\bigr).
+\]
+The data $K,\Sigma,b$ and the numbers $A_v$ for $v\notin\Sigma$ of rational prime norm $q_v\le X$ determine $M$ up to rational isomorphism whenever $X\ge256$ and $X>64B_*^2$.
+\end{theorem}
+\begin{proof}
+The geometric Picard number of a complex K3 surface is at most $h^{1,1}=20$. Hence $\dim M\le20-2-b=h$. Its action is unramified off $\Sigma$ by good reduction and the embedding in $V_\ell$ for $\ell\ne p_v$.
+
+Consider any candidate $\tau$ of dimension $s$ between $1$ and $h$. No irreducibility is required. The proof of Theorem~\ref{thm:finite} applies to $W_{\tau,\ell}$ with $r,n,m,Q$ replaced by $rs,ns,m_\tau,Q_\tau$. In this case
+\[
+ m_\tau=\dim_\Q\Hom_{G_K}(\tau,M).
+\]
+Indeed, the transcendental summand has no invariants over the field cutting out $\tau$. All gamma shifts remain in the same set and the proof used $m_\tau\le ns$. By Proposition~\ref{prop:cond} and monotonicity of $P_s$, the error constant is at most $B_*$. Thus, by rounding
+\[
+ -\frac4X\sum_{\substack{v\notin\Sigma\\q_v\ \text{prime}}}
+      A_v\overline{\chi_\tau(\Frob_v)}(\log q_v) w(q_v/X)
+\]
+we know the inner product of $\chi_\tau$ with $\chi_M$. The characters of candidates are part of the test, independent of the fibre counts.
+
+If two candidates $M_1,M_2$ give the same results for all tests, take $\tau=M_1,M_2$ in turn, using the zero test trivially if necessary. Subtraction gives $\langle\chi_{M_1}-\chi_{M_2},\chi_{M_1}-\chi_{M_2}\rangle=0$ on a common finite quotient. Thus their complex characters agree and the rational representations are isomorphic. For the last assertion, the space of intertwiners is defined over $\Q$ and its determinant polynomial is nonzero somewhere over $\C$, hence somewhere over $\Q$.
+
+There are only finitely many isomorphism classes to test. A finite rational linear group preserves a lattice and injects under reduction modulo $3$ on this lattice. Indeed the kernel $1+3M_s(\Z_3)$ is torsion-free by the $3$-adic logarithm. Thus the field degrees are bounded by $|\GL_h(\F_3)|$. Their discriminants are bounded by the same different estimate used above and the fixed ramification set. Hermite--Minkowski gives finiteness, and a fixed finite group has only finitely many rational representations in bounded dimension up to isomorphism. This proves the assertion without any efficiency claim for the enumeration.
+\end{proof}
+
+It suffices in practice to test particular characters if the resulting constituents already fill the dimension bound. We give an example where this happens.
+
+
+\section{A calculation over the rationals}\label{sec:kummer}
+
+Let $E_0:y^2=x^3-x$ and take the minimal elliptic surface of
+\begin{equation}\label{eq:kummer}
+                     (t^3-t)y^2=x^3-x .
+\end{equation}
+It is $\operatorname{Km}(E_0\times E_0)$, by taking the quotient by simultaneous negation and then resolving. Indeed the invariant coordinates on the open set are the two abscissae and the ratio of the ordinates. Projection to $E_0/\{\pm1\}$ on the first factor gives the fibration.
+
+We may take $\Sigma=\{2\}$. Over $\Z[1/2]$ blow up the sixteen disjoint fixed sections of $E_0\times E_0$ and then take the quotient. Locally at a fixed point negation acts by $(-1,-1)$ on two parameters, obtained by antisymmetrizing since $2$ is invertible. On a blowup chart the action is $(u,z)\mapsto(-u,z)$ and the quotient is smooth with coordinates $u^2,z$. Over each branch value $0,1,-1,\infty$ the central curve is $E_0/\{\pm1\}$ of multiplicity two, with four simple exceptional curves attached. For instance on the chart where the first parameter is $uz$ the base parameter is $u^2z^2$, exhibiting the two multiplicities. The four fibres are of type $I_0^*$. The other fibres are smooth. Thus
+\[
+             b=16,\quad r=n=4,\quad h=2,\quad R=2.
+\]
+For each odd prime $p$ put $a_p=p+1-\#E_0(\F_p)$. The four singular fibres have $H^1=0$ and the smooth fibres are quadratic twists. Hence
+\[
+ -A_p=-\frac{a_p}{p}\sum_{t\in\F_p}\left(\frac{t^3-t}{p}\right)
+                      =\frac{a_p^2}{p}.
+\]
+This makes the finite test particularly simple.
+
+For $p\equiv3\pmod 4$, pairing $t$ with $-t$ gives $a_p=0$. For $p\equiv1\pmod 4$ write $p=a^2+b'^2$ with $a$ odd and $b'$ even. Then $a_p^2=4a^2$. Indeed Frobenius commutes with the order-four automorphism defined over $\F_p$. Its centralizer in the rational endomorphism algebra is $\Q(i)$, as is seen on a two-dimensional Tate module where the automorphism has distinct eigenvalues. Frobenius is integral with norm $p$ and trace $a_p$, so corresponds to a Gaussian integer of norm $p$. Since $E_0[2]$ is rational, $4\mid p+1-a_p$ and $a_p/2$ is odd. Unique factorization in $\Z[i]$ proves the formula.
+
+Consider the trivial character and the quadratic character $\chi_{-4}$ of $\Q(i)/\Q$. The estimates for their multiplicities use exactly the same sum, since $a_p^2$ vanishes at the inert primes. By \eqref{eq:q} and its twisted form,
+\[
+ v_2(|\GL_4(\F_3)|)=1+3+1+4=9,\quad
+       \log Q_{\ind}\le84\log 2,\quad
+       \log Q_{\chi_{-4}}\le92\log 2 .
+\]
+At $X=2^{19}$ there are $43{,}389$ odd primes up to $X$, of which $21{,}658$ are split. The companion calculation gives
+\[
+ 0.996354355346\ \le\
+      \frac{4}{X^2}\sum_{2<p\le X}a_p^2(\log p)\log(X/p)
+          \ \le\ 0.996354355347 .
+\]
+The respective conditional error bounds, rounded up, are $0.382273112456$ and $0.397589645947$. Both multiplicities must be one. As $h=2$, they exhaust $M$. In particular the rank over $\Q(t)$ is one and the geometric rank is two.
+
+For reproducibility, the accompanying integer-arithmetic script \texttt{checks/kummer.py} sieves the primes and lists all pairs of positive odd and even integers with sum of squares at most $X$. It also verifies the traces by direct point counting below $2000$ and the fibre sums directly below $101$. It encloses logarithms by extracting powers of two and using, for $1\le u\le2$ and $z=(u-1)/(u+1)$,
+\[
+ 0\le\log u-2\sum_{j=0}^{27}\frac{z^{2j+1}}{2j+1}
+       \le\frac{2(1/3)^{57}}{57(1-1/9)}<2^{-80}.
+\]
+All rounding is outwards using integer arithmetic.
+
+There is an independent geometric check. Pulling \eqref{eq:kummer} back to $E_0$ identifies the sections with odd maps $E_0\to E_0$. Every such map is an endomorphism followed by translation by a point of order dividing two. After tensoring with $\Q$ this gives $\End_{\overline\Q}(E_0)\otimes\Q=\Q(i)$, with complex conjugation acting by conjugation on $\Q(i)$. Its character is $1+\chi_{-4}$, as recovered above. In \eqref{eq:cheb} the two classes therefore have traces $2$ and $0$.
+
+\section*{AI use declaration}
+OpenAI's Codex assisted with developing the conditional analytic estimates, deriving the explicit constants, writing the companion verification script \texttt{checks/kummer.py}, tracing the relevant clauses in \cite{gln}, and drafting the initial manuscript. Gemini assisted with verifying the arguments and numerical bounds, editing the exposition, and preparing the manuscript for preprint distribution. The analytic hypotheses for pure representations discussed in Section~\ref{sec:analytic} are taken from the conventional interpretation of \cite{gln}; the conditional deductions, explicit bounds, and calculations in this paper have no accompanying Lean formalization.
+
+% Retain the amsplain label style with the bibliography included inline.
+\makeatletter
+\def\@biblabel#1{#1.}
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{gln}
+{Anonymous}, \emph{\texttt{constantterm/gln}},
+  \href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{Lean
+  source and comparator challenge}, revision \texttt{9924a353b78b},
+  December~29, 2026.
+
+\bibitem{HP}
+Marc Hindry and Am{\'i}lcar Pacheco,
+  \emph{\href{https://doi.org/10.24033/bsmf.2487}{Sur le rang des jacobiennes
+  sur un corps de fonctions}}, Bull. Soc. Math. France \textbf{133} (2005),
+  275--295, \href{https://arxiv.org/abs/math/0302184}{arXiv:math/0302184}.
+
+\bibitem{HPW}
+Marc Hindry, Am{\'i}lcar Pacheco, and Rania Wazir,
+  \emph{\href{https://doi.org/10.1016/j.jnt.2004.05.016}{Fibrations et
+  conjecture de {Tate}}}, J. Number Theory \textbf{112} (2005), 345--368,
+  \href{https://arxiv.org/abs/math/0311417}{arXiv:math/0311417}.
+
+\bibitem{Huy}
+Daniel Huybrechts,
+  \emph{\href{https://doi.org/10.1017/CBO9781316594193}{Lectures on {K3}
+  surfaces}}, Cambridge Studies in Advanced Mathematics, vol.~158, Cambridge
+  University Press, Cambridge, 2016.
+
+\bibitem{JS81}
+Herv{\'e} Jacquet and Joseph~A. Shalika,
+  \emph{\href{https://doi.org/10.2307/2374050}{On {Euler} products and the
+  classification of automorphic forms {II}}}, Amer. J. Math. \textbf{103}
+  (1981), 777--815.
+
+\bibitem{Kim}
+Seoyoung Kim,
+  \emph{\href{https://doi.org/10.1016/j.jnt.2022.04.008}{The {Sato--Tate}
+  conjecture and {Nagao}'s conjecture}}, J. Number Theory \textbf{242} (2023),
+  245--277, \href{https://arxiv.org/abs/1712.02775}{arXiv:1712.02775}.
+
+\bibitem{Nagao}
+Koh-ichi Nagao,
+  \emph{\href{https://doi.org/10.1007/BF02678178}{{$\Q(T)$}-rank of elliptic
+  curves and certain limit coming from the local points}}, Manuscripta Math.
+  \textbf{92} (1997), 13--32.
+
+\bibitem{RS}
+Michael Rosen and Joseph~H. Silverman,
+  \emph{\href{https://doi.org/10.1007/s002220050238}{On the rank of an elliptic
+  surface}}, Invent. Math. \textbf{133} (1998), 43--67.
+
+\bibitem{Serre}
+Jean-Pierre Serre,
+  \emph{\href{https://doi.org/10.1007/978-1-4757-5673-9}{Local fields}},
+  Graduate Texts in Mathematics, vol.~67, Springer-Verlag, New York, 1979,
+  Translated from the French by M.~J. Greenberg.
+
+\bibitem{Shioda}
+Tetsuji Shioda, \emph{On the {Mordell--Weil} lattices}, Comment. Math. Univ.
+  St. Pauli \textbf{39} (1990), 211--240.
+
+\end{thebibliography}
+\end{document}
