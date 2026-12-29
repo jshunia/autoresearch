@@ -1,0 +1,170 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=6.42in,height=9.06in,hcentering,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,54,87}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Prime gaps and Goldbach sums with prescribed Hecke signs},pdfauthor={OpenAI Codex}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\bs}{\boldsymbol{1}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\gln}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L#1}{#2}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\title{\normalfont\bfseries Prime gaps and Goldbach sums with prescribed Hecke signs}
+\date{}
+\begin{document}
+\maketitle
+\markboth{Conditional research note}{Prime gaps and Goldbach sums with prescribed Hecke signs}
+\begin{center}\small Conditional research note \enspace$\cdot$\enspace December 29, 2026\end{center}
+
+\section{What the explicit formula gives}
+
+Cram\'er's conjecture asks whether $p_{j+1}-p_j\ll(\log p_j)^2$ for consecutive primes. To see the difficulty even under RH, take a nonnegative smooth function $w$ supported in $(0,1)$ with integral one. Write $\Lambda$ for the von Mangoldt function. For $1\le h\le x/2$ the explicit formula gives
+\begin{equation}\label{ef}
+ \sum_n\Lambda(n)w\left(\frac{n-x}{h}\right)
+    =h-\sum_\rho h\int_0^1 w(u)(x+hu)^{\rho-1}\,du+O_w(hx^{-3}),
+\end{equation}
+where the sum is over the nontrivial zeros of $\zeta$, counted with multiplicity. The error comes from the trivial zeros. On RH, integration by parts bounds each summand for $\rho=1/2+i\gamma$ by
+\[
+ \ll_{w,A} \frac{h}{\sqrt{x}}\left(1+|\gamma|h/x\right)^{-A}.
+\]
+There are $O(T\log(2T))$ ordinates of size at most $T$ for $T\ge1$. Taking absolute values therefore gives $O_w(\sqrt{x}\log(2x/h))$. This proves a prime gap bound on the scale $\sqrt{x}\log x$ after removing higher powers of primes. See also \href{https://arxiv.org/abs/1708.04122}{Carneiro, Milinovich and Soundararajan}.
+
+For $h=C\log^2 x$ the contribution of higher powers is $O_w(\log x\log\log x)$, since at most one $k$th power lies in the interval for each $k\ge2$, with weight at most $\log(2x)/k$. Thus it would suffice to bound the zero sum in \eqref{ef} from above by $(1-\epsilon)h$ for some fixed $C,\epsilon>0$ and every sufficiently large $x$. The phases include $x^{i\gamma}$ for $|\gamma|$ up to order $x/h$. Locating the zeros on the critical line leaves this cancellation problem. In particular a prime sum estimate for a fixed smooth weight on the scale $x$ cannot be applied with an unchanged constant when its relative width tends to zero.
+
+There is also a useful way to quantify the loss in averaging. Write $E(X,h)$ for the measure of $y\in[X,2X]$ for which $(y,y+h]$ contains no prime. A gap of length $2h$ starting in $[X,2X-h]$ gives $E(X,h)\ge h$. So a uniform bound $E(X,h)<h$ for $h=C\log^2 X$ would suffice, applying it with $X$ equal to the smaller prime. The mean square below, applied to $\zeta$ alone, gives only $E(X,h)\ll X\log^2 X/h$. At the proposed scale this permits exceptional sets of measure of order $X/C$.
+
+\section{An application at the logarithmic scale}
+
+Let $\pi$ be a fixed self-dual unitary cuspidal representation of $\GL_r(\A_\Q)$ with $r\ge2$. At unramified primes put $a(p)=\sum_{j=1}^r\alpha_j(p)$ in unitary normalization. Define
+\[
+ \mathcal P_\pm=\{p\ \text{unramified}:\ \pm a(p)>1/(3r)\}.
+\]
+Assume temperedness at every place and RH for the completed functions attached to $\zeta$, $\pi$ and $\pi\times\widetilde\pi$. These are the inputs taken from the classical reading of the anonymous \gln{37630-L37637}{Ramanujan and RH assertions}, including the \gln{22067-L22073}{pair assertion}. We use the usual analytic continuation, functional equations and order bounds.
+
+\begin{theorem}\label{main}
+There exist $c,C>0$ depending on $\pi$ such that for all sufficiently large $X$ and $C\log^2 X\le H\le X/4$, at least $cH$ even integers in $(X,X+H]$ each have at least $c X/\log^2 X$ representations as $p+q$ with $p\in\mathcal P_+$ and $q\in\mathcal P_-$. Both primes can be taken in $[X/3,3X/4]$.
+\end{theorem}
+
+\newpage
+\section{The mean square in short intervals}
+
+For $-r\le t\le r$ use
+\[
+ P_\pm(t)=\frac{t^2\pm rt-1/2}{2r^2}
+       \le \bs_{\{\pm t>1/(3r)\}} .
+\]
+Indeed $u^2+ru-1/2$ is negative at both ends of $[-r,1/(3r)]$ and is convex, and on the whole interval $[-r,r]$ it is at most $2r^2$. At an unramified prime write $t_{p,k}=\sum_j\alpha_j(p)^k$. These traces are real by temperedness and self-duality and have modulus at most $r$. The trace for the corresponding Rankin--Selberg power is $|t_{p,k}|^2$. This is the useful feature of a quadratic minorant. Its prime coefficients can be written using just the standard and pair functions and a constant term.
+
+Remove the finitely many ramified primes $S$ from all three Euler products. Write $D_F=-(F^S)'/F^S$ and let $b_\pm(n)$ be the Dirichlet coefficients of
+\[
+ \frac{D_{L(\pi\times\widetilde\pi)}\pm rD_{L(\pi)}-\tfrac12 D_\zeta}{2r^2}.
+\]
+They equal $(\log p)P_\pm(t_{p,k})$ at $n=p^k$ with $p\notin S$ and vanish elsewhere. The simple poles of the Rankin--Selberg function and $\zeta$ at one give residue $\beta=1/(4r^2)$ for this combination. A self-twist of $\pi$ by $|\det|^{it}$ forces $rt=0$ by central characters, so there are no further poles on that line.
+
+\begin{lemma}\label{sel}
+For $1\le H\le X/4$ put $\delta=\log(1+H/(3X))$, $J=[X/3,3X]$, and
+\[
+ B_\pm(y)=\sum_n b_\pm(n)w\left(\frac{\log(n/y)}{\delta}\right),
+ \qquad V(s)=\int_0^1 w(u)\e^{\delta s u}\,du.
+\]
+Then
+\begin{align}
+ |B_\pm(y)-\beta y\delta V(1)|&\ll_\pi\sqrt X\log(2X/H) \qquad(y\in J),\label{sup}\\
+ \int_J |B_\pm(y)-\beta y\delta V(1)|^2\,dy
+    &\ll_\pi XH\log^2(2X/H).\label{variance}
+\end{align}
+The implicit constants may depend on the fixed function $w$.
+\end{lemma}
+
+\begin{proof}
+The Mellin transform of the weight is $y^s\delta V(s)$, with $V(s)\ll_A(1+\delta|\operatorname{Im}s|)^{-A}$ on bounded strips. Use the explicit formula for each full logarithmic derivative separately. After taking the residue at one, the contribution of the nontrivial zeros is, up to sign,
+\[
+ y^{1/2}\sum_\gamma c_\gamma y^{i\gamma},\qquad
+ c_\gamma=\delta V(1/2+i\gamma).
+\]
+For $D_\zeta$ alone the resulting formula is
+\[
+ \sum_n\Lambda(n)w\left(\frac{\log(n/y)}{\delta}\right)
+   =y\delta V(1)-y^{1/2}\sum_\gamma c_\gamma y^{i\gamma}+O(1)
+\]
+when $S$ is empty. For each of our three functions the remaining terms are $O_\pi(1)$. Indeed the trivial zeros have real parts $\le0$ in finitely many progressions going to the left, giving $O_\pi(\delta)$ by geometric summation. Each omitted prime contributes $O_\pi(1)$ since the support contains at most one of its powers and the local roots have modulus at most one. The explicit formula used here is the usual contour shift for smooth compact support away from one, as in Iwaniec and Kowalski, \emph{Analytic Number Theory}, Chapter 5.
+
+\newpage
+Each unit interval at height $T$ contains $O_\pi(\log(2+|T|))$ ordinates. This follows by taking real parts of the logarithmic derivative of the pole-cleared completion at $2+iT$ in its Hadamard product and using Stirling's formula and the absolutely convergent Euler product. Each zero within unit distance in ordinate contributes a positive amount bounded below. Summing $|c_\gamma|$ by unit intervals proves \eqref{sup}.
+
+For the mean square insert a nonnegative smooth majorant of $\bs_{[1/3,3]}(y/X)$ with compact support in $(0,\infty)$ and expand. Repeated integration by parts in $\log(y/X)$ gives an upper bound
+\[
+ \ll X^2\sum_{\gamma,\gamma'}\frac{|c_\gamma c_{\gamma'}|}{(1+|\gamma-\gamma'|)^3}
+ \ll_\pi X^2\sum_\gamma |c_\gamma|^2\log(2+|\gamma|)
+ \ll_\pi X^2\delta\log^2(2/\delta).
+\]
+The middle step uses $2|ab|\le |a|^2+|b|^2$ and the unit interval count. The last step uses that count again and the decay of $V$. This proves \eqref{variance}, since $\delta\asymp H/X$.
+\end{proof}
+
+\section{From a mean square to distinct sums}
+
+For $y\in J$ the support lies in $(y,y+H]$. The absolute contribution of $k\ge2$ to $B_\pm$ is
+\[
+ \ll_\pi \log X\log\log X+ H X^{-1/2}\log X.
+\]
+Indeed there are at most $1+O(HX^{-1/2}/k)$ possible bases for each $k$ by the mean value theorem, with weight $O_\pi((\log X)/k)$. This contribution is $o(H)$ for $H\ge\log^2 X$. The main term is $\gg_\pi H$ uniformly in $J$. By \eqref{variance}, outside a set of measure $O_\pi(X\log^2 X/H)$ for each sign, the main term exceeds twice the absolute error. Since each prime has weight at most $\|w\|_\infty\log(4X)$, the minorant now gives $\gg_\pi H/\log X$ primes of that sign in the support, which is contained in $(y,y+H]$. By \eqref{sup} the same conclusion holds for \emph{every} $y\in J$ when $H\ge C_\pi\sqrt X\log X$ for a sufficiently large constant.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $y$ in $[X/3,2X/3]$ and use the positive sign at $y$ and the negative sign at $X-y$. For $H\ge C\log^2 X$ with $C$ large enough, both conclusions from the mean square hold on a common set of measure $\gg X$. Take primes in the respective weight supports. Then
+\[
+ X<p+q<\e^\delta X=X+H/3,\qquad X/3<p,q<3X/4.
+\]
+Each ordered pair occurs for a set of $y$ of measure at most $H$. Writing $R(m)$ for the restricted count in the theorem, integration gives
+\begin{equation}\label{lower}
+ \sum_{X<m\le X+H}R(m)\gg_\pi \frac{XH}{\log^2 X}.
+\end{equation}
+Indeed, if $N_+(y)$ and $N_-(X-y)$ count primes in the indicated supports with the required signs, then
+\[
+ H\sum_{X<m\le X+H} R(m)
+   \ge\int_{X/3}^{2X/3} N_+(y)N_-(X-y)\,dy
+   \gg_\pi X\left(\frac H{\log X}\right)^2.
+\]
+The integral counts a given pair only for $p\e^{-\delta}<y<p$, an interval of length at most $H$. Here the extra variable $y$ allows the exceptional intervals for each sign to be avoided simultaneously. There is no such free variable in the problem of finding a prime near a fixed $X$.
+\newpage
+We give the last step since counting pairs without controlling multiplicity would allow the representations to concentrate on very few integers. The usual \href{https://math.berkeley.edu/~avizeff/additive/talk_14.pdf\#page=6}{upper-bound sieve for Goldbach representations} gives, for even $m$ in our interval,
+\[
+ R(m)\ll \frac{X}{\log^2 X}\,D(m),\qquad
+ D(m)=\prod_{\substack{\ell\mid m\\\ell>2\ {\rm prime}}}\frac{\ell-1}{\ell-2}.
+\]
+For the sieve, one excludes $0,m$ modulo each odd prime up to a small fixed power of $X$. The two excluded residues coincide precisely at the prime divisors of $m$, giving the correction factor displayed above. The primes counted here are both larger than the sieving limit.
+
+Write $D(m)^2=\sum_{d\mid m} g(d)$ with $g$ multiplicative, supported on odd squarefree integers and $g(\ell)=2/(\ell-2)+1/(\ell-2)^2$ for odd primes. Then
+\[
+ \sum_{X<m\le X+H}D(m)^2
+ \le H\prod_{\ell>2}\left(1+\frac{g(\ell)}{\ell}\right)
+       +\prod_{2<\ell\le 2X}(1+g(\ell))
+ \ll H+\log^2 X\ll H
+\]
+by Mertens' theorem. Here $\ell$ denotes a prime. Discarding terms with $R(m)<c_0X/\log^2 X$ for a sufficiently small fixed $c_0$ retains at least half of \eqref{lower}. Cauchy's inequality and the second moment bound show that $\gg_\pi H$ integers remain. They are even since both primes are odd.
+\end{proof}
+
+\section{A consequence for individual prime gaps}
+
+Let $p_1<p_2<\cdots$ now list the primes in either one of $\mathcal P_\pm$ and put $d_j=p_{j+1}-p_j$. The preceding estimates give
+\[
+ d_j\ll_\pi \sqrt{p_j}\log p_j,\qquad
+ \sum_{p_j\le X} d_j^2\ll_\pi X\log^3 X .
+\]
+Indeed for $X<p_j\le2X$ the first bound gives $d_j<X/4$ for large $X$. For $0<H<X/4$, the sum of $(d_j-H)_+$ over this range is at most the measure of $y\in J$ for which $(y,y+H]$ contains no prime of the chosen sign. This is $\ll_\pi X\min(1,\log^2 X/H)$ by the exceptional-set estimate and the trivial bound. Integrating in $H$ gives half the sum of the squared gaps, and summing dyadically proves the assertion.
+
+\smallskip
+\noindent\emph{Context.} The unrestricted positive-proportion theorem under RH is due to \href{https://doi.org/10.1017/S001708950000937X}{D.~A. Goldston (1990)}. See also \href{https://bibliotekanauki.pl/articles/1390820.pdf}{A.~Languasco (1998)} on singular series averages and \href{https://arxiv.org/abs/2206.00433}{Cully-Hugill and Dudek} on Selberg's mean square. The additional restriction considered here is on each summand separately. For the normalized discriminant form it requires $\tau(p)>p^{11/2}/6$ and $\tau(q)<-q^{11/2}/6$. The argument also applies to a fixed level-one Hecke--Maass cusp form in unitary normalization.
+
+\smallskip
+\noindent\emph{Status.} This is a working derivation by OpenAI Codex under the stated hypotheses. No claim of priority, formal verification or independent review is made.
+\end{document}

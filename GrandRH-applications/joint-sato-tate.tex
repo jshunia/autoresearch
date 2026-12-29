@@ -1,0 +1,597 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=6.42in,height=9.06in,hcentering,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,54,87}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+
+\newcommand{\manuscripttitle}{Joint Sato--Tate in short intervals}
+\newcommand{\manuscriptkeywords}{Sato--Tate distribution, short intervals, elliptic curves, Frobenius angles, automorphic L-functions, compact Lie groups}
+\hypersetup{pdftitle={\manuscripttitle},pdfauthor={Joseph M. Shunia},
+ pdfsubject={Joint Sato--Tate equidistribution in short intervals of prime norms},
+ pdfkeywords={\manuscriptkeywords}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\numberwithin{equation}{section}
+
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\gln}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L#1}{#2}}
+\newcommand{\results}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean\#L#1}{#2}}
+\newcommand{\sourceversion}{\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\texttt{constantterm/gln}, revision \texttt{9924a353b78b}}}
+
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+
+\title{\manuscripttitle}
+\author{Joseph M. Shunia}
+\address{Independent researcher, Ann Arbor, Michigan, United States}
+\email{jshunia@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 11F80. Secondary 11G05, 11M26, 11N05, 11R45}
+\keywords{\manuscriptkeywords}
+
+\begin{document}
+
+\begin{abstract}
+We give conditional estimates for the distribution of joint Frobenius angles in short intervals of prime norms. For $k$ independent $\mathrm{SU}(2)$ factors, the discrepancy of boxes divided by the expected total prime weight is $O_k(T^{-1/2}(1+\log T)^{k-1})$. Here $T=H/(\sqrt X\log(2X))$ for every interval of length $H$ starting in $[X,2X]$, and $T=\sqrt H/\log(2X)$ in root mean square over the starting point. In the latter estimate the supremum over boxes may be taken inside the integral. We also treat shrinking boxes at the ends of the angle range, additional circle and finite factors, and sets with controlled boundary in a general compact Lie group. The results are conditional on analytic continuation, the functional equation, local purity, and the Riemann hypothesis for the $L$-functions of irreducible characters of a fixed joint parameter.
+\end{abstract}
+
+\maketitle
+\markboth{\manuscripttitle}{\manuscripttitle}
+
+\section{Introduction}\label{sec:intro}
+
+Let $K$ be a number field and let $E_1,\ldots,E_k$ be elliptic curves over $K$ without complex multiplication, pairwise nonisogenous over $\overline K$. Write $q_v=\N v$. At a place of good reduction define $\theta_{iv}\in[0,\pi]$ by
+\[
+         q_v+1-\#E_i(k_v)=2\sqrt{q_v}\cos\theta_{iv}.
+\]
+One may also fix a finite Galois extension of $K$ with group $\Gamma$ and a union $C$ of conjugacy classes. Omit a fixed finite set $S$ containing the bad and ramified primes. For a box $I=I_1\times\cdots\times I_k$ of intervals in $[0,\pi]$ put
+\begin{align}
+ \Theta_{I,C}(y,H)
+  &=\sum_{\substack{v\notin S,\ y<q_v\le y+H\\
+         \theta_{iv}\in I_i\ (1\le i\le k),\ \Frob_v\in C}}\log q_v,\label{eq:theta}\\
+ \mu(I,C)&=\frac{|C|}{|\Gamma|}\prod_{i=1}^k
+                         \frac2\pi\int_{I_i}\sin^2\theta\,d\theta .\label{eq:haar}
+\end{align}
+Take geometric Frobenius throughout. The interval endpoints may be included or excluded independently.
+
+Let $X$ be large, $1\le H\le X$. For functions on $[X,2X]$ use the norms
+\[
+ \|f\|_\infty=\sup_{X\le y\le2X}|f(y)|,\qquad
+ \|f\|_2=\left(\frac1X\int_X^{2X}|f(y)|^2\,dy\right)^{1/2}.
+\]
+Throughout the paper $p\in\{\infty,2\}$. Use the corresponding row of the table
+\begin{equation}\label{eq:table}
+ \begin{array}{ccc}
+ \toprule
+  p & B_p & T_p=H/B_p \\
+ \midrule
+  \infty & \sqrt X\log(2X) & H/(\sqrt X\log(2X))\\[2pt]
+  2 & \sqrt H\log(2X) & \sqrt H/\log(2X)\\
+ \bottomrule
+ \end{array}
+\end{equation}
+We usually suppress $p$ in $B,T$. The constants may depend on the fixed family, field, extension, and $S$, but are independent of the box, $X$, and $H$.
+
+\begin{theorem}\label{thm:boxes}
+Assume Hypothesis~\ref{hyp:L} for the joint data in $\SU(2)^k\times\Gamma$, with $k\ge1$. If $T\ge2$, then
+\begin{equation}\label{eq:main}
+ \left\|\sup_{I,C}\big|\Theta_{I,C}(y,H)-\mu(I,C)H\big|\right\|_p
+     \ll H\,T^{-1/2}(1+\log T)^{k-1}.
+\end{equation}
+For the ordinary count replace $H$ in the main term by $\int_y^{y+H}du/\log u$ and divide the right side by $\log X$.
+\end{theorem}
+
+In particular there is joint equidistribution in every such interval when $H/(\sqrt X\log X)\to\infty$, and in almost every such interval when $H/\log^2 X\to\infty$. In the second assertion the exceptional set has measure $o(X)$ and is common to all boxes. For example take $H=\log^{2+\epsilon} X$ for any fixed $\epsilon>0$. The normalized root mean square discrepancy is then $O_\epsilon((\log X)^{-\epsilon/4}(1+\log\log X)^{k-1})$. No independence of the errors for different symmetric powers is assumed.
+
+\subsection{Small boxes}
+
+A separate estimate is useful for relative error. For intervals of positive length put
+\begin{equation}\label{eq:scales}
+ \ell_i=|I_i|,\quad s_i=\max_{\theta\in\overline I_i}\sin\theta,\quad
+ V=\prod_i\ell_i s_i^2,\quad A=\prod_i\frac{s_i}{\ell_i},\quad
+ U=\frac{TV}{A}=T\prod_i\ell_i^2 s_i .
+\end{equation}
+By concavity of the sine, $s_i\ge\ell_i/\pi$ and the integral of $\sin^2\theta$ over $I_i$ is between $\ell_i s_i^2/3$ and $\ell_i s_i^2$. Thus for nonempty $C$ the mass in \eqref{eq:haar} is comparable to $V$.
+
+\begin{theorem}\label{thm:small}
+Under the same hypotheses, if $U\ge2$, then
+\begin{equation}\label{eq:small}
+ \left\|\Theta_{I,C}(y,H)-\mu(I,C)H\right\|_p
+       \ll HV\, U^{-1/2}(1+\log U)^{k-1}.
+\end{equation}
+The same conversion gives ordinary counts. The box may depend on $X,H$. In the mean square it is held fixed as $y$ varies.
+\end{theorem}
+
+For one angle an interval of length $\delta$ in a fixed compact subinterval of $(0,\pi)$ has an asymptotic when $T\delta^2\to\infty$. For $[0,\delta]$ the condition is $T\delta^3\to\infty$. For several angles one multiplies these factors, using $T$ only once. In particular for the box $[0,\delta]^k$ the sufficient condition is $T\delta^{3k}\to\infty$. The pointwise estimate yields a prime in every interval once $T\delta^{3k}$ exceeds a sufficiently large constant. The conclusion concerns angles in a neighborhood of zero. It does not specify an integer trace.
+
+\subsection{The method and scope}
+
+A smooth interval of prime norms costs $B_p$ times the degree of the character, with logarithmic dependence on its frequency. In one angle, a smooth cutoff on an interval of width $w$ where $\sin\theta\ll s$ costs $O(s/w)$ in the corresponding character sum. Its Haar mass is $O(s^2w)$. Near a corner of a box the costs multiply, but so do the gains in mass. The proof organizes the cutoffs according to the \emph{sum} of the dyadic indices of the individual sides. This is the origin of the power $1/2$ in \eqref{eq:main} for every $k$.
+
+For earlier effective results see Bucur, Fit\'e, and Kedlaya \cite{BFK}, Thorner \cite{Thorner}, and Wong \cite{Wong}. Lemke Oliver and Thorner \cite{LOT} treat short intervals by zero density methods. Amri \cite{Amri} and El Kaouni \cite{ElK} give spectral methods for general regions. Chen \cite{Chen} considers joint Frobenius spectra of abelian varieties. We work conditionally, keep the family fixed, and study the dependence on the prime interval and the region simultaneously. We state the analytic assumptions explicitly to separate this question from constructing the joint parameters. All deductions below are conventional mathematical consequences of Hypothesis~\ref{hyp:L}, whose clauses match the conventional interpretation of the global parameter and joint distribution assertions in \cite{gln}; the deductions here have no accompanying Lean formalization.
+
+Section~\ref{sec:hyp} states Hypothesis~\ref{hyp:L} and records its correspondence with \cite{gln}. Section~\ref{sec:one} establishes the pointwise and root mean square bounds for a single character on a smooth interval. Section~\ref{sec:time} sets up the dyadic time smoothing and uniform envelope bound. Section~\ref{sec:boxes} proves Theorems~\ref{thm:boxes} and \ref{thm:small} (allowing additional circle factors) and deduces the long-interval and torus consequences. Section~\ref{sec:ap} treats joint distribution in arithmetic progressions. Section~\ref{sec:general} handles general compact Lie groups and boundary-controlled sets (Theorem~\ref{thm:general}), and Section~\ref{sec:example} illustrates the relative bound on a pair of non-CM elliptic curves over $\Q$.
+
+
+\section{The analytic hypotheses}\label{sec:hyp}
+
+Let $G$ be a compact Lie group of dimension $D$, possibly disconnected, with Haar probability $\mu$. At each $v\notin S$ let $g_v$ be a conjugacy class of $G$. Choose an invariant inner product on its Lie algebra. Write $\chi$ for an irreducible character, $d_\chi=\chi(1)$, and $\lambda_\chi$ for its eigenvalue for the nonnegative Laplace operator of the bi-invariant metric. Equivalently this is the scalar by which the Casimir acts. Put $R_\chi=(1+\lambda_\chi)^{1/2}$ and $\delta_\chi=\ind_{\chi=1}$. For finite groups take $R_\chi=1$.
+
+\begin{hypothesis}\label{hyp:L}
+For each $\chi$ there is an $L$-function whose Euler product over the finite places is
+\[
+ L_\chi(s)=\prod_v\prod_{a=1}^{d_\chi}(1-\alpha_{\chi,v,a}q_v^{-s})^{-1}
+               \qquad(\re s>1),
+\]
+where $|\alpha_{\chi,v,a}|\le1$, with zeros used for padding, and for all $v\notin S$ and $m\ge1$,
+\[
+                 \sum_a\alpha_{\chi,v,a}^m=\chi(g_v^m).
+\]
+With $n_\chi=[K:\Q]d_\chi$ and $\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$ put
+\[
+ F_\chi(s)=[s(s-1)]^{\delta_\chi} Q_\chi^{s/2}
+           \prod_{a=1}^{n_\chi}\Gamma_\R(s+\mu_{\chi,a}) L_\chi(s).
+\]
+Assume $F_\chi$ is entire of order at most one, satisfies
+$F_\chi(s)=\epsilon_\chi\overline{F_\chi(1-\bar s)}$, $|\epsilon_\chi|=1$, and has all its zeros on $\re s=1/2$. Uniformly in $\chi$ assume
+\begin{equation}\label{eq:uniform}
+ 0\le\log Q_\chi\ll d_\chi,\qquad \re\mu_{\chi,a}\ge0,\qquad
+                         |\mu_{\chi,a}|\ll R_\chi .
+\end{equation}
+\end{hypothesis}
+
+For the elliptic example these are the functions for
+\[
+     \bigotimes_{i=1}^k\Sym^{m_i}(\mathrm{Std}_i)\otimes\tau,
+        \qquad m_i\ge0,\quad\tau\in\widehat\Gamma .
+\]
+Here $\mathrm{Std}_i$ is the defining two-dimensional representation on the $i$th factor, and $g_v$ is determined by the angles and the finite class. Thus $d_\chi=(\dim\tau)\prod_i(m_i+1)$ and $R_\chi\asymp1+\max_i m_i$. For the trivial character $L_\chi$ is $\zeta_K$. The analytic hypothesis itself suffices for all the deductions below.
+
+\subsection{Reading the anonymous results}\label{sec:source}
+
+We explain the inputs from \sourceversion\ \cite{gln} under their conventional mathematical interpretation. In particular a bound with an unspecified dependence on a \emph{fixed} character in a prime sum would not justify \eqref{eq:main}.
+
+Take finitely many normalized unitary automorphic parameters over $K$ and let $G$ be the closure of the image of their product. The \results{157-L163}{global parameter assertion} includes the \gln{23120-L23133}{correspondence} and the \gln{23206-L23218}{local Weil--Deligne description}. We use the following consequences.
+
+\begin{enumerate}
+\item By the \gln{23065-L23089}{parameter and bijection clauses}, an irreducible representation of $G$ pulls back to an irreducible unitary parameter, hence to a cuspidal representation. Irreducibility is preserved because the image is dense. The local maps of the fixed family compose with this representation at every place. In particular, outside a common $S$ the good Frobenius powers have the traces in Hypothesis~\ref{hyp:L}.
+\item The \results{178-L187}{joint distribution assertions}, through \gln{25540-L25545}{\texttt{Name.OverField}} and \gln{25450-L25455}{\texttt{Joint.Sums}}, include the \gln{25415-L25425}{untwisted condition} for normalized families. It excludes a nonzero imaginary norm power among the one-dimensional characters. The trivial representation is then the only one contributing poles, with the two simple pole factors displayed above. This is essential for the stated Haar main term.
+\item The \results{132-L136}{standard function assertion} supplies the \gln{22046-L22067}{order bound, equation, zeros, local factors and conductor}. Unitarity identifies the contragredient factors with the complex conjugates. Tempered local parameters give $\re\mu_{\chi,a}\ge0$ and local roots of modulus at most one. In a block with local $\SU(2)$ highest weight $j$ the inverse Euler factor uses the inertia invariants of the Weil part with the shift $j/2$.
+\end{enumerate}
+
+Here is why the constants in \eqref{eq:uniform} can be taken independently of the character. At a finite place the map of inertia into $G$ is continuous. Its image is a compact profinite Lie group and therefore finite. Beyond a fixed upper ramification index $b_v\ge0$ the map kills the ramification groups. On composing with any representation of dimension $d_\chi$, the integral of the wild codimensions is at most $b_v d_\chi$ and the tame codimension, including monodromy, is at most $d_\chi$. Outside $S$ both inertia and the local $\SU(2)$ already act trivially on the fixed family. Inserting these inequalities in the Artin conductor formula gives the first bound, including the field discriminant. This reasoning applies equally to a disconnected image.
+
+At infinity restrict the fixed parameter to the two one-parameter groups of $\C^\times$ given by argument and logarithmic radius. For a unitary representation $\rho_\chi$ and an orthonormal basis $Y_j$ of the Lie algebra,
+\[
+  \sum_j\|d\rho_\chi(Y_j)u\|^2=\lambda_\chi\|u\|^2,
+  \qquad \|d\rho_\chi(Y)\|_{\mathrm{op}}\le |Y|\sqrt{\lambda_\chi}.
+\]
+Consequently both the integer weights and the imaginary exponents are $O(R_\chi)$. The real sign characters and splitting complex gamma factors add bounded shifts. This proves the remaining upper bound in \eqref{eq:uniform}.
+
+\subsection{The product case}
+
+For unitary cuspidal representations of $\GL_2$ with trivial central character, nonscalar infinitesimal character at some embedding for each, no nontrivial self-twist, and no two related by a Hecke twist, the \gln{25457-L25464}{product assertion} gives the full $\SU(2)^k$. Indeed the determinants are one by the \gln{23109-L23113}{character clause}, and trivial determinant gives normalization by \gln{25430-L25437}{the finite determinant criterion}. A finite Galois quotient can be attached by the \gln{23104-L23107}{Galois clause}, using a faithful finite-image representation. The result is $\SU(2)^k\times\Gamma$. The image of the kernel of the finite quotient has closure of finite index in the connected factor and hence fills it. For a disconnected group one must instead take the actual joint image.
+
+For the curves of Section~\ref{sec:intro} use the \results{146-L150}{pure representation assertion} with $H^1$ and the \gln{24241-L24267}{cuspidality and local compatibility clauses}, or the \results{211-L216}{abelian variety assertions}. In weight one the unitary normalization divides the good eigenvalues by $\sqrt{q_v}$, with trivial determinant and distinct Hodge indices $0,1$. By Faltings' theorem \cite{Faltings}, the two-dimensional cohomology of each non-CM curve is absolutely irreducible over every finite extension, since its geometric endomorphism algebra is $\Q$ and the action is semisimple. Thus the associated representations are cuspidal. A twist relation would be quadratic or trivial by determinants. Matching traces at good primes, Chebotarev, and semisimplicity then give the analogous relation on $H^1$. For two different curves, restriction to the kernel of the twisting character would imply a geometric isogeny by Faltings. For a self-twist an intertwiner would be scalar on restriction, forcing the character to be trivial. This verifies the product criteria under the stated reading. These uses of the correspondence and automorphy go beyond the Riemann hypothesis for individual standard functions.
+
+
+\section{One character in a smooth interval}\label{sec:one}
+
+Let $1\le L\le X$ and $0\le a\le X$. Use weights
+\[
+          w_y(x)=w((x-y-a)/L)\,\Omega(x/X),
+\]
+where $w$ is smooth with support in a fixed bounded interval and $\Omega$ is smooth with compact support in $(0,\infty)$. Derivatives of each fixed order are bounded uniformly in all parameters. We can take $\Omega$ equal to $1$ on the range in question, or equal to $\log X/\log x$ there as a function of $x/X$. Define
+\begin{equation}\label{eq:error}
+ \mathcal E_y(f)=\sum_{v\notin S}f(g_v)(\log q_v) w_y(q_v)
+                     -\mu(f)\int_0^\infty w_y(x)\,dx .
+\end{equation}
+Here $\mu(f)=\int_G f\,d\mu$.
+
+\begin{lemma}\label{lem:smooth}
+Under Hypothesis~\ref{hyp:L}, with $\mathcal L=\log(2+R_\chi+X/L)$, one has
+\begin{equation}\label{eq:one}
+   \|\mathcal E_y(\chi)\|_\infty\ll d_\chi\sqrt X\,\mathcal L,\qquad
+   \|\mathcal E_y(\chi)\|_2\ll d_\chi\sqrt L\,\mathcal L.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First the number, with multiplicities, of zeros $\rho=1/2+i\gamma$ of $F_\chi$ with $|\gamma-t|\le1$ satisfies
+\begin{equation}\label{eq:zeros}
+             \#\{\gamma:|\gamma-t|\le1\}\ll d_\chi\log(2+R_\chi+|t|).
+\end{equation}
+Indeed the real part of $F_\chi'/F_\chi(2+it)$ is
+$\sum_\rho(3/2)/((3/2)^2+(t-\gamma)^2)$ by the Hadamard product; the sum converges absolutely, and the remaining real constant vanishes by evaluating on the symmetry line away from zeros. Each indicated zero contributes a fixed positive amount. The Euler product bounds $|L_\chi'/L_\chi(2+it)|\ll_K d_\chi$. Stirling's bound on $\re s\ge2$ and \eqref{eq:uniform} give \eqref{eq:zeros}.
+
+Write $\widehat w_y(s)=\int_0^\infty w_y(x)x^{s-1}\,dx$. For the moment sum over all places and powers in $-L_\chi'/L_\chi$. Mellin inversion gives, after subtracting $\delta_\chi\widehat w_y(1)$,
+\begin{equation}\label{eq:explicit}
+                  -\sum_\rho\widehat w_y(\rho)+O(d_\chi L/X).
+\end{equation}
+To justify the error, the gamma poles are at $-\mu_{\chi,j}-2b$, $b\ge0$. The integral defining $\widehat w_y$ there is bounded by $O((L/X)(cX)^{-2b})$ for a fixed $c>0$, since $x\ge cX$. The polynomial at the origin costs $O(L/X)$ as well. The usual contour shift for smooth weights \cite[Ch.~5]{IK} can be taken first for each fixed $\chi$. The Hadamard product and \eqref{eq:zeros} give polynomial bounds along horizontal lines avoiding ordinates by $\gg_\chi 1/\log(2+|t|)$. To move arbitrarily far left choose lines with real parts a fixed positive distance, depending on $\chi$, from the real parts of the gamma poles. The equation and the digamma reflection formula there give logarithmic growth for the logarithmic derivative. Integration by parts with $x\ge cX>1$ makes these integrals tend to zero. All bounds on the residues in \eqref{eq:explicit} are uniform.
+
+Put $z=y+a$, $\eta=L/X$. At a zero write
+\begin{align*}
+ \widehat w_y(\rho)&=z^{1/2+i\gamma} b_\gamma(z),\\
+ b_\gamma(z)&=\frac{L}{z}\int w(u)\Omega((z+Lu)/X)
+                         (1+Lu/z)^{-1/2+i\gamma}\,du .
+\end{align*}
+The integrand is set to zero off the support of the cutoff in $x/X$. For $z\asymp X$ and each $j,N\ge0$,
+\begin{equation}\label{eq:amp}
+ \left|(z\partial_z)^j b_\gamma(z)\right|
+        \ll_{j,N}\eta(1+\eta|\gamma|)^{-N}.
+\end{equation}
+Indeed differentiating the phase costs $O(1+\eta|\gamma|)$ per derivative. For $\eta|\gamma|\ge1$ integrate by parts in $u$ another $N+j$ times, using the phase derivative $\gamma L/(z+Lu)$. The pointwise bound now follows by summing \eqref{eq:amp} using \eqref{eq:zeros}.
+
+For the second moment insert a smooth nonnegative majorant of $\ind_{[1,3]}(z/X)$ of compact support in $(0,\infty)$, and expand the square. Integration by parts three times in $\log(z/X)$ bounds the normalized second moment of the zero sum by
+\[
+   \ll X\eta^2\sum_{\gamma,\gamma'}
+       \frac{b(\gamma)b(\gamma')}{(1+|\gamma-\gamma'|)^3},
+                 \qquad b(t)=(1+\eta|t|)^{-4}.
+\]
+Since $2b(\gamma)b(\gamma')\le b(\gamma)^2+b(\gamma')^2$, the double sum is
+\[
+ \ll d_\chi \sum_\gamma b(\gamma)^2\log(2+R_\chi+|\gamma|)
+       \ll d_\chi^2\eta^{-1}\mathcal L^2
+\]
+by two applications of \eqref{eq:zeros}. This gives the stated root mean square bound for \eqref{eq:explicit}.
+
+It remains to remove higher powers. The sum of their absolute weights over $q_v^m\asymp X$, $m\ge2$, is $O_K(d_\chi\sqrt X)$. Indeed each rational prime below a contributing place is $O(\sqrt X)$, and all its powers together have weight $O_K(d_\chi\log X)$, so Chebyshev's bound suffices. Each individual term is present for a set of $y$ of length $O(L)$. The normalized first moment of the absolute majorant is therefore $O_K(d_\chi L/\sqrt X)$ and its supremum is $O_K(d_\chi\sqrt X)$. The product bounds the second moment. Bad first powers are negligible since $S$ is fixed. This proves \eqref{eq:one}.
+\end{proof}
+
+For a prime interval without smoothing write
+\[
+ \mathcal D_y(f)=\sum_{\substack{v\notin S\\ y<q_v\le y+H}}
+             f(g_v)\log q_v-H\mu(f).
+\]
+The proofs below also apply with the extra positive factor $\log X/\log x$ in the sum and the integral defining the main term. Dividing the result by $\log X$ then gives the assertions for ordinary counts. This avoids an approximation of the logarithm at one end of a long interval.
+
+
+\section{Smoothing the prime interval}\label{sec:time}
+
+Fix a smooth nondecreasing function $\vartheta$ with values in $[0,1]$, zero up to $1/8$ and one from $1/4$ on. Put
+\[
+ \phi_j(u)=\vartheta(2^j u)\vartheta(2^j(1-u)),\quad
+       f_0=\phi_0,\quad f_j=\phi_j-\phi_{j-1}\quad(j\ge1).
+\]
+These functions are nonnegative. For $u=(x-y)/H$ the first $J+1$ terms telescope to $\phi_J$. At $j\ge1$, $f_j$ consists of two smooth functions near the ends, on the scale $L_j=H2^{-j}$. Each is a fixed rescaled function with shift $a=0$ or $H$. The remaining weight $\ind_{(0,1]}-\phi_J$ is bounded above by two fixed smooth nonnegative functions rescaled to $L_J$ and centered at the two ends. These majorants can be supported within distance $L_J/2$ of the ends, so that $x\asymp X$ throughout.
+
+For each such piece at level $j$ with $L_j\ge1$, Lemma~\ref{lem:smooth} gives
+\begin{equation}\label{eq:layer}
+ \|\mathcal E_y(\chi)\|_p
+ \ll B\,2^{-j/p}d_\chi\left(1+\frac{\log R_\chi}{\log(2X)}\right).
+\end{equation}
+As usual $1/\infty=0$. The mass of the weight in $x$ is $O(L_j)$. Whenever a positive majorant replaces a remainder, we bound both the prime sum and the main integral by the majorant. The cost is then the discrepancy for the majorant plus at most twice its main integral. This use of positivity avoids any estimate for a character sum over an interval of length less than one.
+
+The following consequence records how uniformity in the region is obtained. If a family $\mathcal F$ of smooth class functions satisfies
+\[
+  |\langle f,\chi\rangle|\le u_\chi\quad(f\in\mathcal F),\qquad
+  \mathcal W=\sum_\chi u_\chi d_\chi
+                  \left(1+\frac{\log R_\chi}{\log(2X)}\right)<\infty,
+\]
+then for any one of these time weights
+\begin{equation}\label{eq:envelope}
+       \left\|\sup_{f\in\mathcal F}|\mathcal E_y(f)|\right\|_p
+                           \ll B2^{-j/p}\mathcal W.
+\end{equation}
+Indeed the character series converges absolutely and uniformly by $|\chi|\le d_\chi$ and Peter--Weyl. Bound the supremum by $\sum_\chi u_\chi|\mathcal E_y(\chi)|$ before taking the norm. The need for a common coefficient bound distinguishes the supremum inside the integral from a bound for each individual box.
+
+
+\section{A product of angle intervals}\label{sec:boxes}
+
+We prove Theorems~\ref{thm:boxes} and \ref{thm:small} together. In fact allow
+\[
+        G=\SU(2)^k\times(\R/2\pi\Z)^b\times\Gamma,\qquad k\ge1,
+\]
+with $b$ additional circle intervals of positive lengths $z_1,\ldots,z_b$, and use Haar probability in all factors. For the relative result multiply $V$ in \eqref{eq:scales} by $\prod_j z_j$, keep $A$, and take $U=TV/A$. The estimates hold unchanged with constants depending on $b$. Only a genuine product distribution is meant.
+
+\subsection{One side of a box}
+
+There are two choices of scales. For the relative estimate take $l=\ell_i$ and $s=s_i$ on an angle interval, $l=z_i$ on a circle interval. For the uniform estimate use $l=s=1$ regardless of the length, and $l=1$ on the circle. With this convention $V=A=1$ and $U=T$ in the uniform case. The uniform argument includes intervals consisting of a point. Empty intervals need no estimate.
+
+For one such interval $I=[a,a']$ with any endpoint convention, use the nonnegative interior cutoffs
+\[
+ \varphi_m(\theta)=
+     \vartheta((\theta-a)/w_m)\vartheta((a'-\theta)/w_m),
+             \qquad w_m=l2^{-m},\qquad m\ge0 .
+\]
+On the circle use a lift of the interval and periodize. On $[0,\pi]$ extend evenly and periodically. These extensions are smooth, since the cutoffs already vanish near the two physical ends whenever the interval reaches them. Put $\varphi_{-1}=0$ and $F_m=\varphi_m-\varphi_{m-1}$. Let $P_m$ be a smooth nonnegative majorant of $\ind_I-\varphi_{m-1}$, using the same symmetry. For $m\ge1$ take cutoffs equal to one within $w_m/2$ of the two ends and supported within $w_m$, adding their reflected copies on the angle circle. For $m=0$ use cutoffs covering the interval on scale $l$ in the relative case, or the constant one in the uniform case.
+
+Both $F_m$ and $P_m$ are bounded, have support of length $O(w_m)$, and derivatives of order $j$ bounded by $O_j(w_m^{-j})$. For angles, $\sin\theta\ll s$ on the support in $[0,\pi]$, by $l\ll s$ and the Lipschitz property. In particular the Haar masses are $O(s^2w_m)$ for angles and $O(w_m)$ on the circle. These claims include $m=0$ with absolute constants.
+
+\begin{lemma}\label{lem:coefficient}
+Let $f$ be either $F_m$ or $P_m$ and $w=w_m$. In the angle case its coefficient at the character of dimension $n\ge1$ is at most
+\[
+                C_N s w(1+nw)^{-N}
+\]
+in absolute value. On the circle the analogous bound at frequency $n\in\Z$ is $C_N w(1+|n|w)^{-N}$. Thus the sum of these bounds times the dimensions is $O(s/w)$ for an angle and $O(1)$ for a circle. Inserting a factor $1+\log(2+|n|)/\log(2X)$ changes these estimates by at most a bounded factor if $w\ge X^{-c}$ for fixed $c$.
+\end{lemma}
+
+\begin{proof}
+On $\SU(2)$ the character is $\sin(n\theta)/\sin\theta$ and the coefficient is
+\[
+                 \frac2\pi\int_0^\pi f(\theta)\sin\theta
+                                      \sin(n\theta)\,d\theta .
+\]
+The odd periodic function $f(\theta)\sin\theta$ on the angle circle has $j$th derivative of $L^1$ norm $O_j(sw^{1-j})$, by $w\ll s$. Integration by parts gives the first assertion with no endpoint terms. The proof for the circle uses the ordinary Fourier integral. Summing with $N\ge4$, first up to $1/w$ and then on dyadic ranges, gives the remaining assertions.
+\end{proof}
+
+\subsection{Which products to keep}
+
+Index the angle levels by $\mathbf a\in\Z_{\ge0}^k$ and the circle levels by $\mathbf c\in\Z_{\ge0}^b$. Write $u=|\mathbf a|_1$, $v=|\mathbf c|_1$, and use $F_{\mathbf a,\mathbf c}$ and $P_{\mathbf a,\mathbf c}$ for the products of the corresponding functions, including the finite indicator $\ind_C$. At a fixed prime weight from level $j$, the preceding lemma and \eqref{eq:envelope} bound the discrepancy of either product, in the indicated norm, by
+\begin{equation}\label{eq:cost}
+                  \ll B2^{-j/p}A2^u.
+\end{equation}
+Its Haar mass is $O(V2^{-u-v})$. Indeed the character bounds multiply, and the logarithm of the joint frequency is bounded by a constant plus a sum of individual logarithms. The finite group contributes a bounded factor. With the uniform choice of scales the bounds apply also to the norm of the supremum over boxes, since the coefficient envelopes are independent of their endpoints.
+
+For $M\ge0$ an integer keep the inside approximation
+\[
+            \mathcal P_M=\sum_{2u+v\le M}F_{\mathbf a,\mathbf c}.
+\]
+For the indicator $f$ of the box and finite condition,
+\begin{equation}\label{eq:tail}
+ 0\le f-\mathcal P_M
+       \le\sum_{M<2u+v\le M+2}P_{\mathbf a,\mathbf c}.
+\end{equation}
+To see this, in each coordinate split the indicator into all the nonnegative increments and the remaining endpoint term, indexed by $\infty$. Every omitted multi-index dominates coordinatewise an index of weight $M+1$ or $M+2$, by increasing coordinates from zero in unit steps. All terms above a given index sum to a product of tails, bounded by the stated product of majorants. This proves \eqref{eq:tail} even for boxes with endpoints containing Frobenius angles.
+
+\begin{proof}[Proof of Theorems~\ref{thm:boxes} and \ref{thm:small}]
+For $u$ fixed there are $\binom{u+k-1}{k-1}\ll_k(1+u)^{k-1}$ angle indices. The number of circle indices at $v$ grows at most polynomially in $v$, with just $v=0$ if $b=0$. Consequently
+\begin{align}
+ \sum_{2u+v\le M+2}2^u&\ll 2^{M/2}(1+M)^{k-1},\label{eq:count1}\\
+ \sum_{M<2u+v\le M+2}2^{-u-v}&\ll 2^{-M/2}(1+M)^{k-1}.\label{eq:count2}
+\end{align}
+Here the sums count multi-indices. In the first sum, at fixed $\mathbf c$ the last $u$ dominates, giving a factor $2^{-v/2}$ after $2^{M/2}$ is extracted. In the second there are at most two choices of $u$ for fixed $\mathbf c$, and one again gains $2^{-v/2}$. This explains why extra circle coordinates do not cost additional logarithms in this estimate.
+
+Use Section~\ref{sec:time} with $J=\lfloor\log_2 U\rfloor$. At level $0\le j\le J$ set $M=\lfloor\log_2(U2^{-j})\rfloor$. These choices validate all scale restrictions. Indeed $V/A\ll_{k,b}1$, so $L_J\gg B\gg1$. Moreover $U\ll T\ll\sqrt X$ and, since $U\ge2$, each individual length in the relative case is $\gg_{k,b}1/T$ by the product formula for $U$. All retained widths, including those for \eqref{eq:tail}, are therefore $\gg X^{-1}$.
+
+Combine \eqref{eq:cost}--\eqref{eq:count2} and the majorization of the remainder. The cost at prime interval level $j$ is
+\begin{align*}
+ &\ll (1+M)^{k-1}\left(BA2^{M/2}+H2^{-j}V2^{-M/2}\right)\\
+ &\ll HV\,U^{-1/2}2^{-j/2}(1+\log U)^{k-1}.
+\end{align*}
+We have dropped the harmless factor $2^{-j/p}$. For the two remaining ends of the prime interval, majorize the angular condition by the product of the $P_0$ in all coordinates. Its cost including the main integral is
+\[
+               O(BA+H2^{-J}V)=O(HV/U).
+\]
+It is important here to retain the factor $V$ even in the last time strips. Summing the geometric series proves \eqref{eq:small}. With the uniform choice of scales the same proof bounds the norm of the supremum and gives \eqref{eq:main}. The supremum in the sharp sum is measurable, since the possible sets of places in $(y,y+H]$ change at only finitely many $y$ for a given $X,H$. For smooth weights one can use the common measurable majorant in \eqref{eq:envelope} throughout.
+\end{proof}
+
+\begin{corollary}\label{cor:long}
+For $k\ge1$ and $G$ as above the number of places of norm at most $x$ in a box and finite class condition is
+\[
+    \mu(I,C)\int_2^x\frac{du}{\log u}
+                      +O\left(\frac{x^{3/4}}{\sqrt{\log x}}
+                                         (1+\log x)^{k-1}\right)
+\]
+uniformly over the boxes, with circle masses included when present.
+\end{corollary}
+\begin{proof}
+Take $H=X$, $p=\infty$ and sum the count version over dyadic intervals. The resulting series is bounded by a constant times its leading scale.
+\end{proof}
+
+\begin{corollary}\label{cor:torus}
+For $G=(\R/2\pi\Z)^b\times\Gamma$ alone and $T\ge2$ the left side of \eqref{eq:main} is
+\[
+          \ll B(1+\log T)^{b+\ind_{p=\infty}}.
+\]
+This includes the finite group case $b=0$.
+\end{corollary}
+\begin{proof}
+When $b\ge1$ use the uniform scales, $J=\lfloor\log_2 T\rfloor$ and keep $v\le J-j$ at time level $j$. The discrepancy cost in \eqref{eq:cost} summed over these indices and the next layer is $O(B2^{-j/p}(1+J-j)^b)$. For $p=\infty$, the main integral from the omitted tail is $O(B(1+J-j)^{b-1})$, which is sufficient. For $p=2$ use instead $v\le J-\lfloor j/2\rfloor$. The main integral then costs $O(B2^{-j/2}(1+J)^{b-1})$ and the discrepancy costs $O(B2^{-j/2}(1+J)^b)$. Sum over $j$, treating the last time strips as before. With $b=0$ use the exact finite indicator for each time weight.
+\end{proof}
+
+
+\section{An arithmetic progression}\label{sec:ap}
+
+For clarity we give a version in which the finite extension varies. Work over $\Q$ with connected joint group $\SU(2)^k$, $k\ge1$, and impose $p'\equiv a\pmod m$ on the prime $p'$ in place of the fixed finite condition. Write $\Theta_{I,a,m}$ for this sum. In this section assume the analytic continuation, equation, order, and zero assertions of Hypothesis~\ref{hyp:L} also for the primitive Dirichlet twists of every character, with the usual twisted local factors and conductors. There is a pole only for the trivial character with principal twist. In the interpretation of Section~\ref{sec:source}, the cyclotomic quotient is independent of the connected factor.
+
+\begin{corollary}\label{cor:ap}
+Let $m\ge1$, put $B'=B\log(2mX)/\log(2X)$ and $T'=H/(\varphi(m)B')$, where $\varphi$ is Euler's totient. If $T'\ge2$, then
+\[
+ \left\|\sup_{\substack{I,\ a\bmod m\\ (a,m)=1}}
+     \left|\Theta_{I,a,m}(y,H)-\frac{\mu(I)H}{\varphi(m)}\right|\right\|_p
+   \ll\frac{H}{\varphi(m)}(T')^{-1/2}(1+\log T')^{k-1}.
+\]
+The constant is independent of $m$. The relative version \eqref{eq:small} holds with $HV$ replaced by $HV/\varphi(m)$ and $U=T'V/A$, provided $U\ge2$.
+\end{corollary}
+
+\begin{proof}
+For each Dirichlet character modulo $m$ take its primitive inducing character $\xi$. Twisting a parameter of degree $d_\chi$ increases $\log Q_\chi$ by at most $d_\chi\log m$. Indeed on every positive upper ramification group the new codimension is bounded by the old one plus $d_\chi$ times that for $\xi$. The same inequality holds on inertia for the kernel of monodromy, using the full degree as the bound if $\xi$ is ramified. The archimedean shifts change by at most one. Hence the proof of Lemma~\ref{lem:smooth} gives \eqref{eq:layer} with $B'$ uniformly, including the removal of the first powers at primes dividing $m$, whose total cost is at most $O(d_\chi\log m)$. This is absorbed even for $p=2$ since $L_j\ge1$.
+
+Use character orthogonality modulo $m$. The coefficients of the residue indicator have absolute value $1/\varphi(m)$, so their sum in absolute value is one, uniformly in $a$. Only the principal twist of the trivial representation contributes to the main integral, at density $1/\varphi(m)$. Thus the discrepancy cost in \eqref{eq:cost} uses $B'$, and every main integral acquires a factor $1/\varphi(m)$. The same choice of indices with $U=T'V/A$ proves the claim.
+\end{proof}
+
+For a fixed box of positive mass this gives the expected asymptotic simultaneously for all reduced classes of a given modulus when $H/(\varphi(m)\sqrt X\log(2mX))\to\infty$. In mean square the corresponding condition is $H/(\varphi(m)^2\log^2(2mX))\to\infty$. The supremum here is over $a$ at a specified $m$. No averaging over moduli has been used.
+
+
+\section{A general joint group}\label{sec:general}
+
+Equip the components of $G$ with the bi-invariant Riemannian metric above, placing distinct components a fixed large distance apart. Let $\mathcal A$ be a family of conjugation-invariant Borel sets with a common bound
+\begin{equation}\label{eq:tube}
+     \mu\{g:\operatorname{dist}(g,\partial A)<\epsilon\}
+                             \le C_0\epsilon^\kappa
+ \qquad (A\in\mathcal A,\ 0<\epsilon\le1)
+\end{equation}
+for some $0<\kappa\le1$. For example a fixed piecewise smooth region with boundary covered by finitely many compact smooth hypersurface patches has $\kappa=1$.
+
+\begin{theorem}\label{thm:general}
+Assume Hypothesis~\ref{hyp:L} and \eqref{eq:tube}. If $T\ge2$ and $D=\dim G>0$, then
+\[
+ \left\|\sup_{A\in\mathcal A}|\mathcal D_y(\ind_A)|\right\|_p
+ \ll
+ \begin{cases}
+ H T^{-2\kappa/(D+\kappa)},&D>\kappa,\\
+ B (1+\log T)^{1+\ind_{p=\infty}},&D=\kappa=1.
+ \end{cases}
+\]
+The implicit constant may depend on $G,C_0,\kappa$. For $D=0$ use Corollary~\ref{cor:torus}. The same conversion as in Theorem~\ref{thm:boxes} gives ordinary counts.
+\end{theorem}
+
+For $H=X$, $p=\infty$, and $\kappa=1$, the exponent of $X$ for $D>1$ is $1-1/(D+1)$, as in the long interval estimate of Amri \cite[Theorem~4.1]{Amri}. For $G=\SU(2)^k$ this method treats all directions of the boundary together and the exponent deteriorates with $k$. Section~\ref{sec:boxes} uses the product geometry to retain the exponent $3/4$ for boxes.
+
+\begin{proof}
+Fix a sufficiently small $\delta>0$. Smooth $\ind_A$ from above and below by convolving the indicators of its $2\delta$ enlargement and erosion with a smooth central probability density supported within $\delta$ of the identity. For the erosion use the set of points at distance greater than $2\delta$ from the complement. The kernel may be formed in exponential coordinates from a radial bump, normalizing the integral. Its derivatives of order $j$ have $L^1$ norm $O_j(\delta^{-j})$. The resulting functions $f_\delta^\pm$ are central, bracket $\ind_A$ even on the boundary, and coincide with it off a $4\delta$ boundary neighborhood. Their integrals differ from $\mu(A)$ by $O(\delta^\kappa)$.
+
+Telescope the approximants in dyadic scales from a fixed small scale down to $\delta$, which may be taken dyadic up to a constant. For a difference $g_a=f_a^\pm-f_{2a}^\pm$ we have
+\begin{equation}\label{eq:sob}
+       \|g_a\|_{L^2(G)}\ll a^{\kappa/2},\qquad
+       \|(1+\Delta)^{m/2}g_a\|_{L^2(G)}\ll_m a^{\kappa/2-m}
+\end{equation}
+for even integers $m\ge0$, since all these derivatives are supported in the boundary neighborhood. Here $\Delta$ denotes the nonnegative Laplacian. The initial approximant satisfies the corresponding bounds with a constant scale.
+
+For a dyadic spectral block $Y\le R_\chi<2Y$ set
+\[
+            Z_Y(y)=\left(\sum_{\chi\text{ in block}}
+                                     |\mathcal E_y(\chi)|^2\right)^{1/2}.
+\]
+Peter--Weyl and the Weyl bound on a compact manifold give $\sum_{R_\chi<2Y}d_\chi^2\ll_G Y^D$, by counting all matrix coefficients, with multiplicities. See \cite{BT,Hormander}. Consequently \eqref{eq:layer} and the triangle inequality for the sum of squares give
+\[
+ \|Z_Y\|_p\ll B2^{-j/p}Y^{D/2}
+                            \left(1+\frac{\log(2Y)}{\log(2X)}\right).
+\]
+By Parseval and \eqref{eq:sob}, Cauchy's inequality bounds the contribution to $|\mathcal E_y(g_a)|$ of this block by
+\[
+        \ll_m a^{\kappa/2}\min(1,(aY)^{-m}) Z_Y(y)
+\]
+simultaneously for every region. Take $m>D/2+1$. Summing the geometric tails about $Y=1/a$ gives $O(B2^{-j/p}a^{-(D-\kappa)/2})$ in the indicated norm, provided $a\gg X^{-c}$ for a fixed $c$. All the expansions used here converge absolutely for the smooth functions by the same argument with $|\chi|\le d_\chi$.
+
+Summing down to $\delta$, for one time piece the resulting discrepancy including the bracketing cost is bounded by
+\[
+ \ll H2^{-j}\delta^\kappa+B2^{-j/p}
+  \begin{cases}
+      \delta^{-(D-\kappa)/2},&D>\kappa,\\
+      1+\log(1/\delta),&D=\kappa .
+  \end{cases}
+\]
+Use $J=\lfloor\log_2 T\rfloor$ in Section~\ref{sec:time} and
+\[
+             \delta\asymp\left(2^{j(1-1/p)}/T\right)^{2/(D+\kappa)}
+\]
+with a small fixed multiplier. These scales satisfy the polynomial lower bound since $T\le\sqrt X$. For $D>\kappa$ put $\beta=2\kappa/(D+\kappa)<1$. The errors are $O(HT^{-\beta}2^{-j(1-\beta(1-1/p))})$, which are summable. For $D=\kappa=1$, summing $B2^{-j/p}(1+\log T)$ gives the second assertion. The final strips cost $O(B)$ by the trivial character. For the sharp sums, measurability of the supremum follows by partitioning $[X,2X]$ at the finitely many changes of the prime set. With a variable integral in the main term the supremum on each piece is Lipschitz in that integral. This proves the theorem.
+\end{proof}
+
+
+\section{An example with two curves}\label{sec:example}
+
+Consider
+\[
+ E_1:y^2+y=x^3-x^2,\qquad E_2:y^2+y=x^3-x.
+\]
+Their discriminants are $-11$ and $37$ and their $c_4$ invariants are $16$ and $48$. Each has a nonintegral $j$-invariant, so neither has complex multiplication. At $11$ the first curve has potentially multiplicative reduction, whereas the second has good reduction. Potential good reduction is invariant under isogeny, hence they are geometrically nonisogenous.
+
+For $0<\delta\le1/4$ ask for primes $p'$ at which the first normalized angle is in $[0,\delta]$ and the second is in $[\pi/2,\pi/2+\delta]$. Here $V\asymp\delta^4$, $A\asymp\delta^{-1}$, and $U\asymp T\delta^5$. In particular, in almost every interval of length $H$ starting in $[X,2X]$ the count is asymptotic to
+\[
+ \left(\frac2\pi\int_0^\delta\sin^2\theta\,d\theta\right)
+ \left(\frac2\pi\int_0^\delta\cos^2\theta\,d\theta\right)
+ \int_y^{y+H}\frac{du}{\log u}
+\]
+provided $H\delta^{10}/\log^2 X\to\infty$. For every interval the sufficient condition is $H\delta^5/(\sqrt X\log X)\to\infty$. These are direct consequences of Theorem~\ref{thm:small}, conditional on the family of $L$-functions specified above.
+
+\section*{AI use declaration}
+OpenAI's Codex assisted with developing the conditional short-interval and spectral estimates, tracing the relevant clauses in \cite{gln}, and drafting the initial manuscript. Gemini assisted with verifying the proofs and examples, updating the references, editing the exposition, and preparing the manuscript for preprint distribution. The analytic hypotheses discussed in Section~\ref{sec:source} are taken from the conventional interpretation of \cite{gln}; the deductions in this paper have no accompanying Lean formalization.
+
+% Retain the amsplain label style with the bibliography included inline.
+\makeatletter
+\def\@biblabel#1{#1.}
+\makeatother
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{12}
+
+\bibitem{Amri}
+Mohammed~Amin Amri, \emph{Effective {Chebotarev--Sato--Tate} distribution for
+  abelian varieties with applications},
+  \href{https://arxiv.org/abs/2610.36464}{arXiv:2610.36464}, 2026.
+
+\bibitem{gln}
+{Anonymous}, \emph{\texttt{constantterm/gln}},
+  \href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{Lean
+  source and comparator challenge}, revision \texttt{9924a353b78b},
+  December~29, 2026.
+
+\bibitem{BT}
+Theodor Br{\"o}cker and Tammo tom~Dieck,
+  \emph{\href{https://doi.org/10.1007/978-3-662-12918-0}{Representations of
+  compact {Lie} groups}}, Graduate Texts in Mathematics, vol.~98,
+  Springer-Verlag, Berlin, 1985.
+
+\bibitem{BFK}
+Alina Bucur, Francesc Fit{\'e}, and Kiran~S. Kedlaya,
+  \emph{\href{https://doi.org/10.4171/jems/1443}{Effective {Sato--Tate}
+  conjecture for abelian varieties and applications}}, J. Eur. Math. Soc.
+  (JEMS) \textbf{26} (2024), 1713--1746,
+  \href{https://arxiv.org/abs/2002.08807}{arXiv:2002.08807}.
+
+\bibitem{Chen}
+W.~Chen, \emph{Quantitative {Sato--Tate} for joint {Frobenius} spectra of
+  abelian varieties}, \href{https://hexagonmath.org/2612.09214v1}{Hexagon
+  2612.09214v1}, 2026.
+
+\bibitem{ElK}
+Yassine El~Kaouni, \emph{Beurling--{Selberg} approximation on {Riemannian}
+  manifolds and effective {Sato--Tate} equidistribution for moving families},
+  \href{https://arxiv.org/abs/2610.42022}{arXiv:2610.42022}, 2026.
+
+\bibitem{Faltings}
+Gerd Faltings,
+  \emph{\href{https://doi.org/10.1007/BF01388432}{Endlichkeitss{\"a}tze f{\"u}r
+  abelsche {Variet{\"a}ten} {\"u}ber {Zahlk{\"o}rpern}}}, Invent. Math.
+  \textbf{73} (1983), 349--366; erratum,
+  \href{https://doi.org/10.1007/BF01388572}{Invent. Math. \textbf{75} (1984),
+  381}.
+
+\bibitem{Hormander}
+Lars H{\"o}rmander,
+  \emph{\href{https://doi.org/10.1007/BF02391913}{The spectral function of an
+  elliptic operator}}, Acta Math. \textbf{121} (1968), 193--218.
+
+\bibitem{IK}
+Henryk Iwaniec and Emmanuel Kowalski, \emph{Analytic number theory}, American
+  Mathematical Society Colloquium Publications, vol.~53, American Mathematical
+  Society, Providence, RI, 2004.
+
+\bibitem{LOT}
+Robert~J. Lemke~Oliver and Jesse Thorner,
+  \emph{\href{https://doi.org/10.1093/imrn/rnx309}{Effective log-free zero
+  density estimates for automorphic {$L$}-functions and the {Sato--Tate}
+  conjecture}}, Int. Math. Res. Not. IMRN (2019), 6988--7036,
+  \href{https://arxiv.org/abs/1505.03122}{arXiv:1505.03122}.
+
+\bibitem{Thorner}
+Jesse Thorner,
+  \emph{\href{https://doi.org/10.1007/s40687-020-00234-3}{Effective forms of
+  the {Sato--Tate} conjecture}}, Res. Math. Sci. \textbf{8} (2021), Paper
+  No.~4, 21~pp., \href{https://arxiv.org/abs/2002.10450}{arXiv:2002.10450}.
+
+\bibitem{Wong}
+Peng-Jie Wong,
+  \emph{\href{https://doi.org/10.1016/j.jnt.2018.09.010}{On the
+  {Chebotarev--Sato--Tate} phenomenon}}, J. Number Theory \textbf{196} (2019),
+  272--290.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,447 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=6.42in,height=9.06in,hcentering,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,54,87}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Prime gaps and Goldbach sums with prescribed Hecke signs},pdfauthor={OpenAI Codex},pdfsubject={Conditional mathematical research note}}
+\newcommand{\gln}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L#1}{#2}}
+\newcommand{\results}[2]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean\#L#1}{#2}}
+\newcommand{\sourceversion}{\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\texttt{constantterm/gln}, revision \texttt{9924a353b78b}}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\title{\normalfont\bfseries Prime gaps and Goldbach sums with prescribed Hecke signs}
+\date{December 29, 2026. Conditional research note prepared by OpenAI Codex}
+\begin{document}
+
+\begin{abstract}
+Assume temperedness and the Riemann hypothesis for the standard and Rankin--Selberg functions specified below. Let $\pi_1,\pi_2$ be fixed self-dual unitary cuspidal representations over $\Q$ of degrees $r_1,r_2\ge2$. Prescribe either sign independently for their prime traces and require the corresponding signed traces to exceed fixed thresholds less than $1/r_i$. Every interval $(X,X+H]$ with $C\log^2 X\le H\le X/4$ contains $\gg H$ even integers with $\gg X/\log^2 X$ such representations as a sum of two distinct primes. For the primes with either prescribed sign the sum of squared gaps up to $X$ is $O(X\log^3 X)$. We also transfer short interval estimates to intervals starting at $X-p$ with $p$ prime. Under additional joint Sato--Tate hypotheses this gives an asymptotic for the total number of pairs and allows the angle condition on the second prime to depend on the first.
+\end{abstract}
+\maketitle
+\markboth{Conditional research note}{Prime gaps and Goldbach sums with Hecke signs}
+
+\section{Two restrictions on the summands}
+
+Let $\pi$ be a self-dual unitary cuspidal automorphic representation of $\GL_r(\A_\Q)$ of degree $r\ge2$. At an unramified prime $p$ write
+\[
+ t_{p,k}=\sum_{j=1}^r\alpha_j(p)^k,\qquad a_\pi(p)=t_{p,1},
+\]
+in unitary normalization. For $\sigma\in\{1,-1\}$ and $0\le\eta<1/r$ put
+\[
+     \mathcal P(\pi,\sigma,\eta)
+          =\{p\text{ unramified}:\ \sigma a_\pi(p)>\eta\}.
+\]
+We assume the following for each representation used.
+
+\begin{hypothesis}\label{hyp:H}
+The representation is tempered at every place. The functions
+\[
+                \zeta(s),\qquad L(s,\pi),\qquad
+                        L(s,\pi\times\widetilde\pi)
+\]
+have their usual local factors, continuation and functional equations. Their completed functions, with the pole factors at $0,1$ cleared, are entire of order at most one, with all zeros on $\re s=1/2$. The pole orders at one are $1,0,1$, respectively, and there are no other poles of the completions except the corresponding ones at zero.
+\end{hypothesis}
+
+These are the parts of the \results{127-L130}{Ramanujan} and \results{132-L136}{standard and pair assertions} of \sourceversion\ used in the first two theorems, under their usual mathematical interpretation. The \gln{22046-L22073}{completed function and tensor parameter clauses} specify the factors. The pole of the self-pair is simple by Rankin--Selberg theory. A twist by $|\det|^{it}$ fixing $\pi$ forces $rt=0$ by central characters. In particular there are no translated poles to include. We require no $L$-function pairing $\pi_1$ with $\pi_2$.
+
+\begin{theorem}\label{thm:gold}
+For $i=1,2$ choose $\mathcal P_i=\mathcal P(\pi_i,\sigma_i,\eta_i)$ as above. The representations may coincide. Under Hypothesis~\ref{hyp:H} there exist $c,C>0$ such that, for all sufficiently large $X$ and
+\[
+                           C\log^2 X\le H\le X/4,
+\]
+at least $cH$ even integers in $(X,X+H]$ each have at least $cX/\log^2 X$ ordered representations as $p+q$ with
+\[
+           p\in\mathcal P_1,\qquad q\in\mathcal P_2,\qquad
+           p\ne q,\qquad X/3\le p,q\le3X/4 .
+\]
+One may choose the sign required of $q$ separately for each $p$.
+\end{theorem}
+
+\begin{theorem}\label{thm:gaps}
+Under Hypothesis~\ref{hyp:H} list the primes of $\mathcal P=\mathcal P(\pi,\sigma,\eta)$ in increasing order and put $d_j=p_{j+1}-p_j$. Then
+\begin{align}
+     d_j&\ll \sqrt{p_j}\log p_j,\qquad
+             \sum_{p_j\le X}d_j^2\ll X\log^3(2X),\label{eq:gaps}\\
+ \sum_{X<p_j\le2X}(d_j-H)_+
+     &\ll X\min\{1,H^{-1}\log^2(2X/H)\}
+                           \qquad(1\le H\le X/4). \label{eq:tail}
+\end{align}
+All constants may depend on the fixed representations and thresholds.
+\end{theorem}
+
+For the discriminant form $\Delta$, the normalized eigenvalue is $\tau(p)/p^{11/2}$. Thus, for example, one may insist on
+\[
+                   \tau(p)>\tfrac{49}{100}p^{11/2},\qquad
+                   \tau(q)<-\tfrac{49}{100}q^{11/2}.
+\]
+The same two theorems apply to a fixed level-one Hecke--Maass cusp form. With the stronger family of $L$-functions of Section~\ref{sec:full} the thresholds for $\Delta$ can be any fixed numbers below 2.
+
+The unrestricted positive-proportion result under RH goes back to Goldston \cite{Goldston}. See Languasco \cite{Languasco} for the singular series, and Cully-Hugill and Dudek \cite{CHD} and Chirre and Hagen \cite{CH} for explicit estimates. Selberg's mean square \cite{Selberg} is the analytic starting point. We give the details of its use here because a small exceptional set of real starting points need not be small when sampled at the points $X-p$. Section~\ref{sec:sample} handles this passage by an exact identity for triangular weights.
+
+\section{A sharp two-moment threshold}\label{sec:minorant}
+
+Self-duality and temperedness give $t_{p,k}\in[-r,r]$. For $u=\sigma t$ set
+\[
+           P_\sigma(t)=\frac{(u-\eta)(u+r)}{2r(r-\eta)},\qquad
+           \beta=\frac{1-r\eta}{2r(r-\eta)}>0.
+\]
+For $-r\le t\le r$,
+\begin{equation}\label{eq:minor}
+                 P_\sigma(t)\le\ind_{\{\sigma t>\eta\}} .
+\end{equation}
+Indeed the product in the numerator is nonpositive up to $\eta$, and then increases to its value at $r$. The polynomial has mean $\beta$ under every probability measure on $[-r,r]$ with first moment zero and second moment one. For the variable $u$ the measure assigning masses $1/(r^2+1)$ and $r^2/(r^2+1)$ to $-r$ and $1/r$ has these two moments. Thus at $\eta=1/r$ the two moments and the support alone cannot force positive mass in $u>\eta$.
+
+Let $D_F=-F'/F$, using full local factors initially. At good prime powers the coefficients of
+\begin{equation}\label{eq:combo}
+ \frac{D_{L(\pi\times\widetilde\pi)}
+       +\sigma(r-\eta)D_{L(\pi)}-r\eta D_\zeta}{2r(r-\eta)}
+\end{equation}
+are $(\log p)P_\sigma(t_{p,k})$, since the trace of the tensor at a power is $|t_{p,k}|^2=t_{p,k}^2$. The residue at one is $\beta$. Denote the corresponding first-power weight by $b_\sigma(p)=P_\sigma(a_\pi(p))$, set to zero at ramified primes. This weight can be negative. We will apply it separately to one prime variable at a time. Multiplying two signed minorants would not give the required lower bound for a pair.
+
+
+\section{Prime sums in a variable interval}\label{sec:selberg}
+
+For a bounded weight $b$ on primes put
+\[
+ \Theta_b(y,u)=\sum_{y<p\le y+u} b(p)\log p,\qquad
+ \|F\|_{2,X}=\left(\frac1X\int_{X/8}^{3X}|F(y)|^2\,dy\right)^{1/2}.
+\]
+Write $\Theta$ for the sum when $b=1$. For a set in a subscript use its indicator. In what follows $X$ is large and the ranges in this norm can be changed to any fixed compact subinterval of $(0,\infty)$ times $X$, with a change of constants.
+
+\begin{lemma}\label{lem:mean}
+Take $(b,\beta)=(b_\sigma,\beta)$ as in Section~\ref{sec:minorant}, or $(1,1)$. Under Hypothesis~\ref{hyp:H}, for $1\le u\le X/4$,
+\begin{equation}\label{eq:mean}
+              \|\Theta_b(y,u)-\beta u\|_{2,X}
+                      \ll \sqrt u\log(2X/u).
+\end{equation}
+If $w\in C_c^\infty(0,1)$ is fixed with integral one, then for every $y\in[X/8,3X]$
+\begin{equation}\label{eq:point}
+       \sum_p b(p)(\log p)w((p-y)/u)
+                =\beta u+O(\sqrt X\log(2X/u)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We prove both bounds first with a smooth weight $w$, allowing any fixed compact support provided the variable being counted stays comparable to $X$. The main term is then multiplied by $\int w$. Treat the three logarithmic derivatives separately. Write $\rho=1/2+i\gamma$ for a zero of a pole-cleared completion, counted with multiplicity. The number of ordinates within one of $t$ is $O(\log(2+|t|))$. Indeed at $2+it$ each such zero contributes a positive amount bounded below in the real part of the Hadamard logarithmic derivative. The constant term vanishes by reflection about the critical line and the upper bound follows from the Euler product and Stirling's formula.
+
+Put $\delta=u/X$. For all prime powers, subtracting the pole term in the smooth explicit formula leaves
+\begin{align}
+ &-\sum_\rho y^{1/2+i\gamma} c_\gamma(y)+O(1),\label{eq:zeros}\\
+ &\hspace{10mm} c_\gamma(y)=\frac{u}{y}\int w(t)
+                              (1+ut/y)^{-1/2+i\gamma}\,dt .\notag
+\end{align}
+This is Mellin inversion of the logarithmic derivative, moving the line past the zeros. The gamma poles lie in finitely many progressions of real parts $\le0$ going to the left by steps of two. Their Mellin transforms sum to $O(u/X)$ since the support has size $O(u)$ and lies at distance $\gg X$ from zero. The possible term at zero has the same bound. The contour can be moved along heights avoiding ordinates by $\gg 1/\log(2+|t|)$, using the Hadamard product, and then to the left using the functional equation. See \cite[Ch.~5]{IK}.
+
+For each fixed $j,N\ge0$ we have
+\[
+          |(y\partial_y)^j c_\gamma(y)|
+              \ll_{j,N}\delta(1+\delta|\gamma|)^{-N}.
+\]
+Differentiating costs at most $(1+\delta|\gamma|)^j$. For $\delta|\gamma|\ge1$ integrate by parts $N+j$ times in $t$ against the phase $\gamma\log(1+ut/y)$. The bound holds also in a slightly enlarged range of $y$. Alternatively insert a smooth cutoff in $(y+ut)/X$ equal to one on the support being used. Summing absolute values proves the pointwise assertion for all powers.
+
+For the mean square multiply by a smooth majorant of the range in $y/X$, expand and integrate by parts three times in $\log(y/X)$. With $a(t)=(1+\delta |t|)^{-4}$, the normalized second moment of the zero sum is at most a constant times
+\[
+ X\delta^2\sum_{\gamma,\gamma'}
+   \frac{a(\gamma)a(\gamma')}{(1+|\gamma-\gamma'|)^3}
+ \ll X\delta^2\sum_\gamma a(\gamma)^2\log(2+|\gamma|)
+ \ll u\log^2(2X/u).
+\]
+The first inequality uses $2ab\le a^2+b^2$ and the unit interval count. The second uses that count again.
+
+Local roots have modulus at most one in the stated normalization, also for the pair at bad places. The absolute contribution of higher prime powers over the whole range $p^k\asymp X$, $k\ge2$, is $O(\sqrt X)$ by Chebyshev's bound, since each $p\ll\sqrt X$ contributes $O(\log X)$. A term occurs for a set of $y$ of length $O(u)$, so the normalized first moment of the absolute majorant is $O(u/\sqrt X)$. Its product with the supremum bounds the normalized second moment by $O(u)$. Ramified first powers are absent for large $X$. This proves both smooth estimates after using \eqref{eq:combo}.
+
+For the sharp mean square choose a smooth nondecreasing $\vartheta$ which is zero up to $1/8$ and one from $1/4$ on. Set $\phi_j(t)=\vartheta(2^jt)\vartheta(2^j(1-t))$. Telescope from $\phi_0$ to $\phi_{\lfloor\log_2 u\rfloor}$ with $t=(p-y)/u$. Each difference is the sum of two fixed smooth weights rescaled to $u2^{-j}$ at the two ends. The estimates apply also with $y$ shifted to $y+u$. The remaining strips have bounded length and cost $O(\log X)$ pointwise. Finally
+\[
+ \sum_{0\le j\le\log_2 u}\sqrt{u2^{-j}}\log(2^{j+1}X/u)
+          +\log X\ll\sqrt u\log(2X/u).
+\]
+The triangle inequality proves \eqref{eq:mean}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gaps}]
+For nonnegative $w$ of integral one, \eqref{eq:point} and \eqref{eq:minor} give a prime of $\mathcal P$ in every $(y,y+u]$ of the indicated range once $u\ge C\sqrt X\log X$, and in fact $\gg u/\log X$ such primes. This proves infinitude and the individual gap bound. Also
+\[
+ \meas\{y\in[X/8,3X]:\Theta_{\mathcal P}(y,H)<\beta H/2\}
+            \ll X\min\{1,H^{-1}\log^2(2X/H)\}
+\]
+by \eqref{eq:mean}. For $X<p_j\le2X$ the intervals $[p_j,p_{j+1}-H)$, when nonempty, are disjoint and contained in this exceptional set. Their total length gives \eqref{eq:tail}. Since $d_j<X/4$ in this range for large $X$, integration from $0$ to $X/4$, with the trivial length bound below 1, gives
+\[
+       \frac12\sum_{X<p_j\le2X}d_j^2
+             \ll X+X\int_1^{X/4}\log^2(2X/H)\frac{dH}{H}
+             \ll X\log^3 X .
+\]
+Summing dyadically proves \eqref{eq:gaps}.
+\end{proof}
+
+
+\section{Sampling at a reflected prime}\label{sec:sample}
+
+Put $J=(X/2,2X/3]$ and $L_0=\log^2(2X)$. We next convert a short interval mean square over the real variable into a first moment over $p\in J$. This goes in a useful direction for Goldbach's problem, since a suitable second summand lies in $(X-p,X-p+H]$.
+
+\begin{proposition}\label{prop:sample}
+Let $\mathcal B$ be a family of prime weights $b$ with constants $\beta_b$, all bounded by a common constant. Suppose that for $L_0\le u\le H$, $8L_0\le H\le X/4$, one has
+\begin{equation}\label{eq:input}
+ \|\Theta(y,u)\|_{2,X}\ll u,\qquad
+ \left\|\sup_{b\in\mathcal B}|\Theta_b(y,u)-\beta_b u|\right\|_{2,X}
+                      \le E(u).
+\end{equation}
+Then
+\begin{equation}\label{eq:transfer}
+ \sum_{p\in J}(\log p)\sup_{b\in\mathcal B}
+       |\Theta_b(X-p,H)-\beta_b H|
+ \ll X\left(L_0+\sum_{\substack{j\ge1\\H2^{-j}\ge L_0}}E(H2^{-j})\right).
+\end{equation}
+The sum is over primes. One can impose an arbitrary further restriction on $p$. The estimate also holds with $q=p$ removed in $\Theta_b(X-p,H)$.
+\end{proposition}
+
+\begin{proof}
+Let $T_u(s)=(1-|s-u|/u)_+$, the triangular function on $[0,2u]$ of integral $u$. For any $S'$ we have exactly
+\begin{equation}\label{eq:hat}
+ \sum_q b(q)(\log q)T_u(p+q-S')
+            =\frac1u\int_{p-u}^p\Theta_b(S'-y,u)\,dy.
+\end{equation}
+Indeed the two conditions on $y$ have intersection of length $uT_u(p+q-S')$. Subtract $\beta_b u$ and take the supremum in $b$ inside the integral. Summing with weight $\log p$ and using Cauchy's inequality now gives
+\begin{align*}
+ &\sum_{p\in J}(\log p)\sup_b
+ \left|\sum_q b(q)(\log q)T_u(p+q-S')-\beta_b u\right|\\
+ &\hspace{7mm}\le\frac1u\int_{X/2-u}^{2X/3}
+         \Theta(y,u)\sup_b|\Theta_b(S'-y,u)-\beta_b u|\,dy
+       \ll X E(u)
+\end{align*}
+for $X-4L_0\le S'\le X+H$, $L_0\le u\le H$. Both arguments lie in the range of the norm in \eqref{eq:input}. Without subtracting a mean, the analogous absolute sum for the weight 1 is $O(Xu)$ by applying the first estimate of \eqref{eq:input} to both factors.
+
+For $u_j=H2^{-j}$ stop at the largest $J_0$ with $u_{J_0}\ge L_0$. Approximate $\ind_{(0,H]}(s)$ from below by
+\begin{equation}\label{eq:tent}
+        T_{u_1}(s)+\frac12\sum_{j=2}^{J_0}
+                           \big(T_{u_j}(s)+T_{u_j}(H-s)\big).
+\end{equation}
+This function is one on $[u_{J_0},H-u_{J_0}]$ and linear from zero to one on the two end strips. Indeed each pair of new triangles halves the width of those strips while leaving the middle unchanged. The reflected term satisfies $T_{u_j}(H-s)=T_{u_j}(s-H+2u_j)$. Thus \eqref{eq:hat} applies to every term with $s=p+q-X$. The integral of the approximation differs from $H$ by $u_{J_0}<2L_0$.
+
+The error at either end, for the prime sum, is bounded by a constant times a nonnegative triangle of width parameter $4L_0$ centered at that end, using boundedness of all $b$. The preceding bound without mean subtraction gives $O(XL_0)$ in total. The missing main integral costs the same by Chebyshev's bound. This proves \eqref{eq:transfer}. The diagonal costs at most $O(X\log X)$, also absorbed.
+\end{proof}
+
+For the finite family of the two minorants for $\pi_2$, \eqref{eq:input} holds with $E(u)\ll\sqrt u\log(2X/u)$ by Lemma~\ref{lem:mean}. In particular the first condition follows by applying the lemma to the trivial weight. The geometric sum in \eqref{eq:transfer} is $O(\sqrt H\log(2X/H))$, and so is $L_0$ in this range. With $\mathcal P_{2,\sigma}=\mathcal P(\pi_2,\sigma,\eta_2)$ we obtain
+\begin{equation}\label{eq:sample}
+ \sum_{p\in J}(\log p)\max_{\sigma=\pm1}
+       \big(\beta_2 H-\Theta_{\mathcal P_{2,\sigma}}(X-p,H)\big)_+
+                   \ll X\sqrt H\log(2X/H),
+\end{equation}
+where $\beta_2$ is the positive constant of Section~\ref{sec:minorant}. The diagonal can still be omitted. This is a bound for the total shortfall, with no assumption on the first prime beyond its range.
+
+\section{From many pairs to many sums}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gold}]
+Applying \eqref{eq:point} with a nonnegative weight supported in $J$ after rescaling gives $\sum_{p\in J\cap\mathcal P_1}\log p\gg X$. In fact any subset of the primes of $J$ of logarithmic weight at least $c_1 X$ will serve as the first summands. Choose an arbitrary sign $\sigma(p)$ for the second prime. By \eqref{eq:sample}, omitting $q=p$,
+\begin{align*}
+ \sum_{p\in J\cap\mathcal P_1}(\log p)
+              \Theta_{\mathcal P_{2,\sigma(p)}}(X-p,H)
+    &\ge\beta_2 c_1 XH-O(X\sqrt H\log(2X/H))\\
+    &\gg XH
+\end{align*}
+when $H\ge C\log^2 X$ with $C$ sufficiently large. All the second primes lie between $X/3$ and $3X/4$. For $R(m)$ the number of these ordered representations of $m$, dividing by the maximum logarithmic weight per pair gives
+\begin{equation}\label{eq:pairs}
+                    \sum_{X<m\le X+H}R(m)\gg XH/\log^2 X .
+\end{equation}
+
+We spell out the multiplicity bound. The Selberg upper-bound sieve for Goldbach representations gives
+\begin{equation}\label{eq:sieve}
+ R(m)\ll\frac{X}{\log^2 X}D(m),\qquad
+       D(m)=\prod_{\substack{\ell\mid m\\\ell>2\ {\rm prime}}}
+                                  \frac{\ell-1}{\ell-2}.
+\end{equation}
+Here is a derivation for the ranges needed. Sieve integers $n\in J$ by the two residues $0,m$ modulo each odd prime $\ell\le z=X^{1/8}$, counting the coincident residues once. Write $\omega(\ell)=2-\ind_{\ell\mid m}$, $h(\ell)=\omega(\ell)/\ell$ and $g(\ell)=h(\ell)/(1-h(\ell))$, extended multiplicatively on odd squarefree numbers. For such $d$, the number excluded at every $\ell\mid d$ is $|J|h(d)+O(\omega(d))$ by the Chinese remainder theorem. Both primes in each pair exceed $z$.
+
+For completeness put $G(z)=\sum_{d\le z}g(d)$ on this support. For real weights $\lambda_d$ supported there up to $z$ with $\lambda_1=1$, use the square of $\sum_{d\mid n(n-m)}\lambda_d$ as majorant. Its main quadratic form is
+\[
+ \sum_{d,e}\lambda_d\lambda_e h([d,e])
+      =\sum_{l\le z}\frac1{g(l)}
+                    \left(\sum_{l\mid d}\lambda_d h(d)\right)^2,
+\]
+since $1/h(k)=\sum_{l\mid k}1/g(l)$. Make the inner sum equal to $\mu(l)g(l)/G(z)$, where $\mu$ is the M\"obius function. Inversion gives
+\[
+ \lambda_d=\frac{\mu(d)}{G(z)}\prod_{\ell\mid d}(1+g(\ell))
+                   \sum_{\substack{b\le z/d\\(b,d)=1}}g(b).
+\]
+Thus $\lambda_1=1$ and $|\lambda_d|\le1$, by expanding the product and retaining the corresponding terms of $G(z)$. The main form is $1/G(z)$ and the total error is $O(z^4)$ since $\omega([d,e])\le de$.
+
+To see the required lower bound on $G(z)$, expand $\prod_{2<\ell\le z^{1/8}}(1+g(\ell))$ with weights $g(d)$ on all products of the indicated primes. The weighted mean of $\log d$ is $\sum_{\ell}h(\ell)\log\ell\le\tfrac14\log z+O(1)$ by Mertens' estimate. Thus at least half the mass has $d\le z$ for large $z$. The product is
+\[
+ \prod_{2<\ell\le z^{1/8}}(1-2/\ell)^{-1}
+        \prod_{\substack{2<\ell\le z^{1/8}\\\ell\mid m}}
+                             \frac{\ell-2}{\ell-1}
+                      \gg\frac{\log^2 z}{D(m)}.
+\]
+This proves \eqref{eq:sieve}.
+
+
+Finally write $D(m)^2=\sum_{d\mid m}b(d)$, with $b$ multiplicative supported on odd squarefree numbers and $b(\ell)=2/(\ell-2)+1/(\ell-2)^2$ for odd primes. Then
+\[
+  \sum_{X<m\le X+H}D(m)^2
+     \le H\prod_{\ell>2}(1+b(\ell)/\ell)
+                  +\prod_{2<\ell\le2X}(1+b(\ell))
+     \ll H+\log^2 X\ll H .
+\]
+Here all products run over primes. The first product converges and the second uses Mertens' theorem. Discard the $m$ with $R(m)<c_0 X/\log^2 X$ for a sufficiently small constant $c_0$. At least half the lower bound in \eqref{eq:pairs} survives, so \eqref{eq:sieve} and Cauchy's inequality give $\gg H$ remaining integers. They are even since both primes are odd.
+\end{proof}
+
+\section{Almost equal summands}\label{sec:equal}
+
+There is a tradeoff between the length of the interval of sums and the distance allowed between the two summands. For this purpose it is convenient to use the two exceptional sets directly.
+
+\begin{theorem}\label{thm:equal}
+Under the assumptions of Theorem~\ref{thm:gold}, suppose
+\[
+       1\le H\le Y\le X/8,\qquad
+                   HY\ge C X\log^2(2X/H)
+\]
+for a sufficiently large constant $C$. Then $\gg H$ even integers in $(X,X+H]$ each have $\gg Y/\log^2 X$ representations with the stated prime conditions, $p\ne q$, and
+\[
+              |p-X/2|\le Y,\qquad |q-X/2|\le Y .
+\]
+\end{theorem}
+\begin{proof}
+Take $y$ in the interval of length $Y$ centered at $X/2$. Apply the exceptional-set bound in Section~\ref{sec:selberg} at $y$ for the first sign and at $X-y$ for the second sign, with width $H/2$. One may impose both choices of the second sign at once. The measure lost is $O(X\log^2(2X/H)/H)\le Y/2$ for $C$ large. At each remaining $y$ choose
+\[
+              y<p\le y+H/2,\qquad X-y<q\le X-y+H/2.
+\]
+Each variable has $\gg H/\log X$ possibilities with the required sign. This quantity tends to infinity since $H\gg\log^2 X$, as is seen by considering $H\le\sqrt X$ and $H>\sqrt X$ separately. Hence excluding the diagonal still gives $\gg H^2/\log^2 X$ ordered pairs at each such $y$. They satisfy both proximity conditions and $X<p+q\le X+H$. A fixed pair occurs for a set of $y$ of length at most $H/2$, so integration gives $\gg YH/\log^2 X$ pairs.
+
+The sieve proof of \eqref{eq:sieve} with the first prime restricted to this interval of length $2Y$ and $z=Y^{1/8}$ gives $R(m)\ll Y D(m)/\log^2 X$, since $Y^2\ge HY\gg X$. The mean square of $D(m)$ is still bounded on our interval of length $H\gg\log^2 X$. Discard small counts and apply Cauchy's inequality as before.
+\end{proof}
+
+For example one can take $Y=X^{3/4}$ and $H=C X^{1/4}\log^2 X$. Taking $Y$ to be a small fixed multiple of $X$ returns the logarithmic scale. At $Y=H=C\sqrt X\log X$ the summands are both within the individual prime-gap scale of $X/2$.
+
+\section{An asymptotic for the number of pairs}\label{sec:full}
+
+With more $L$-functions we can count the pairs prior to the sieve. We give a qualitative version in a general group and a rate for joint angle conditions. For this section, suppose the prime classes $g_q$ of a compact Lie group $G$ satisfy the following additional hypothesis over $\Q$.
+
+\begin{hypothesis}\label{hyp:compact}
+For each irreducible character $\chi$ of $G$, the good prime power traces $\chi(g_q^j)$ are those of an $L$-function with bounded local roots of modulus at most one at every finite place. There are finitely many omitted primes. The completed function has the analytic properties of Hypothesis~\ref{hyp:H}, with gamma shifts of nonnegative real part and the simple poles at zero and one only for the trivial character. For a nontrivial character the completion is entire. All pole-cleared completions are of order at most one, have their zeros on the critical line, and satisfy the unitary functional equation. The prime conditions are read from the given classes outside the omitted set.
+\end{hypothesis}
+
+This formulation only asks for estimates for each fixed character. In the language of \sourceversion, the relevant additional input is the \results{157-L163}{global parameter correspondence} together with the \results{178-L187}{joint assertions}. For a fixed normalized family the joint group is the closure of its parameter image. Composing a character representation with the dense map gives an irreducible unitary parameter and therefore a cuspidal representation. The \gln{25415-L25425}{untwisted condition} excludes additional norm poles. The companion note \emph{Joint Sato--Tate in short intervals} \cite{Joint} details this reading and the separate uniformity required for variable characters. The general result below only needs Hypothesis~\ref{hyp:compact}, independently of how it is supplied.
+
+\begin{theorem}\label{thm:asymp}
+Take two prime conditions from fixed conjugacy-invariant subsets $A_i$ of compact groups $G_i$ satisfying Hypothesis~\ref{hyp:compact}, with Haar-null boundary and positive masses $\delta_i$. No relation between the two systems is required. As $X\to\infty$, for $H/\log^2 X\to\infty$ and $H\le X/4$,
+\begin{equation}\label{eq:asymp}
+ \#\{(p,q):p\in J,\ p\ne q,\ X<p+q\le X+H,\
+                   g_{1,p}\in A_1,\ g_{2,q}\in A_2\}
+          \sim\frac{\delta_1\delta_2 XH}{6\log^2 X}.
+\end{equation}
+Only good primes are counted.
+\end{theorem}
+
+\begin{proof}
+For a finite linear combination $f$ of irreducible characters the proof of Lemma~\ref{lem:mean} gives \eqref{eq:mean} with $\beta=\mu(f)$. Complex coefficients cause no change in the absolute square. The same proof of the pointwise estimate, telescoping to the sharp cutoff down to width one, gives for fixed comparable endpoints
+\[
+ \sum_{p\in J} f(g_p)\log p
+                 =\mu(f)|J|+O_f(\sqrt X\log^2 X).
+\]
+For a central set $A$ with null boundary and any $\epsilon>0$ choose real character polynomials $f^-\le\ind_A\le f^+$ with $\mu(f^+-f^-)<\epsilon$. Indeed by regularity one can first bracket by continuous functions, using the closure and interior, average under conjugation, approximate uniformly by finite character sums by Peter--Weyl, then shift the constants slightly outwards. In particular the logarithmic weight of eligible first primes is $\delta_1X/6+o(X)$.
+
+Apply Proposition~\ref{prop:sample} to the two polynomials for $A_2$ and sum over eligible first primes. The total error in replacing the second weight by its mean is
+\[
+       O(\epsilon XH)+O_\epsilon(X\sqrt H\log(2X/H)).
+\]
+Let $X$ tend to infinity first, then $\epsilon$ to zero. This gives the logarithmically weighted version of \eqref{eq:asymp}. Since both primes are comparable to $X$, the factor $(\log p)(\log q)$ is uniformly $(1+o(1))\log^2 X$.
+\end{proof}
+
+\subsection{The extent of the sign condition}
+For a self-dual cuspidal representation with the indicated compact parameter, its trace is a real irreducible character $\chi$. Indeed it is self-dual on the dense parameter image. Its maximum is $r$ at the identity and its minimum is negative by orthogonality to constants. The set $\{\sigma\chi>\eta\}$ has null boundary. On any component where the trace is constant the boundary is empty. On each other component the relevant level set is the zero set of a nonzero real analytic function and has measure zero. The mass is positive precisely when $\eta<\max_G\sigma\chi$.
+
+Consequently under this extra hypothesis \eqref{eq:asymp} holds throughout the full positive-mass range. The conclusion of Theorem~\ref{thm:gold} also holds there, by taking a fixed lower character polynomial of positive mean for each of the finitely many second conditions. The gap argument uses the same lower polynomial. On $\SU(2)$ the trace is $2\cos\theta$, so either sign has threshold range $0\le\eta<2$ and density
+\[
+            \delta(\eta)=\frac2\pi
+                \int_0^{\arccos(\eta/2)}\sin^2\theta\,d\theta.
+\]
+This gives the assertion for the non-CM form $\Delta$ using the \gln{25457-L25464}{rank two group assertion}. In particular for any two prescribed strict signs of $\tau(p)$ and $\tau(q)$ the main term of \eqref{eq:asymp} is $XH/(24\log^2 X)$.
+
+\subsection{A simultaneous estimate for moving angle boxes}
+
+Let the second condition be a box $I$ in the $k$ angles of a fixed $\SU(2)^k$ system over $\Q$. Write $\Theta_I$ for its good prime sum and $\mu(I)$ for its product Sato--Tate mass. Use the uniform hypotheses of \cite[Hypothesis~2.1]{Joint}. In addition to Hypothesis~\ref{hyp:compact}, for the tensor of symmetric powers indexed by $\mathbf m$ they require a common good set, logarithmic conductor $O(\prod_i(m_i+1))$ and gamma shifts $O(1+\max_i m_i)$ in absolute value. For clarity, the precise analytic estimate used is
+\begin{equation}\label{eq:stinput}
+ \left\|\sup_I|\Theta_I(y,u)-\mu(I)u|\right\|_{2,X}
+   \ll u\,\mathcal T_u^{-1/2}(1+\log \mathcal T_u)^{k-1},
+                   \qquad \mathcal T_u=\frac{\sqrt u}{\log(2X)}\ge 2 .
+\end{equation}
+This is the mean square part of \cite[Theorem~1.1]{Joint} on a fixed number of comparable dyadic ranges. One can obtain the same range $[X/8,3X]$ directly in that proof by changing the compact support of the majorant and slightly reducing the width of the exterior smoothing strips. If $\mathcal T_u$ is bounded and $u\ge L_0$, the bound $O(u)$ follows already from the trivial weight in Lemma~\ref{lem:mean}.
+
+\begin{corollary}\label{cor:boxes}
+Under these assumptions and $8L_0\le H\le X/4$,
+\[
+ \sum_{p\in J}(\log p)\sup_I
+       |\Theta_I(X-p,H)-\mu(I)H|
+        \ll XH\, \mathcal T_H^{-1/2}(1+\log \mathcal T_H)^{k-1}.
+\]
+The diagonal may be removed.
+\end{corollary}
+
+\begin{proof}
+Use \eqref{eq:stinput} in Proposition~\ref{prop:sample}. The summands on its right are at most a constant times
+$H \mathcal T_H^{-1/2}2^{-3j/4}(1+\log \mathcal T_H)^{k-1}$. The cost of the end strips is smaller.
+\end{proof}
+
+Thus for any subset $\mathcal A$ of the primes in $J$ and any choice of a box $I(p)$ for each such prime, the total weighted pair count has main term
+\[
+                   H\sum_{p\in\mathcal A}\mu(I(p))\log p
+\]
+with the error in Corollary~\ref{cor:boxes}. For example, if each box has mass at least a fixed positive constant and $\sum_{p\in\mathcal A}\log p\gg X$, the sieve argument supplies the same positive proportion of distinct sums. This allows correlations in the choice of the two conditions. It makes no assertion about a prescribed even integer.
+
+\section{Why the gap conclusion stops earlier}
+
+At $H=C\log^2 X$ the exceptional measure in Section~\ref{sec:selberg} is $O(X/C)$. This leaves ample room to average over first summands in a Goldbach problem. A single empty interval of length $2H$ contributes only $H$ to the exceptional measure by translation. The estimate would need to be smaller than $H$ to rule this out by that argument. For a fixed starting point \eqref{eq:zeros} still requires cancellation among the phases $y^{i\gamma}$. Locating the zeros gives the individual square-root scale in \eqref{eq:gaps}. The proof does not establish Cram\'er's conjecture, even for unrestricted primes. For the latter problem see \cite{CMS}.
+
+\subsection*{Status}
+This is a conditional research note. It expands the earlier four-page note on the same problem. Theorems~\ref{thm:gold}, \ref{thm:gaps}, \ref{thm:equal} and \ref{thm:asymp} are proved here under their indicated assumptions. Corollary~\ref{cor:boxes} uses the separately proved estimate \eqref{eq:stinput}. The deductions have not been formalized or independently reviewed, and no claim of priority is made.
+
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CMS} E. Carneiro, M. B. Milinovich and K. Soundararajan, \emph{Fourier optimization and prime gaps}, \href{https://arxiv.org/abs/1708.04122}{arXiv:1708.04122}.
+\bibitem{CH} A. Chirre and M. Val{\aa}s Hagen, \emph{On Goldbach numbers in short intervals}, \href{https://arxiv.org/abs/2512.23534}{arXiv:2512.23534}.
+\bibitem{CHD} M. Cully-Hugill and A. W. Dudek, \emph{An explicit mean-value estimate for the PNT in intervals}, \href{https://arxiv.org/abs/2206.00433}{arXiv:2206.00433}.
+\bibitem{Goldston} D. A. Goldston, \href{https://doi.org/10.1017/S001708950000937X}{\emph{Linnik's theorem on Goldbach numbers in short intervals}}, Glasgow Math. J. \textbf{32} (1990), 285--297.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004.
+\bibitem{Languasco} A. Languasco, \href{https://doi.org/10.4064/aa-83-2-171-179}{\emph{A singular series average and Goldbach numbers in short intervals}}, Acta Arith. \textbf{83} (1998), 171--179.
+\bibitem{Joint} OpenAI Codex, \emph{Joint Sato--Tate in short intervals}, companion conditional research note, \texttt{joint-sato-tate.tex}, 2026.
+\bibitem{Selberg} A. Selberg, \emph{On the normal density of primes in small intervals, and the difference between consecutive primes}, Arch. Math. Naturvid. \textbf{47} (1943), no.~6, 87--105.
+\end{thebibliography}
+\end{document}
