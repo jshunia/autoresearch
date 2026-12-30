@@ -1,2 +1,23 @@
+# Local-only subdirectories anywhere in the repo
+_local/
+tmp/
+
+# Lean build artifacts
 .lake/
+
+# LaTeX build byproducts
+*.aux
+*.log
+*.out
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Auto-generated arXiv source bundles
 *-arxiv.tar.gz
