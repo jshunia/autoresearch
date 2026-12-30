@@ -1,0 +1,206 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AKS}
+M.~Agrawal, N.~Kayal, and N.~Saxena, \emph{{PRIMES} is in {P}}, Ann. of Math.
+  (2) \textbf{160} (2004), 781--793,
+  \href{https://doi.org/10.4007/annals.2004.160.781}{doi:10.4007/annals.2004.160.781}.
+
+\bibitem{AGP}
+W.~R. Alford, A.~Granville, and C.~Pomerance, \emph{There are infinitely many
+  {Carmichael} numbers}, Ann. of Math. (2) \textbf{139} (1994), 703--722,
+  \href{https://doi.org/10.2307/2118576}{doi:10.2307/2118576}.
+
+\bibitem{BFW}
+R.~Baillie, A.~Fiori, and S.~S. Wagstaff, Jr., \emph{Strengthening the
+  {Baillie--PSW} primality test}, Math. Comp. \textbf{90} (2021), 1931--1955,
+  \href{https://doi.org/10.1090/mcom/3616}{doi:10.1090/mcom/3616}.
+
+\bibitem{BR}
+A.~Bharadwaj and B.~Rodgers, \emph{Large prime factors of well-distributed
+  sequences}, Canad. Math. Bull., published online, pp.~1--17, 2026,
+  \href{https://doi.org/10.4153/S0008439526101982}{doi:10.4153/S0008439526101982}.
+  Numbering as in
+  \href{https://arxiv.org/abs/2402.11884v4}{arXiv:2402.11884v4}.
+
+\bibitem{CG}
+Z.~Chen and J.~Greene, \emph{Some comments on {Baillie--PSW} pseudoprimes},
+  Fibonacci Quart. \textbf{41} (2003), 334--344,
+  \href{https://doi.org/10.1080/00150517.2003.12428566}{doi:10.1080/00150517.2003.12428566}.
+
+\bibitem{Kneser}
+M.~DeVos, \emph{A short proof of {Kneser}'s addition theorem for abelian
+  groups}, Combinatorial and Additive Number Theory, Springer, 2014,
+  \href{https://doi.org/10.1007/978-1-4939-1601-6_3}{doi:10.1007/978-1-4939-1601-6\_3},
+  pp.~39--41.
+
+\bibitem{DZZ}
+Z.~Dong, S.~Zhao, and G.-L. Zhou, \emph{Smooth approximations to character sums
+  and zeta sums}, \href{https://arxiv.org/abs/2611.11389}{arXiv:2611.11389},
+  2026.
+
+\bibitem{Echi}
+O.~Echi, \emph{{Williams} numbers}, C. R. Math. Rep. Acad. Sci. Canada
+  \textbf{29} (2007), 41--47,
+  \href{https://mathreports.ca/article/williams-numbers/}{Journal archive}.
+
+\bibitem{EH}
+P.~D. T.~A. Elliott and H.~Halberstam, \emph{A conjecture in prime number
+  theory}, Symposia Mathematica, Vol.~IV, Academic Press, London, 1970,
+  pp.~59--72.
+
+\bibitem{Ford}
+K.~Ford, \emph{Sieve methods},
+  \href{https://ford126.web.illinois.edu/sieve2023.pdf}{Lecture notes},
+  University of Illinois, Spring, 2023.
+
+\bibitem{Granville}
+A.~Granville, \emph{The number of {Carmichael} numbers up to $x$}, with Claude,
+  \href{https://arxiv.org/abs/2612.25606v1}{arXiv:2612.25606v1}, 2026.
+
+\bibitem{GS}
+A.~Granville and K.~Soundararajan, \emph{Large character sums}, J. Amer. Math.
+  Soc. \textbf{14} (2001), 365--397,
+  \href{https://doi.org/10.1090/S0894-0347-00-00357-X}{doi:10.1090/S0894-0347-00-00357-X}.
+
+\bibitem{GM}
+L.~Greni{\'e} and G.~Molteni, \emph{Explicit versions of the prime ideal
+  theorem for {Dedekind} zeta functions under {GRH}}, Math. Comp. \textbf{85}
+  (2016), 889--906,
+  \href{https://doi.org/10.1090/mcom3031}{doi:10.1090/mcom3031}. See also
+  \href{https://arxiv.org/abs/1312.4463v4}{arXiv:1312.4463v4}.
+
+\bibitem{Howe}
+E.~W. Howe, \emph{Higher-order {Carmichael} numbers}, Math. Comp. \textbf{69}
+  (2000), 1711--1719,
+  \href{https://doi.org/10.1090/S0025-5718-00-01225-4}{doi:10.1090/S0025-5718-00-01225-4}.
+
+\bibitem{Hughes}
+S.~D. Hughes, \emph{Two-point {Chowla} and multiplicative functions at shifted
+  primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}, 2026.
+
+\bibitem{Ivanov}
+M.~Ivanov, \emph{Infinitely many composite numbers pass six {Baillie--PSW}
+  tests}, \href{https://hexagonmath.org/2612.04939v1}{Hexagon 2612.04939v1},
+  2026, \href{https://doi.org/10.5281/zenodo.25456332}{Lean formalization,
+  doi:10.5281/zenodo.25456332}.
+
+\bibitem{Kedlaya}
+K.~S. Kedlaya, \emph{Notes on analytic number theory},
+  \href{https://kskedlaya.org/ant/chapter-11.html}{Chapter~11, Theorem~11.5},
+  accessed December~23, 2026.
+
+\bibitem{KhashinEarly}
+S.~Khashin, \emph{Counterexamples for {Frobenius} primality test},
+  \href{https://arxiv.org/abs/1307.7920v1}{arXiv:1307.7920v1}, 2013.
+
+\bibitem{Khashin}
+\bysame, \emph{Evaluation of the effectiveness of the {Frobenius} primality
+  test}, \href{https://arxiv.org/abs/1807.07249v2}{arXiv:1807.07249v2}, 2020.
+
+\bibitem{KKHH}
+J.~Kohlmeyer, L.~Kruer, W.~Howe, and G.~Huffman, \emph{{Erd\H{o}s} 1057 /
+  {JSP-000877}: mathematical account of the submitted proof},
+  \href{https://hexagonmath.org/2611.00755v1}{Hexagon 2611.00755v1}, 2026.
+
+\bibitem{LP}
+H.~W. Lenstra, Jr. and C.~Pomerance, \emph{Remarks on {Agrawal}'s conjecture},
+  Future Directions in Algorithmic Number Theory, American Institute of
+  Mathematics workshop notes, Palo Alto, March, 2003, Section~B.1, pp.~30--32.
+
+\bibitem{MD}
+R.~J. McIntosh and M.~Dipra, \emph{{Carmichael} numbers with {$p+1\mid n+1$}},
+  J. Number Theory \textbf{147} (2015), 81--91,
+  \href{https://doi.org/10.1016/j.jnt.2014.06.005}{doi:10.1016/j.jnt.2014.06.005}.
+
+\bibitem{ERH}
+{OpenAI}, \emph{The extended {Riemann} hypothesis for {Dedekind} zeta
+  functions},
+  \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{Preprint},
+  December~11, 2026,
+  \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{Lean
+  statements at revision 0a7d702ba75d}.
+
+\bibitem{PD}
+\bysame, \emph{The {Poisson--Dirichlet} law for prime predecessors},
+  \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf}{Preprint},
+  September~24, 2026.
+
+\bibitem{Pomerance}
+C.~Pomerance, \emph{Are there counter-examples to the {Baillie--PSW} primality
+  test?}, in \emph{Dopo le parole aangeboden aan Dr.~A.~K. Lenstra}, H.~W.
+  Lenstra, Jr., J.~K. Lenstra and P.~van Emde Boas (eds.), Amsterdam, 1984,
+  \href{https://math.dartmouth.edu/~carlp/dopo.pdf}{Re-typeset by J.~Grantham,
+  pp.~1--3}.
+
+\bibitem{Popovych}
+R.~Popovych, \emph{A note on {Agrawal} conjecture}, Cryptology ePrint Archive,
+  \href{https://eprint.iacr.org/2009/008}{Report 2009/008}, 2009.
+
+\bibitem{Shunia}
+J.~M. Shunia, \emph{Deterministic polynomial-time primality testing with a
+  single binomial congruence}, preprint,
+  \href{https://arxiv.org/abs/2611.02280v2}{arXiv:2611.02280v2}, 2026.
+
+\bibitem{Hexagon}
+\bysame, \emph{Infinitely many {Williams} numbers}, Hexagon 2612.04961,
+  \href{https://hexagonmath.org/2612.04961v1}{v1} and
+  \href{https://hexagonmath.org/2612.04961v2}{v2}, December~20, 2026.
+
+\bibitem{Lean}
+\bysame, \emph{{Lean} proofs for {Infinitely many Williams numbers}},
+  Accompanying source files, Lean~4.32.2, December~23, 2026, Original six
+  modules at
+  \href{https://github.com/jshunia/autoresearch/tree/c4f129171efb4f72d0139e298718565df1d3a6c3/williams-numbers/lean}{revision
+  c4f129171efb}.
+
+\bibitem{Sutherland}
+A.~V. Sutherland, \emph{The extended {Riemann} hypothesis: verification
+  status}, \href{https://math.mit.edu/~drew/erh/}{MIT}, December~14, 2026.
+
+\bibitem{Underwood}
+P.~Underwood, \emph{Quadratic {Frobenius} probable prime tests costing two
+  selfridges}, \href{https://arxiv.org/abs/1706.01265v1}{arXiv:1706.01265v1},
+  2017.
+
+\bibitem{Prove2Me}
+{vincentmele}, \emph{Infinitely many {Williams} numbers ({Shunia}, 2026)},
+  \href{https://prove2.me/missions/Infinitely_many_Williams_numbers_(Shunia,_2026)}{Prove2Me},
+  Lean~4.33.1, December~21, 2026,
+  \href{https://prove2.me/theorems/9dcc6cbb-6ffe-5c13-8b29-5c2729cd5a16}{Goal~1
+  (Theorem~1.1)} and
+  \href{https://prove2.me/theorems/a05e5a2b-517e-56d0-a4f9-6f25e27957be}{Goal~2
+  (version of Theorem~1.5)}.
+
+\bibitem{Wagstaff}
+S.~S. Wagstaff, Jr., \emph{History of integer factorisation}, Computational
+  Cryptography: Algorithmic Aspects of Cryptology (J.~Bos and M.~Stam, eds.),
+  London Math. Soc. Lecture Note Ser., vol. 469, Cambridge University Press,
+  2021,
+  \href{https://doi.org/10.1017/9781108854207.005}{doi:10.1017/9781108854207.005}
+  (\href{https://www.cs.purdue.edu/homes/ssw/chapter3.pdf\#page=6}{author's
+  version}), pp.~41--77.
+
+\bibitem{Williams}
+H.~C. Williams, \emph{On numbers analogous to the {Carmichael} numbers}, Canad.
+  Math. Bull. \textbf{20} (1977), 133--143,
+  \href{https://doi.org/10.4153/CMB-1977-025-9}{doi:10.4153/CMB-1977-025-9}.
+
+\bibitem{Linnik}
+T.~Xylouris, \emph{On the least prime in an arithmetic progression and
+  estimates for the zeros of {Dirichlet} {$L$}-functions}, Acta Arith.
+  \textbf{150} (2011), 65--91,
+  \href{https://doi.org/10.4064/aa150-1-4}{doi:10.4064/aa150-1-4}.
+
+\bibitem{Zhang}
+Z.~Zhang, \emph{Estimating the counts of {Carmichael} and {Williams} numbers
+  with small multiple seeds}, Math. Comp. \textbf{84} (2015), 309--337,
+  \href{https://doi.org/10.1090/S0025-5718-2014-02837-8}{doi:10.1090/S0025-5718-2014-02837-8}.
+
+\end{thebibliography}
